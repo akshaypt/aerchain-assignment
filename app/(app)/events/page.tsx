@@ -20,7 +20,7 @@ export default function EventsPage() {
         <div className="mb-5 flex items-end justify-between">
           <div>
             <h1 className="t-page">Sourcing events</h1>
-            <p className="mt-1 text-[13.5px] text-fg-3">RFQs and RFPs you own, with supplier responses and award status.</p>
+            <p className="mt-1 text-[13.5px] text-fg-3">RFQs you own, with supplier responses and award status.</p>
           </div>
           <ButtonLink href="/events/new" variant="primary" icon={<Plus className="size-4" />}>New sourcing event</ButtonLink>
         </div>
