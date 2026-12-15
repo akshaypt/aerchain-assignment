@@ -61,7 +61,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat label="Lines priced" value={`${v.lines_quoted} of ${cmp.lines.length}`} />
         <Stat label="Value of priced lines" value={money(v.total_normalized_quoted_lines)} sub="Annual, normalized" />
-        {(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); return <Stat label="Questionnaire score" value={qs.text === String(v.questionnaire.score) ? `${v.questionnaire.score} / 100` : qs.text} sub={qs.tone === "danger" ? "Score does not count: a pass/fail question was not met" : `Self-declared answers. Pass mark ${cmp.rfx.pass_rule.min_score}`} tone={qs.tone === "danger" ? "danger" : qs.tone === "warning" ? "warning" : undefined} />; })()}
+        {(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); return <Stat label="Questionnaire score" value={qs.text === String(v.questionnaire.score) ? `${v.questionnaire.score} / 100` : qs.text} sub={qs.failed ? "A pass/fail question was not met, so the score does not count" : `Self-declared answers. Pass mark ${cmp.rfx.pass_rule.min_score}`} tone={qs.tone === "danger" ? "danger" : qs.tone === "warning" ? "warning" : undefined} />; })()}
         <Stat label="Risk findings" value={findings.length} sub={`${v.trust.checks.length} checks run`} tone={findings.length ? "warning" : undefined} />
       </div>
 

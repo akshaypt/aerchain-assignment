@@ -111,7 +111,7 @@ export function scenarioSheets(cmp: Comparison, r: ScenarioResult, title: string
   const line = (n: number) => cmp.lines.find((l) => l.line_no === n);
   const awardRows: Cellv[][] = r.awards.map((a) => {
     const vv = v(a.vendor);
-    return [a.line_no, line(a.line_no)?.code ?? null, line(a.line_no) ? desc(line(a.line_no)!) : a.description, a.qty, a.vendor, a.unit_price, a.value, a.confidence, a.runner_up ? `${a.runner_up.vendor} (+${a.runner_up.gap_pct}%)` : "None", vv?.kyb.status === "pending" ? "Conditional: KYB pending" : vv?.kyb.label ?? null, a.caveats.join("; ") || null];
+    return [a.line_no, line(a.line_no)?.code ?? null, line(a.line_no) ? desc(line(a.line_no)!) : a.description, a.qty, a.vendor, a.unit_price, a.value, a.basis ?? a.confidence, a.runner_up ? `${a.runner_up.vendor} (+${a.runner_up.gap_pct}%)` : "None", vv?.kyb.status === "pending" ? "Conditional: KYB pending" : vv?.kyb.label ?? null, a.caveats.join("; ") || null];
   });
   for (const u of r.uncovered_lines) awardRows.push([u.line_no, line(u.line_no)?.code ?? null, u.description, line(u.line_no)?.annual_qty ?? null, "Not awarded", null, null, null, null, null, u.reason]);
   awardRows.sort((a, b) => Number(a[0]) - Number(b[0]));
@@ -120,7 +120,7 @@ export function scenarioSheets(cmp: Comparison, r: ScenarioResult, title: string
   return [
     {
       name: "Line award", title, notes: [stamp(cmp), `Rules: ${rules}`, BASIS],
-      columns: [{ header: "Line", fmt: "int", width: 6 }, { header: "Code", width: 11 }, { header: "Item", width: 40 }, { header: ql(cmp).qty, fmt: "int" }, { header: "Supplier", width: 22 }, { header: "Unit price", fmt: "inr", width: 12 }, { header: ql(cmp).value, fmt: "inr0", width: 15 }, { header: "Confidence", width: 11 }, { header: "Next best", width: 22 }, { header: "KYB", width: 24 }, { header: "Notes", width: 50 }],
+      columns: [{ header: "Line", fmt: "int", width: 6 }, { header: "Code", width: 11 }, { header: "Item", width: 40 }, { header: ql(cmp).qty, fmt: "int" }, { header: "Supplier", width: 22 }, { header: "Unit price", fmt: "inr", width: 12 }, { header: ql(cmp).value, fmt: "inr0", width: 15 }, { header: "Price basis", width: 22 }, { header: "Next best", width: 22 }, { header: "KYB", width: 24 }, { header: "Notes", width: 50 }],
       rows: awardRows, tones, totalRow: ["", "", "Total", null, "", null, r.total_value, "", "", "", ""],
     },
     {

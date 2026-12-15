@@ -1,6 +1,7 @@
 /**
  * Award scenario engine (deterministic). The analyst agent calls this; it never does arithmetic itself.
  */
+import { priceBasis } from "./basis";
 import type { Cell, Comparison } from "./types";
 
 export type ScenarioParams = {
@@ -24,7 +25,7 @@ export type ScenarioParams = {
 
 export type Award = {
   line_no: number; description: string; qty: number; vendor_id: string; vendor: string; unit_price: number; value: number;
-  confidence: Cell["confidence"]; caveats: string[]; runner_up: { vendor: string; unit_price: number; gap_pct: number } | null;
+  confidence: Cell["confidence"]; basis?: string; caveats: string[]; runner_up: { vendor: string; unit_price: number; gap_pct: number } | null;
 };
 export type ScenarioResult = {
   params: ScenarioParams;
@@ -144,7 +145,7 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     if (w.confidence !== "high") caveats.unshift(`${w.confidence} confidence: ${w.reasons.slice(0, 2).join("; ")}`);
     awards.push({
       line_no: l.line_no, description: l.description, qty: l.annual_qty, vendor_id: w.vendor_id, vendor: name(w.vendor_id), unit_price: w.normalized!,
-      value: w.normalized! * l.annual_qty, confidence: w.confidence, caveats,
+      value: w.normalized! * l.annual_qty, confidence: w.confidence, basis: priceBasis(w), caveats,
       runner_up: ru ? { vendor: name(ru.vendor_id), unit_price: ru.normalized!, gap_pct: Math.round(((ru.normalized! - w.normalized!) / w.normalized!) * 1000) / 10 } : null,
     });
   }

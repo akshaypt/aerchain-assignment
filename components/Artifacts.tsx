@@ -11,7 +11,7 @@ import type { WorkbookSpec } from "@/lib/sheets";
 import type { Comparison } from "@/lib/types";
 import type { ScenarioResult } from "@/lib/scenario";
 import type { Artifact } from "@/lib/analyst";
-import { Badge, Button } from "./ui";
+import { Badge, Button, Tip } from "./ui";
 import { inr, money, pct } from "./format";
 
 export const PALETTE = ["#4316d8", "#9b38fc", "#f37a27", "#2753d6", "#0f7a4f", "#100e5b", "#c06bd8"];
@@ -153,7 +153,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
       {open && (
         <div className="scroll-thin max-h-[340px] overflow-auto border-t border-border">
           <table className="dt">
-            <thead><tr><th className="num">Line</th><th>Item</th><th>Supplier</th><th className="num">Unit price</th><th className="num">{ql.value}</th><th>Next best</th><th>Confidence</th></tr></thead>
+            <thead><tr><th className="num">Line</th><th>Item</th><th>Supplier</th><th className="num">Unit price</th><th className="num">{ql.value}</th><th>Next best</th><th><Tip content="How the price was arrived at. Anything other than As quoted relies on a conversion or assumption; hover a row for details."><span className="cursor-help border-b border-dotted border-fg-4">Price basis</span></Tip></th></tr></thead>
             <tbody>
               {r.awards.map((w) => (
                 <tr key={w.line_no}>
@@ -163,7 +163,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
                   <td className="num">{inr(w.unit_price)}</td>
                   <td className="num">{money(w.value)}</td>
                   <td className="text-fg-3">{w.runner_up ? `${w.runner_up.vendor} +${w.runner_up.gap_pct}%` : "None"}</td>
-                  <td>{w.confidence === "high" ? <Badge tone="success">High</Badge> : w.confidence === "medium" ? <Badge tone="info">Assumption</Badge> : <Badge tone="warning">Review</Badge>}</td>
+                  <td className="whitespace-nowrap">{(() => { const label = w.basis || (w.confidence === "high" ? "As quoted" : w.confidence === "medium" ? "Includes an assumption" : "Needs review"); const el = <span className={w.confidence === "low" ? "font-medium text-warning" : w.confidence === "medium" ? "text-fg-2" : "text-fg-3"}>{label}</span>; return w.confidence !== "high" && w.caveats[0] ? <Tip content={w.caveats[0].replace(/^(medium|low) confidence: /, "")}><span className="cursor-help border-b border-dotted border-fg-4">{el}</span></Tip> : el; })()}</td>
                 </tr>
               ))}
               {r.uncovered_lines.map((u) => <tr key={u.line_no}><td className="num">{u.line_no}</td><td colSpan={6} className="text-warning">{u.description}: {u.reason}</td></tr>)}

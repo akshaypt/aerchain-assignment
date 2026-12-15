@@ -63,7 +63,7 @@ export function EventShell({ children }: { children: React.ReactNode }) {
             </div>
             <nav className={clsx("flex gap-1 overflow-x-auto overflow-y-hidden", slim ? "mt-1" : "mt-4")} aria-label="Event sections">
               {tabs.map((t) => (
-                <Link key={t.href} href={base + t.href} aria-current={active === t ? "page" : undefined}
+                <Link key={t.href} href={base + t.href} prefetch aria-current={active === t ? "page" : undefined}
                   className={clsx("relative flex h-10 items-center gap-1.5 whitespace-nowrap px-3 text-[13.5px] font-semibold transition-colors", active === t ? "text-brand" : "text-fg-3 hover:text-fg")}>
                   {t.label}
                   {t.count != null && <span className={clsx("tnum rounded-full px-1.5 text-[11px] leading-[18px]", active === t ? "bg-brand-100 text-brand" : "bg-muted text-fg-2")}>{t.count}</span>}
