@@ -180,7 +180,7 @@ function Clarifications() {
         {!visible.length ? (
           <Empty icon={<ClipboardCheck className="size-5" />} title={status === "open" ? "No open items" : status === "asked" ? "No pending requests" : "No closed items"} description={status === "open" ? "Every item is resolved or waiting on a supplier." : undefined} />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
             <table className="dt min-w-[820px]">
               <thead>
                 <tr>

@@ -73,7 +73,7 @@ export function ResponseTracker() {
 
       <Card title="Invitations" description="Bid analysis, clarifications and award options open up once quotations arrive."
         actions={<div className="flex flex-wrap gap-2"><Button icon={<BellRing className="size-4" />} disabled={!pending.length} onClick={() => openRemind()}>Send reminder</Button><Button icon={<CalendarClock className="size-4" />} onClick={openExtend}>Extend deadline</Button><ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink></div>} flush>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
           <table className="dt min-w-[720px]">
             <thead><tr><th>Supplier</th><th>KYB</th><th>Last contact</th><th>Status</th><th className="w-[110px]" /></tr></thead>
             <tbody>

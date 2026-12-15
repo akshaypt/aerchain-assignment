@@ -330,7 +330,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
 
       <section className="border-b border-border px-8 py-6">
         <h3 className="t-section">Line item award</h3>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
           <table className="dt mt-3 min-w-[760px]">
             <thead><tr><th className="num">#</th><th>Item</th><th className="num">{labelsFor(cmp).qty}</th><th>Supplier</th><th className="num">Unit price</th><th className="num">Current price</th><th className="num">Annual value</th><th>Next best</th></tr></thead>
             <tbody>

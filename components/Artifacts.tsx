@@ -66,7 +66,7 @@ function TableArt({ a }: { a: Extract<Artifact, { kind: "table" }> }) {
   const rows = all ? a.rows : a.rows.slice(0, 10);
   return (
     <Frame title={a.title} action={<DownloadXlsx build={() => ({ filename: fileSlug(a.title) || "table", sheets: [tableSheet(a.title, a.columns.map(titleCase), a.rows)] })} />} footer={a.rows.length > 10 && <button className="w-full border-t border-border py-2 text-[13px] font-semibold text-brand hover:bg-subtle" onClick={() => setAll(!all)}>{all ? "Show fewer rows" : `Show all ${a.rows.length} rows`}</button>}>
-      <div className="scroll-thin overflow-x-auto">
+      <div className="scroll-thin overflow-x-auto overflow-y-hidden">
         <table className="dt">
           <thead><tr>{a.columns.map((c) => <th key={c}>{titleCase(c)}</th>)}</tr></thead>
           <tbody>{rows.map((r, i) => <tr key={i}>{r.map((v, j) => <td key={j} className={clsx(typeof v === "number" && "num")}>{fmtCell(v, a.columns[j])}</td>)}</tr>)}</tbody>

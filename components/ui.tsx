@@ -89,7 +89,7 @@ export function Card({ title, description, actions, children, className, bodyCla
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={clsx(flush ? "overflow-x-auto" : "p-5", bodyClass)}>{children}</div>
+      <div className={clsx(flush ? "overflow-x-auto overflow-y-hidden" : "p-5", bodyClass)}>{children}</div>
     </section>
   );
 }

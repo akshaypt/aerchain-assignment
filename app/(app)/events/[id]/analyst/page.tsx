@@ -194,7 +194,7 @@ function Steps({ steps, vname }: { steps: Step[]; vname: (id: string) => string 
                 <span className="ld-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>
                 <span className="min-w-0">
                   <span className="text-fg">{describeStep(s, vname)}</span>
-                  {tech && <pre className="scroll-thin mt-1 overflow-x-auto rounded-[6px] border border-border bg-white p-2 text-[11.5px] font-normal leading-4 text-fg-2">{typeof (s.input as Record<string, unknown>)?.sql === "string" ? String((s.input as Record<string, unknown>).sql) : JSON.stringify(s.input, null, 2)}</pre>}
+                  {tech && <pre className="scroll-thin mt-1 overflow-x-auto overflow-y-hidden rounded-[6px] border border-border bg-white p-2 text-[11.5px] font-normal leading-4 text-fg-2">{typeof (s.input as Record<string, unknown>)?.sql === "string" ? String((s.input as Record<string, unknown>).sql) : JSON.stringify(s.input, null, 2)}</pre>}
                 </span>
               </li>
             ))}

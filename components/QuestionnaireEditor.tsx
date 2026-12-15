@@ -23,7 +23,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
           </label>
         </div>
       }>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
         <table className="dt min-w-[620px]">
           <thead><tr><th className="num">#</th><th>Question</th><th>Pass/fail</th><th className="num">Points</th><th>Scoring rule</th></tr></thead>
           <tbody>

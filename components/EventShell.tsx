@@ -59,7 +59,7 @@ export function EventShell({ children }: { children: React.ReactNode }) {
                 {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Award decision</ButtonLink>}
               </div>
             </div>
-            <nav className="mt-4 flex gap-1 overflow-x-auto" aria-label="Event sections">
+            <nav className="mt-4 flex gap-1 overflow-x-auto overflow-y-hidden" aria-label="Event sections">
               {tabs.map((t) => (
                 <Link key={t.href} href={base + t.href} aria-current={active === t ? "page" : undefined}
                   className={clsx("relative flex h-10 items-center gap-1.5 whitespace-nowrap px-3 text-[13.5px] font-semibold transition-colors", active === t ? "text-brand" : "text-fg-3 hover:text-fg")}>
