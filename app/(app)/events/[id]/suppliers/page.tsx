@@ -28,7 +28,7 @@ export default function SuppliersPage() {
                   <td className="num whitespace-nowrap">{(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); const el = <span className={qs.tone === "danger" ? "text-danger" : qs.tone === "warning" ? "text-warning" : qs.tone === "muted" ? "text-fg-3" : "text-fg"}>{qs.text}</span>; return qs.why ? <Tip content={qs.why}><span className="cursor-help">{el}</span></Tip> : el; })()}</td>
                   <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>
                   <td className="whitespace-nowrap"><RiskBadge level={v.trust.level} /></td>
-                  <td className="min-w-[200px] max-w-[300px] text-[12.5px] text-fg-2"><span className="line-clamp-2">{top ? top.label : "None"}</span></td>
+                  <td className="min-w-[200px] max-w-[300px] text-[12.5px] text-fg-2"><span className="line-clamp-2">{top ? (top.detail ? <><span className="font-semibold text-fg">{top.label}:</span> {top.detail.split(/[.:]\s/)[0].replace(/\(simulated source\)/, "").trim()}</> : top.label) : "None"}</span></td>
                   <td className="text-fg-4"><ChevronRight className="size-4" /></td>
                 </tr>
               );
@@ -36,7 +36,7 @@ export default function SuppliersPage() {
           </tbody>
         </table>
       </Card>
-      <p className="text-[12px] text-fg-3">KYB is required before a purchase order, not before quoting: suppliers with KYB pending can win, but their award stays conditional. Identity checks are computed from the supplier&apos;s documents. GST, MCA, court and purchase history lookups use simulated data in this prototype. A supplier with no history is shown as unknown, not as a risk. Annual value of priced lines: {cmp.vendors.map((v) => `${v.vendor.short} ${money(v.total_normalized_quoted_lines)}`).join(", ")}.</p>
+      <p className="text-[12px] text-fg-3">KYB is required before a purchase order, not before quoting: suppliers with KYB pending can win, but their award stays conditional. Identity checks are computed from the supplier&apos;s documents. GST, MCA, court and purchase history lookups use simulated data in this prototype. A supplier with no history is shown as unknown, not as a risk.</p>
     </div>
   );
 }

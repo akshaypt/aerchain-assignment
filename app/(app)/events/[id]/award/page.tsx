@@ -331,8 +331,8 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
 
       <section className="border-b border-border px-8 py-6">
         <h3 className="t-section">Line item award</h3>
-        <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
-          <table className="dt mt-3 min-w-[760px]">
+        <div className="overflow-x-auto overflow-y-hidden">
+          <table className="dt mt-3 min-w-[760px] text-[12.5px] [&_td]:px-2.5 [&_th]:px-2.5">
             <thead><tr><th className="num">#</th><th>Item</th><th className="num">{labelsFor(cmp).qty}</th><th>Supplier</th><th className="num">Unit price</th><th className="num">Current price</th><th className="num">Annual value</th><th>Next best</th></tr></thead>
             <tbody>
               {r.awards.map((a) => {
@@ -340,13 +340,13 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
                 return (
                   <tr key={a.line_no}>
                     <td className="num text-fg-3">{a.line_no}</td>
-                    <td>{a.description.replace("Corrugated box ", "")}{a.confidence === "low" && <AlertTriangle className="ml-1 inline size-3.5 text-warning" />}</td>
+                    <td className="min-w-[210px]">{a.description.replace("Corrugated box ", "")}{a.confidence === "low" && <AlertTriangle className="ml-1 inline size-3.5 text-warning" />}</td>
                     <td className="num">{a.qty.toLocaleString("en-IN")}</td>
-                    <td className="font-semibold">{a.vendor}</td>
+                    <td className="whitespace-nowrap font-semibold">{a.vendor}</td>
                     <td className="num">{inr(a.unit_price)}</td>
                     <td className="num text-fg-3">{b?.status === "matched" ? inr(b.price) : b?.status === "spec_changed" ? "Spec changed" : "None"}</td>
                     <td className="num">{money(a.value)}</td>
-                    <td className="text-fg-3">{a.runner_up ? `${a.runner_up.vendor}, +${a.runner_up.gap_pct}%` : "None"}</td>
+                    <td className="text-fg-3">{a.runner_up ? <><div className="whitespace-nowrap">{a.runner_up.vendor}</div><div className="tnum text-[11.5px]">+{a.runner_up.gap_pct}%</div></> : "None"}</td>
                   </tr>
                 );
               })}

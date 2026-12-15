@@ -208,7 +208,7 @@ export default function NewEventPage() {
                           <tr key={l.line_no}>
                             <td className="num text-fg-3">{l.line_no}</td><td>{l.description}</td><td className="whitespace-nowrap text-fg-2">{l.item_type}</td>
                             <td className={clsx("num", !l.ply && "bg-warning-bg")}>{l.ply ?? ""}</td>
-                            <td className={clsx("tnum whitespace-nowrap", !l.L_mm && /box|rsc|carton|mailer|sleeve/i.test(l.item_type + l.description) && "bg-warning-bg")}>{l.L_mm ? `${l.L_mm} × ${l.W_mm} × ${l.H_mm}` : ""}</td>
+                            <td className={clsx("tnum whitespace-nowrap", !l.L_mm && /box|rsc|carton|mailer|sleeve/i.test(l.item_type + l.description) && "bg-warning-bg")}>{l.L_mm ? [l.L_mm, l.W_mm, l.H_mm].filter((v) => v != null && String(v) !== "" && String(v) !== "null").join(" × ") : ""}</td>
                             <td className={clsx("whitespace-nowrap", !l.board_gsm && "bg-warning-bg")}>{l.board_gsm ?? ""}</td>
                             <td className={clsx("num", !l.annual_qty && "bg-warning-bg")}>{l.annual_qty?.toLocaleString("en-IN") ?? ""}</td>
                           </tr>

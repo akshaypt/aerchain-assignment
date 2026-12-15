@@ -6,6 +6,7 @@ import { Download } from "lucide-react";
 import { PageSkeleton } from "./loading";
 import { deadline } from "./ResponseTracker";
 import { useRfx } from "./store";
+import { groupIssues } from "./domain";
 import { AppShell } from "./AppShell";
 import { Badge, Button, ButtonLink, Skeleton, Tip } from "./ui";
 import { EvidenceSheet } from "./EvidenceDrawer";
@@ -16,7 +17,8 @@ export function EventShell({ children }: { children: React.ReactNode }) {
   const base = `/events/${id}`;
   const cmp = state?.cmp;
   const anyIn = cmp?.vendors.some((v) => v.responded) ?? false;
-  const open = !anyIn ? 0 : cmp?.issues.filter((i) => i.status === "open" && i.severity !== "info").length ?? 0;
+  // same count as the Overview's "Needs attention": grouped items that block the award or affect the comparison
+  const open = !anyIn || !cmp ? 0 : groupIssues(cmp.issues.filter((i) => i.status === "open" && i.severity !== "info")).length;
   const unread = state?.messages.filter((m) => m.direction === "in" && (m.status === "received" || m.status === "processing")).length ?? 0;
   const tabs = [
     { href: "", label: "Overview" },

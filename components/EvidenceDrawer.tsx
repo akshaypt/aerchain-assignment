@@ -9,6 +9,7 @@ import { post, useRfx } from "./store";
 import { Badge, Button, Dialog, Field, Input, Sheet } from "./ui";
 import { FileIcon } from "./domain";
 import { inr } from "./format";
+import { awardable as canAward } from "@/lib/sensitivity";
 
 const CONF = {
   high: { label: "High confidence", tone: "success" as const, help: "Read directly from the source and verified. No assumptions applied." },
@@ -34,7 +35,8 @@ export function EvidenceSheet() {
   const att = msg?.attachments.find((a) => a.name === c?.source?.doc);
   const isImg = !!att && /\.(jpe?g|png)$/i.test(att.name);
   const row = l ? cmp.vendors.map((vv) => ({ vv, x: cmp.cells.find((y) => y.vendor_id === vv.vendor.id && y.line_no === l.line_no)! })) : [];
-  const awardable = row.filter((r) => r.x.normalized != null && r.vv.trust.level !== "blocked").map((r) => r.x.normalized!);
+  // "lowest" means lowest among suppliers who can be awarded under the RFQ's rules
+  const awardable = row.filter((r) => r.x.normalized != null && canAward(r.vv)).map((r) => r.x.normalized!);
   const best = awardable.length ? Math.min(...awardable) : null;
 
   async function save() {
@@ -83,7 +85,7 @@ export function EvidenceSheet() {
                     <Badge tone={CONF[c.confidence].tone}>{CONF[c.confidence].label}</Badge>
                     {c.status === "inferred" && <Badge tone="neutral">From previous contract</Badge>}
                     {c.overridden && <Badge tone="brand">Corrected by buyer</Badge>}
-                    {best != null && c.normalized != null && v.trust.level !== "blocked" && (c.normalized === best ? <Badge tone="success">Lowest</Badge> : <Badge tone="neutral">{`+${(((c.normalized - best) / best) * 100).toFixed(1)}% vs lowest`}</Badge>)}
+                    {best != null && c.normalized != null && canAward(v) && (c.normalized === best ? <Badge tone="success">Lowest eligible</Badge> : <Badge tone="neutral">{`+${(((c.normalized - best) / best) * 100).toFixed(1)}% vs lowest eligible`}</Badge>)}
                   </div>
                   <p className="mt-2 text-[13px] text-fg-3">{CONF[c.confidence].help}</p>
                 </div>
@@ -123,13 +125,13 @@ export function EvidenceSheet() {
                   <h3 className="mb-2 text-[13px] font-bold text-fg">All suppliers on this line</h3>
                   <div className="overflow-hidden rounded-[10px] border border-border">
                     <table className="dt">
-                      <thead><tr><th>Supplier</th><th className="num">Unit price</th><th className="num">vs lowest</th></tr></thead>
+                      <thead><tr><th>Supplier</th><th className="num">Unit price</th><th className="num">vs lowest eligible</th></tr></thead>
                       <tbody>
                         {row.map(({ vv, x }) => (
                           <tr key={vv.vendor.id} className={clsx(vv.vendor.id === v.vendor.id && "bg-brand-50/60")}>
-                            <td>{vv.vendor.short}{vv.trust.level === "blocked" && <span className="ml-1.5 text-[12px] text-danger">High risk</span>}</td>
+                            <td className={clsx(!canAward(vv) && "text-fg-3")}>{vv.vendor.short}{vv.trust.level === "blocked" ? <span className="ml-1.5 text-[12px] text-danger">High risk</span> : !canAward(vv) && <span className="ml-1.5 text-[12px] text-fg-3">Not qualified</span>}</td>
                             <td className="num font-semibold">{x.normalized != null ? inr(x.normalized) : <span className="font-normal text-fg-3">{x.status === "regret" ? "Declined" : x.status === "included_free" ? "Free with conditions" : "No price"}</span>}</td>
-                            <td className="num text-fg-3">{x.normalized != null && best != null ? (x.normalized === best ? "Lowest" : `+${(((x.normalized - best) / best) * 100).toFixed(1)}%`) : ""}</td>
+                            <td className={clsx("num", x.normalized === best && canAward(vv) ? "font-semibold text-success" : "text-fg-3")}>{x.normalized != null && best != null ? (x.normalized === best && canAward(vv) ? "Lowest" : `${x.normalized >= best ? "+" : "−"}${Math.abs(((x.normalized - best) / best) * 100).toFixed(1)}%`) : ""}</td>
                           </tr>
                         ))}
                       </tbody>

@@ -11,6 +11,7 @@ import { Button, ButtonLink, Card, Dialog, Empty, Field, IconButton, Input, Segm
 import { FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
 import type { Cell, VendorSummary } from "@/lib/types";
+import { awardable } from "@/lib/sensitivity";
 
 /**
  * Bid analysis: a single, quiet comparison grid. One scroll area (the page itself does not scroll),
@@ -75,7 +76,7 @@ export default function AnalysisPage() {
     };
   }, [full]);
 
-  const vendors = cmp.vendors.filter((v) => !(hideRisk && v.trust.level === "blocked"));
+  const vendors = cmp.vendors.filter((v) => !(hideRisk && !awardable(v)));
   const cell = (vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
   const hasBase = cmp.baseline.some((b) => b.status === "matched");
   const withBase = showBase && hasBase;
@@ -83,7 +84,7 @@ export default function AnalysisPage() {
   const range = useMemo(() => {
     const m = new Map<number, { lo: number; hi: number }>();
     for (const l of cmp.lines) {
-      const xs = vendors.filter((v) => v.trust.level !== "blocked").map((v) => cell(v.vendor.id, l.line_no)).filter((c) => c.normalized != null).map((c) => c.normalized!);
+      const xs = vendors.filter((v) => awardable(v)).map((v) => cell(v.vendor.id, l.line_no)).filter((c) => c.normalized != null).map((c) => c.normalized!);
       if (xs.length) m.set(l.line_no, { lo: Math.min(...xs), hi: Math.max(...xs) });
     }
     return m;
@@ -118,7 +119,7 @@ export default function AnalysisPage() {
                   <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-danger">₹7.07</span>Highest price for the line</li>
                   <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-fg underline decoration-info decoration-dotted underline-offset-4">₹7.26</span>Assumption applied ({assumed})</li>
                   <li className="flex items-center gap-2"><span className="inline-flex items-center gap-1 text-[12px] font-semibold text-fg"><span className="size-1.5 rounded-full bg-warning" />₹4.24</span>Needs review ({review})</li>
-                  <li className="text-fg-3">+% is the gap to the lowest price. ₹ per unit, ex-GST, delivered, after unconditional discounts.</li>
+                  <li className="text-fg-3">+% is the gap to the lowest price among suppliers who can be awarded under the RFQ's rules (greyed columns cannot). ₹ per unit, ex-GST, delivered, after unconditional discounts.</li>
                 </ul>
               </div>
             </Popover.Content>
@@ -177,7 +178,7 @@ export default function AnalysisPage() {
                                 : <span className="text-fg-4">{b?.status === "spec_changed" ? "Spec changed" : "None"}</span>}
                             </td>
                           )}
-                          {vendors.map((v) => <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={v.trust.level === "blocked"} mode={mode} rowH={rowH} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />)}
+                          {vendors.map((v) => <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={!awardable(v)} mode={mode} rowH={rowH} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />)}
                         </tr>
                       );
                     })}
@@ -191,7 +192,7 @@ export default function AnalysisPage() {
                 {withBase && <td className="sticky bottom-0 z-[2] border-t border-border bg-subtle" />}
                 {vendors.map((v) => (
                   <td key={v.vendor.id} className="tnum sticky bottom-0 z-[2] border-l border-t border-border bg-subtle px-3 py-2.5 text-right">
-                    <span className={clsx("font-bold", v.trust.level === "blocked" ? "text-fg-3" : "text-fg")}>{money(v.total_normalized_quoted_lines)}</span>
+                    <span className={clsx("font-bold", !awardable(v) ? "text-fg-3" : "text-fg")}>{money(v.total_normalized_quoted_lines)}</span>
                     <Tip content={`Priced ${v.lines_quoted} of ${cmp.lines.length} lines`}><span className={clsx("ml-1.5 cursor-help text-[11.5px]", v.lines_quoted < cmp.lines.length ? "font-semibold text-warning" : "text-fg-4")}>{v.lines_quoted}/{cmp.lines.length}</span></Tip>
                   </td>
                 ))}
@@ -212,8 +213,8 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
   const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger", why: `Blocked by a risk check: ${v.trust.checks.find((c) => c.severity === "blocker")?.label || "high risk"}. Cannot be awarded under any rule.` }
     : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success", why: "Passed the questionnaire." }
     : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning", why: "A knockout question is only partly met. Included only if the award allows conditionally qualified suppliers." }
-    : q.label === "Questionnaire pending" ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received. Excluded only if the award requires qualified suppliers." }
-    : { t: "Not qualified", c: "bg-muted text-fg-2", why: "Did not pass the questionnaire. Excluded only if the award requires qualified suppliers; the buyer can switch that rule off." };
+    : q.label === "No questionnaire" ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received, so the supplier cannot qualify under the RFQ's rules. Prices are shown for reference." }
+    : { t: "Not qualified", c: "bg-muted text-fg-2", why: "A knockout question was not met, so the supplier cannot be awarded under the RFQ's rules. Prices are shown for reference." };
   return (
     <th className="sticky top-0 z-[3] whitespace-nowrap border-b border-l border-border bg-white px-3 py-2.5 text-right align-bottom font-normal">
       <Tip content={<span className="block max-w-[280px]"><span className="block font-semibold">{v.vendor.name}</span><span className="block">{chip.t}: {chip.why}</span><span className="block text-white/80">{r.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced.</span></span>}>

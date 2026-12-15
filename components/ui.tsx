@@ -190,7 +190,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
     <RDialog.Root open={open} onOpenChange={onOpenChange}>
       <RDialog.Portal>
         <RDialog.Overlay className="fade-in fixed inset-0 z-50 bg-navy/30" />
-        <RDialog.Content style={{ width }} className="fade-in fixed left-1/2 top-[12vh] z-50 max-h-[76vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-hidden rounded-[12px] bg-white shadow-lg flex flex-col">
+        <RDialog.Content style={{ width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} className="outline-none fade-in fixed left-1/2 top-[12vh] z-50 max-h-[76vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-hidden rounded-[12px] bg-white shadow-lg flex flex-col">
           <div className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
             <div>
               <RDialog.Title className="text-[16px] font-bold text-fg">{title}</RDialog.Title>
@@ -211,7 +211,7 @@ export function Sheet({ open, onOpenChange, title, subtitle, children, width = 5
     <RDialog.Root open={open} onOpenChange={onOpenChange}>
       <RDialog.Portal>
         <RDialog.Overlay className="fade-in fixed inset-0 z-40 bg-navy/20" />
-        <RDialog.Content style={{ width }} className="sheet-in fixed right-0 top-0 z-50 flex h-screen max-w-full flex-col border-l border-border bg-white shadow-lg">
+        <RDialog.Content style={{ width }} onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} className="outline-none sheet-in fixed right-0 top-0 z-50 flex h-screen max-w-full flex-col border-l border-border bg-white shadow-lg">
           <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
             <div className="min-w-0">
               {subtitle && <div className="text-[12px] font-medium text-fg-3">{subtitle}</div>}

@@ -37,7 +37,7 @@ export function RiskBadge({ level }: { level: VendorSummary["trust"]["level"] })
 export function qualification(q: VendorSummary["questionnaire"]) {
   if (q.passed) return { label: "Qualified", tone: "success" as const };
   if (q.borderline) return { label: "Conditionally qualified", tone: "warning" as const };
-  if (!q.submitted) return { label: "Questionnaire pending", tone: "neutral" as const };
+  if (!q.submitted) return { label: "No questionnaire", tone: "danger" as const };
   return { label: "Not qualified", tone: "danger" as const };
 }
 /** The questionnaire score is shown only when it counts: after every knockout question is met. */

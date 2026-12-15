@@ -1,0 +1,233 @@
+[
+ {
+  "id": "01",
+  "start": 0.5,
+  "max_seconds": 18.29,
+  "scene": "title",
+  "text": "Hi, I'm Akshay. This is my build for Aerchain's assignment, Kill the Quote Spreadsheet. I'll show you one full flow, from writing an RFQ to an award decision you can defend. The AI reads and reasons, and the code does all the maths."
+ },
+ {
+  "id": "02",
+  "start": 19.79,
+  "max_seconds": 17.88,
+  "scene": "problem",
+  "text": "Meet Priya. She buys corrugated boxes for an appliance plant. One RFQ, thirty items, around four crore rupees a year. Five suppliers reply in five different formats, and today all of this ends up in an Excel sheet that nobody fully trusts."
+ },
+ {
+  "id": "03",
+  "start": 38.33,
+  "max_seconds": 6.71,
+  "scene": "draft",
+  "text": "So it starts with the RFQ. Priya just types what she needs, in simple words."
+ },
+ {
+  "id": "04",
+  "start": 45.13,
+  "max_seconds": 8.36,
+  "scene": "draft",
+  "text": "The co-pilot writes the line items with specs, the commercial terms, and a supplier questionnaire. All in one go."
+ },
+ {
+  "id": "05",
+  "start": 56.71,
+  "max_seconds": 12.91,
+  "scene": "draft",
+  "text": "Some questions are knockout. Fail them, and the supplier is out. The others carry points. All of this is fixed before any supplier sees it, and Priya can edit everything."
+ },
+ {
+  "id": "06",
+  "start": 69.72,
+  "max_seconds": 6.71,
+  "scene": "draft",
+  "text": "Before sending, a quick checklist catches anything that will make quotes hard to compare later."
+ },
+ {
+  "id": "07",
+  "start": 77.49,
+  "max_seconds": 15.81,
+  "scene": "responses",
+  "text": "Now the quotes come in, and every supplier sends it differently. One Excel, one PDF, a Word letter in dollars, a phone photo of a rate card, and one email that just says, same as last year."
+ },
+ {
+  "id": "08",
+  "start": 93.4,
+  "max_seconds": 10.84,
+  "scene": "responses",
+  "text": "The AI reads each one and pulls out the facts: every price with the exact line it came from, the terms, and the questionnaire answers."
+ },
+ {
+  "id": "09",
+  "start": 104.62,
+  "max_seconds": 6.71,
+  "scene": "responses",
+  "text": "But the AI does not do any maths here. All calculations are done by code."
+ },
+ {
+  "id": "10",
+  "start": 111.83,
+  "max_seconds": 7.53,
+  "scene": "grid",
+  "text": "This is what suppliers actually quoted. Some in rupees per piece, some in dollars, some per kilo."
+ },
+ {
+  "id": "11",
+  "start": 119.46,
+  "max_seconds": 9.6,
+  "scene": "grid",
+  "text": "The system brings everything to one basis: rupees per piece, without GST, delivered to the plant. Now it is apples to apples."
+ },
+ {
+  "id": "12",
+  "start": 129.39,
+  "max_seconds": 14.16,
+  "scene": "grid",
+  "text": "Click any price, and you see where it came from and how it was calculated. This one was quoted per kilo, so the box weight is an estimate, and it says so clearly."
+ },
+ {
+  "id": "13",
+  "start": 143.65,
+  "max_seconds": 11.67,
+  "scene": "grid",
+  "text": "Photos are read twice, separately. Here the number is blurred, so the system does not guess. It flags it and keeps it aside till the supplier confirms."
+ },
+ {
+  "id": "14",
+  "start": 155.83,
+  "max_seconds": 10.84,
+  "scene": "review",
+  "text": "Everything that needs a human is in one list. A cancelled GST number, an expired certificate, a supplier who skipped the questionnaire, a blurred price."
+ },
+ {
+  "id": "15",
+  "start": 167.48,
+  "max_seconds": 7.95,
+  "scene": "review",
+  "text": "Each item tells you if it blocks the award, and drafts the question to send to the supplier."
+ },
+ {
+  "id": "16",
+  "start": 175.52,
+  "max_seconds": 6.29,
+  "scene": "review",
+  "text": "Supplier checks are right here also: registry checks, onboarding status and the questionnaire score."
+ },
+ {
+  "id": "17",
+  "start": 182.33,
+  "max_seconds": 4.64,
+  "scene": "analyst",
+  "text": "Now the interesting part. Priya stops clicking and simply asks."
+ },
+ {
+  "id": "18",
+  "start": 187.06,
+  "max_seconds": 5.47,
+  "scene": "analyst",
+  "text": "First question: what is the cheapest award, as per the RFQ's rules?"
+ },
+ {
+  "id": "19",
+  "start": 194.72,
+  "max_seconds": 10.43,
+  "scene": "analyst",
+  "text": "The AI does not calculate this on its own. It looks up the data, runs a fixed award engine, and then explains the result."
+ },
+ {
+  "id": "20",
+  "start": 205.25,
+  "max_seconds": 7.53,
+  "scene": "analyst",
+  "text": "Who wins which items, how it compares with today's contract prices, and who is excluded, and why."
+ },
+ {
+  "id": "21",
+  "start": 212.88,
+  "max_seconds": 10.43,
+  "scene": "analyst",
+  "text": "It also points out money left on the table. Like a supplier excluded only for an expired certificate, or free pads with five-ply orders."
+ },
+ {
+  "id": "22",
+  "start": 223.41,
+  "max_seconds": 6.71,
+  "scene": "analyst",
+  "text": "Next, she asks how one price was calculated. The answer comes straight from the data."
+ },
+ {
+  "id": "23",
+  "start": 232.41,
+  "max_seconds": 8.36,
+  "scene": "analyst",
+  "text": "What the supplier wrote, each conversion step, and whether a small change in the assumption could change the winner."
+ },
+ {
+  "id": "24",
+  "start": 240.88,
+  "max_seconds": 9.6,
+  "scene": "analyst",
+  "text": "If that blurred number is seventy-one and not seventy-five, Kesarwadi wins this item. So Priya will confirm with the supplier before awarding."
+ },
+ {
+  "id": "25",
+  "start": 250.58,
+  "max_seconds": 7.12,
+  "scene": "analyst",
+  "text": "One last question. What if no single supplier gets more than sixty percent of the business?"
+ },
+ {
+  "id": "26",
+  "start": 260.44,
+  "max_seconds": 7.53,
+  "scene": "analyst",
+  "text": "It costs almost nothing extra. So she makes that the award decision, and writes down her reason."
+ },
+ {
+  "id": "27",
+  "start": 270.22,
+  "max_seconds": 9.6,
+  "scene": "analyst",
+  "text": "The numbers are calculated again on the server and saved with her reason. So whatever gets approved is exactly what she saw."
+ },
+ {
+  "id": "28",
+  "start": 280.33,
+  "max_seconds": 9.6,
+  "scene": "award",
+  "text": "The award page works as the note for her manager: who gets what, savings versus current prices, and which rules were applied."
+ },
+ {
+  "id": "29",
+  "start": 290.03,
+  "max_seconds": 9.19,
+  "scene": "award",
+  "text": "Conditions go along with it, like finishing supplier onboarding before the PO, plus a full record of every correction and clarification."
+ },
+ {
+  "id": "30",
+  "start": 299.96,
+  "max_seconds": 4.22,
+  "scene": "award",
+  "text": "And she sends it for approval in one click."
+ },
+ {
+  "id": "31",
+  "start": 305.04,
+  "max_seconds": 19.53,
+  "scene": "tests1",
+  "text": "Before trusting this with four crore rupees, I tested it properly, without spending money on AI calls. Fifty quotes across five formats, each messy in a different way: blurred and tilted phone photos, scanned PDFs, tables pasted as images, terms hidden in footers, prices in euros."
+ },
+ {
+  "id": "32",
+  "start": 325.57,
+  "max_seconds": 17.88,
+  "scene": "tests2",
+  "text": "Every step is checked against an answer key. I also planted the kind of mistakes AI usually makes, to see if they get caught. 201 out of 205 were caught. The tests found eight real gaps, and all eight are fixed now."
+ },
+ {
+  "id": "33",
+  "start": 344.45,
+  "max_seconds": 11.67,
+  "scene": "close",
+  "text": "So that's it. The AI reads and reasons, the code calculates, and the buyer decides. And every number can be traced back to its source. Thank you."
+ }
+]

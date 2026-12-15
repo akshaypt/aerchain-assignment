@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import clsx from "clsx";
-import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, LabelList, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChevronDown, Download, FileSpreadsheet } from "lucide-react";
 import { useRfx } from "./store";
 import { labelsFor } from "@/lib/qty";
@@ -18,7 +18,7 @@ import { inr, money, pct } from "./format";
 
 export const PALETTE = ["#4316d8", "#9b38fc", "#f37a27", "#2753d6", "#0f7a4f", "#100e5b", "#c06bd8"];
 
-export function ArtifactView({ a, onUseForAward }: { a: Artifact; onUseForAward?: (r: Extract<Artifact, { kind: "scenario" }>) => void }) {
+export function ArtifactView({ a, onUseForAward, compact }: { a: Artifact; onUseForAward?: (r: Extract<Artifact, { kind: "scenario" }>) => void; compact?: boolean }) {
   if (a.kind === "table") return <TableArt a={a} />;
   if (a.kind === "chart") return <ChartArt a={a} />;
   if (a.kind === "file")
@@ -30,7 +30,7 @@ export function ArtifactView({ a, onUseForAward }: { a: Artifact; onUseForAward?
       </a>
     );
   if (a.kind === "price") return <PriceCard a={a} />;
-  return <ScenarioCard a={a} onUse={onUseForAward} />;
+  return <ScenarioCard a={a} onUse={onUseForAward} compact={compact} />;
 }
 
 /** A price's build-up, drawn from the comparison itself (not from the model's words), with its source and sensitivity. */
@@ -145,7 +145,8 @@ function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
   const fmt = (v: unknown) => (typeof v === "number" ? (unit ? money(v) : inr(v)) : String(v));
   return (
     <Frame title={a.title} action={<DownloadXlsx label="Download data" build={() => ({ filename: fileSlug(a.title) || "chart-data", sheets: [tableSheet(a.title, [titleCase(a.x), ...a.y.map(titleCase)], a.data.map((d) => [d[a.x], ...a.y.map((y) => d[y])]))] })} />}>
-      <div className="h-[300px] px-2 pb-2 pt-4">
+      {a.y_label && <div className="px-5 pt-3 text-[12px] font-medium text-fg-3">{a.y_label}</div>}
+      <div className={clsx("h-[300px] px-2 pb-2", a.y_label ? "pt-2" : "pt-4")}>
         <ResponsiveContainer width="100%" height="100%">
           {a.chart_type === "line" ? (
             <LineChart data={a.data}>
@@ -157,13 +158,18 @@ function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
               {a.y.map((y, i) => <Line key={y} dataKey={y} name={titleCase(y)} stroke={PALETTE[i % PALETTE.length]} strokeWidth={2} dot={false} />)}
             </LineChart>
           ) : (
-            <BarChart data={a.data}>
+            <BarChart data={a.data} margin={{ top: 18, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid stroke="#eef1f6" vertical={false} />
               <XAxis dataKey={a.x} tick={{ fontSize: 11, fill: "#7b8291" }} tickLine={false} axisLine={{ stroke: "#e2e6ee" }} interval={0} angle={a.data.length > 8 ? -30 : 0} textAnchor={a.data.length > 8 ? "end" : "middle"} height={a.data.length > 8 ? 64 : 30} />
               <YAxis tickFormatter={tick} tick={{ fontSize: 11, fill: "#7b8291" }} tickLine={false} axisLine={false} width={60} />
               <Tooltip formatter={fmt} cursor={{ fill: "#f3f0fe" }} />
               {a.y.length > 1 && <Legend wrapperStyle={{ fontSize: 12 }} />}
-              {a.y.map((y, i) => <Bar key={y} dataKey={y} name={titleCase(y)} stackId={a.chart_type === "stacked_bar" ? "s" : undefined} fill={PALETTE[i % PALETTE.length]} radius={a.chart_type === "stacked_bar" ? 0 : [3, 3, 0, 0]} maxBarSize={44} />)}
+              {a.y.map((y, i) => (
+                <Bar key={y} dataKey={y} name={titleCase(y)} stackId={a.chart_type === "stacked_bar" ? "s" : undefined} fill={PALETTE[i % PALETTE.length]} radius={a.chart_type === "stacked_bar" ? 0 : [3, 3, 0, 0]} maxBarSize={44}>
+                  {/* a simple comparison reads better with the numbers on the bars */}
+                  {a.y.length === 1 && a.chart_type === "bar" && a.data.length <= 12 && <LabelList dataKey={y} position="top" formatter={(v: unknown) => (typeof v === "number" ? (unit ? tick(v) : v.toLocaleString("en-IN")) : String(v ?? ""))} style={{ fontSize: 11, fontWeight: 600, fill: "#3b4150" }} />}
+                </Bar>
+              ))}
             </BarChart>
           )}
         </ResponsiveContainer>
@@ -172,8 +178,10 @@ function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
   );
 }
 
-export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scenario" }>; onUse?: (r: Extract<Artifact, { kind: "scenario" }>) => void }) {
+/** compact: a follow-up card in the same chat keeps the headline and hides the detail sections behind a toggle. */
+export function ScenarioCard({ a, onUse, compact }: { a: Extract<Artifact, { kind: "scenario" }>; onUse?: (r: Extract<Artifact, { kind: "scenario" }>) => void; compact?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [details, setDetails] = useState(!compact);
   const { state } = useRfx();
   const ql = labelsFor(state!.cmp);
   const r = a.result;
@@ -208,6 +216,13 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
           {r.what_if_changes.lines.length ? <>{r.what_if_changes.lines.length} line{r.what_if_changes.lines.length === 1 ? " changes" : "s change"} supplier: {r.what_if_changes.lines.slice(0, 6).map((l) => `L${l.line_no} ${l.today} → ${l.what_if}`).join("; ")}{r.what_if_changes.lines.length > 6 ? "; and more" : ""}.</> : "No line changes supplier."}
         </div>
       )}
+      {compact && (!!r.opportunities?.length || r.excluded_vendors.length > 0 || r.caveats.length > 0) && (
+        <button onClick={() => setDetails(!details)} className="mt-3 flex w-full items-center gap-2 border-t border-border px-4 py-2.5 text-left text-[12.5px] font-semibold text-fg-2 hover:bg-subtle">
+          <ChevronDown className={clsx("size-4 transition-transform", details && "rotate-180")} />
+          {details ? "Hide details" : [r.opportunities?.length ? `${r.opportunities.length} possible saving${r.opportunities.length === 1 ? "" : "s"}` : "", r.excluded_vendors.length ? `${r.excluded_vendors.length} excluded` : "", r.caveats.length ? `${r.caveats.length} consideration${r.caveats.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}
+        </button>
+      )}
+      {details && (<>
       {!!r.opportunities?.length && (
         <div className="mt-3 border-t border-border px-4 py-3 text-[12.5px]">
           <div className="mb-1.5 font-semibold text-success">Possible savings to confirm</div>
@@ -239,6 +254,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
           {r.caveats.length > 0 && <div className="min-w-0"><div className="mb-1.5 font-semibold text-warning">Considerations</div><ul className="space-y-1">{r.caveats.map((c, i) => <li key={i} className="text-fg-3">{tidyDates(c)}</li>)}</ul></div>}
         </div>
       )}
+      </>)}
       <div className="flex items-center gap-2 border-t border-border bg-subtle px-3 py-2">
         <Button variant="ghost" size="sm" icon={<ChevronDown className={clsx("size-4 transition-transform", open && "rotate-180")} />} onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"} line awards</Button>
         {r.conditional_discounts_applied.length > 0 && <Badge tone="success">Rebate included</Badge>}

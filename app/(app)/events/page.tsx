@@ -36,11 +36,11 @@ export default function EventsPage() {
                 {events.map((e) => (
                   <tr key={e.id} className="row-link" onClick={() => router.push(`/events/${e.id}`)}>
                     <td className="font-semibold text-fg">{e.title}</td>
-                    <td className="text-fg-2">{e.ref}</td>
-                    <td className="text-fg-2">{e.category}</td>
-                    <td className="text-fg-2">{e.issued_on ? d(e.issued_on) : "Draft"}</td>
-                    <td className="text-fg-2">{e.due_on ? d(e.due_on) : ""}</td>
-                    <td className="num">{e.responded} of {e.suppliers}</td>
+                    <td className="whitespace-nowrap text-fg-2">{e.ref}</td>
+                    <td className="whitespace-nowrap text-fg-2">{e.category}</td>
+                    <td className="whitespace-nowrap text-fg-2">{e.issued_on ? d(e.issued_on) : "Draft"}</td>
+                    <td className="whitespace-nowrap text-fg-2">{e.due_on ? d(e.due_on) : ""}</td>
+                    <td className="num whitespace-nowrap">{e.responded} of {e.suppliers}</td>
                     <td className="whitespace-nowrap">{e.responded ? <Badge tone="brand">Evaluation</Badge> : e.due_on && e.due_on < todayIST() ? <Badge tone="warning">Past due</Badge> : <Badge tone="info">Awaiting responses</Badge>}</td>
                   </tr>
                 ))}

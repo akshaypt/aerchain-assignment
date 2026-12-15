@@ -1,0 +1,412 @@
+1
+00:00:00,500 --> 00:00:01,636
+Hi, I'm Akshay.
+
+2
+00:00:01,676 --> 00:00:05,006
+This is my build for Aerchain's assignment,
+
+3
+00:00:05,046 --> 00:00:07,123
+Kill the Quote Spreadsheet.
+
+4
+00:00:07,163 --> 00:00:09,317
+I'll show you one full flow,
+
+5
+00:00:09,357 --> 00:00:13,707
+from writing an RFQ to an award decision you can defend.
+
+6
+00:00:13,747 --> 00:00:18,253
+The AI reads and reasons, and the code does all the maths.
+
+7
+00:00:19,793 --> 00:00:20,570
+Meet Priya.
+
+8
+00:00:20,610 --> 00:00:24,209
+She buys corrugated boxes for an appliance plant.
+
+9
+00:00:24,249 --> 00:00:28,294
+One RFQ, thirty items, around four crore rupees a year.
+
+10
+00:00:28,334 --> 00:00:31,785
+Five suppliers reply in five different formats,
+
+11
+00:00:31,825 --> 00:00:34,830
+and today all of this ends up in an Excel
+
+12
+00:00:34,870 --> 00:00:37,132
+sheet that nobody fully trusts.
+
+13
+00:00:38,326 --> 00:00:40,438
+So it starts with the RFQ.
+
+14
+00:00:40,478 --> 00:00:44,493
+Priya just types what she needs, in simple words.
+
+15
+00:00:45,133 --> 00:00:48,322
+The co-pilot writes the line items with specs,
+
+16
+00:00:48,362 --> 00:00:52,955
+the commercial terms, and a supplier questionnaire. All in one go.
+
+17
+00:00:56,707 --> 00:00:58,761
+Some questions are knockout.
+
+18
+00:00:58,801 --> 00:01:01,379
+Fail them, and the supplier is out.
+
+19
+00:01:01,419 --> 00:01:03,173
+The others carry points.
+
+20
+00:01:03,213 --> 00:01:06,838
+All of this is fixed before any supplier sees it,
+
+21
+00:01:06,878 --> 00:01:09,081
+and Priya can edit everything.
+
+22
+00:01:09,721 --> 00:01:10,682
+Before sending,
+
+23
+00:01:10,722 --> 00:01:13,619
+a quick checklist catches anything that will
+
+24
+00:01:13,659 --> 00:01:15,888
+make quotes hard to compare later.
+
+25
+00:01:17,492 --> 00:01:22,720
+Now the quotes come in, and every supplier sends it differently.
+
+26
+00:01:22,760 --> 00:01:26,424
+One Excel, one PDF, a Word letter in dollars,
+
+27
+00:01:26,464 --> 00:01:31,281
+a phone photo of a rate card, and one email that just says,
+
+28
+00:01:31,321 --> 00:01:32,762
+same as last year.
+
+29
+00:01:33,402 --> 00:01:36,967
+The AI reads each one and pulls out the facts:
+
+30
+00:01:37,007 --> 00:01:41,356
+every price with the exact line it came from, the terms,
+
+31
+00:01:41,396 --> 00:01:43,707
+and the questionnaire answers.
+
+32
+00:01:44,624 --> 00:01:47,860
+But the AI does not do any maths here.
+
+33
+00:01:47,900 --> 00:01:50,791
+All calculations are done by code.
+
+34
+00:01:51,825 --> 00:01:54,643
+This is what suppliers actually quoted.
+
+35
+00:01:54,683 --> 00:01:58,820
+Some in rupees per piece, some in dollars, some per kilo.
+
+36
+00:01:59,460 --> 00:02:03,861
+The system brings everything to one basis: rupees per piece,
+
+37
+00:02:03,901 --> 00:02:06,525
+without GST, delivered to the plant.
+
+38
+00:02:06,565 --> 00:02:08,523
+Now it is apples to apples.
+
+39
+00:02:09,392 --> 00:02:10,726
+Click any price,
+
+40
+00:02:10,766 --> 00:02:15,621
+and you see where it came from and how it was calculated.
+
+41
+00:02:15,661 --> 00:02:21,032
+This one was quoted per kilo, so the box weight is an estimate,
+
+42
+00:02:21,072 --> 00:02:23,007
+and it says so clearly.
+
+43
+00:02:23,647 --> 00:02:26,156
+Photos are read twice, separately.
+
+44
+00:02:26,196 --> 00:02:30,430
+Here the number is blurred, so the system does not guess.
+
+45
+00:02:30,470 --> 00:02:34,779
+It flags it and keeps it aside till the supplier confirms.
+
+46
+00:02:35,825 --> 00:02:38,889
+Everything that needs a human is in one list.
+
+47
+00:02:38,929 --> 00:02:42,130
+A cancelled GST number, an expired certificate,
+
+48
+00:02:42,170 --> 00:02:46,130
+a supplier who skipped the questionnaire, a blurred price.
+
+49
+00:02:47,475 --> 00:02:50,955
+Each item tells you if it blocks the award,
+
+50
+00:02:50,995 --> 00:02:54,884
+and drafts the question to send to the supplier.
+
+51
+00:02:55,524 --> 00:02:58,585
+Supplier checks are right here also: registry checks,
+
+52
+00:02:58,625 --> 00:03:01,277
+onboarding status and the questionnaire score.
+
+53
+00:03:02,325 --> 00:03:03,954
+Now the interesting part.
+
+54
+00:03:03,994 --> 00:03:06,423
+Priya stops clicking and simply asks.
+
+55
+00:03:07,063 --> 00:03:10,258
+First question: what is the cheapest award,
+
+56
+00:03:10,298 --> 00:03:11,989
+as per the RFQ's rules?
+
+57
+00:03:14,718 --> 00:03:18,183
+The AI does not calculate this on its own.
+
+58
+00:03:18,223 --> 00:03:22,189
+It looks up the data, runs a fixed award engine,
+
+59
+00:03:22,229 --> 00:03:24,609
+and then explains the result.
+
+60
+00:03:25,249 --> 00:03:26,764
+Who wins which items,
+
+61
+00:03:26,804 --> 00:03:30,096
+how it compares with today's contract prices,
+
+62
+00:03:30,136 --> 00:03:32,244
+and who is excluded, and why.
+
+63
+00:03:32,884 --> 00:03:36,031
+It also points out money left on the table.
+
+64
+00:03:36,071 --> 00:03:40,255
+Like a supplier excluded only for an expired certificate,
+
+65
+00:03:40,295 --> 00:03:42,775
+or free pads with five-ply orders.
+
+66
+00:03:43,415 --> 00:03:46,626
+Next, she asks how one price was calculated.
+
+67
+00:03:46,666 --> 00:03:49,582
+The answer comes straight from the data.
+
+68
+00:03:52,415 --> 00:03:55,547
+What the supplier wrote, each conversion step,
+
+69
+00:03:55,587 --> 00:03:57,823
+and whether a small change in the
+
+70
+00:03:57,863 --> 00:04:00,237
+assumption could change the winner.
+
+71
+00:04:00,877 --> 00:04:04,673
+If that blurred number is seventy-one and not seventy-five,
+
+72
+00:04:04,713 --> 00:04:06,299
+Kesarwadi wins this item.
+
+73
+00:04:06,339 --> 00:04:09,940
+So Priya will confirm with the supplier before awarding.
+
+74
+00:04:10,580 --> 00:04:11,879
+One last question.
+
+75
+00:04:11,919 --> 00:04:14,929
+What if no single supplier gets more than
+
+76
+00:04:14,969 --> 00:04:17,161
+sixty percent of the business?
+
+77
+00:04:20,437 --> 00:04:22,642
+It costs almost nothing extra.
+
+78
+00:04:22,682 --> 00:04:25,411
+So she makes that the award decision,
+
+79
+00:04:25,451 --> 00:04:27,432
+and writes down her reason.
+
+80
+00:04:30,223 --> 00:04:33,094
+The numbers are calculated again on the
+
+81
+00:04:33,134 --> 00:04:35,556
+server and saved with her reason.
+
+82
+00:04:35,596 --> 00:04:39,287
+So whatever gets approved is exactly what she saw.
+
+83
+00:04:40,326 --> 00:04:44,985
+The award page works as the note for her manager: who gets what,
+
+84
+00:04:45,025 --> 00:04:49,390
+savings versus current prices, and which rules were applied.
+
+85
+00:04:50,030 --> 00:04:51,806
+Conditions go along with it,
+
+86
+00:04:51,846 --> 00:04:54,983
+like finishing supplier onboarding before the PO,
+
+87
+00:04:55,023 --> 00:04:58,680
+plus a full record of every correction and clarification.
+
+88
+00:04:59,965 --> 00:05:03,649
+And she sends it for approval in one click.
+
+89
+00:05:05,039 --> 00:05:08,034
+Before trusting this with four crore rupees,
+
+90
+00:05:08,074 --> 00:05:11,965
+I tested it properly, without spending money on AI calls.
+
+91
+00:05:12,005 --> 00:05:16,378
+Fifty quotes across five formats, each messy in a different way:
+
+92
+00:05:16,418 --> 00:05:19,551
+blurred and tilted phone photos, scanned PDFs,
+
+93
+00:05:19,591 --> 00:05:22,930
+tables pasted as images, terms hidden in footers,
+
+94
+00:05:22,970 --> 00:05:24,034
+prices in euros.
+
+95
+00:05:25,574 --> 00:05:29,158
+Every step is checked against an answer key.
+
+96
+00:05:29,198 --> 00:05:33,523
+I also planted the kind of mistakes AI usually makes,
+
+97
+00:05:33,563 --> 00:05:35,665
+to see if they get caught.
+
+98
+00:05:35,705 --> 00:05:37,889
+201 out of 205 were caught.
+
+99
+00:05:37,929 --> 00:05:42,913
+The tests found eight real gaps, and all eight are fixed now.
+
+100
+00:05:44,453 --> 00:05:45,436
+So that's it.
+
+101
+00:05:45,476 --> 00:05:49,055
+The AI reads and reasons, the code calculates,
+
+102
+00:05:49,095 --> 00:05:50,786
+and the buyer decides.
+
+103
+00:05:50,826 --> 00:05:55,585
+And every number can be traced back to its source. Thank you.
+

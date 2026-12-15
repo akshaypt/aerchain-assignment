@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ChevronRight, Info, MessageSquareDashed, RotateCcw, Sparkles } from "lucide-react";
+import { Check, ChevronRight, Info, MessageSquareDashed, RotateCcw, Sparkles } from "lucide-react";
 import { ThinkingDots } from "@/components/loading";
 import { useRfx } from "@/components/store";
 import { ArtifactView } from "@/components/Artifacts";
@@ -77,6 +77,7 @@ export default function AnalystPage() {
   const router = useRouter();
   const key = `analyst:${id}`;
   const [turns, setTurns] = useState<Turn[]>([]);
+  const firstScenarioTurn = turns.findIndex((t) => t.artifacts?.some((a) => a.kind === "scenario"));
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
@@ -176,7 +177,9 @@ export default function AnalystPage() {
                   {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
                   {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyMd(t.content)}</ReactMarkdown></div>}
                   {t.pending && !!t.content && <LiveLine steps={t.steps || []} writing />}
-                  {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
+                  {/* the specific answer (table, chart, price) before the scenario it was built from; later scenario cards start collapsed */}
+                  {(t.artifacts || []).map((a, j) => ({ a, j })).sort((x, y) => (x.a.kind === "scenario" ? 1 : 0) - (y.a.kind === "scenario" ? 1 : 0) || x.j - y.j)
+                    .map(({ a, j }) => <ArtifactView key={j} a={a} onUseForAward={useForAward} compact={a.kind === "scenario" && i > firstScenarioTurn} />)}
                   {t.pending && !t.content && !!t.steps?.length && <LiveLine steps={t.steps} writing={false} />}
                   {t.error && <div className="rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[13px] text-fg">{/^(The|Something)/.test(t.error) ? t.error : "The AI assistant isn't responding right now. Please try again in a few minutes."}</div>}
                 </div>
@@ -195,9 +198,14 @@ export default function AnalystPage() {
       <div className="sticky top-20 space-y-4">
         <Card title="Suggested questions" description="Based on this event's quotations" flush>
           <ul className="divide-y divide-border">
-            {suggestions.map((s) => (
-              <li key={s}><button disabled={busy} onClick={() => ask(s)} className="w-full px-4 py-2.5 text-left text-[13px] leading-[18px] text-fg-2 hover:bg-subtle hover:text-fg disabled:opacity-50">{s}</button></li>
-            ))}
+            {suggestions.map((s) => {
+              const asked = turns.some((t) => t.role === "user" && t.content === s);
+              return (
+                <li key={s}><button disabled={busy} onClick={() => ask(s)} className={clsx("flex w-full gap-2 px-4 py-2.5 text-left text-[13px] leading-[18px] hover:bg-subtle hover:text-fg disabled:opacity-50", asked ? "text-fg-4" : "text-fg-2")}>
+                  <span className="flex-1">{s}</span>{asked && <Check className="mt-0.5 size-3.5 shrink-0 text-success" aria-label="Asked" />}
+                </button></li>
+              );
+            })}
           </ul>
         </Card>
       </div>

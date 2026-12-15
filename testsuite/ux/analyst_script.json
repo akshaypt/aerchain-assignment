@@ -1,0 +1,29 @@
+[
+ {"q": "Which supplier is cheapest overall on a like-for-like basis, and how reliable is that comparison?",
+  "turns": [
+   {"calls": [{"name": "query_data", "input": {"sql": "select vendor, qualification, awardable, common_lines, round(value_common_lines) as value_common, gap_fill_note from vendor_totals order by value_common_lines"}}]},
+   {"calls": [{"name": "make_chart", "input": {"title": "Value on the 25 lines everyone priced", "sql": "select vendor, round(value_common_lines/100000,1) as value_lakh from vendor_totals order by value_common_lines", "chart_type": "bar", "x": "vendor", "y": ["value_lakh"], "y_label": "₹ lakh a year"}}],
+    "text": "On the 25 lines all five suppliers priced, **Zentrix Packaging is cheapest at ₹301.5 lakh**, then Mekong (₹311.2 lakh), Kesarwadi (₹329.2 lakh), Indrayani (₹335.4 lakh) and Deccan (₹345.5 lakh).\n\nBut the two cheapest cannot be awarded under the RFQ's rules:\n- **Zentrix**: GST registration cancelled on 9 Oct 2026 (risk blocker).\n- **Mekong**: says ISO 9001 yes, but the attached certificate expired on 31 Mar 2026.\n\nAmong suppliers you can award, **Kesarwadi is cheapest**, about 4.7% below Deccan on these lines.\n\nHow reliable: high for Deccan, Zentrix and Mekong (typed documents). Kesarwadi's prices come from a phone photo, and one figure is blurred, so treat its total as close but not final."}
+  ]},
+ {"q": "Show me the 5 lines where the award saves the most against today's prices",
+  "turns": [
+   {"calls": [{"name": "run_award_scenario", "input": {"strategy": "lowest_per_line", "title": "Lowest cost (RFQ rules)"}}]},
+   {"calls": [{"name": "make_table", "input": {"title": "Biggest savings against current prices", "sql": "select line_no as line, item, supplier, unit_price_inr as price, current_price_inr as current, vs_current_pct as change_pct from scenario_awards where current_price_inr is not null order by vs_current_pct limit 5"}}],
+    "text": "These five lines carry the biggest drop against what you pay today. Most of them go to Kesarwadi. Line 15 rests on a blurred figure, so confirm it before you lean on that saving."}
+  ]},
+ {"q": "What happens if the dollar goes to 90 rupees?",
+  "turns": [
+   {"calls": [{"name": "run_award_scenario", "input": {"strategy": "lowest_per_line", "title": "USD at ₹90", "what_if": {"usd_inr": 90}}}],
+    "text": "Nothing changes in the award. Mekong is the only supplier quoting in dollars, and it is not qualified, so the exchange rate does not move any awardable price. The total stays at **₹3.80 Cr**."}
+  ]},
+ {"q": "Export the comparison to Excel",
+  "turns": [
+   {"calls": [{"name": "export_excel", "input": {"title": "Packaging comparison", "sheets": [{"name": "Prices", "sql": "select line_no, vendor, quoted_as, unit_price_inr, confidence from quotes order by line_no, vendor"}, {"name": "Suppliers", "sql": "select vendor, qualification, qualification_reason, kyb_status from vendors"}]}}],
+    "text": "Here is the workbook with two sheets: every price per line and supplier, and each supplier's qualification and onboarding status."}
+  ]},
+ {"q": "Give everything to Deccan. What does that cost us?",
+  "turns": [
+   {"calls": [{"name": "run_award_scenario", "input": {"strategy": "single_vendor", "vendor_id": "deccan", "title": "All to Deccan"}}],
+    "text": "Giving all 30 lines to Deccan costs more than the split award. It is simpler to manage, and Deccan is fully onboarded, but you pay for that simplicity. The card shows the exact difference."}
+  ]}
+]

@@ -49,11 +49,12 @@ function Overview() {
   const priced = cmp.cells.filter((c) => c.normalized != null).length;
   const review = cmp.cells.filter((c) => c.normalized != null && c.confidence === "low").length;
   const open = cmp.issues.filter((i) => i.status === "open" && i.severity !== "info");
-  const critical = open.filter((i) => i.severity === "blocker");
+
   const best = opts[1].r;
   const bestLy = best.comparisons[0];
   const name = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || "";
   const grouped = groupIssues(open);
+  const critical = grouped.filter((i) => i.severity === "blocker");
   const attention = grouped.slice(0, 7);
   const ql = labelsFor(cmp);
 
@@ -68,7 +69,7 @@ function Overview() {
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat label="Responses received" value={`${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length}`} sub={cmp.rfx.due_on ? `Due ${new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : undefined} />
         <Stat label="Prices compared" value={`${priced} of ${cmp.lines.length * cmp.vendors.length}`} sub={review ? `${review} need review` : "All verified"} tone={review ? "warning" : undefined} />
-        <Stat label="Open items" value={grouped.length} sub={critical.length ? `${critical.length} critical` : "None critical"} tone={critical.length ? "danger" : undefined} />
+        <Stat label="Needs attention" value={grouped.length} sub={critical.length ? `${critical.length} block${critical.length === 1 ? "s" : ""} the award` : "Nothing blocks the award"} tone={critical.length ? "danger" : undefined} />
         <Stat label="Lowest qualified total" value={money(best.total_value)} sub={bestLy?.value != null ? `${pct(bestLy.scenario_vs_this_pct)} vs current contract prices` : undefined} tone={(bestLy?.scenario_vs_this_pct ?? 0) <= 0 ? "success" : "warning"} />
       </div>
 
@@ -82,7 +83,7 @@ function Overview() {
                   const ly = o.r.comparisons[0];
                   return (
                     <tr key={o.key} className={o.r.reference_only ? "bg-subtle/60" : "row-link"} onClick={() => !o.r.reference_only && chooseOption(o)}>
-                      <td><div className="flex items-center gap-2 font-semibold text-fg">{o.title}{o.r.reference_only && <Badge tone="neutral">Reference only</Badge>}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
+                      <td><div className="font-semibold text-fg">{o.title}{o.r.reference_only && <> <Badge tone="neutral" className="ml-1 align-[1px]">Reference only</Badge></>}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
                       <td className="text-fg-2">{o.r.by_vendor.map((b) => `${b.vendor} (${Math.round(b.share_pct)}%)`).join(", ") || "None"}{(() => { const p = o.r.by_vendor.filter((b) => cmp.vendors.find((v) => v.vendor.short === b.vendor)?.kyb.status === "pending").map((b) => b.vendor); return p.length ? <div className="text-[12px] text-warning">Conditional on KYB: {p.join(", ")}</div> : null; })()}</td>
                       <td className="num font-semibold">{money(o.r.total_value)}</td>
                       <td className={clsx("num font-semibold", (ly?.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly?.scenario_vs_this_pct)}</td>
@@ -96,7 +97,7 @@ function Overview() {
 
           <Card title="Supplier responses" actions={<Link href={`${base}/suppliers`} className="text-[13px] font-semibold text-brand hover:underline">View suppliers</Link>} flush>
             <table className="dt">
-              <thead><tr><th>Supplier</th><th>Format</th><th>Received</th><th className="num">Lines priced</th><th>KYB</th><th>Qualification</th><th>Risk</th></tr></thead>
+              <thead><tr><th>Supplier</th><th>Reply</th><th className="num">Lines</th><th>KYB</th><th>Qualification</th><th>Risk</th></tr></thead>
               <tbody>
                 {cmp.vendors.map((v) => {
                   const msgs = state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in");
@@ -105,8 +106,7 @@ function Overview() {
                   return (
                     <tr key={v.vendor.id} className="row-link" onClick={() => router.push(`${base}/suppliers/${v.vendor.id}`)}>
                       <td className="whitespace-nowrap font-semibold text-fg">{v.vendor.short}</td>
-                      <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
-                      <td className="whitespace-nowrap text-fg-2">{first ? when(first.sent_at) : "Not received"}</td>
+                      <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span><div className="text-[12px] text-fg-3">{first ? when(first.sent_at) : "Not received"}</div></td>
                       <td className="num whitespace-nowrap">{v.lines_quoted} / {cmp.lines.length}</td>
                       <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}><KybBadge kyb={v.kyb} /></td>
                       <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>

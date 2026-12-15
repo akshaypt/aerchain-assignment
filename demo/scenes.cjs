@@ -105,18 +105,28 @@ module.exports = {
         await r.aiWait(() => page.waitForFunction((n) => document.querySelectorAll(".md").length > n && !document.querySelector("ol[role=status]"), n0, { timeout: 240000 }), "AI analyst working");
         await sleep(900);
       };
-      const toLast = async () => { await page.evaluate(() => { const els = [...document.querySelectorAll("span.size-8")]; const last = els[els.length - 1]; window.scrollTo({ top: last.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" }); }); await sleep(1000); };
+      // the chat scrolls inside its own panel, so move that panel (scrollIntoView works on any scroller)
+      const show = async (loc, block = "start", dy = -70) => {
+        await page.locator(loc).last().evaluate((el, [block, dy]) => {
+          let p = el.parentElement; while (p && !(/(auto|scroll)/.test(getComputedStyle(p).overflowY) && p.scrollHeight > p.clientHeight)) p = p.parentElement;
+          const sc = p || document.scrollingElement; const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+          sc.scrollTo({ top: block === "start" ? top + dy : top - sc.clientHeight / 2, behavior: "smooth" });
+        }, [block, dy]);
+        await sleep(1100);
+      };
+      const toLast = async () => { await show("span.size-8", "start", -150); };
       await r.beat("Then Priya stops clicking and starts asking.", async () => { await r.point("text=Suggested questions"); });
       await r.beat("What is the lowest-cost award under the RFQ's rules?", async () => { await ask("What is the lowest-cost award under the RFQ's rules, and what should I watch out for?"); await toLast(); });
-      await r.beat("The analyst never does arithmetic itself. It queries the data and runs a deterministic award engine, then explains the result.", async () => { await r.scrollBy(260); });
-      await r.beat("Who wins which lines, how it compares with today's contract prices, who is excluded and why.", async () => { await r.scrollBy(320); });
-      await r.beat("It also finds money worth chasing: a supplier excluded only for an expired certificate, or pads offered free with five-ply orders.", async () => { await r.point("text=Possible savings to confirm"); });
+      await r.beat("The analyst never does arithmetic itself. It queries the data and runs a deterministic award engine, then explains the result.", async () => { await sleep(400); await r.point(page.locator(".md").last()); });
+      await r.beat("Who wins which lines, how it compares with today's contract prices, who is excluded and why.", async () => { await show("text=Award option"); await r.point(page.locator("text=Award option").last()); });
+      await r.beat("It also finds money worth chasing: a supplier excluded only for an expired certificate, or pads offered free with five-ply orders.", async () => { await show("text=Possible savings to confirm", "start", -40); await r.point(page.locator("text=Possible savings to confirm").last()); await sleep(2500); await show("text=Excluded suppliers", "start", -40); });
       await r.beat("Ask how a price was built, and the answer comes from the data itself.", async () => { await ask("Explain how Kesarwadi Carton's price for line 15 was calculated, and could it change the winner?"); await toLast(); });
-      await r.beat("What the supplier wrote, every conversion, and a range that shows whether the assumption could change the winner.", async () => { await r.scrollBy(300); await r.point("text=If the assumptions are off"); });
-      await r.beat("If the blurred figure is seventy-one rather than seventy-five, Kesarwadi wins the line. So Priya confirms before she awards.", async () => { await sleep(300); });
+      await r.beat("What the supplier wrote, every conversion, and a range that shows whether the assumption could change the winner.", async () => { await show("text=Price build-up", "start", -30); await r.point(page.locator("text=Supplier wrote").last()); await sleep(2200); await show("text=If the assumptions are off", "center"); await r.point(page.locator("text=If the assumptions are off").last()); });
+      await r.beat("If the blurred figure is seventy-one rather than seventy-five, Kesarwadi wins the line. So Priya confirms before she awards.", async () => { await show(".md", "start", -40); await r.point(page.locator(".md").last()); });
       await r.beat("One more question. What does it cost to keep any supplier at or below sixty percent?", async () => { await ask("What does it cost to keep any one supplier at or below 60% of the value?"); await toLast(); });
       await r.beat("Almost nothing. So she makes that her award decision, and records her reason.", async () => {
-        await r.scrollBy(380);
+        await show("text=Award option"); await sleep(1800);
+        await show("button:has-text('Make this the award decision')", "center");
         await r.click(page.locator("button:has-text('Make this the award decision')").last());
         await sleep(900);
         const ta = page.locator("[role=dialog] textarea").first();
@@ -132,7 +142,7 @@ module.exports = {
 
   // ---------------------------------------------------------------- 6. the award memo
   award: {
-    prepare: async (page, BASE, RFX) => { if (!/award/.test(page.url())) await page.goto(`${BASE}/events/${RFX}/award`); await page.waitForSelector("text=Award"); await sleep(900); },
+    prepare: async (page, BASE, RFX) => { if (!/award/.test(page.url())) await page.goto(`${BASE}/events/${RFX}/award`); await page.waitForSelector("text=Recommendation", { timeout: 30000 }); await sleep(900); },
     run: async (r, page) => {
       await r.beat("The award page is the memo for her approver: the split, the savings against current prices, and the rules applied.", async () => { await r.scrollBy(320); });
       await r.beat("Conditions travel with it, like onboarding that must finish before a purchase order, and an audit trail of every correction and clarification.", async () => { await r.scrollBy(520); await sleep(500); await r.scrollBy(520); });
