@@ -46,7 +46,7 @@ export default function Overview() {
         <Stat label="Lowest qualified total" value={money(best.total_value)} sub={bestLy?.value != null ? `${pct(bestLy.scenario_vs_this_pct)} vs last year's contract` : undefined} tone={(bestLy?.scenario_vs_this_pct ?? 0) <= 0 ? "success" : "warning"} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <Card title="Award options" description="Annual value at this year's volumes. Prices excl. GST, delivered to Chakan." flush>
             <table className="dt">
@@ -78,12 +78,12 @@ export default function Overview() {
                   const first = msgs.find((m) => m.kind === "response");
                   return (
                     <tr key={v.vendor.id} className="row-link" onClick={() => router.push(`${base}/suppliers/${v.vendor.id}`)}>
-                      <td className="font-semibold text-fg">{v.vendor.name}</td>
-                      <td><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
-                      <td className="text-fg-2">{first ? when(first.sent_at) : "Not received"}</td>
-                      <td className="num">{v.lines_quoted} / {cmp.lines.length}</td>
-                      <td><QualBadge q={v.questionnaire} /></td>
-                      <td><RiskBadge level={v.trust.level} /></td>
+                      <td className="whitespace-nowrap font-semibold text-fg">{v.vendor.short}</td>
+                      <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
+                      <td className="whitespace-nowrap text-fg-2">{first ? when(first.sent_at) : "Not received"}</td>
+                      <td className="num whitespace-nowrap">{v.lines_quoted} / {cmp.lines.length}</td>
+                      <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>
+                      <td className="whitespace-nowrap"><RiskBadge level={v.trust.level} /></td>
                     </tr>
                   );
                 })}

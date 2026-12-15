@@ -1,6 +1,7 @@
 import { loadComparison, audit } from "@/lib/db";
 import { runAnalyst } from "@/lib/analyst";
 import type { ChatTurn } from "@/lib/llm";
+import { friendlyError } from "@/lib/errors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -17,7 +18,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
         await runAnalyst({ rfxId: id, inp, cmp, history, onEvent: send });
         await audit(id, "analyst_question", { q: history.at(-1)?.content?.slice(0, 300) });
       } catch (e) {
-        send({ type: "error", message: (e as Error).message });
+        send({ type: "error", message: friendlyError(e) });
       }
       controller.close();
     },

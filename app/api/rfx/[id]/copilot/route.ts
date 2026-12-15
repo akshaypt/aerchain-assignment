@@ -1,5 +1,6 @@
 import { runCopilot, type Draft } from "@/lib/copilot";
 import type { ChatTurn } from "@/lib/llm";
+import { friendlyError } from "@/lib/errors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -13,7 +14,7 @@ export async function POST(req: Request) {
       try {
         await runCopilot({ draft, history, onEvent: send });
       } catch (e) {
-        send({ type: "error", message: (e as Error).message });
+        send({ type: "error", message: friendlyError(e) });
       }
       controller.close();
     },

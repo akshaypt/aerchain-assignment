@@ -53,7 +53,7 @@ export function Badge({ tone = "neutral", children, dot, className }: { tone?: T
 // ------------------------------------------------------------------ Card
 export function Card({ title, description, actions, children, className, bodyClass, flush }: { title?: React.ReactNode; description?: React.ReactNode; actions?: React.ReactNode; children?: React.ReactNode; className?: string; bodyClass?: string; flush?: boolean }) {
   return (
-    <section className={clsx("rounded-[12px] border border-border bg-surface shadow-sm", className)}>
+    <section className={clsx("min-w-0 rounded-[12px] border border-border bg-surface shadow-sm", className)}>
       {(title || actions) && (
         <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-3.5">
           <div className="min-w-0">
@@ -63,7 +63,7 @@ export function Card({ title, description, actions, children, className, bodyCla
           {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
         </header>
       )}
-      <div className={clsx(!flush && "p-5", bodyClass)}>{children}</div>
+      <div className={clsx(flush ? "overflow-x-auto" : "p-5", bodyClass)}>{children}</div>
     </section>
   );
 }

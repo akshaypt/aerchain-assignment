@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { audit, db } from "@/lib/db";
 import { generateJSON } from "@/lib/llm";
+import { friendlyError } from "@/lib/errors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -24,7 +25,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
       return NextResponse.json({ ...r.data, model: r.model });
     } catch (e) {
       const body = `Dear ${v.contact},\n\nThank you for your quotation against ${rfx?.ref}. To complete our evaluation, please help with the following:\n\n${asks.map((a, i) => `${i + 1}. ${a}`).join("\n")}\n\nA reply to this email is enough.\n\nRegards,\nPriya Kulkarni\nCategory Manager - Packaging, Vardhan Appliances`;
-      return NextResponse.json({ subject: `Clarification required - ${rfx?.ref}`, body, model: null, note: `AI draft unavailable (${(e as Error).message.slice(0, 80)}); template used` });
+      return NextResponse.json({ subject: `Clarification required - ${rfx?.ref}`, body, model: null, note: `${friendlyError(e)} A standard template was used instead.` });
     }
   }
   if (b.action === "send") {

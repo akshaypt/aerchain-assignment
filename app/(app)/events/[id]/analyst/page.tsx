@@ -90,7 +90,7 @@ export default function AnalystPage() {
   };
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_300px]">
       <div className="flex min-h-[calc(100vh-260px)] flex-col">
         <div className="flex-1 space-y-6 pb-4">
           {!turns.length && (
@@ -117,8 +117,7 @@ export default function AnalystPage() {
                   {t.pending && !t.steps?.length && <div className="flex h-8 items-center gap-2 text-[13px] text-fg-3"><Loader2 className="size-4 animate-spin" />Analyzing</div>}
                   {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.content}</ReactMarkdown></div>}
                   {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
-                  {t.error && <div className="rounded-[8px] border border-danger-bd bg-danger-bg px-3 py-2 text-[13px] text-danger">The analysis could not be completed. {t.error.slice(0, 200)}</div>}
-                  {t.model && !t.pending && <div className="text-[12px] text-fg-4">{t.model}</div>}
+                  {t.error && <div className="rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[13px] text-fg">{/^(The|Something)/.test(t.error) ? t.error : "The AI assistant isn't responding right now. Please try again in a few minutes."}</div>}
                 </div>
               </div>
             ),
@@ -154,7 +153,7 @@ function Steps({ steps, pending }: { steps: Step[]; pending: boolean }) {
     <div className="rounded-[8px] border border-border bg-subtle">
       <button onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] font-semibold text-fg-2">
         {pending ? <Loader2 className="size-3.5 animate-spin text-brand" /> : <ChevronRight className={clsx("size-3.5 transition-transform", open && "rotate-90")} />}
-        {pending ? "Working" : `${steps.length} step${steps.length > 1 ? "s" : ""}`}
+        {pending ? "Working" : "How this was calculated"}
         <span className="truncate font-normal text-fg-3">{steps.map((s) => STEP_LABEL[s.name] || s.name).join(", ")}</span>
       </button>
       {open && (

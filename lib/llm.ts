@@ -26,6 +26,11 @@ const MODELS = {
 };
 export const modelFor = (task: "extract" | "agent") => MODELS[provider()][task];
 
+function assertConfigured() {
+  if (provider() === "gemini" && !process.env.GEMINI_API_KEY) throw new Error("The AI service is not configured for this environment. Add an API key in the deployment settings.");
+  if (provider() === "claude" && !process.env.ANTHROPIC_API_KEY) throw new Error("The AI service is not configured for this environment. Add an API key in the deployment settings.");
+}
+
 let _gemini: OpenAI | null = null;
 const gemini = () =>
   (_gemini ??= new OpenAI({
@@ -48,6 +53,7 @@ export async function generateJSON<T>(opts: {
   task?: "extract" | "agent";
   maxTokens?: number;
 }): Promise<{ data: T; usage: Usage; model: string; provider: Provider }> {
+  assertConfigured();
   const model = modelFor(opts.task || "extract");
   if (provider() === "gemini") {
     const content: OpenAI.Chat.Completions.ChatCompletionContentPart[] = opts.parts.map((p) =>
@@ -155,6 +161,7 @@ export async function runAgent(opts: {
   onEvent: (e: AgentEvent) => void;
   maxSteps?: number;
 }): Promise<string> {
+  assertConfigured();
   const model = modelFor("agent");
   const usage: Usage = { input: 0, output: 0 };
   const maxSteps = opts.maxSteps || 12;

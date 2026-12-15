@@ -25,16 +25,16 @@ export default function ResponsesPage() {
   const [adding, setAdding] = useState(false);
   const msgs = [...state!.messages].filter((m) => filter === "all" || m.direction === "in").sort((a, b) => +new Date(b.sent_at) - +new Date(a.sent_at));
   const ex = (mid: string) => state!.extractions.filter((e) => e.message_id === mid).at(-1);
-  const name = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.name || vid;
+  const name = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || vid;
   const sel = state!.messages.find((m) => m.id === selected);
 
   async function run(m: { id: string; vendor_id: string }) {
     setRunning((s) => new Set(s).add(m.id));
     try {
-      const r = await post<{ items: number; ms: number }>(`/api/rfx/${id}/process`, { message_id: m.id });
-      toast(`${name(m.vendor_id)}: ${r.items} line items extracted in ${Math.round(r.ms / 1000)} s.`);
+      const r = await post<{ items: number }>(`/api/rfx/${id}/process`, { message_id: m.id });
+      toast(`${name(m.vendor_id)}: ${r.items} line items extracted.`);
     } catch (e) {
-      toast(`Processing failed for ${name(m.vendor_id)}. ${(e as Error).message.slice(0, 120)}`);
+      toast((e as Error).message);
     }
     setRunning((s) => { const n = new Set(s); n.delete(m.id); return n; });
     await refresh();
@@ -48,23 +48,25 @@ export default function ResponsesPage() {
       </div>
       <Card flush>
         <table className="dt">
-          <thead><tr><th>Supplier</th><th>Type</th><th>Subject</th><th>Attachments</th><th>Received</th><th>Status</th><th className="w-10" /></tr></thead>
+          <thead><tr><th>Supplier</th><th>Type</th><th>Subject</th><th>Files</th><th>Received</th><th>Status</th><th className="w-12" /></tr></thead>
           <tbody>
             {msgs.map((m) => {
               const busy = running.has(m.id);
               return (
                 <tr key={m.id} className="row-link" onClick={() => setSelected(m.id)}>
-                  <td className="font-semibold text-fg">{name(m.vendor_id)}</td>
-                  <td className="text-fg-2">{TYPE[m.kind] || m.kind}</td>
-                  <td className="max-w-[320px] truncate text-fg-2">{m.subject}</td>
-                  <td>
-                    <div className="flex flex-wrap gap-1.5">
-                      {m.attachments.filter((a) => a.path).map((a) => <span key={a.path} title={a.name} className="inline-flex max-w-[180px] items-center gap-1 truncate rounded-[6px] bg-muted px-1.5 py-0.5 text-[12px] text-fg-2"><FileIcon name={a.name} className="size-3.5 shrink-0" /><span className="truncate">{a.name}</span></span>)}
-                      {!m.attachments.some((a) => a.path) && <span className="text-[12px] text-fg-4">None</span>}
-                    </div>
+                  <td className="whitespace-nowrap font-semibold text-fg">{name(m.vendor_id)}</td>
+                  <td className="whitespace-nowrap text-fg-2">{TYPE[m.kind] || m.kind}</td>
+                  <td className="max-w-[280px] text-fg-2"><div className="truncate" title={m.subject}>{m.subject}</div></td>
+                  <td className="whitespace-nowrap">
+                    {m.attachments.some((a) => a.path) ? (
+                      <span className="inline-flex items-center gap-1.5 text-fg-2" title={m.attachments.filter((a) => a.path).map((a) => a.name).join("\n")}>
+                        {m.attachments.filter((a) => a.path).map((a) => <FileIcon key={a.path} name={a.name} className="size-4" />)}
+                        <span className="text-[12.5px]">{m.attachments.filter((a) => a.path).length} file{m.attachments.filter((a) => a.path).length > 1 ? "s" : ""}</span>
+                      </span>
+                    ) : <span className="text-[12.5px] text-fg-4">Email only</span>}
                   </td>
                   <td className="whitespace-nowrap text-fg-2">{when(m.sent_at)}</td>
-                  <td><StatusBadge m={m} busy={busy} /></td>
+                  <td className="whitespace-nowrap"><StatusBadge m={m} busy={busy} /></td>
                   <td onClick={(e) => e.stopPropagation()}>
                     {m.direction === "in" && (
                       <Menu trigger={<IconButton label="Actions"><MoreHorizontal className="size-4" /></IconButton>} items={[{ label: ex(m.id) ? "Reprocess with AI" : "Process with AI", onSelect: () => run(m) }, { label: "View details", onSelect: () => setSelected(m.id) }]} />
@@ -100,15 +102,28 @@ export default function ResponsesPage() {
             )}
             {sel.direction === "in" && (
               <div>
-                <div className="mb-1.5 text-[12px] font-medium text-fg-3">AI extraction</div>
-                {ex(sel.id) ? (
-                  <dl className="grid grid-cols-3 gap-4 rounded-[8px] border border-border p-4 text-[13px]">
-                    <div><dt className="text-fg-3">Model</dt><dd className="mt-0.5 text-fg">{ex(sel.id)!.model}</dd></div>
-                    <div><dt className="text-fg-3">Duration</dt><dd className="mt-0.5 text-fg">{Math.round((ex(sel.id)!.duration_ms || 0) / 1000)} s</dd></div>
-                    <div><dt className="text-fg-3">Tokens</dt><dd className="tnum mt-0.5 text-fg">{((ex(sel.id)!.usage?.input || 0) + (ex(sel.id)!.usage?.output || 0)).toLocaleString("en-IN")}</dd></div>
-                  </dl>
-                ) : <p className="text-[13px] text-fg-3">Not processed yet.</p>}
-                {sel.status === "failed" && <p className="mt-2 text-[13px] text-danger">{String((sel.meta as { error?: string })?.error || "").slice(0, 240)}</p>}
+                <div className="mb-1.5 text-[12px] font-medium text-fg-3">What was extracted</div>
+                {ex(sel.id) ? (() => {
+                  const cells = cmp.cells.filter((c) => c.vendor_id === sel.vendor_id && c.source?.message_id === sel.id);
+                  const priced = cells.filter((c) => c.normalized != null).length;
+                  const declined = cells.filter((c) => c.status === "regret").length;
+                  const review = cells.filter((c) => c.confidence === "low" && c.normalized != null).length;
+                  const vs = cmp.vendors.find((x) => x.vendor.id === sel.vendor_id)!;
+                  const items: [string, string][] = [
+                    ["Line items found", String(cells.length)],
+                    ["Priced", String(priced)],
+                    ["Declined", String(declined)],
+                    ["Need review", String(review)],
+                    ["Questionnaire", vs.questionnaire.submitted ? "Received" : "Not received"],
+                    ["Certificates", vs.documents.length ? `${vs.documents.length} received` : "None"],
+                  ];
+                  return (
+                    <dl className="grid grid-cols-3 gap-4 rounded-[8px] border border-border p-4 text-[13px]">
+                      {items.map(([k, val]) => <div key={k}><dt className="text-fg-3">{k}</dt><dd className="tnum mt-0.5 font-semibold text-fg">{val}</dd></div>)}
+                    </dl>
+                  );
+                })() : <p className="text-[13px] text-fg-3">Not processed yet.</p>}
+                {(sel.meta as { last_error?: string })?.last_error && <p className="mt-2 text-[13px] text-warning">The last processing attempt did not complete. {String((sel.meta as { last_error?: string }).last_error)}{ex(sel.id) ? " The previous result is still in use." : ""}</p>}
                 <Button className="mt-3" loading={running.has(sel.id)} onClick={() => run(sel)}>{ex(sel.id) ? "Reprocess with AI" : "Process with AI"}</Button>
               </div>
             )}

@@ -1,4 +1,5 @@
 import { db, audit } from "./db";
+import { friendlyError } from "./errors";
 import { extractMessage, loadDocs } from "./extract";
 import type { Message, Question, RfxLine, Vendor } from "./types";
 
@@ -39,8 +40,11 @@ export async function processMessage(rfxId: string, messageId: string) {
     await audit(rfxId, "extracted", { message_id: messageId, vendor_id: msg.vendor_id, model: r.model, items: r.extraction.items.length, ms }, "AI extraction");
     return { ok: true, items: r.extraction.items.length, ms, model: r.model };
   } catch (e) {
-    await d.from("messages").update({ status: "failed", meta: { ...(msg.meta || {}), error: (e as Error).message } }).eq("id", messageId);
-    await audit(rfxId, "extraction_failed", { message_id: messageId, error: (e as Error).message }, "AI extraction");
-    throw e;
+    // keep the previous result if there is one; a failed re-run must not hide good data
+    const prior = await d.from("extractions").select("id").eq("message_id", messageId).eq("status", "done").limit(1);
+    const hasPrior = !!prior.data?.length;
+    await d.from("messages").update({ status: hasPrior ? "processed" : "failed", meta: { ...(msg.meta || {}), last_error: friendlyError(e, "AI reader"), last_error_at: new Date().toISOString() } }).eq("id", messageId);
+    await audit(rfxId, "extraction_failed", { message_id: messageId }, "AI extraction");
+    throw new Error(friendlyError(e, "AI reader"));
   }
 }

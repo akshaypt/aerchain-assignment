@@ -57,7 +57,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
         <Stat label="Risk findings" value={findings.length} sub={`${v.trust.checks.length} checks run`} tone={findings.length ? "warning" : undefined} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-2">
         <Card title="Risk checks" description="Identity, registration, legal and history checks." flush>
           <ul className="divide-y divide-border">
             {checks.map((c, i) => (

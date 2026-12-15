@@ -30,7 +30,7 @@ export default function AwardPage() {
   const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
+    <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[300px_minmax(0,1fr)]">
       <Card title="Award rules" className="no-print sticky top-20">
         <div className="space-y-4">
           <Field label="Method"><Select label="Method" value={p.strategy} onChange={(v) => set("strategy", v as ScenarioParams["strategy"])} options={Object.entries(STRATEGY).map(([value, label]) => ({ value, label }))} /></Field>

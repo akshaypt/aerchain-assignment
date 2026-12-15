@@ -21,14 +21,14 @@ export default function SuppliersPage() {
               const top = v.trust.checks.find((c) => c.severity === "blocker") || v.trust.checks.find((c) => c.severity === "warning") || (!v.questionnaire.passed ? { label: v.questionnaire.reasons[0] || "", detail: "" } : null);
               return (
                 <tr key={v.vendor.id} className="row-link" onClick={() => router.push(`/events/${id}/suppliers/${v.vendor.id}`)}>
-                  <td><div className="font-semibold text-fg">{v.vendor.name}</div><div className="text-[12px] text-fg-3">{v.vendor.gstin ? `GSTIN ${v.vendor.gstin}` : v.vendor.tax_id ? `Tax ID ${v.vendor.tax_id}` : ""}</div></td>
-                  <td className="text-fg-2">{v.vendor.city}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ""}</td>
-                  <td><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
+                  <td><div className="whitespace-nowrap font-semibold text-fg">{v.vendor.short}</div><div className="text-[12px] text-fg-3">{v.vendor.gstin ? `GSTIN ${v.vendor.gstin}` : v.vendor.tax_id ? `Tax ID ${v.vendor.tax_id}` : ""}</div></td>
+                  <td className="whitespace-nowrap text-fg-2">{v.vendor.city.split(",")[0]}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ""}</td>
+                  <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
                   <td className="num">{v.lines_quoted} / {cmp.lines.length}</td>
                   <td className="num">{v.questionnaire.submitted ? v.questionnaire.score : "None"}</td>
-                  <td><QualBadge q={v.questionnaire} /></td>
-                  <td><RiskBadge level={v.trust.level} /></td>
-                  <td className="max-w-[300px] text-[12.5px] text-fg-2"><span className="line-clamp-2">{top ? top.label : "None"}</span></td>
+                  <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>
+                  <td className="whitespace-nowrap"><RiskBadge level={v.trust.level} /></td>
+                  <td className="min-w-[200px] max-w-[300px] text-[12.5px] text-fg-2"><span className="line-clamp-2">{top ? top.label : "None"}</span></td>
                   <td className="text-fg-4"><ChevronRight className="size-4" /></td>
                 </tr>
               );

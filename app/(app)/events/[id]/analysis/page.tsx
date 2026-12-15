@@ -3,7 +3,7 @@ import { Fragment, useMemo, useState } from "react";
 import clsx from "clsx";
 import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
 import { post, useRfx } from "@/components/store";
-import { Badge, Button, Card, Dialog, Field, Input, Segmented, Switch } from "@/components/ui";
+import { Button, Card, Dialog, Field, Input, Segmented, Switch } from "@/components/ui";
 import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
 import type { Cell, RfxLine } from "@/lib/types";
@@ -62,7 +62,7 @@ export default function AnalysisPage() {
       </div>
 
       <Card flush className="overflow-hidden">
-        <div className="scroll-thin max-h-[calc(100vh-300px)] overflow-auto">
+        <div className="scroll-thin h-[calc(100vh-150px)] min-h-[420px] overflow-auto">
           <table className="dt">
             <thead>
               <tr>
@@ -74,12 +74,12 @@ export default function AnalysisPage() {
                   const q = qualification(v.questionnaire);
                   const r = RISK[v.trust.level];
                   return (
-                    <th key={v.vendor.id} className="min-w-[128px] border-l border-border align-bottom font-normal">
-                      <div className="text-[13px] font-bold text-fg">{v.vendor.short}</div>
+                    <th key={v.vendor.id} className="min-w-[132px] border-l border-border align-bottom font-normal">
+                      <div className="truncate text-[13px] font-bold text-fg" title={v.vendor.name}>{v.vendor.short}</div>
                       <div className="mt-0.5 flex items-center gap-1 text-[12px] text-fg-3"><FileIcon name={f.file} className="size-3" />{f.label}, {v.lines_quoted}/{cmp.lines.length}</div>
-                      <div className="mt-1.5 flex flex-col items-start gap-1">
-                        <Badge tone={r.tone} dot className="h-5 text-[11px]">{r.label}</Badge>
-                        <Badge tone={q.tone} className="h-5 text-[11px]">{q.label}</Badge>
+                      <div className="mt-1 flex items-center gap-1.5 text-[12px] font-medium">
+                        <span className={clsx("size-2 shrink-0 rounded-full", r.tone === "danger" ? "bg-danger" : r.tone === "warning" ? "bg-warning" : r.tone === "success" ? "bg-success" : "bg-fg-4")} />
+                        <span className="truncate text-fg-2" title={`${r.label}. ${q.label}`}>{r.label.replace(" risk", "")} risk, {q.label === "Conditionally qualified" ? "conditional" : q.label === "Questionnaire pending" ? "no questionnaire" : q.label.toLowerCase()}</span>
                       </div>
                     </th>
                   );
@@ -105,7 +105,7 @@ export default function AnalysisPage() {
                 </Fragment>
               ))}
             </tbody>
-            <tfoot className="sticky bottom-0 z-[2]">
+            <tfoot>
               <tr className="bg-subtle">
                 <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">Annual value of priced lines</td>
                 <td className="border-t border-border" />
@@ -116,7 +116,7 @@ export default function AnalysisPage() {
           </table>
         </div>
       </Card>
-      <p className="text-[12px] text-fg-3">Totals are not comparable when suppliers price different lines. Use Award to compare like-for-like options.</p>
+      <p className="text-[12px] text-fg-3">Totals are not comparable when suppliers price different lines. Use Award to compare like-for-like options. Risk and qualification details are under Suppliers.</p>
       <AssumptionsDialog open={assumptions} onOpenChange={setAssumptions} onSaved={async () => { await refresh(); toast("Assumptions updated. Affected prices were recalculated."); }} />
     </div>
   );

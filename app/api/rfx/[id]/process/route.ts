@@ -10,6 +10,6 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   try {
     return NextResponse.json(await processMessage(id, message_id));
   } catch (e) {
-    return NextResponse.json({ error: (e as Error).message }, { status: 500 });
+    return NextResponse.json({ error: (e as Error).message }, { status: 503 });
   }
 }

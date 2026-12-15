@@ -48,10 +48,10 @@ export default function NewEventPage() {
           const e = JSON.parse(p.slice(6));
           if (e.type === "draft") { setDraft(e.draft); upd((t) => ({ ...t, edits: (t.edits || 0) + 1 })); }
           else if (e.type === "text") upd((t) => ({ ...t, content: e.text }));
-          else if (e.type === "error") upd((t) => ({ ...t, content: `The request could not be completed. ${e.message.slice(0, 160)}` }));
+          else if (e.type === "error") upd((t) => ({ ...t, content: e.message }));
         }
       }
-    } catch (e) { upd((t) => ({ ...t, content: `The request could not be completed. ${(e as Error).message}` })); }
+    } catch { upd((t) => ({ ...t, content: "The AI assistant isn't responding right now. Please try again in a few minutes." })); }
     upd((t) => ({ ...t, pending: false })); setBusy(false);
   }
 
@@ -69,7 +69,7 @@ export default function NewEventPage() {
           </div>
         </div>
 
-        <div className="grid items-start gap-6 xl:grid-cols-[420px_minmax(0,1fr)]">
+        <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[420px_minmax(0,1fr)]">
           <section className="sticky top-20 flex h-[calc(100vh-190px)] flex-col overflow-hidden rounded-[12px] border border-border bg-white shadow-sm">
             <header className="flex items-center gap-2 border-b border-border px-4 py-3"><span className="grid size-7 place-items-center rounded-[6px] bg-brand-50 text-brand"><Sparkles className="size-3.5" /></span><span className="text-[14px] font-bold text-fg">RFQ assistant</span></header>
             <div className="scroll-thin flex-1 space-y-4 overflow-y-auto p-4">

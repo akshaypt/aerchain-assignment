@@ -67,6 +67,7 @@ body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webki
 .dt tbody tr:last-child td { border-bottom: 0; }
 .dt tbody tr.row-link { cursor: pointer; }
 .dt tbody tr.row-link:hover td { background: var(--color-subtle); }
+.dt td.num, .dt th.num { white-space: nowrap; }
 .dt .num { text-align: right; font-variant-numeric: tabular-nums; }
 
 .scroll-thin::-webkit-scrollbar { width: 10px; height: 10px; }

@@ -19,7 +19,7 @@ export default function RfqPage() {
   const questions = state!.cmp.vendors.length ? null : null;
   void questions;
   return (
-    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-6">
         <Card title="General information">
           <KV cols={3} items={[

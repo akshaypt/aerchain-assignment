@@ -54,7 +54,7 @@ function Clarifications() {
   async function generate() {
     setBusy("draft");
     try { setDraft(await post<Draft>(`/api/rfx/${id}/clarify`, { action: "draft", vendor_id: supplier, asks: selected.map((i) => i.ask) })); }
-    catch (e) { toast((e as Error).message); }
+    catch { toast("The AI assistant isn't responding right now. Please try again in a few minutes."); }
     setBusy(null);
   }
   async function send() {
@@ -81,98 +81,94 @@ function Clarifications() {
   const allChecked = askable.length > 0 && askable.every((r) => r.keys.every((k) => picked.has(k)));
   const someChecked = askable.some((r) => r.keys.some((k) => picked.has(k)));
 
+  const selRows = visible.filter((r) => r.keys.some((k) => picked.has(k)));
   return (
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
-      <Card flush>
-        <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3">
-          <div className="w-[240px]"><Select label="Supplier" value={supplier || "all"} onChange={(x) => setSupplier(x === "all" ? "" : x)} options={[{ value: "all", label: "All suppliers" }, ...cmp.vendors.map((vv) => ({ value: vv.vendor.id, label: vv.vendor.short }))]} /></div>
-          <Segmented label="Status" value={status} onChange={setStatus} options={[{ value: "open", label: "Open", count: counts.open }, { value: "asked", label: "Requested", count: counts.asked }, { value: "closed", label: "Closed", count: counts.closed }]} />
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="w-[220px] shrink-0"><Select label="Supplier" value={supplier || "all"} onChange={(x) => setSupplier(x === "all" ? "" : x)} options={[{ value: "all", label: "All suppliers" }, ...cmp.vendors.map((vv) => ({ value: vv.vendor.id, label: vv.vendor.short }))]} /></div>
+        <Segmented label="Status" value={status} onChange={setStatus} options={[{ value: "open", label: "Open", count: counts.open }, { value: "asked", label: "Requested", count: counts.asked }, { value: "closed", label: "Closed", count: counts.closed }]} />
+      </div>
+
+      {v && lastReq && (
+        replied ? (
+          <Callout tone="success" title={`${v.vendor.short} replied`}>The reply has been processed and the affected prices updated in Bid analysis.</Callout>
+        ) : (
+          <Callout tone="brand" title={`Request sent to ${v.vendor.short} ${when(lastReq.sent_at)}`} action={<Button size="sm" loading={busy === "reply" || busy === "process"} onClick={simulateReply}>{busy === "process" ? "Processing reply" : "Simulate supplier reply"}</Button>}>
+            Awaiting reply. Email delivery is simulated in this prototype; use Simulate supplier reply to receive the supplier&apos;s prepared response, which is then processed by AI.
+          </Callout>
+        )
+      )}
+
+      {!supplier && counts.open > 0 && status === "open" && <p className="text-[13px] text-fg-3">To request clarifications, select a supplier first. Requests are sent to one supplier at a time.</p>}
+
+      {supplier && status === "open" && askable.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-brand-100 bg-brand-50 px-4 py-2.5">
+          <span className="text-[13.5px] font-semibold text-fg">{selected.length} of {cmp.issues.filter((i) => i.vendor_id === supplier && i.ask && i.status === "open").length} questions selected</span>
+          <span className="text-[13px] text-fg-3">Selected items are combined into one email to {v?.vendor.contact}.</span>
+          <Button variant="primary" size="sm" className="ml-auto" icon={<Sparkles className="size-4" />} disabled={!selected.length} loading={busy === "draft"} onClick={generate}>Request clarification</Button>
         </div>
+      )}
+
+      <Card flush>
         {!visible.length ? (
           <Empty icon={<ClipboardCheck className="size-5" />} title={status === "open" ? "No open items" : status === "asked" ? "No pending requests" : "No closed items"} description={status === "open" ? "Every item is resolved or waiting on a supplier." : undefined} />
         ) : (
-          <table className="dt">
-            <thead>
-              <tr>
-                <th className="w-10">{supplier && status === "open" && <Checkbox label="Select all" checked={allChecked ? true : someChecked ? "indeterminate" : false} onChange={(on) => setPicked(new Set(on ? askable.flatMap((r) => r.keys) : []))} />}</th>
-                <th>Item</th>
-                {!supplier && <th>Supplier</th>}
-                <th>Lines</th>
-                <th>Severity</th>
-                <th className="w-10" />
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((r) => {
-                const can = !!r.ask && r.status === "open" && !!supplier;
-                return (
-                  <tr key={r.key} className={clsx(can && "cursor-pointer hover:bg-subtle")} onClick={() => can && setPicked((p) => { const n = new Set(p); const on = !r.keys.every((k) => n.has(k)); r.keys.forEach((k) => (on ? n.add(k) : n.delete(k))); return n; })}>
-                    <td onClick={(e) => e.stopPropagation()}>{can ? <Checkbox label={`Include: ${r.title}`} checked={r.keys.every((k) => picked.has(k))} onChange={(on) => setPicked((p) => { const n = new Set(p); r.keys.forEach((k) => (on ? n.add(k) : n.delete(k))); return n; })} /> : null}</td>
-                    <td>
-                      <div className="font-semibold text-fg">{r.title}</div>
-                      <div className="mt-0.5 line-clamp-3 whitespace-pre-line text-[12.5px] text-fg-3">{r.detail}</div>
-                      <div className="mt-1.5 flex gap-1.5">{r.ask ? <Badge tone="info">Supplier can answer</Badge> : <Badge tone="neutral">Internal decision</Badge>}{r.status === "asked" && <Badge tone="brand">Requested</Badge>}</div>
-                    </td>
-                    {!supplier && <td className="whitespace-nowrap text-fg-2">{name(r.vendor_id)}</td>}
-                    <td onClick={(e) => e.stopPropagation()}>
-                      <div className="max-w-[140px] text-[12.5px]">
-                        {r.lines.length ? (r.lines.length <= 3 ? r.lines.map((n, k) => <span key={n}>{k > 0 && ", "}<button onClick={() => r.vendor_id && openCell(r.vendor_id, n)} className="tnum font-medium text-brand hover:underline">{n}</button></span>) : <span className="tnum text-fg-2">{ranges(r.lines)}</span>) : <span className="text-fg-4">All lines</span>}
-                      </div>
-                    </td>
-                    <td><SeverityBadge s={r.severity} /></td>
-                    <td onClick={(e) => e.stopPropagation()}>
-                      {r.status !== "resolved" && r.status !== "dismissed" ? (
-                        <Menu trigger={<IconButton label="Actions"><MoreHorizontal className="size-4" /></IconButton>} items={[
-                          { label: "Accept as is…", onSelect: () => { setAccepting(r); setNote(""); } },
-                          { label: "Mark resolved", onSelect: () => setIssue(r.keys, "resolved", "Marked resolved") },
-                        ]} />
-                      ) : (
-                        <Menu trigger={<IconButton label="Actions"><MoreHorizontal className="size-4" /></IconButton>} items={[{ label: "Reopen", onSelect: () => setIssue(r.keys, "open", "Reopened") }]} />
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )}
-      </Card>
-
-      <Card title="Clarification request" description={v ? `To ${v.vendor.contact}, ${v.vendor.name}` : "Select a supplier to request clarifications."} className="sticky top-20">
-        {!v ? (
-          <Select label="Supplier" value="" onChange={setSupplier} placeholder="Select supplier" options={cmp.vendors.map((vv) => ({ value: vv.vendor.id, label: vv.vendor.short }))} />
-        ) : (
-          <div className="space-y-4">
-            {lastReq && (replied ? (
-              <Callout tone="success" title="Supplier replied">The reply has been processed and prices updated.</Callout>
-            ) : (
-              <Callout tone="brand" title="Awaiting reply">Request sent {when(lastReq.sent_at)}.</Callout>
-            ))}
-            <div>
-              <div className="mb-1.5 text-[13px] font-semibold text-fg">Questions ({selected.length})</div>
-              {selected.length ? (
-                <ol className="list-decimal space-y-1 pl-5 text-[13px] text-fg-2">{selected.map((i) => <li key={i.key}>{i.ask}</li>)}</ol>
-              ) : <p className="text-[13px] text-fg-3">Select open items the supplier can answer.</p>}
-            </div>
-            {!draft ? (
-              <Button variant="primary" className="w-full" icon={<Sparkles className="size-4" />} loading={busy === "draft"} disabled={!selected.length} onClick={generate}>Generate email</Button>
-            ) : (
-              <div className="space-y-3">
-                <Field label="Subject" htmlFor="subj"><Input id="subj" value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} /></Field>
-                <Field label="Message" htmlFor="msg" hint={draft.model ? `Drafted with ${draft.model}. Review before sending.` : draft.note}><Textarea id="msg" rows={11} value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} /></Field>
-                <div className="flex gap-2"><Button onClick={() => setDraft(null)}>Discard</Button><Button variant="primary" className="flex-1" icon={<Send className="size-4" />} loading={busy === "send"} onClick={send}>Send request</Button></div>
-              </div>
-            )}
-            {lastReq && !replied && (
-              <div className="rounded-[10px] border border-dashed border-border-strong bg-subtle p-3">
-                <div className="text-[12px] font-semibold text-fg-2">Demo control</div>
-                <p className="mt-0.5 text-[12px] text-fg-3">Email delivery is simulated. Deliver this supplier&apos;s prepared reply; it is then processed by AI like any other response.</p>
-                <Button size="sm" className="mt-2" loading={busy === "reply" || busy === "process"} onClick={simulateReply}>{busy === "process" ? "Processing reply" : "Simulate supplier reply"}</Button>
-              </div>
-            )}
+          <div className="overflow-x-auto">
+            <table className="dt min-w-[760px]">
+              <thead>
+                <tr>
+                  {supplier && status === "open" && <th className="w-10"><Checkbox label="Select all" checked={allChecked ? true : someChecked ? "indeterminate" : false} onChange={(on) => setPicked(new Set(on ? askable.flatMap((r) => r.keys) : []))} /></th>}
+                  <th>Item</th>
+                  {!supplier && <th className="w-[170px]">Supplier</th>}
+                  <th className="w-[110px]">Lines</th>
+                  <th className="w-[150px]">Severity</th>
+                  <th className="w-12" />
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map((r) => {
+                  const can = !!r.ask && r.status === "open" && !!supplier;
+                  const toggle = (on: boolean) => setPicked((p) => { const n = new Set(p); r.keys.forEach((k) => (on ? n.add(k) : n.delete(k))); return n; });
+                  return (
+                    <tr key={r.key} className={clsx(can && "cursor-pointer hover:bg-subtle")} onClick={() => can && toggle(!r.keys.every((k) => picked.has(k)))}>
+                      {supplier && status === "open" && <td onClick={(e) => e.stopPropagation()}>{can ? <Checkbox label={`Include: ${r.title}`} checked={r.keys.every((k) => picked.has(k))} onChange={toggle} /> : null}</td>}
+                      <td>
+                        <div className="flex flex-wrap items-center gap-2"><span className="font-semibold text-fg">{r.title}</span>{r.ask ? <Badge tone="info">Supplier can answer</Badge> : <Badge tone="neutral">Internal decision</Badge>}{r.status === "asked" && <Badge tone="brand">Requested</Badge>}</div>
+                        <div className="mt-1 line-clamp-2 whitespace-pre-line text-[13px] text-fg-3">{r.detail}</div>
+                      </td>
+                      {!supplier && <td className="text-fg-2">{name(r.vendor_id)}</td>}
+                      <td onClick={(e) => e.stopPropagation()} className="text-[13px]">
+                        {r.lines.length ? (r.lines.length <= 3 ? r.lines.map((n, k) => <span key={n}>{k > 0 && ", "}<button onClick={() => r.vendor_id && openCell(r.vendor_id, n)} className="tnum font-medium text-brand hover:underline">{n}</button></span>) : <span className="tnum text-fg-2">{ranges(r.lines)}</span>) : <span className="text-fg-4">All</span>}
+                      </td>
+                      <td><SeverityBadge s={r.severity} /></td>
+                      <td onClick={(e) => e.stopPropagation()}>
+                        {r.status !== "resolved" && r.status !== "dismissed" ? (
+                          <Menu trigger={<IconButton label="Actions"><MoreHorizontal className="size-4" /></IconButton>} items={[
+                            { label: "Accept as is…", onSelect: () => { setAccepting(r); setNote(""); } },
+                            { label: "Mark resolved", onSelect: () => setIssue(r.keys, "resolved", "Marked resolved") },
+                          ]} />
+                        ) : (
+                          <Menu trigger={<IconButton label="Actions"><MoreHorizontal className="size-4" /></IconButton>} items={[{ label: "Reopen", onSelect: () => setIssue(r.keys, "open", "Reopened") }]} />
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </Card>
+
+      <Dialog open={!!draft} onOpenChange={(o) => !o && setDraft(null)} title="Clarification request" description={v ? `To ${v.vendor.contact} <${v.vendor.email}>. ${selRows.length ? "" : ""}Review and edit before sending.` : ""} width={640}
+        footer={<><Button onClick={() => setDraft(null)}>Cancel</Button><Button variant="primary" icon={<Send className="size-4" />} loading={busy === "send"} onClick={send}>Send request</Button></>}>
+        {draft && (
+          <div className="space-y-4">
+            <Field label="Subject" htmlFor="subj"><Input id="subj" value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} /></Field>
+            <Field label="Message" htmlFor="msg" hint="Drafted by AI from the selected items. Review before sending."><Textarea id="msg" rows={14} value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} /></Field>
+          </div>
+        )}
+      </Dialog>
 
       <Dialog open={!!accepting} onOpenChange={(o) => !o && setAccepting(null)} title="Accept as is" description="The item is closed without a supplier response. Your reason is recorded in the audit log and on the award memo."
         footer={<><Button onClick={() => setAccepting(null)}>Cancel</Button><Button variant="primary" disabled={!note.trim()} onClick={async () => { await setIssue(accepting!.keys, "dismissed", note); setAccepting(null); toast("Item accepted and closed."); }}>Accept</Button></>}>
