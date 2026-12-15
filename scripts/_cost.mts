@@ -1,0 +1,14 @@
+import fs from "fs";
+for (const l of fs.readFileSync(".env.local", "utf8").split("\n")) if (l.includes("=")) process.env[l.slice(0, l.indexOf("="))] = l.slice(l.indexOf("=") + 1);
+const { runCopilot, EMPTY_DRAFT } = await import("../lib/copilot");
+const { costInr } = await import("../lib/cost");
+const q = "Annual rate contract for our Chakan plant: 30 corrugated packaging items. 10 three-ply RSC boxes, 10 five-ply, 3 seven-ply, 2 E-flute mailers, 2 partition sets, 2 pads and 1 sleeve. Responses due 10 January.";
+const t0 = Date.now(); let text = "";
+const r = await runCopilot({ draft: EMPTY_DRAFT, history: [{ role: "user", content: q }], onEvent: (e: any) => { if (e.type === "text") text = e.text; if (e.type === "tool_call") console.log("CALL", e.name); } });
+const d = r.draft;
+console.log("model", r.model, "usage", JSON.stringify(r.usage), "cost ₹", costInr(r.model!, r.usage!), "secs", Math.round((Date.now() - t0) / 1000));
+console.log("lines", d.lines.length, "q", d.questionnaire.length, "| basis:", d.price_basis, "| delivery:", d.delivery_terms, "| unit:", d.quote_unit, "| currency:", d.currency, "| due:", d.due_on);
+console.log("sample lines:", d.lines.slice(0, 3).map((l) => `${l.line_no} ${l.description} p${l.ply} ${l.L_mm}x${l.W_mm}x${l.H_mm} g${l.board_gsm} q${l.annual_qty}`).join(" || "));
+console.log("types:", [...new Set(d.lines.map((l) => l.item_type))].join(", "));
+console.log("knockouts:", d.questionnaire.filter((x) => x.knockout).map((x) => x.text.slice(0, 50)).join(" | "));
+console.log("\nREPLY:", text);

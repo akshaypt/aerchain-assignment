@@ -8,6 +8,6 @@ const t0 = Date.now();
 const out = await runAnalyst({ rfxId: "rfq-2026-031", inp, cmp, history: [{ role: "user", content: q }], onEvent: (e: any) => {
   if (e.type === "tool_call") console.log("CALL", e.name, JSON.stringify(e.input).slice(0, 300));
   else if (e.type === "artifact") console.log("ARTIFACT", e.artifact.kind, e.artifact.title);
-  else if (e.type === "done") console.log("DONE", e.model, JSON.stringify(e.usage), Date.now() - t0, "ms");
+  else if (e.type === "done") { console.log("DONE", e.model, JSON.stringify(e.usage), Date.now() - t0, "ms"); import("../lib/cost").then((c) => console.log("COST ₹", c.costInr(e.model, e.usage))); }
 }});
 console.log("\n" + out);

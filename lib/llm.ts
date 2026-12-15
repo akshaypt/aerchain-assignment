@@ -42,7 +42,8 @@ const gemini = () =>
 let _claude: Anthropic | null = null;
 const claude = () => (_claude ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 3 }));
 
-export type Usage = { input: number; output: number };
+export type Usage = { input: number; output: number; reasoning?: number; calls?: number };
+export type Effort = "low" | "medium" | "high";
 
 // ------------------------------------------------------------------ structured output
 export async function generateJSON<T>(opts: {
@@ -52,6 +53,7 @@ export async function generateJSON<T>(opts: {
   schemaName: string;
   task?: "extract" | "agent";
   maxTokens?: number;
+  effort?: Effort;
 }): Promise<{ data: T; usage: Usage; model: string; provider: Provider }> {
   assertConfigured();
   const model = modelFor(opts.task || "extract");
@@ -71,10 +73,12 @@ export async function generateJSON<T>(opts: {
           { role: "user", content },
         ],
         response_format: { type: "json_schema", json_schema: { name: opts.schemaName, schema: opts.schema, strict: true } },
-      }),
+        ...(opts.effort ? { reasoning_effort: opts.effort } : {}),
+        ...(opts.maxTokens ? { max_completion_tokens: opts.maxTokens } : {}),
+      } as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming),
     );
     const text = r.choices[0]?.message?.content || "";
-    return { data: parseJSON<T>(text), usage: { input: r.usage?.prompt_tokens || 0, output: r.usage?.completion_tokens || 0 }, model: r.model || model, provider: "gemini" };
+    return { data: parseJSON<T>(text), usage: usageOf(r.usage), model: r.model || model, provider: "gemini" };
   }
   const content: Anthropic.Beta.Messages.BetaContentBlockParam[] = opts.parts.map((p) =>
     p.type === "text"
@@ -97,6 +101,14 @@ export async function generateJSON<T>(opts: {
   if (msg.stop_reason === "refusal") throw new Error("Model declined the request");
   const text = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
   return { data: parseJSON<T>(text), usage: { input: msg.usage.input_tokens, output: msg.usage.output_tokens }, model, provider: "claude" };
+}
+
+function usageOf(u: OpenAI.Completions.CompletionUsage | undefined): Usage {
+  // Gemini bills thinking tokens as output but leaves them out of completion_tokens; total - prompt is what is billed.
+  const input = u?.prompt_tokens || 0;
+  const visible = u?.completion_tokens || 0;
+  const billedOut = Math.max(visible, (u?.total_tokens || 0) - input);
+  return { input, output: billedOut, reasoning: billedOut - visible, calls: 1 };
 }
 
 function parseJSON<T>(text: string): T {
@@ -160,10 +172,14 @@ export async function runAgent(opts: {
   tools: ToolDef[];
   onEvent: (e: AgentEvent) => void;
   maxSteps?: number;
+  effort?: Effort;
+  maxTokensPerCall?: number;
+  maxToolResultChars?: number;
 }): Promise<string> {
   assertConfigured();
   const model = modelFor("agent");
-  const usage: Usage = { input: 0, output: 0 };
+  const usage: Usage = { input: 0, output: 0, reasoning: 0, calls: 0 };
+  const resultCap = opts.maxToolResultChars || 12000;
   const maxSteps = opts.maxSteps || 12;
   const toolMap = new Map(opts.tools.map((t) => [t.name, t]));
   const exec = async (name: string, input: Record<string, unknown>) => {
@@ -188,10 +204,17 @@ export async function runAgent(opts: {
     let finalText = "";
     let usedModel: string | undefined;
     for (let step = 0; step < maxSteps; step++) {
-      const r = await geminiChain("agent", (m) => gemini().chat.completions.create({ model: m, messages, tools }), step === 0 ? undefined : usedModel);
+      const lastStep = step === maxSteps - 1;
+      const r = await geminiChain("agent", (m) => gemini().chat.completions.create({
+        model: m, messages, tools,
+        // on the final allowed step, force a written answer instead of more tool calls
+        ...(lastStep ? { tool_choice: "none" as const } : {}),
+        ...(opts.effort ? { reasoning_effort: opts.effort } : {}),
+        ...(opts.maxTokensPerCall ? { max_completion_tokens: opts.maxTokensPerCall } : {}),
+      } as OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming), step === 0 ? undefined : usedModel);
       usedModel = r.model || usedModel;
-      usage.input += r.usage?.prompt_tokens || 0;
-      usage.output += r.usage?.completion_tokens || 0;
+      const u = usageOf(r.usage);
+      usage.input += u.input; usage.output += u.output; usage.reasoning! += u.reasoning || 0; usage.calls! += 1;
       const m = r.choices[0].message;
       messages.push(m as OpenAI.Chat.Completions.ChatCompletionMessageParam); // keep thought signatures intact
       if (m.content) {
@@ -214,7 +237,7 @@ export async function runAgent(opts: {
           return { id: c.id, out };
         }),
       );
-      for (const res of results) messages.push({ role: "tool", tool_call_id: res.id, content: JSON.stringify(res.out).slice(0, 60000) });
+      for (const res of results) messages.push({ role: "tool", tool_call_id: res.id, content: JSON.stringify(res.out).slice(0, resultCap) });
     }
     opts.onEvent({ type: "done", usage, model: usedModel || model });
     return finalText;
@@ -232,13 +255,14 @@ export async function runAgent(opts: {
       messages,
       tools,
       thinking: { type: "adaptive" },
-      output_config: { effort: "medium" },
+      output_config: { effort: opts.effort || "medium" },
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
     } as unknown as Anthropic.Beta.Messages.MessageCreateParamsStreaming);
     const msg = await stream.finalMessage();
     usage.input += msg.usage.input_tokens;
     usage.output += msg.usage.output_tokens;
+    usage.calls! += 1;
     messages.push({ role: "assistant", content: msg.content as Anthropic.Beta.Messages.BetaContentBlockParam[] });
     const text = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("");
     if (text) {
@@ -253,7 +277,7 @@ export async function runAgent(opts: {
         opts.onEvent({ type: "tool_call", id: c.id, name: c.name, input: c.input });
         const out = await exec(c.name, (c.input || {}) as Record<string, unknown>);
         opts.onEvent({ type: "tool_result", id: c.id, name: c.name, output: out });
-        return { type: "tool_result" as const, tool_use_id: c.id, content: JSON.stringify(out).slice(0, 60000) };
+        return { type: "tool_result" as const, tool_use_id: c.id, content: JSON.stringify(out).slice(0, resultCap) };
       }),
     );
     messages.push({ role: "user", content: results });

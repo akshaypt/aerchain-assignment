@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { audit, db } from "@/lib/db";
 import { generateJSON } from "@/lib/llm";
 import { friendlyError } from "@/lib/errors";
+import { logUsage } from "@/lib/cost";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -20,8 +21,11 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
         system: "You write short, polite, specific clarification emails from a procurement buyer in India to a supplier. Number each question. Keep the supplier's effort low: say exactly what to send back. No marketing language, no apologies, under 180 words. Format the body as plain text with real line breaks: greeting line, a blank line, one short intro sentence, a blank line, each numbered question on its own line, a blank line, then the sign-off on separate lines. Sign off as Priya Kulkarni, Category Manager - Packaging, Vardhan Appliances.",
         parts: [{ type: "text", text: `Supplier: ${v.name} (contact ${v.contact}). RFx ${rfx?.ref}.\nQuestions to ask:\n${asks.map((a, i) => `${i + 1}. ${a}`).join("\n")}` }],
         schemaName: "email",
+        effort: "low",
+        maxTokens: 4000,
         schema: { type: "object", additionalProperties: false, required: ["subject", "body"], properties: { subject: { type: "string" }, body: { type: "string" } } },
       });
+      await logUsage(id, "clarification_email", r.model, r.usage);
       return NextResponse.json({ ...r.data, model: r.model });
     } catch (e) {
       const body = `Dear ${v.contact},\n\nThank you for your quotation against ${rfx?.ref}. To complete our evaluation, please help with the following:\n\n${asks.map((a, i) => `${i + 1}. ${a}`).join("\n")}\n\nA reply to this email is enough.\n\nRegards,\nPriya Kulkarni\nCategory Manager - Packaging, Vardhan Appliances`;

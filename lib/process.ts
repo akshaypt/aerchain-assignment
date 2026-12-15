@@ -1,5 +1,6 @@
 import { db, audit } from "./db";
 import { friendlyError } from "./errors";
+import { logUsage } from "./cost";
 import { extractMessage, loadDocs } from "./extract";
 import type { Message, Question, RfxLine, Vendor } from "./types";
 
@@ -37,6 +38,7 @@ export async function processMessage(rfxId: string, messageId: string) {
     const ms = Date.now() - t0;
     await d.from("extractions").insert({ rfx_id: rfxId, vendor_id: msg.vendor_id, message_id: messageId, provider: r.provider, model: r.model, status: "done", result: { ...r.extraction, checks: r.checks }, duration_ms: ms, usage: r.usage });
     await d.from("messages").update({ status: "processed" }).eq("id", messageId);
+    await logUsage(rfxId, "read_response", r.model, r.usage);
     await audit(rfxId, "extracted", { message_id: messageId, vendor_id: msg.vendor_id, model: r.model, items: r.extraction.items.length, ms }, "AI extraction");
     return { ok: true, items: r.extraction.items.length, ms, model: r.model };
   } catch (e) {

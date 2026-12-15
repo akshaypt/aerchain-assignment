@@ -2,6 +2,7 @@
 import { generateJSON } from "./llm";
 import { loadDocs, type LoadedDoc } from "./extract";
 import { EMPTY_DRAFT, type Draft } from "./draft";
+import { logUsage } from "./cost";
 
 const nul = (t: string) => ({ type: [t, "null"] });
 const SCHEMA = {
@@ -42,6 +43,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
     schema: SCHEMA,
     schemaName: "rfq_draft",
   });
+  await logUsage(null, "rfq_import", r.model, r.usage);
   const { notes, ...rest } = r.data;
   return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "INR" }, notes: notes || [] };
 }

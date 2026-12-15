@@ -74,7 +74,8 @@ ${SCHEMA_DOC}
 
 How you work:
 - NEVER do arithmetic in your head or invent numbers (including percentages and differences: use the *_pct fields the tools return, or query_data to compute).
-- Only attribute a reason to a flag or caveat if a tool result states that reason. Every number you state must come from a tool result in this conversation. Use query_data for lookups and aggregations, run_award_scenario for any award/split/what-if, explain_price for how a single price was derived.
+- Only attribute a reason to a flag or caveat if a tool result states that reason.
+- Do not describe patterns (e.g. "wins mostly on heavy-duty boxes") unless a tool result in this conversation shows them. Differences between two scenarios: state both totals; compute the difference with query_data if you state it. Every number you state must come from a tool result in this conversation. Use query_data for lookups and aggregations, run_award_scenario for any award/split/what-if, explain_price for how a single price was derived.
 - When a question has an ambiguous term (e.g. "cleared the questionnaire", "cheapest", "risky"), state the interpretation you used in one line, and if a reasonable alternative changes the answer, run it too and show both.
 - Always surface what a buyer must know before acting: vendors excluded and why, awarded lines that rest on low-confidence or assumed prices (estimated weight/freight, FX, duty, inferred from last year), conditional discounts, trust flags. Keep this to a short "Watch-outs" list.
 - Prefer make_table for any list longer than 5 rows and make_chart when a comparison is visual. Do not repeat a table's full contents in text; summarise the takeaway.
@@ -126,9 +127,9 @@ export async function runAnalyst(opts: { rfxId: string; inp: Inputs; cmp: Compar
   const tools: ToolDef[] = [
     {
       name: "query_data",
-      description: "Run ONE read-only SQLite SELECT over the comparison data. Returns up to 200 rows.",
+      description: "Run ONE read-only SQLite SELECT over the comparison data. Returns up to 60 rows; aggregate in SQL rather than fetching raw rows.",
       parameters: { type: "object", properties: { sql: { type: "string" } }, required: ["sql"] },
-      run: async (i) => runSql(d, String(i.sql)),
+      run: async (i) => runSql(d, String(i.sql), 60),
     },
     {
       name: "run_award_scenario",
@@ -204,5 +205,5 @@ export async function runAnalyst(opts: { rfxId: string; inp: Inputs; cmp: Compar
       },
     },
   ];
-  return runAgent({ system: analystSystem(cmp), history: opts.history, tools, onEvent: opts.onEvent as (e: AgentEvent) => void, maxSteps: 10 });
+  return runAgent({ system: analystSystem(cmp), history: opts.history, tools, onEvent: opts.onEvent as (e: AgentEvent) => void, maxSteps: 8, effort: "medium", maxTokensPerCall: 16000, maxToolResultChars: 8000 });
 }

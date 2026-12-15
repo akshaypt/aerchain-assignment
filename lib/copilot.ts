@@ -1,67 +1,99 @@
-import { runAgent, type AgentEvent, type ChatTurn, type ToolDef } from "./llm";
-
+import { runAgent, type AgentEvent, type ChatTurn, type ToolDef, type Usage } from "./llm";
 import { lintDraft, type Draft, type DraftLine, type DraftQ } from "./draft";
 export { lintDraft, EMPTY_DRAFT, type Draft } from "./draft";
 
-export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEvent: (e: AgentEvent | { type: "draft"; draft: Draft }) => void }) {
+/** Compact one-line-per-item view of the draft: far fewer tokens than JSON, enough to edit by line number. */
+function compactDraft(d: Draft) {
+  const head = Object.entries({ title: d.title, category: d.category, plant: d.plant, due_on: d.due_on, currency: d.currency, price_basis: d.price_basis, delivery_terms: d.delivery_terms, freight: d.freight, payment_terms: d.payment_terms, validity: d.validity, quote_unit: d.quote_unit })
+    .map(([k, v]) => `${k}=${v || "(empty)"}`).join("; ");
+  const lines = d.lines.map((l) => `${l.line_no}|${l.description}|${l.item_type}|${l.ply ?? "?"}|${l.L_mm ? `${l.L_mm}x${l.W_mm}x${l.H_mm}` : "?"}|${l.board_gsm ?? "?"}|${l.annual_qty ?? "?"}|${l.uom}`).join("\n");
+  const qs = d.questionnaire.map((q) => `${q.q_no}. ${q.text}${q.knockout ? " [knockout]" : ""}`).join("\n");
+  const gaps = lintDraft(d).filter((x) => !x.ok).map((x) => `- ${x.label}: ${x.fix}`).join("\n");
+  return `Header: ${head}${d.other_terms.length ? `\nOther terms: ${d.other_terms.join("; ")}` : ""}
+Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|annual qty|unit:
+${lines || "(none)"}
+Questionnaire (${d.questionnaire.length}):
+${qs || "(none)"}
+Comparability gaps:
+${gaps || "(none)"}`;
+}
+
+export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEvent: (e: AgentEvent | { type: "draft"; draft: Draft }) => void }): Promise<{ draft: Draft; usage?: Usage; model?: string }> {
   const draft: Draft = JSON.parse(JSON.stringify(opts.draft));
   const emit = () => opts.onEvent({ type: "draft", draft: JSON.parse(JSON.stringify(draft)) });
+  // short keys keep the model's output small for 30-line drafts
   const lineSchema = {
     type: "object",
     properties: {
-      line_no: { type: "integer" }, description: { type: "string" }, item_type: { type: "string", description: "RSC box, die-cut mailer, partition, pad, sleeve, or other" },
-      ply: { type: "integer" }, L_mm: { type: "number" }, W_mm: { type: "number" }, H_mm: { type: "number" }, board_gsm: { type: "string", description: "e.g. 150/120/150" },
-      annual_qty: { type: "number" }, uom: { type: "string" },
+      n: { type: "integer", description: "line number" }, d: { type: "string", description: "description" }, t: { type: "string", description: "item type: RSC box, die-cut mailer, partition, pad, sleeve or other" },
+      p: { type: "integer", description: "ply" }, l: { type: "number", description: "length mm" }, w: { type: "number", description: "width mm" }, h: { type: "number", description: "height mm" },
+      g: { type: "string", description: "board GSM, e.g. 150/120/150" }, q: { type: "number", description: "annual quantity" }, u: { type: "string", description: "unit: piece or set" },
     },
-    required: ["line_no", "description", "item_type"],
+    required: ["n"],
   };
   const tools: ToolDef[] = [
     {
-      name: "update_details",
-      description: "Set or change header fields and commercial terms of the RFx draft. Only pass fields you are changing.",
+      name: "apply_changes",
+      description: "Apply ALL edits for this turn in one call. Include only the parts that change. lines.mode 'replace' replaces every line and each item must have n, d, t, p and g. 'merge' updates or adds lines by number; new lines need n, d, t, p and g, edits only need n plus the changed fields.",
       parameters: {
         type: "object",
         properties: {
-          title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD" }, currency: { type: "string" },
-          price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" }, payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" },
-          other_terms: { type: "array", items: { type: "string" } },
+          details: {
+            type: "object",
+            properties: {
+              title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD" }, currency: { type: "string" },
+              price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" }, payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" },
+              other_terms: { type: "array", items: { type: "string" } },
+            },
+          },
+          lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
+          questionnaire: { type: "array", items: { type: "object", properties: { text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" } }, required: ["text", "type", "knockout"] } },
         },
       },
       run: async (i) => {
-        Object.assign(draft, i);
+        const inp = i as { details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: Omit<DraftQ, "q_no">[] };
+        if (inp.details) Object.assign(draft, inp.details);
+        if (inp.lines?.items?.length) {
+          const conv = (x: Record<string, unknown>): Partial<DraftLine> => {
+            const o: Partial<DraftLine> = { line_no: Number(x.n) };
+            if (x.d != null) o.description = String(x.d);
+            if (x.t != null) o.item_type = String(x.t);
+            if (x.p != null) o.ply = Number(x.p);
+            if (x.l != null) o.L_mm = Number(x.l);
+            if (x.w != null) o.W_mm = Number(x.w);
+            if (x.h != null) o.H_mm = Number(x.h);
+            if (x.g != null) o.board_gsm = String(x.g);
+            if (x.q != null) o.annual_qty = Number(x.q);
+            if (x.u != null) o.uom = String(x.u);
+            return o;
+          };
+          const base: DraftLine = { line_no: 0, description: "", item_type: "", ply: null, L_mm: null, W_mm: null, H_mm: null, board_gsm: null, annual_qty: null, uom: "piece" };
+          const incoming = inp.lines.items.map(conv);
+          if (inp.lines.mode === "replace") draft.lines = incoming.map((l) => ({ ...base, ...l }) as DraftLine);
+          else for (const l of incoming) { const k = draft.lines.findIndex((x) => x.line_no === l.line_no); if (k >= 0) draft.lines[k] = { ...draft.lines[k], ...l }; else draft.lines.push({ ...base, ...l } as DraftLine); }
+          draft.lines.sort((a, b) => a.line_no - b.line_no);
+        }
+        if (inp.questionnaire?.length) draft.questionnaire = inp.questionnaire.map((q, k) => ({ ...q, weight: q.weight ?? 0, q_no: k + 1 }) as DraftQ);
         emit();
-        return { ok: true, comparability_check: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label) };
-      },
-    },
-    {
-      name: "upsert_lines",
-      description: "Add or replace line items. mode 'replace' replaces all lines; 'merge' updates lines with the same line_no and adds new ones.",
-      parameters: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, lines: { type: "array", items: lineSchema } }, required: ["mode", "lines"] },
-      run: async (i) => {
-        const incoming = (i.lines as Partial<DraftLine>[]).map((l) => ({ ply: null, L_mm: null, W_mm: null, H_mm: null, board_gsm: null, annual_qty: null, uom: "piece", ...l }) as DraftLine);
-        if (i.mode === "replace") draft.lines = incoming;
-        else for (const l of incoming) { const k = draft.lines.findIndex((x) => x.line_no === l.line_no); if (k >= 0) draft.lines[k] = { ...draft.lines[k], ...l }; else draft.lines.push(l); }
-        draft.lines.sort((a, b) => a.line_no - b.line_no);
-        emit();
-        return { ok: true, line_count: draft.lines.length, comparability_check: lintDraft(draft).filter((l) => !l.ok).map((l) => `${l.label}: ${l.fix}`) };
-      },
-    },
-    {
-      name: "set_questionnaire",
-      description: "Replace the supplier questionnaire.",
-      parameters: { type: "object", properties: { questions: { type: "array", items: { type: "object", properties: { q_no: { type: "integer" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" } }, required: ["q_no", "text", "type", "knockout", "weight"] } } }, required: ["questions"] },
-      run: async (i) => {
-        draft.questionnaire = i.questions as DraftQ[];
-        emit();
-        return { ok: true, count: draft.questionnaire.length };
+        return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label) };
       },
     },
   ];
-  const system = `You are the RFx co-pilot in Aerchain's sourcing workspace, helping a category buyer at an Indian manufacturer (Vardhan Appliances, Chakan plant, Pune) write an RFQ.
-Work by calling tools to edit the draft; the buyer sees the document update live. Keep chat replies short (2-5 sentences): say what you changed and ask at most one or two questions about what is genuinely missing.
-Your special job is to prevent incomparable quotes before they happen: fix tax basis (ex-GST), delivery basis (delivered/DAP to plant, freight included), the quote unit (per piece / per set, never per kg), currency (INR), board construction (ply + GSM) and dimensions for every line, annual quantities, and knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration). After each tool call you get the comparability check; resolve failing items or ask the buyer for the missing facts. Do not invent quantities or dimensions the buyer did not give: ask, or propose clearly marked suggestions.
+  const system = `You are the RFQ assistant in Aerchain's sourcing workspace, helping a category buyer at an Indian manufacturer (Vardhan Appliances, Chakan plant, Pune) write an RFQ.
+Edit the draft with ONE apply_changes call per turn that contains every change (header, terms, lines and questionnaire together), then reply. Do not call the tool again unless the first call failed.
+Reply in 2-4 short sentences: what you changed, then at most two questions about facts only the buyer knows.
+Prevent incomparable quotes: set tax basis (excluding GST), delivery basis (delivered to plant, freight included), quote unit (per piece; per set for partitions; never per kg), currency (INR), ply, board GSM and dimensions for every line, annual quantities, and knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration).
+Line items: every line needs a specific description (e.g. "Corrugated box RSC 3-ply", "Die-cut mailer 3-ply E-flute", "Partition set 5-ply"), its type, its ply and its board GSM. Fill board GSM with the standard for the ply (3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200) unless the buyer gave one, and say so in your reply.
+Never invent quantities or dimensions the buyer did not give. Leave them empty and ask for them.
+Questionnaire: when creating one, include the three knockout questions plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content.
+Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
+
 Current draft:
-${JSON.stringify(draft).slice(0, 12000)}`;
-  await runAgent({ system, history: opts.history, tools, onEvent: opts.onEvent as (e: AgentEvent) => void, maxSteps: 8 });
-  return draft;
+${compactDraft(draft)}`;
+  let usage: Usage | undefined; let model: string | undefined;
+  await runAgent({
+    system, history: opts.history, tools, maxSteps: 3, effort: "low", maxTokensPerCall: 12000, maxToolResultChars: 2000,
+    onEvent: (e) => { if (e.type === "done") { usage = e.usage; model = e.model; } (opts.onEvent as (e: AgentEvent) => void)(e); },
+  });
+  return { draft, usage, model };
 }
