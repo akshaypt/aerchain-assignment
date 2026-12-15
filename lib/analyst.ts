@@ -17,7 +17,7 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
   const d = new S.Database();
   const name = (id: string) => cmp.vendors.find((v) => v.vendor.id === id)!.vendor.short;
   d.run(`create table lines(line_no int, code text, description text, item_type text, ply int, L_mm int, W_mm int, H_mm int, uom text, annual_qty real);
-    create table vendors(vendor_id text, vendor text, legal_name text, country text, responded int, lines_priced int, trust_level text, trust_summary text, questionnaire_passed int, questionnaire_borderline int, questionnaire_score real, questionnaire_notes text, incoterm text, payment_terms text, payment_days real, advance_percent real, lead_time_days real, freight text, gst_basis text, validity text, price_variation_clause text, discounts text);
+    create table vendors(vendor_id text, vendor text, legal_name text, country text, responded int, lines_priced int, trust_level text, trust_summary text, kyb_status text, kyb_detail text, questionnaire_passed int, questionnaire_borderline int, questionnaire_score real, questionnaire_notes text, incoterm text, payment_terms text, payment_days real, advance_percent real, lead_time_days real, freight text, gst_basis text, validity text, price_variation_clause text, discounts text);
     create table quotes(vendor_id text, vendor text, line_no int, status text, quoted_as text, unit_price_inr real, confidence text, flags text, annual_value_inr real);
     create table questionnaire_answers(vendor_id text, vendor text, q_no int, question text, knockout int, answer text, verification text, note text, points real, max_points real);
     create table trust_checks(vendor_id text, vendor text, check_name text, status text, severity text, detail text, source text, simulated int);
@@ -30,7 +30,7 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
     st.free();
   };
   ins("lines", cmp.lines.map((l) => [l.line_no, l.code, l.description, l.spec.type, l.spec.ply, l.spec.L_mm ?? null, l.spec.W_mm ?? null, l.spec.H_mm ?? null, l.uom, l.annual_qty]));
-  ins("vendors", cmp.vendors.map((v) => [v.vendor.id, v.vendor.short, v.vendor.name, v.vendor.country, v.responded ? 1 : 0, v.lines_quoted, v.trust.level, v.trust.summary, v.questionnaire.passed ? 1 : 0, v.questionnaire.borderline ? 1 : 0, v.questionnaire.score, v.questionnaire.reasons.join("; "), v.terms.incoterm, v.terms.payment_terms, v.terms.payment_days, v.terms.advance_percent, v.terms.lead_time_days, v.terms.freight, v.terms.tax, v.terms.validity, v.terms.price_variation_clause, v.terms.discounts.join("; ")]));
+  ins("vendors", cmp.vendors.map((v) => [v.vendor.id, v.vendor.short, v.vendor.name, v.vendor.country, v.responded ? 1 : 0, v.lines_quoted, v.trust.level, v.trust.summary, v.kyb.status, v.kyb.detail, v.questionnaire.passed ? 1 : 0, v.questionnaire.borderline ? 1 : 0, v.questionnaire.score, v.questionnaire.reasons.join("; "), v.terms.incoterm, v.terms.payment_terms, v.terms.payment_days, v.terms.advance_percent, v.terms.lead_time_days, v.terms.freight, v.terms.tax, v.terms.validity, v.terms.price_variation_clause, v.terms.discounts.join("; ")]));
   ins("quotes", cmp.cells.map((c) => {
     const l = cmp.lines.find((x) => x.line_no === c.line_no)!;
     return [c.vendor_id, name(c.vendor_id), c.line_no, c.status, c.quoted, c.normalized, c.confidence, c.flags.map((f) => `${f.code}: ${f.message}`).join(" | "), c.normalized != null ? Math.round(c.normalized * l.annual_qty) : null];
@@ -55,7 +55,7 @@ function runSql(d: Database, sql: string, limit = 200) {
 
 const SCHEMA_DOC = `Tables (SQLite):
 - lines(line_no, code, description, item_type [RSC|MAILER|PARTITION|PAD|SLEEVE], ply, L_mm, W_mm, H_mm, uom, annual_qty)
-- vendors(vendor_id, vendor [short name], legal_name, country, responded, lines_priced, trust_level [clear|caution|blocked|unknown], trust_summary, questionnaire_passed 0/1, questionnaire_borderline 0/1, questionnaire_score (of 100), questionnaire_notes, incoterm, payment_terms, payment_days, advance_percent, lead_time_days, freight, gst_basis, validity, price_variation_clause, discounts)
+- vendors(vendor_id, vendor [short name], legal_name, country, responded, lines_priced, trust_level [clear|caution|blocked|unknown], trust_summary, kyb_status [verified|pending|blocked: supplier onboarding; pending means the award is conditional and no PO can be issued until KYB completes], kyb_detail, questionnaire_passed 0/1, questionnaire_borderline 0/1, questionnaire_score (of 100), questionnaire_notes, incoterm, payment_terms, payment_days, advance_percent, lead_time_days, freight, gst_basis, validity, price_variation_clause, discounts)
 - quotes(vendor_id, vendor, line_no, status [quoted|inferred|regret|not_quoted|included_free|no_response], quoted_as [as the vendor wrote it], unit_price_inr [NORMALIZED: INR per piece/set, ex-GST, delivered Chakan, unconditional discounts applied; NULL if not comparable], confidence [high|medium|low], flags, annual_value_inr)
 - questionnaire_answers(vendor_id, vendor, q_no, answer, verification [yes|no|contradicted|unverified|partial|n/a], note, points, max_points)
 - trust_checks(vendor_id, vendor, check_name, status, severity [ok|info|warning|blocker], detail, source, simulated)
@@ -104,6 +104,7 @@ export async function runAnalyst(opts: { rfxId: string; inp: Inputs; cmp: Compar
       require_questionnaire_pass: { type: "boolean", description: "Only vendors who passed the quality questionnaire (knockouts verified + score >= 60)" },
       accept_borderline_questionnaire: { type: "boolean", description: "Also allow vendors whose only gap is a partially met knockout" },
       exclude_trust_blocked: { type: "boolean", description: "Exclude vendors with a trust blocker (default true)" },
+      require_kyb_verified: { type: "boolean", description: "Only vendors whose KYB (onboarding) is complete. Default false: KYB-pending vendors can win, but their award is conditional" },
       exclude_vendors: { type: "array", items: { type: "string" } },
       include_only_vendors: { type: "array", items: { type: "string" } },
       min_confidence: { type: "string", enum: ["low", "medium", "high"] },

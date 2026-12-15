@@ -1,16 +1,17 @@
 "use client";
 import { useRef, useState } from "react";
 import { MoreHorizontal, Paperclip, Plus, Upload, X } from "lucide-react";
-import { post, useRfx, type UIMessage } from "@/components/store";
+import { useRfx, type UIMessage } from "@/components/store";
 import { Badge, Button, Card, Dialog, Field, IconButton, Menu, Segmented, Select, Sheet, Textarea } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
 import { when } from "@/components/format";
+import { READ_STAGES, StageList, WorkingBadge, runStaged } from "@/components/loading";
 
 const TYPE: Record<string, string> = { invite: "RFQ invitation", response: "Quotation", clarification_request: "Clarification request", clarification_reply: "Clarification reply" };
 
 function StatusBadge({ m, busy }: { m: UIMessage; busy: boolean }) {
   if (m.direction === "out") return <Badge tone="neutral">Sent</Badge>;
-  if (busy || m.status === "processing") return <Badge tone="info" dot>Processing</Badge>;
+  if (busy || m.status === "processing") return <WorkingBadge>Reading</WorkingBadge>;
   if (m.status === "processed") return <Badge tone="success">Processed</Badge>;
   if (m.status === "failed") return <Badge tone="danger">Failed</Badge>;
   return <Badge tone="warning">Not processed</Badge>;
@@ -20,7 +21,7 @@ export default function ResponsesPage() {
   const { state, id, refresh, toast } = useRfx();
   const cmp = state!.cmp;
   const [filter, setFilter] = useState<"in" | "all">("in");
-  const [running, setRunning] = useState<Set<string>>(new Set());
+  const [running, setRunning] = useState<Map<string, string>>(new Map());
   const [selected, setSelected] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const msgs = [...state!.messages].filter((m) => filter === "all" || m.direction === "in").sort((a, b) => +new Date(b.sent_at) - +new Date(a.sent_at));
@@ -29,14 +30,15 @@ export default function ResponsesPage() {
   const sel = state!.messages.find((m) => m.id === selected);
 
   async function run(m: { id: string; vendor_id: string }) {
-    setRunning((s) => new Set(s).add(m.id));
+    const setStage = (st: string) => setRunning((s) => new Map(s).set(m.id, st));
+    setStage("open");
     try {
-      const r = await post<{ items: number }>(`/api/rfx/${id}/process`, { message_id: m.id });
+      const r = await runStaged<{ items: number }>(`/api/rfx/${id}/process`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message_id: m.id }) }, setStage);
       toast(`${name(m.vendor_id)}: ${r.items} line items extracted.`);
     } catch (e) {
       toast((e as Error).message);
     }
-    setRunning((s) => { const n = new Set(s); n.delete(m.id); return n; });
+    setRunning((s) => { const n = new Map(s); n.delete(m.id); return n; });
     await refresh();
   }
 
@@ -103,7 +105,11 @@ export default function ResponsesPage() {
             {sel.direction === "in" && (
               <div>
                 <div className="mb-1.5 text-[12px] font-medium text-fg-3">What was extracted</div>
-                {ex(sel.id) ? (() => {
+                {running.has(sel.id) ? (
+                  <div className="rounded-[8px] border border-border p-4">
+                    <StageList stages={READ_STAGES} current={running.get(sel.id)!} icon={<FileIcon name={sel.attachments.find((a) => a.path)?.name || "email.txt"} />} title={sel.attachments.find((a) => a.path)?.name || "Email body"} subtitle={name(sel.vendor_id)} />
+                  </div>
+                ) : ex(sel.id) ? (() => {
                   const cells = cmp.cells.filter((c) => c.vendor_id === sel.vendor_id && c.source?.message_id === sel.id);
                   const priced = cells.filter((c) => c.normalized != null).length;
                   const declined = cells.filter((c) => c.status === "regret").length;
@@ -124,7 +130,7 @@ export default function ResponsesPage() {
                   );
                 })() : <p className="text-[13px] text-fg-3">Not processed yet.</p>}
                 {(sel.meta as { last_error?: string })?.last_error && <p className="mt-2 text-[13px] text-warning">The last processing attempt did not complete. {String((sel.meta as { last_error?: string }).last_error)}{ex(sel.id) ? " The previous result is still in use." : ""}</p>}
-                <Button className="mt-3" loading={running.has(sel.id)} onClick={() => run(sel)}>{ex(sel.id) ? "Reprocess with AI" : "Process with AI"}</Button>
+                {!running.has(sel.id) && <Button className="mt-3" onClick={() => run(sel)}>{ex(sel.id) ? "Reprocess with AI" : "Process with AI"}</Button>}
               </div>
             )}
           </div>

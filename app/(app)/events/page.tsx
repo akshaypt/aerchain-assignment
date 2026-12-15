@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileStack, Plus } from "lucide-react";
+import { TableSkeleton } from "@/components/loading";
 import { AppShell } from "@/components/AppShell";
 import { Badge, ButtonLink, Card, Empty, Skeleton } from "@/components/ui";
 
@@ -24,7 +25,7 @@ export default function EventsPage() {
         </div>
         <Card flush>
           {!events ? (
-            <div className="space-y-3 p-5"><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-3/4" /></div>
+            <div className="[&>div]:rounded-none [&>div]:border-0"><TableSkeleton rows={3} cols={7} /></div>
           ) : !events.length ? (
             <Empty icon={<FileStack className="size-5" />} title="No sourcing events yet" description="Create an RFQ with the AI assistant to get started." action={<ButtonLink href="/events/new" variant="primary">New sourcing event</ButtonLink>} />
           ) : (

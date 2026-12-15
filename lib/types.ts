@@ -32,6 +32,7 @@ export type Rfx = {
 export type Vendor = {
   id: string; name: string; short: string; city: string; state: string; country: string;
   pan: string | null; gstin: string | null; tax_id: string | null; contact: string; email: string;
+  kyb?: import("./kyb").KybRecord | null;
 };
 export type Attachment = { name: string; path: string; mime: string; size: number };
 export type Message = {
@@ -131,6 +132,7 @@ export type VendorSummary = {
   terms: Extraction["commercial"] & { freight: string; tax: string; discounts: string[] };
   questionnaire: VendorQuestionnaire;
   trust: VendorTrust;
+  kyb: import("./kyb").KybSummary;
   total_normalized_quoted_lines: number;
   documents: Extraction["documents"];
   unresolved: string[];

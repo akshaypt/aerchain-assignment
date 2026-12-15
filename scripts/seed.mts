@@ -34,6 +34,15 @@ ok(await db.from("rfx").upsert({
 ok(await db.from("rfx_lines").upsert(r.lines.map((l: any) => ({ rfx_id: RFX, line_no: l.line_no, code: l.code, description: l.description, uom: l.uom, annual_qty: l.annual_qty, spec: l.spec }))), "lines");
 ok(await db.from("questionnaire").upsert(r.questionnaire.map((q: any) => ({ rfx_id: RFX, q_no: q.q_no, text: q.text, type: q.type, knockout: q.knockout, weight: q.weight, rule: q.rule || null }))), "q");
 ok(await db.from("vendors").upsert(world.vendors.map((v: any) => ({ id: VID[v.key], name: v.name, short: v.short, city: v.city, state: v.state, country: v.country, pan: v.pan, gstin: v.gstin, tax_id: v.tax_id || null, contact: v.contact, email: v.email }))), "vendors");
+// KYB: Deccan and Indrayani are onboarded suppliers; the other three are new and were invited for this event
+const KYB: Record<string, object> = {
+  deccan: { onboarded_on: "2023-03-20", bank_verified_on: "2023-03-18", docs: ["PAN card", "GST certificate", "Cancelled cheque", "Vendor registration form"], last_review: "2026-04-02" },
+  indrayani: { onboarded_on: "2020-08-24", bank_verified_on: "2020-08-21", docs: ["PAN card", "GST certificate", "Cancelled cheque", "Vendor registration form"], last_review: "2026-04-02" },
+  kesarwadi: { invited_on: "2026-12-01", docs: ["GST certificate"] },
+  mekong: { invited_on: "2026-12-01", docs: ["Business registration certificate"] },
+  zentrix: { invited_on: "2026-12-01", docs: [] },
+};
+for (const [id, kyb] of Object.entries(KYB)) await db.from("vendors").update({ kyb }).eq("id", id);
 ok(await db.from("rfx_vendors").upsert(world.vendors.map((v: any) => ({ rfx_id: RFX, vendor_id: VID[v.key], status: "responded", invited_at: "2026-12-01T10:00:00+05:30" }))), "rv");
 ok(await db.from("registry_records").upsert(Object.entries(world.registry_simulated).map(([k, d]) => ({ vendor_id: VID[k], data: d, simulated: true }))), "reg");
 ok(await db.from("internal_history").upsert(Object.entries(world.internal_history).map(([k, d]) => ({ vendor_id: VID[k], data: d, bank_account_name: world.vendor_master_bank_account_name[k] || null }))), "hist");

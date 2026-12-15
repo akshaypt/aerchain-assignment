@@ -4,10 +4,14 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { Dialog as RDialog } from "radix-ui";
 import { AlertTriangle, Check, History, Plus, Search, ShieldAlert, X } from "lucide-react";
-import { Badge, Button, Checkbox, Field, IconButton, Input, Textarea } from "./ui";
+import { Sk } from "./loading";
+import { Badge, Button, Checkbox, Field, IconButton, Input, Segmented, Textarea } from "./ui";
+import { KybBadge, KybChecklist } from "./domain";
+import type { KybSummary } from "@/lib/kyb";
 import { lintDraft, type Draft } from "@/lib/draft";
 
-type Supplier = { id: string; name: string; short: string; city: string | null; country: string | null; contact: string | null; email: string | null; events: number; last_event: string | null; gst_status: string | null };
+type Supplier = { id: string; name: string; short: string; city: string | null; country: string | null; contact: string | null; email: string | null; events: number; last_event: string | null; kyb_summary: KybSummary };
+const EMPTY_FORM = { loc: "IN" as "IN" | "OUT", name: "", contact: "", email: "", city: "", gstin: "", country: "", tax_id: "" };
 const LAST_EVENT = "rfq-2026-031";
 
 function template(d: Draft) {
@@ -32,7 +36,9 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [q, setQ] = useState("");
   const [adding, setAdding] = useState(false);
-  const [form, setForm] = useState({ name: "", contact: "", email: "", city: "", gstin: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [added, setAdded] = useState<Supplier | null>(null);
+  const [adding2, setAdding2] = useState(false);
   const [formError, setFormError] = useState("");
   const [message, setMessage] = useState("");
   const [ack, setAck] = useState(false);
@@ -54,19 +60,23 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
     !draft.lines.length && "Add at least one line item.",
     !selected.size && "Select at least one supplier.",
   ].filter(Boolean) as string[];
-  const risky = chosen.filter((s) => s.gst_status && s.gst_status !== "Active");
+  const risky = chosen.filter((s) => s.kyb_summary.status === "blocked");
+  const pendingKyb = chosen.filter((s) => s.kyb_summary.status === "pending");
   const warnings = lint.length + risky.length;
   const toggle = (id: string, on: boolean) => setSelected((p) => { const n = new Set(p); if (on) n.add(id); else n.delete(id); return n; });
 
   async function addSupplier() {
-    setFormError("");
-    const r = await fetch("/api/suppliers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
-    const j = await r.json();
+    setFormError(""); setAdding2(true);
+    const body = form.loc === "IN" ? { ...form, country: "IN" } : { ...form, country: form.country.trim() || "Overseas", gstin: "" };
+    const r = await fetch("/api/suppliers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({ error: "The supplier could not be added. Please try again." }));
+    setAdding2(false);
     if (!r.ok) return setFormError(j.error);
     setSuppliers((s) => [...(s || []), j.supplier]);
     toggle(j.supplier.id, true);
-    setAdding(false); setForm({ name: "", contact: "", email: "", city: "", gstin: "" });
+    setAdded(j.supplier); setForm(EMPTY_FORM);
   }
+  const closeAdd = () => { setAdding(false); setAdded(null); setFormError(""); };
 
   async function publish() {
     setBusy(true); setError("");
@@ -110,22 +120,44 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
                     <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-fg-4" />
                     <Input aria-label="Search suppliers" placeholder="Search by name, city or contact" value={q} onChange={(e) => setQ(e.target.value)} className="pl-9" />
                   </div>
-                  <Button icon={<History className="size-4" />} onClick={() => setSelected(new Set((suppliers || []).filter((s) => s.last_event === LAST_EVENT || s.events > 0).map((s) => s.id)))}>Suppliers from last event</Button>
-                  <Button icon={<Plus className="size-4" />} onClick={() => setAdding(!adding)}>Add supplier</Button>
+                  <Button icon={<History className="size-4" />} onClick={() => setSelected((p) => new Set([...p, ...(suppliers || []).filter((s) => s.last_event === LAST_EVENT || s.events > 0).map((s) => s.id)]))}>Suppliers from last event</Button>
+                  <Button icon={<Plus className="size-4" />} onClick={() => (adding ? closeAdd() : setAdding(true))}>Invite new supplier</Button>
                 </div>
 
                 {adding && (
-                  <div className="rounded-[10px] border border-border bg-subtle p-4">
-                    <div className="mb-3 text-[13.5px] font-semibold text-fg">New supplier</div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Field label="Company name" htmlFor="s-name"><Input id="s-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
-                      <Field label="Contact person" htmlFor="s-contact"><Input id="s-contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></Field>
-                      <Field label="Email" htmlFor="s-email"><Input id="s-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
-                      <Field label="City" htmlFor="s-city"><Input id="s-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></Field>
-                      <Field label="GSTIN (optional)" htmlFor="s-gstin"><Input id="s-gstin" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value })} /></Field>
-                    </div>
-                    {formError && <p className="mt-2 text-[13px] text-danger">{formError}</p>}
-                    <div className="mt-3 flex justify-end gap-2"><Button size="sm" onClick={() => setAdding(false)}>Cancel</Button><Button size="sm" variant="primary" disabled={!form.name.trim() || !form.email.trim()} onClick={addSupplier}>Add and select</Button></div>
+                  <div className="ld-fade rounded-[10px] border border-border bg-subtle p-4">
+                    {added ? (
+                      <>
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <div className="text-[13.5px] font-semibold text-fg">{added.name} added and selected</div>
+                            <div className="mt-0.5 text-[12.5px] text-fg-3">They can quote now. An award to them stays conditional until KYB is complete.</div>
+                          </div>
+                          <KybBadge kyb={added.kyb_summary} tip={false} />
+                        </div>
+                        <div className="mt-3 rounded-[8px] border border-border bg-white px-3"><KybChecklist items={added.kyb_summary.items} compact /></div>
+                        <div className="mt-3 flex justify-end gap-2"><Button size="sm" onClick={() => setAdded(null)}>Add another</Button><Button size="sm" variant="primary" onClick={closeAdd}>Done</Button></div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="mb-1 flex flex-wrap items-center justify-between gap-3">
+                          <div className="text-[13.5px] font-semibold text-fg">Invite a new supplier</div>
+                          <Segmented label="Supplier location" value={form.loc} onChange={(loc) => setForm({ ...form, loc })} options={[{ value: "IN", label: "India" }, { value: "OUT", label: "Outside India" }]} />
+                        </div>
+                        <p className="mb-3 text-[12.5px] text-fg-3">{form.loc === "IN" ? "The GSTIN is checked against the GST portal and MCA when you add the supplier. Bank details and documents are requested from the supplier with the invitation." : "Indian registries do not apply. The business registration, credit report and bank letter are requested from the supplier with the invitation."}</p>
+                        <div className="grid grid-cols-2 gap-3">
+                          <Field label="Legal name" htmlFor="s-name"><Input id="s-name" placeholder="As registered" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></Field>
+                          {form.loc === "IN"
+                            ? <Field label="GSTIN" htmlFor="s-gstin"><Input id="s-gstin" placeholder="15 characters" maxLength={15} className="uppercase" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value.toUpperCase() })} /></Field>
+                            : <div className="grid grid-cols-2 gap-3"><Field label="Country" htmlFor="s-country"><Input id="s-country" value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} /></Field><Field label="Tax ID" htmlFor="s-tax"><Input id="s-tax" value={form.tax_id} onChange={(e) => setForm({ ...form, tax_id: e.target.value })} /></Field></div>}
+                          <Field label="Contact person" htmlFor="s-contact"><Input id="s-contact" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} /></Field>
+                          <Field label="Email" htmlFor="s-email"><Input id="s-email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></Field>
+                          <Field label="City" htmlFor="s-city"><Input id="s-city" value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} /></Field>
+                        </div>
+                        {formError && <p role="alert" className="mt-2 text-[13px] text-danger">{formError}</p>}
+                        <div className="mt-3 flex justify-end gap-2"><Button size="sm" onClick={closeAdd}>Cancel</Button><Button size="sm" variant="primary" loading={adding2} disabled={!form.name.trim() || !form.email.trim() || (form.loc === "IN" ? form.gstin.length < 15 : !form.country.trim())} onClick={addSupplier}>{adding2 ? "Checking registries" : "Run checks and add"}</Button></div>
+                      </>
+                    )}
                   </div>
                 )}
 
@@ -134,11 +166,13 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
                     <thead>
                       <tr>
                         <th className="w-10"><Checkbox label="Select all" checked={shown.length > 0 && shown.every((s) => selected.has(s.id)) ? true : shown.some((s) => selected.has(s.id)) ? "indeterminate" : false} onChange={(on) => setSelected((p) => { const n = new Set(p); shown.forEach((s) => (on ? n.add(s.id) : n.delete(s.id))); return n; })} /></th>
-                        <th>Supplier</th><th>Contact</th><th className="num">Past events</th><th>GST status</th>
+                        <th>Supplier</th><th>Contact</th><th className="num">Past events</th><th>KYB</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {!suppliers && <tr><td colSpan={5} className="py-6 text-center text-fg-3">Loading suppliers</td></tr>}
+                      {!suppliers && Array.from({ length: 5 }, (_, i) => (
+                        <tr key={i} aria-hidden><td><Sk className="size-4" /></td><td><Sk className="h-3 w-40" /><Sk className="mt-2 h-2.5 w-24" /></td><td><Sk className="h-3 w-28" /><Sk className="mt-2 h-2.5 w-36" /></td><td><Sk className="ml-auto h-3 w-6" /></td><td><Sk className="h-5 w-16 rounded-full" /></td></tr>
+                      ))}
                       {suppliers && !shown.length && <tr><td colSpan={5} className="py-6 text-center text-fg-3">No suppliers match your search.</td></tr>}
                       {shown.map((s) => (
                         <tr key={s.id} className="cursor-pointer hover:bg-subtle" onClick={() => toggle(s.id, !selected.has(s.id))}>
@@ -146,7 +180,7 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
                           <td><div className="font-semibold text-fg">{s.name}</div><div className="text-[12px] text-fg-3">{[s.city, s.country && s.country !== "IN" ? "Overseas" : null].filter(Boolean).join(", ")}</div></td>
                           <td className="text-fg-2"><div>{s.contact || "Not set"}</div><div className="text-[12px] text-fg-3">{s.email}</div></td>
                           <td className="num">{s.events}</td>
-                          <td className="whitespace-nowrap">{s.gst_status === "Active" ? <Badge tone="success">Active</Badge> : s.gst_status ? <Badge tone="danger">{s.gst_status}</Badge> : <Badge tone="neutral">{s.country && s.country !== "IN" ? "Not applicable" : "Not verified"}</Badge>}</td>
+                          <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}><KybBadge kyb={s.kyb_summary} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -173,9 +207,15 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
                     <div className="flex items-center gap-2 font-semibold text-warning"><AlertTriangle className="size-4" />{warnings} item{warnings > 1 ? "s" : ""} may make quotes harder to compare</div>
                     <ul className="mt-1 list-disc space-y-0.5 pl-6 text-fg">
                       {lint.map((l) => <li key={l.key}>{l.label.replace(/ \(\d+ of \d+\)/, "")} is incomplete. {l.why}</li>)}
-                      {risky.map((s) => <li key={s.id}>{s.name}: GST registration {s.gst_status?.toLowerCase()}.</li>)}
+                      {risky.map((s) => <li key={s.id}>{s.name}: KYB blocked ({s.kyb_summary.detail.split(";")[0]}). Their quote can be compared but not awarded.</li>)}
                     </ul>
                     <label className="mt-3 flex items-center gap-2 font-medium text-fg"><Checkbox checked={ack} onChange={setAck} label="Acknowledge" />Publish with these items unresolved</label>
+                  </div>
+                )}
+
+                {pendingKyb.length > 0 && (
+                  <div className="rounded-[10px] border border-info-bd bg-info-bg px-4 py-3 text-[13px] text-fg">
+                    <span className="font-semibold">{pendingKyb.length} supplier{pendingKyb.length > 1 ? "s have" : " has"} KYB pending</span> ({pendingKyb.map((s) => s.short || s.name).join(", ")}). They can quote now and receive an onboarding request with the invitation. Any award to them stays conditional until KYB is complete.
                   </div>
                 )}
 

@@ -84,3 +84,35 @@ export function groupIssues(issues: Issue[]): IssueRow[] {
   }
   return out.sort((a, b) => ({ blocker: 0, warning: 1, info: 2 })[a.severity] - ({ blocker: 0, warning: 1, info: 2 })[b.severity]);
 }
+
+import type { KybSummary } from "@/lib/kyb";
+const KYB_TONE = { verified: "success", pending: "warning", blocked: "danger" } as const;
+export function KybBadge({ kyb, tip = true }: { kyb: Pick<KybSummary, "status" | "label" | "detail">; tip?: boolean }) {
+  const b = <Badge tone={KYB_TONE[kyb.status]} dot>{kyb.label}</Badge>;
+  return tip ? <Tip content={kyb.detail}><span className="inline-flex">{b}</span></Tip> : b;
+}
+
+const ITEM_ICON = {
+  done: <span className="grid size-5 shrink-0 place-items-center rounded-full bg-success text-white"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>,
+  pending: <span className="grid size-5 shrink-0 place-items-center rounded-full border-2 border-dashed border-warning" />,
+  fail: <span className="grid size-5 shrink-0 place-items-center rounded-full bg-danger text-white"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>,
+  "n/a": <span className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[10px] font-bold text-fg-3">–</span>,
+};
+export function KybChecklist({ items, compact }: { items: KybSummary["items"]; compact?: boolean }) {
+  return (
+    <ul className={clsx("divide-y divide-border", compact && "text-[13px]")}>
+      {items.map((i) => (
+        <li key={i.label + i.detail} className={clsx("flex gap-3", compact ? "py-2" : "py-2.5")}>
+          {ITEM_ICON[i.status]}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+              <span className="font-semibold text-fg">{i.label}</span>
+              <span className="text-[11.5px] text-fg-4">{i.source}</span>
+            </div>
+            <div className={clsx("text-[12.5px]", i.status === "fail" ? "text-danger" : "text-fg-3")}>{i.detail}</div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}

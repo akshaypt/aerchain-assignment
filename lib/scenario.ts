@@ -10,6 +10,7 @@ export type ScenarioParams = {
   require_questionnaire_pass?: boolean;
   accept_borderline_questionnaire?: boolean;
   exclude_trust_blocked?: boolean;
+  require_kyb_verified?: boolean; // award only to suppliers whose KYB is complete
   exclude_vendors?: string[];
   include_only_vendors?: string[];
   min_confidence?: "low" | "medium" | "high";
@@ -31,7 +32,7 @@ export type ScenarioResult = {
   total_value: number;
   conditional_discounts_applied: { vendor: string; percent: number; condition: string; saving: number }[];
   comparisons: { label: string; value: number | null; note: string; scenario_vs_this_pct: number | null }[];
-  awarded_vendor_notes: { vendor: string; trust: string; questionnaire: string; terms: string }[];
+  awarded_vendor_notes: { vendor: string; kyb: string; trust: string; questionnaire: string; terms: string }[];
   caveats: string[];
 };
 
@@ -56,6 +57,8 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     if (excl.has(v.vendor.id)) reasons.push("excluded by request");
     if (only && !only.has(v.vendor.id)) reasons.push("not in requested vendor set");
     if (params.exclude_trust_blocked && v.trust.level === "blocked") reasons.push(`trust blocker: ${v.trust.checks.find((c) => c.severity === "blocker")?.detail}`);
+    if (v.kyb.status === "blocked" && !(params.exclude_trust_blocked && v.trust.level === "blocked")) reasons.push(`KYB blocked: ${v.kyb.detail}`);
+    if (params.require_kyb_verified && v.kyb.status === "pending") reasons.push(`KYB pending: ${v.kyb.pending.join(", ").toLowerCase() || "awaiting approval"}`);
     if (params.require_questionnaire_pass && !v.questionnaire.passed && !(params.accept_borderline_questionnaire && v.questionnaire.borderline))
       reasons.push(`questionnaire not cleared: ${v.questionnaire.reasons.join("; ")}`);
     if (reasons.length) excluded.push({ vendor: v.vendor.short, reasons });
@@ -183,10 +186,16 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
   const tiny = by_vendor.filter((b) => b.share_pct < 5);
   if (tiny.length) caveats.push(`${tiny.map((t) => t.vendor).join(", ")} would get under 5% of the value: consider consolidating.`);
 
+  for (const b of by_vendor) {
+    const v = cmp.vendors.find((x) => x.vendor.short === b.vendor);
+    if (v?.kyb.status === "pending") caveats.push(`${b.vendor} (${b.lines} lines, ₹${(b.value / 1e5).toFixed(1)} lakh) has KYB pending (${v.kyb.pending.join(", ").toLowerCase()}). Award is conditional: do not issue a PO until KYB is complete.`);
+  }
+
   const awarded_vendor_notes = [...new Set(awards.map((a) => a.vendor_id))].map((vid) => {
     const v = cmp.vendors.find((x) => x.vendor.id === vid)!;
     return {
       vendor: v.vendor.short,
+      kyb: `${v.kyb.label}: ${v.kyb.detail}`,
       trust: `${v.trust.level}: ${v.trust.checks.filter((c) => c.severity === "warning" || c.severity === "blocker").map((c) => `${c.label}: ${c.detail}`).join(" | ") || "no adverse findings"}`,
       questionnaire: v.questionnaire.passed ? `passed (${v.questionnaire.score}/100)` : `${v.questionnaire.borderline ? "borderline" : "not cleared"}: ${v.questionnaire.reasons.join("; ")}`,
       terms: `lead time ${v.terms.lead_time_days ?? "?"} days; payment ${v.terms.payment_terms ?? "?"}; ${v.terms.incoterm ?? ""}`,

@@ -197,6 +197,7 @@ export async function extractMessage(args: {
   vendorName: string;
   docs: LoadedDoc[];
   context?: string; // e.g. the clarification request this message replies to
+  onStage?: (s: string) => void;
 }): Promise<{ extraction: Extraction; usage: Usage; model: string; provider: string; checks: VerificationResult[] }> {
   const intro = `Buyer's RFx ${args.rfxRef}. Supplier: ${args.vendorName}.
 RFx lines (the buyer's catalog to map against):
@@ -212,8 +213,10 @@ The supplier's message and attachments follow. Document names are given in === D
     if (d.kind === "pdf" || d.kind === "image") parts.push({ type: "text", text: `=== DOCUMENT: "${d.name}" (${d.kind}) follows ===` });
     if (d.part) parts.push(d.part);
   }
+  args.onStage?.("read");
   const r = await generateJSON<Extraction>({ system: SYSTEM, parts, schema: EXTRACTION_SCHEMA, schemaName: "quotation_extraction" });
   const extraction = sanitize(r.data, args.lines);
+  args.onStage?.("verify");
   // independent second read for anything taken from a photo / scan
   const checks = await verifyVisualReads(extraction, args.docs, args.lines);
   for (const it of extraction.items) {

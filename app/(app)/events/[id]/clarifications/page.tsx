@@ -2,7 +2,8 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { ClipboardCheck, MoreHorizontal, Send, Sparkles } from "lucide-react";
+import { ClipboardCheck, Mail, MoreHorizontal, Send, Sparkles } from "lucide-react";
+import { READ_STAGES, StageList, runStaged } from "@/components/loading";
 import { post, useRfx } from "@/components/store";
 import { Badge, Button, Callout, Card, Checkbox, Dialog, Empty, Field, IconButton, Input, Menu, Segmented, Select, Textarea } from "@/components/ui";
 import { SeverityBadge, groupIssues } from "@/components/domain";
@@ -28,6 +29,7 @@ function Clarifications() {
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const [stage, setStage] = useState("open");
   const [accepting, setAccepting] = useState<Row | null>(null);
   const [note, setNote] = useState("");
   const name = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || "";
@@ -70,8 +72,8 @@ function Clarifications() {
       const { message_id } = await post<{ message_id: string }>(`/api/rfx/${id}/simulate-reply`, { vendor_id: supplier });
       await refresh();
       toast(`Reply received from ${v?.vendor.short}. Processing with AI.`);
-      setBusy("process");
-      await post(`/api/rfx/${id}/process`, { message_id });
+      setBusy("process"); setStage("open");
+      await runStaged(`/api/rfx/${id}/process`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message_id }) }, setStage);
       await refresh();
       toast("Reply processed. Updated prices are highlighted in Bid analysis.");
     } catch (e) { toast((e as Error).message); }
@@ -89,11 +91,13 @@ function Clarifications() {
         <Segmented label="Status" value={status} onChange={setStatus} options={[{ value: "open", label: "Open", count: counts.open }, { value: "asked", label: "Requested", count: counts.asked }, { value: "closed", label: "Closed", count: counts.closed }]} />
       </div>
 
-      {v && lastReq && (
+      {v && busy === "process" ? (
+        <Card><StageList stages={READ_STAGES} current={stage} icon={<span className="grid size-8 place-items-center rounded-[8px] bg-brand-50 text-brand"><Mail className="size-4" /></span>} title={`Reading ${v.vendor.short}'s reply`} subtitle="Updated prices replace the flagged values in Bid analysis" /></Card>
+      ) : v && lastReq && (
         replied ? (
           <Callout tone="success" title={`${v.vendor.short} replied`}>The reply has been processed and the affected prices updated in Bid analysis.</Callout>
         ) : (
-          <Callout tone="brand" title={`Request sent to ${v.vendor.short} ${when(lastReq.sent_at)}`} action={<Button size="sm" loading={busy === "reply" || busy === "process"} onClick={simulateReply}>{busy === "process" ? "Processing reply" : "Simulate supplier reply"}</Button>}>
+          <Callout tone="brand" title={`Request sent to ${v.vendor.short} ${when(lastReq.sent_at)}`} action={<Button size="sm" loading={busy === "reply"} onClick={simulateReply}>{busy === "reply" ? "Receiving reply" : "Simulate supplier reply"}</Button>}>
             Awaiting reply. Email delivery is simulated in this prototype; use Simulate supplier reply to receive the supplier&apos;s prepared response, which is then processed by AI.
           </Callout>
         )

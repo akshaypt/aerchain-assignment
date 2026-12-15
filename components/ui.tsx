@@ -4,7 +4,8 @@ import { forwardRef } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Checkbox as RCheckbox, Dialog as RDialog, DropdownMenu as RMenu, Switch as RSwitch, ToggleGroup, Tooltip as RTooltip, Select as RSelect } from "radix-ui";
-import { ArrowUp, Check, ChevronDown, Info, Loader2, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Info, X } from "lucide-react";
+import { Sk, Spinner } from "./loading";
 
 // ------------------------------------------------------------------ Button
 type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "ghost" | "danger"; size?: "sm" | "md"; loading?: boolean; icon?: React.ReactNode };
@@ -19,7 +20,7 @@ const btnSize = { sm: "h-8 px-3 text-[13px]", md: "h-9 px-3.5 text-[14px]" };
 export const Button = forwardRef<HTMLButtonElement, BtnProps>(function Button({ variant = "secondary", size = "md", loading, icon, className, children, disabled, ...p }, ref) {
   return (
     <button ref={ref} className={clsx(btnBase, btnVariant[variant], btnSize[size], className)} disabled={disabled || loading} {...p}>
-      {loading ? <Loader2 className="size-4 animate-spin" /> : icon}
+      {loading ? <Spinner light={variant === "primary"} /> : icon}
       {children}
     </button>
   );
@@ -36,7 +37,7 @@ export const SendButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttribut
   return (
     <button ref={ref} type="submit" aria-label="Send" title="Send" disabled={disabled || busy}
       className={clsx("grid size-9 shrink-0 place-items-center rounded-[8px] bg-brand text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-border-strong disabled:text-white", className)} {...p}>
-      {busy ? <Loader2 className="size-[18px] animate-spin" /> : <ArrowUp className="size-[18px]" strokeWidth={2.25} />}
+      {busy ? <Spinner light className="size-[18px]" /> : <ArrowUp className="size-[18px]" strokeWidth={2.25} />}
     </button>
   );
 });
@@ -293,7 +294,7 @@ export function Callout({ tone = "info", title, children, action }: { tone?: Ton
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={clsx("animate-pulse rounded-[6px] bg-muted", className)} />;
+  return <Sk className={className} />;
 }
 
 export function Avatar({ name, size = 28 }: { name: string; size?: number }) {

@@ -4,7 +4,8 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ChevronRight, Loader2, RotateCcw, Sparkles } from "lucide-react";
+import { ChevronRight, RotateCcw, Sparkles } from "lucide-react";
+import { Spinner, ThinkingDots } from "@/components/loading";
 import { useRfx } from "@/components/store";
 import { ArtifactView } from "@/components/Artifacts";
 import { Button, Card, Composer } from "@/components/ui";
@@ -32,6 +33,30 @@ const STEP_LABEL: Record<string, string> = {
   make_chart: "Built chart",
   export_excel: "Created Excel file",
 };
+
+const STEP_ACTIVE: Record<string, string> = {
+  query_data: "Querying bid data",
+  run_award_scenario: "Running award scenario",
+  explain_price: "Retrieving price calculation",
+  make_table: "Building table",
+  make_chart: "Building chart",
+  export_excel: "Creating Excel file",
+};
+
+function LiveSteps({ steps, writing }: { steps: Step[]; writing: boolean }) {
+  const rows = steps.map((st) => ({ key: st.id, label: st.output === undefined ? STEP_ACTIVE[st.name] || st.name : STEP_LABEL[st.name] || st.name, state: st.output === undefined ? "active" : "done" }));
+  if (rows.every((r) => r.state === "done")) rows.push({ key: "answer", label: writing ? "Writing the answer" : "Working out the next step", state: "active" });
+  return (
+    <ol role="status" aria-live="polite" className="ld-steps ld-fade rounded-[8px] border border-border bg-subtle px-3 py-1.5">
+      {rows.map((r) => (
+        <li key={r.key} className={r.state}>
+          <span className="ld-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>
+          <span className={r.state === "active" ? "ld-text" : undefined}>{r.label}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function AnalystPage() {
   const { id } = useRfx();
@@ -114,8 +139,9 @@ export default function AnalystPage() {
               <div key={i} className="flex gap-3">
                 <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-brand-50 text-brand"><Sparkles className="size-4" /></span>
                 <div className="min-w-0 flex-1 space-y-3">
-                  {!!t.steps?.length && <Steps steps={t.steps} pending={!!t.pending} />}
-                  {t.pending && !t.steps?.length && <div className="flex h-8 items-center gap-2 text-[13px] text-fg-3"><Loader2 className="size-4 animate-spin" />Analyzing</div>}
+                  {t.pending && !!t.steps?.length && <LiveSteps steps={t.steps} writing={!!t.content} />}
+                  {!t.pending && !!t.steps?.length && <Steps steps={t.steps} pending={false} />}
+                  {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
                   {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.content}</ReactMarkdown></div>}
                   {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
                   {t.error && <div className="rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[13px] text-fg">{/^(The|Something)/.test(t.error) ? t.error : "The AI assistant isn't responding right now. Please try again in a few minutes."}</div>}
@@ -149,7 +175,7 @@ function Steps({ steps, pending }: { steps: Step[]; pending: boolean }) {
   return (
     <div className="rounded-[8px] border border-border bg-subtle">
       <button onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] font-semibold text-fg-2">
-        {pending ? <Loader2 className="size-3.5 animate-spin text-brand" /> : <ChevronRight className={clsx("size-3.5 transition-transform", open && "rotate-90")} />}
+        {pending ? <Spinner className="size-3.5" /> : <ChevronRight className={clsx("size-3.5 transition-transform", open && "rotate-90")} />}
         {pending ? "Working" : "How this was calculated"}
         <span className="truncate font-normal text-fg-3">{steps.map((s) => STEP_LABEL[s.name] || s.name).join(", ")}</span>
       </button>

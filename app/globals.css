@@ -95,3 +95,40 @@ body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webki
 .fade-in { animation: fade-in .15s ease-out; }
 @media (prefers-reduced-motion: reduce) { .flash, .sheet-in, .fade-in { animation: none; } }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
+
+/* ---------- loading system (option A: shimmer and steps) ---------- */
+.sk { background: linear-gradient(100deg, #eceef4 40%, #f8f8fc 50%, #eceef4 60%) #eceef4; background-size: 200% 100%; background-attachment: fixed; animation: sk-sweep 1.5s linear infinite; border-radius: 6px; }
+@keyframes sk-sweep { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes ld-spin { to { transform: rotate(360deg); } }
+.ld-spin { animation: ld-spin .75s linear infinite; }
+.ld-bar { height: 4px; border-radius: 4px; background: var(--color-brand-50); overflow: hidden; }
+.ld-bar > i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--color-brand), #8b5cf6); transition: width .8s cubic-bezier(.2,.8,.2,1); position: relative; overflow: hidden; }
+.ld-bar > i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-100%); animation: ld-glint 1.4s ease-in-out infinite; }
+@keyframes ld-glint { to { transform: translateX(100%); } }
+.ld-steps { list-style: none; margin: 0; padding: 0; }
+.ld-steps li { display: flex; gap: 12px; align-items: center; padding: 6px 0; color: var(--color-fg-3); position: relative; font-size: 13.5px; transition: color .3s; }
+.ld-steps li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 28px; height: 12px; width: 2px; border-radius: 2px; background: var(--color-border); transition: background .4s; }
+.ld-steps li.done:not(:last-child)::before { background: var(--color-brand-100); }
+.ld-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d9dbe6; flex: none; display: grid; place-items: center; transition: all .35s cubic-bezier(.2,.8,.2,1); }
+.ld-dot svg { opacity: 0; transform: scale(.4); transition: all .3s .05s; }
+.ld-steps li.active { color: var(--color-fg); font-weight: 600; }
+.ld-steps li.active .ld-dot { border-color: var(--color-brand-100); border-top-color: var(--color-brand); animation: ld-spin .8s linear infinite; }
+.ld-steps li.done { color: var(--color-fg-2); }
+.ld-steps li.done .ld-dot { background: var(--color-brand); border-color: var(--color-brand); animation: ld-pop .45s cubic-bezier(.3,1.6,.5,1); }
+.ld-steps li.done .ld-dot svg { opacity: 1; transform: scale(1); }
+@keyframes ld-pop { from { transform: scale(.6); } to { transform: scale(1); } }
+.ld-text { background: linear-gradient(90deg, currentColor 0%, currentColor 40%, #a79bf0 50%, currentColor 60%, currentColor 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: ld-textsweep 1.8s linear infinite; }
+@keyframes ld-textsweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ld-dots { display: inline-flex; gap: 5px; padding: 10px 14px; background: var(--color-subtle); border: 1px solid var(--color-border); border-radius: 4px 14px 14px 14px; }
+.ld-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-brand); animation: ld-wave 1.2s ease-in-out infinite; }
+.ld-dots i:nth-child(2) { animation-delay: .15s; } .ld-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes ld-wave { 0%, 60%, 100% { transform: translateY(0); opacity: .35; } 30% { transform: translateY(-5px); opacity: 1; } }
+.ld-pulse { position: relative; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.ld-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: ld-ping 1.4s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ld-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+.ld-fade { animation: ld-fade .35s ease-out both; }
+@keyframes ld-fade { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .sk, .ld-spin, .ld-bar > i::after, .ld-steps li.active .ld-dot, .ld-text, .ld-dots i, .ld-pulse::after, .ld-fade { animation: none !important; }
+  .ld-text { -webkit-text-fill-color: currentColor; }
+}

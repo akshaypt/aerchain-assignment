@@ -1,3 +1,4 @@
+import { kybSummary } from "./kyb";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -385,6 +386,7 @@ export function buildComparison(inp: Inputs): Comparison {
       },
       questionnaire: { submitted: false, answers: [], score: 0, knockouts_ok: false, passed: false, borderline: false, reasons: [] },
       trust: { level: "unknown", checks: [], summary: "" },
+      kyb: kybSummary(v, inp.registry[v.id]),
       total_normalized_quoted_lines: 0,
       documents: E.documents,
       unresolved: merged.unresolved.map((u) => u.text),
@@ -523,7 +525,7 @@ export function gstinValid(g: string): boolean {
   }
   return chars[(36 - (s % 36)) % 36] === g[14];
 }
-const STATE_CODES: Record<string, string> = { "27": "Maharashtra", "29": "Karnataka", "33": "Tamil Nadu", "24": "Gujarat", "07": "Delhi", "09": "Uttar Pradesh", "36": "Telangana", "19": "West Bengal" };
+export const STATE_CODES: Record<string, string> = { "27": "Maharashtra", "29": "Karnataka", "33": "Tamil Nadu", "24": "Gujarat", "07": "Delhi", "09": "Uttar Pradesh", "36": "Telangana", "19": "West Bengal" };
 
 function monthsBetween(a: string, b: string) {
   const d1 = new Date(a), d2 = new Date(b);

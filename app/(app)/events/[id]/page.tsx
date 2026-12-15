@@ -6,7 +6,7 @@ import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { Badge, ButtonLink, Callout, Card, Stat } from "@/components/ui";
-import { FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
+import { KybBadge, FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
 import { money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
 
@@ -42,7 +42,7 @@ function Awaiting() {
       </div>
       <Card title="Invitations" description="Comparison, clarifications and award options appear here once responses arrive." actions={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} flush>
         <table className="dt">
-          <thead><tr><th>Supplier</th><th>Contact</th><th>Invited</th><th>Status</th></tr></thead>
+          <thead><tr><th>Supplier</th><th>Contact</th><th>Invited</th><th>KYB</th><th>Status</th></tr></thead>
           <tbody>
             {cmp.vendors.map((v) => {
               const inv = invites.find((m) => m.vendor_id === v.vendor.id);
@@ -51,7 +51,8 @@ function Awaiting() {
                   <td className="whitespace-nowrap font-semibold text-fg">{v.vendor.name}</td>
                   <td className="text-fg-2">{v.vendor.contact}<div className="text-[12px] text-fg-3">{v.vendor.email}</div></td>
                   <td className="whitespace-nowrap text-fg-2">{inv ? when(inv.sent_at) : ""}</td>
-                  <td><Badge tone="neutral">Awaiting response</Badge></td>
+                  <td className="whitespace-nowrap"><KybBadge kyb={v.kyb} /></td>
+                  <td className="whitespace-nowrap"><Badge tone="neutral">Awaiting response</Badge></td>
                 </tr>
               );
             })}
@@ -106,7 +107,7 @@ function Overview() {
                   return (
                     <tr key={o.key} className="row-link" onClick={() => chooseOption(o)}>
                       <td><div className="font-semibold text-fg">{o.title}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
-                      <td className="text-fg-2">{o.r.by_vendor.map((b) => `${b.vendor} (${Math.round(b.share_pct)}%)`).join(", ") || "None"}</td>
+                      <td className="text-fg-2">{o.r.by_vendor.map((b) => `${b.vendor} (${Math.round(b.share_pct)}%)`).join(", ") || "None"}{(() => { const p = o.r.by_vendor.filter((b) => cmp.vendors.find((v) => v.vendor.short === b.vendor)?.kyb.status === "pending").map((b) => b.vendor); return p.length ? <div className="text-[12px] text-warning">Conditional on KYB: {p.join(", ")}</div> : null; })()}</td>
                       <td className="num font-semibold">{money(o.r.total_value)}</td>
                       <td className={clsx("num font-semibold", (ly?.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly?.scenario_vs_this_pct)}</td>
                       <td className="w-8 text-fg-4"><ChevronRight className="size-4" /></td>
@@ -119,7 +120,7 @@ function Overview() {
 
           <Card title="Supplier responses" actions={<Link href={`${base}/suppliers`} className="text-[13px] font-semibold text-brand hover:underline">View suppliers</Link>} flush>
             <table className="dt">
-              <thead><tr><th>Supplier</th><th>Format</th><th>Received</th><th className="num">Lines priced</th><th>Qualification</th><th>Risk</th></tr></thead>
+              <thead><tr><th>Supplier</th><th>Format</th><th>Received</th><th className="num">Lines priced</th><th>KYB</th><th>Qualification</th><th>Risk</th></tr></thead>
               <tbody>
                 {cmp.vendors.map((v) => {
                   const msgs = state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in");
@@ -131,6 +132,7 @@ function Overview() {
                       <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
                       <td className="whitespace-nowrap text-fg-2">{first ? when(first.sent_at) : "Not received"}</td>
                       <td className="num whitespace-nowrap">{v.lines_quoted} / {cmp.lines.length}</td>
+                      <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}><KybBadge kyb={v.kyb} /></td>
                       <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>
                       <td className="whitespace-nowrap"><RiskBadge level={v.trust.level} /></td>
                     </tr>

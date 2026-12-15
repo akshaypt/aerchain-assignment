@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { Download } from "lucide-react";
+import { PageSkeleton } from "./loading";
 import { useRfx } from "./store";
 import { AppShell } from "./AppShell";
 import { Badge, ButtonLink, Skeleton } from "./ui";
@@ -67,12 +68,16 @@ export function EventShell({ children }: { children: React.ReactNode }) {
             </nav>
           </>
         ) : (
-          <div className="space-y-3 pb-5"><Skeleton className="h-7 w-[420px]" /><Skeleton className="h-4 w-[620px]" /></div>
+          <div className="pb-0" aria-busy="true">
+            <div className="flex items-center gap-3"><Skeleton className="h-7 w-[min(420px,60%)]" /><Skeleton className="h-5 w-24 rounded-full" /></div>
+            <div className="mt-3 flex flex-wrap gap-6">{["w-36", "w-16", "w-32", "w-40", "w-28"].map((w) => <Skeleton key={w} className={`h-3.5 ${w}`} />)}</div>
+            <div className="mt-6 flex gap-6 pb-3.5">{["w-16", "w-10", "w-20", "w-20", "w-24", "w-16", "w-20", "w-12"].map((w, i) => <Skeleton key={i} className={`h-3 ${w}`} />)}</div>
+          </div>
         )}
       </div>
       <main className="px-8 py-6">
         {error && <div className="mb-4 rounded-[10px] border border-danger-bd bg-danger-bg px-4 py-3 text-[13px] text-danger">{error}</div>}
-        {state ? children : <div className="space-y-4"><Skeleton className="h-24 w-full" /><Skeleton className="h-64 w-full" /></div>}
+        {state ? children : <PageSkeleton />}
       </main>
       <EvidenceSheet />
       {toastMsg && <div role="status" className="fade-in fixed bottom-6 right-6 z-[70] max-w-[420px] rounded-[10px] bg-fg px-4 py-3 text-[13.5px] font-medium text-white shadow-lg">{toastMsg}</div>}

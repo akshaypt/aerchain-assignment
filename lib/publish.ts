@@ -60,9 +60,18 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   await d.from("rfx_vendors").insert(vendors.map((v) => ({ rfx_id: id, vendor_id: v.id, status: "invited", invited_at: now.toISOString() })));
   await d.from("messages").insert(vendors.map((v) => ({
     rfx_id: id, vendor_id: v.id, direction: "out", kind: "invite", from_addr: "Priya Kulkarni <priya.kulkarni@vardhanappliances.example>", to_addr: `${v.contact} <${v.email}>`,
-    subject: `RFQ ${ref}: ${draft.title}`, body: message.replace(/\{contact\}/g, v.contact || "Sir/Madam").replace(/\{supplier\}/g, v.name), sent_at: now.toISOString(), status: "sent",
+    subject: `RFQ ${ref}: ${draft.title}`, body: withOnboarding(message.replace(/\{contact\}/g, v.contact || "Sir/Madam").replace(/\{supplier\}/g, v.name), v), sent_at: now.toISOString(), status: "sent",
     attachments: [{ name: `${ref.replace(/\//g, "-")}.xlsx`, path: "", mime: "", size: 0 }],
   })));
   await audit(id, "event_published", { ref, suppliers: vendors.map((v) => v.id), lines: draft.lines.length, questions: qs.length });
   return { id, ref };
+}
+
+/** New suppliers get an onboarding (KYB) request with their invitation. Quoting does not wait for it; a PO does. */
+function withOnboarding(body: string, v: { country: string; kyb?: { onboarded_on?: string } | null }) {
+  if (v.kyb?.onboarded_on) return body;
+  const docs = v.country === "IN" ? "PAN card, GST certificate, a cancelled cheque and the signed vendor registration form" : "your business registration certificate, a bank reference letter and the signed vendor registration form";
+  const note = `\n\nAs you are new to our supplier base, please also complete supplier onboarding by sharing ${docs}. You can quote before onboarding is complete; purchase orders are issued only after it is.`;
+  const i = body.lastIndexOf("\n\nRegards");
+  return i > 0 ? body.slice(0, i) + note + body.slice(i) : body + note;
 }

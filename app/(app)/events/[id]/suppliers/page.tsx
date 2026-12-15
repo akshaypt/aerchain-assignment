@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { Card } from "@/components/ui";
-import { FileIcon, QualBadge, RiskBadge, responseFormat } from "@/components/domain";
+import { FileIcon, KybBadge, QualBadge, RiskBadge, responseFormat } from "@/components/domain";
 import { money } from "@/components/format";
 
 export default function SuppliersPage() {
@@ -14,15 +14,15 @@ export default function SuppliersPage() {
     <div className="space-y-4">
       <Card flush>
         <table className="dt">
-          <thead><tr><th>Supplier</th><th>Location</th><th>Format</th><th className="num">Lines priced</th><th className="num">Score</th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
+          <thead><tr><th>Supplier</th><th>KYB</th><th>Format</th><th className="num">Lines priced</th><th className="num">Score</th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
           <tbody>
             {cmp.vendors.map((v) => {
               const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
               const top = v.trust.checks.find((c) => c.severity === "blocker") || v.trust.checks.find((c) => c.severity === "warning") || (!v.questionnaire.passed ? { label: v.questionnaire.reasons[0] || "", detail: "" } : null);
               return (
                 <tr key={v.vendor.id} className="row-link" onClick={() => router.push(`/events/${id}/suppliers/${v.vendor.id}`)}>
-                  <td><div className="whitespace-nowrap font-semibold text-fg">{v.vendor.short}</div><div className="text-[12px] text-fg-3">{v.vendor.gstin ? `GSTIN ${v.vendor.gstin}` : v.vendor.tax_id ? `Tax ID ${v.vendor.tax_id}` : ""}</div></td>
-                  <td className="whitespace-nowrap text-fg-2">{v.vendor.city.split(",")[0]}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ""}</td>
+                  <td><div className="whitespace-nowrap font-semibold text-fg">{v.vendor.short}</div><div className="whitespace-nowrap text-[12px] text-fg-3">{v.vendor.city.split(",")[0]}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ""}</div></td>
+                  <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}><KybBadge kyb={v.kyb} /></td>
                   <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
                   <td className="num">{v.lines_quoted} / {cmp.lines.length}</td>
                   <td className="num">{v.questionnaire.submitted ? v.questionnaire.score : "None"}</td>
@@ -36,7 +36,7 @@ export default function SuppliersPage() {
           </tbody>
         </table>
       </Card>
-      <p className="text-[12px] text-fg-3">Identity checks are computed from the supplier&apos;s documents. GST, MCA, court and purchase history lookups use simulated data in this prototype. A supplier with no history is shown as unknown, not as a risk. Annual value of priced lines: {cmp.vendors.map((v) => `${v.vendor.short} ${money(v.total_normalized_quoted_lines)}`).join(", ")}.</p>
+      <p className="text-[12px] text-fg-3">KYB is required before a purchase order, not before quoting: suppliers with KYB pending can win, but their award stays conditional. Identity checks are computed from the supplier&apos;s documents. GST, MCA, court and purchase history lookups use simulated data in this prototype. A supplier with no history is shown as unknown, not as a risk. Annual value of priced lines: {cmp.vendors.map((v) => `${v.vendor.short} ${money(v.total_normalized_quoted_lines)}`).join(", ")}.</p>
     </div>
   );
 }

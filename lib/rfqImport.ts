@@ -28,10 +28,12 @@ const SCHEMA = {
   },
 };
 
-export async function importRfq(files: { name: string; mime: string; data: Buffer }[]): Promise<{ draft: Draft; notes: string[] }> {
+export async function importRfq(files: { name: string; mime: string; data: Buffer }[], onStage?: (s: string) => void): Promise<{ draft: Draft; notes: string[] }> {
+  onStage?.("open");
   const docs: LoadedDoc[] = (await loadDocs({ subject: "RFQ document", body: "", from_addr: "buyer", sent_at: new Date().toISOString() }, files)).filter((d) => d.name !== "email body");
   const parts = [{ type: "text" as const, text: `Read the buyer's RFQ document(s) and convert them into a structured RFQ draft. Document names: ${docs.map((d) => `"${d.name}"`).join(", ")}.` }];
   for (const d of docs) if (d.part) parts.push(d.part as never);
+  onStage?.("read");
   const r = await generateJSON<Draft & { notes: string[] }>({
     task: "extract",
     system: `You convert a procurement buyer's existing RFQ document into structured data. Copy what the document states; do not invent values.
@@ -43,6 +45,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
     schema: SCHEMA,
     schemaName: "rfq_draft",
   });
+  onStage?.("check");
   await logUsage(null, "rfq_import", r.model, r.usage);
   const { notes, ...rest } = r.data;
   return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "INR" }, notes: notes || [] };

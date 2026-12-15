@@ -2,14 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
-import { AlertTriangle, CheckCircle2, Download, FileUp, Loader2, MessageSquareText, Paperclip, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Download, FileUp, MessageSquareText, Paperclip, RotateCcw, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Badge, Button, Card, Composer, Dialog, IconButton, KV } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
 import { EMPTY_DRAFT, lintDraft, type Draft } from "@/lib/draft";
 import { PublishDialog } from "@/components/PublishDialog";
+import { IMPORT_STAGES, StageList, TableSkeleton, ThinkingDots, runStaged } from "@/components/loading";
 
-type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string };
+type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string; stage?: string; kind?: "import" };
 const EXAMPLES = [
   "Annual rate contract for our Chakan plant: 30 corrugated packaging items. 10 three-ply RSC boxes, 10 five-ply, 3 seven-ply, 2 E-flute mailers, 2 partition sets, 2 pads and 1 sleeve. Responses due 10 January.",
   "Add a supplier questionnaire for packaging suppliers.",
@@ -48,13 +49,11 @@ export default function NewEventPage() {
   async function importFile(f: File) {
     setConfirmReplace(null);
     setBusy(true);
-    setTurns((t) => [...t, { role: "user", content: `Uploaded ${f.name}`, file: f.name }, { role: "assistant", content: "", pending: true }]);
+    setTurns((t) => [...t, { role: "user", content: `Uploaded ${f.name}`, file: f.name }, { role: "assistant", content: "", pending: true, kind: "import", stage: "open" }]);
     const fd = new FormData();
     fd.append("files", f);
     try {
-      const r = await fetch("/api/draft/import", { method: "POST", body: fd });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || AI_DOWN);
+      const j = await runStaged<{ draft: Draft; notes: string[] }>("/api/draft/import", { method: "POST", body: fd }, (stage) => upd((t) => ({ ...t, stage })));
       setDraft(j.draft);
       const d = j.draft as Draft;
       const gaps = lintDraft(d).filter((x) => !x.ok);
@@ -160,7 +159,9 @@ export default function NewEventPage() {
                   ) : <div key={i} className="ml-10 rounded-[12px] rounded-br-[4px] bg-brand px-3.5 py-2 text-[13.5px] text-white">{t.content}</div>
                 ) : (
                   <div key={i}>
-                    {t.pending && <div className="flex items-center gap-1.5 text-[13px] text-fg-3"><Loader2 className="size-3.5 animate-spin" />{t.edits ? "Updating the draft" : "Working on it"}</div>}
+                    {t.pending && (t.kind === "import"
+                      ? <div className="rounded-[10px] border border-border bg-white p-3.5"><StageList stages={IMPORT_STAGES} current={t.stage || "open"} /></div>
+                      : <ThinkingDots label={t.edits ? "Updating the draft" : "Reading your request"} />)}
                     {!t.pending && !!t.edits && <Badge tone="success" className="mb-1.5">Draft updated</Badge>}
                     <div className="md text-[13.5px]"><ReactMarkdown>{t.content}</ReactMarkdown></div>
                   </div>
@@ -191,7 +192,7 @@ export default function NewEventPage() {
                 <KV cols={3} items={[["Responses due", draft.due_on || null], ["Currency", draft.currency || null], ["Quote unit", draft.quote_unit || null], ["Price basis", draft.price_basis || null], ["Delivery", draft.delivery_terms || null], ["Freight", draft.freight || null], ["Payment terms", draft.payment_terms || null], ["Contract period", draft.validity || null]]} />
               </Card>
               <Card title="Line items" description={`${draft.lines.length} items. Highlighted cells are missing.`} flush>
-                {draft.lines.length ? (
+                {!draft.lines.length && busy ? <div className="p-4"><TableSkeleton rows={6} cols={6} /></div> : draft.lines.length ? (
                   <div className="scroll-thin max-h-[480px] overflow-auto">
                     <table className="dt min-w-[720px]">
                       <thead><tr><th className="num">#</th><th>Description</th><th>Type</th><th className="num">Ply</th><th>Size (mm)</th><th>Board (GSM)</th><th className="num">Annual qty</th></tr></thead>

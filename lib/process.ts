@@ -5,12 +5,13 @@ import { extractMessage, loadDocs } from "./extract";
 import type { Message, Question, RfxLine, Vendor } from "./types";
 
 /** Runs real AI extraction on one inbound message and stores the result. */
-export async function processMessage(rfxId: string, messageId: string) {
+export async function processMessage(rfxId: string, messageId: string, onStage?: (s: string) => void) {
   const d = db();
   const msg = (await d.from("messages").select("*").eq("id", messageId).single()).data as Message;
   if (!msg) throw new Error("Message not found");
   await d.from("messages").update({ status: "processing" }).eq("id", messageId);
   const t0 = Date.now();
+  onStage?.("open");
   try {
     const [rfx, lines, qs, vendor] = await Promise.all([
       d.from("rfx").select("ref").eq("id", rfxId).single(),
@@ -33,8 +34,9 @@ export async function processMessage(rfxId: string, messageId: string) {
     }
     const r = await extractMessage({
       rfxRef: rfx.data!.ref, lines: (lines.data as RfxLine[]).map((l) => ({ ...l, annual_qty: Number(l.annual_qty) })), questions: qs.data as Question[],
-      vendorName: (vendor.data as Vendor).name, docs, context,
+      vendorName: (vendor.data as Vendor).name, docs, context, onStage,
     });
+    onStage?.("save");
     const ms = Date.now() - t0;
     await d.from("extractions").insert({ rfx_id: rfxId, vendor_id: msg.vendor_id, message_id: messageId, provider: r.provider, model: r.model, status: "done", result: { ...r.extraction, checks: r.checks }, duration_ms: ms, usage: r.usage });
     await d.from("messages").update({ status: "processed" }).eq("id", messageId);

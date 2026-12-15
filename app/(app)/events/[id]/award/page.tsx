@@ -22,6 +22,7 @@ export default function AwardPage() {
   const ly = r.comparisons[0];
   const single = r.comparisons[1];
   const awarded = [...new Set(r.awards.map((a) => a.vendor_id))];
+  const kybPending = cmp.vendors.filter((v) => awarded.includes(v.vendor.id) && v.kyb.status === "pending");
   const openItems = cmp.issues.filter((i) => i.vendor_id && awarded.includes(i.vendor_id) && (i.status === "open" || i.status === "asked") && i.severity !== "info");
   const usd = cmp.fx.find((f) => f.pair === "USD/INR");
   const A = cmp.rfx.assumptions;
@@ -42,6 +43,7 @@ export default function AwardPage() {
             <Switch id="q" checked={!!p.require_questionnaire_pass} onChange={(v) => set("require_questionnaire_pass", v)} label="Qualified suppliers only" />
             <Switch id="b" checked={!!p.accept_borderline_questionnaire} onChange={(v) => set("accept_borderline_questionnaire", v)} label="Include conditionally qualified" />
             <Switch id="t" checked={p.exclude_trust_blocked !== false} onChange={(v) => set("exclude_trust_blocked", v)} label="Exclude high-risk suppliers" />
+            <Switch id="kyb" checked={!!p.require_kyb_verified} onChange={(v) => set("require_kyb_verified", v)} label="KYB-verified suppliers only" />
           </div>
           <Button className="w-full" icon={<Printer className="size-4" />} onClick={() => window.print()}>Print or save as PDF</Button>
         </div>
@@ -67,7 +69,8 @@ export default function AwardPage() {
             <p className="mt-2 text-[14px] leading-6 text-fg">
               Award {r.awards.length} of {cmp.lines.length} line items with an annual value of <strong>{money(r.total_value)}</strong>
               {r.by_vendor.length > 0 && <> to {r.by_vendor.map((b, i) => <span key={b.vendor}>{i > 0 && (i === r.by_vendor.length - 1 ? " and " : ", ")}<strong>{b.vendor}</strong> ({b.lines} lines)</span>)}</>}.
-              {" "}Method: {STRATEGY[p.strategy].toLowerCase()}{p.require_questionnaire_pass ? ", qualified suppliers only" : ""}{p.accept_borderline_questionnaire && p.require_questionnaire_pass ? " (including conditionally qualified)" : ""}.
+              {" "}Method: {STRATEGY[p.strategy].toLowerCase()}{p.require_questionnaire_pass ? ", qualified suppliers only" : ""}{p.accept_borderline_questionnaire && p.require_questionnaire_pass ? " (including conditionally qualified)" : ""}{p.require_kyb_verified ? ", KYB-verified suppliers only" : ""}.
+              {kybPending.length > 0 && <> The award to {kybPending.map((v) => v.vendor.short).join(" and ")} is conditional on completing supplier onboarding (KYB) before the first purchase order.</>}
             </p>
             {r.uncovered_lines.length > 0 && <p className="mt-2 text-[13px] text-warning">{r.uncovered_lines.length} line items cannot be awarded under these rules: {r.uncovered_lines.map((u) => u.line_no).join(", ")}.</p>}
           </div>
@@ -82,7 +85,7 @@ export default function AwardPage() {
           <h3 className="t-section">Supplier split</h3>
           <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-muted">{r.by_vendor.map((b, i) => <div key={b.vendor} style={{ width: `${b.share_pct}%`, background: PALETTE[i] }} />)}</div>
           <table className="dt mt-4">
-            <thead><tr><th>Supplier</th><th>Qualification</th><th>Risk</th><th className="num">Lines</th><th className="num">Share</th><th className="num">Annual value</th></tr></thead>
+            <thead><tr><th>Supplier</th><th>Qualification</th><th>KYB</th><th>Risk</th><th className="num">Lines</th><th className="num">Share</th><th className="num">Annual value</th></tr></thead>
             <tbody>
               {r.by_vendor.map((b, i) => {
                 const n = r.awarded_vendor_notes.find((x) => x.vendor === b.vendor);
@@ -90,6 +93,7 @@ export default function AwardPage() {
                   <tr key={b.vendor}>
                     <td><span className="mr-2 inline-block size-2.5 rounded-full align-middle" style={{ background: PALETTE[i] }} /><span className="font-semibold">{b.vendor}</span></td>
                     <td className="text-fg-2">{n?.questionnaire.startsWith("passed") ? `Qualified ${n.questionnaire.replace("passed ", "")}` : n?.questionnaire.startsWith("borderline") ? "Conditionally qualified" : "Not qualified"}</td>
+                    <td className="text-fg-2">{n?.kyb.startsWith("Verified") ? "Verified" : n?.kyb.startsWith("Blocked") ? "Blocked" : "Pending (conditional)"}</td>
                     <td className="text-fg-2">{({ clear: "Low", caution: "Medium", blocked: "High", unknown: "Not assessed" } as Record<string, string>)[n?.trust.split(":")[0] || "unknown"]}</td>
                     <td className="num">{b.lines}</td>
                     <td className="num">{b.share_pct}%</td>
@@ -120,7 +124,7 @@ export default function AwardPage() {
         <section className="grid gap-8 border-b border-border px-8 py-6 lg:grid-cols-2">
           <div>
             <h3 className="t-section">Open items before purchase orders</h3>
-            {openItems.length ? <ul className="mt-2 space-y-1.5 text-[13px] text-fg-2">{openItems.map((i) => <li key={i.key} className="flex items-start gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warning" />{i.title}{i.status === "asked" && <Badge tone="brand" className="ml-1">Requested</Badge>}</li>)}</ul> : <p className="mt-2 text-[13px] text-fg-3">None for the recommended suppliers.</p>}
+            {openItems.length || kybPending.length ? <ul className="mt-2 space-y-1.5 text-[13px] text-fg-2">{kybPending.map((v) => <li key={`kyb-${v.vendor.id}`} className="flex items-start gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warning" />Complete KYB for {v.vendor.short}: {v.kyb.pending.join(", ").toLowerCase()}</li>)}{openItems.map((i) => <li key={i.key} className="flex items-start gap-2"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-warning" />{i.title}{i.status === "asked" && <Badge tone="brand" className="ml-1">Requested</Badge>}</li>)}</ul> : <p className="mt-2 text-[13px] text-fg-3">None for the recommended suppliers.</p>}
           </div>
           <div>
             <h3 className="t-section">Basis of comparison</h3>

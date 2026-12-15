@@ -1,11 +1,11 @@
 "use client";
-import { use } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { AlertTriangle, ArrowLeft, CheckCircle2, CircleDashed, Info, MinusCircle, ShieldAlert } from "lucide-react";
-import { useRfx } from "@/components/store";
-import { Badge, Callout, Card, KV, Stat, type Tone } from "@/components/ui";
-import { FileIcon, QualBadge, RiskBadge } from "@/components/domain";
+import { post, useRfx } from "@/components/store";
+import { Badge, Button, Callout, Card, KV, Stat, type Tone } from "@/components/ui";
+import { FileIcon, KybBadge, KybChecklist, QualBadge, RiskBadge } from "@/components/domain";
 import { money } from "@/components/format";
 import type { TrustCheck, VendorQuestionnaire } from "@/lib/types";
 
@@ -29,9 +29,15 @@ function Icon({ c }: { c: TrustCheck }) {
 
 export default function SupplierDetail({ params }: { params: Promise<{ vid: string }> }) {
   const { vid } = use(params);
-  const { state, id } = useRfx();
+  const { state, id, refresh, toast } = useRfx();
+  const [completing, setCompleting] = useState(false);
   const cmp = state!.cmp;
   const v = cmp.vendors.find((x) => x.vendor.id === vid);
+  async function completeKyb() {
+    setCompleting(true);
+    try { await post(`/api/suppliers/${vid}/kyb`, {}); await refresh(); toast(`${v!.vendor.short}: onboarding marked complete.`); } catch (e) { toast((e as Error).message); }
+    setCompleting(false);
+  }
   if (!v) return <p className="text-fg-3">Supplier not found.</p>;
   const checks = [...v.trust.checks].sort((a, b) => ({ blocker: 0, warning: 1, info: 2, ok: 3 })[a.severity] - ({ blocker: 0, warning: 1, info: 2, ok: 3 })[b.severity]);
   const findings = checks.filter((c) => c.severity === "blocker" || c.severity === "warning");
@@ -42,12 +48,14 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
         <Link href={`/events/${id}/suppliers`} className="inline-flex items-center gap-1 text-[13px] font-semibold text-fg-3 hover:text-fg"><ArrowLeft className="size-4" />All suppliers</Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h2 className="text-[20px] font-bold text-fg">{v.vendor.name}</h2>
+          <KybBadge kyb={v.kyb} />
           <RiskBadge level={v.trust.level} />
           <QualBadge q={v.questionnaire} />
         </div>
         <p className="mt-1 text-[13px] text-fg-3">{v.vendor.city}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ", Maharashtra"}. Contact {v.vendor.contact}, {v.vendor.email}</p>
       </div>
 
+      {v.kyb.status === "pending" && v.trust.level !== "blocked" && <Callout tone="warning" title="Award would be conditional">KYB is pending ({v.kyb.pending.join(", ").toLowerCase()}). This supplier can win lines, but no purchase order can be issued until onboarding is complete.</Callout>}
       {v.trust.level === "blocked" && <Callout tone="danger" title="Do not award until resolved">{findings.find((f) => f.severity === "blocker")?.detail}</Callout>}
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
@@ -58,6 +66,16 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
       </div>
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-2">
+        <div className="space-y-6">
+        <Card title="Supplier onboarding (KYB)" description={v.kyb.status === "verified" ? `${v.kyb.detail}.` : v.kyb.status === "blocked" ? "A registry check failed. The supplier cannot be awarded or onboarded." : "Required before a purchase order. The supplier can quote and be shortlisted meanwhile."} actions={<KybBadge kyb={v.kyb} tip={false} />}>
+          <KybChecklist items={v.kyb.items} />
+          {v.kyb.status === "pending" && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[8px] bg-subtle px-3 py-2.5 text-[12.5px] text-fg-3">
+              <span>Documents and bank verification come from the supplier. In this prototype you can simulate their completion.</span>
+              <Button size="sm" loading={completing} onClick={completeKyb}>Simulate onboarding complete</Button>
+            </div>
+          )}
+        </Card>
         <Card title="Risk checks" description="Identity, registration, legal and history checks." flush>
           <ul className="divide-y divide-border">
             {checks.map((c, i) => (
@@ -71,6 +89,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
             ))}
           </ul>
         </Card>
+        </div>
 
         <div className="space-y-6">
           <Card title="Questionnaire" description={v.questionnaire.submitted ? v.questionnaire.reasons.join(". ") || "All knockout questions met." : "Not submitted."} flush>
