@@ -6,3 +6,6 @@ node_modules
 next-env.d.ts
 dataset/tools/node_modules
 dataset/html
+
+# local test screenshots
+/*.png
