@@ -16,7 +16,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     try {
       const r = await generateJSON<{ subject: string; body: string }>({
         task: "agent",
-        system: "You write short, polite, specific clarification emails from a procurement buyer in India to a supplier. Number each question. Keep the supplier's effort low: say exactly what to send back. No marketing language, no apologies, under 180 words. Sign off as Priya Kulkarni, Category Manager - Packaging, Vardhan Appliances.",
+        system: "You write short, polite, specific clarification emails from a procurement buyer in India to a supplier. Number each question. Keep the supplier's effort low: say exactly what to send back. No marketing language, no apologies, under 180 words. Format the body as plain text with real line breaks: greeting line, a blank line, one short intro sentence, a blank line, each numbered question on its own line, a blank line, then the sign-off on separate lines. Sign off as Priya Kulkarni, Category Manager - Packaging, Vardhan Appliances.",
         parts: [{ type: "text", text: `Supplier: ${v.name} (contact ${v.contact}). RFx ${rfx?.ref}.\nQuestions to ask:\n${asks.map((a, i) => `${i + 1}. ${a}`).join("\n")}` }],
         schemaName: "email",
         schema: { type: "object", additionalProperties: false, required: ["subject", "body"], properties: { subject: { type: "string" }, body: { type: "string" } } },
