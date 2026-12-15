@@ -1,0 +1,1256 @@
+{
+  "prices": {
+    "A": {
+      "1": {
+        "status": "quoted",
+        "unit_price_inr": 7.07,
+        "quoted_value": 7.07,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "2": {
+        "status": "quoted",
+        "unit_price_inr": 7.82,
+        "quoted_value": 7.82,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "3": {
+        "status": "quoted",
+        "unit_price_inr": 10.5,
+        "quoted_value": 10.5,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "4": {
+        "status": "quoted",
+        "unit_price_inr": 11.01,
+        "quoted_value": 11.01,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "5": {
+        "status": "quoted",
+        "unit_price_inr": 14.26,
+        "quoted_value": 14.26,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "6": {
+        "status": "quoted",
+        "unit_price_inr": 16.38,
+        "quoted_value": 16.38,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "7": {
+        "status": "quoted",
+        "unit_price_inr": 20.44,
+        "quoted_value": 20.44,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "8": {
+        "status": "quoted",
+        "unit_price_inr": 23.21,
+        "quoted_value": 23.21,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "9": {
+        "status": "quoted",
+        "unit_price_inr": 4.21,
+        "quoted_value": 4.21,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "10": {
+        "status": "quoted",
+        "unit_price_inr": 20.72,
+        "quoted_value": 20.72,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "11": {
+        "status": "quoted",
+        "unit_price_inr": 34.52,
+        "quoted_value": 34.52,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "12": {
+        "status": "quoted",
+        "unit_price_inr": 43.42,
+        "quoted_value": 43.42,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "13": {
+        "status": "quoted",
+        "unit_price_inr": 54.46,
+        "quoted_value": 54.46,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "14": {
+        "status": "quoted",
+        "unit_price_inr": 59.39,
+        "quoted_value": 59.39,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "15": {
+        "status": "quoted",
+        "unit_price_inr": 61.94,
+        "quoted_value": 61.94,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "16": {
+        "status": "quoted",
+        "unit_price_inr": 77.9,
+        "quoted_value": 77.9,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "17": {
+        "status": "quoted",
+        "unit_price_inr": 76.14,
+        "quoted_value": 76.14,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "18": {
+        "status": "quoted",
+        "unit_price_inr": 93.41,
+        "quoted_value": 93.41,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "19": {
+        "status": "quoted",
+        "unit_price_inr": 81.75,
+        "quoted_value": 81.75,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "20": {
+        "status": "quoted",
+        "unit_price_inr": 125.24,
+        "quoted_value": 125.24,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "21": {
+        "status": "quoted",
+        "unit_price_inr": 220.96,
+        "quoted_value": 220.96,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "22": {
+        "status": "quoted",
+        "unit_price_inr": 248.75,
+        "quoted_value": 248.75,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "23": {
+        "status": "quoted",
+        "unit_price_inr": 364.81,
+        "quoted_value": 364.81,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      },
+      "24": {
+        "status": "quoted",
+        "unit_price_inr": 10.74,
+        "quoted_value": 1074.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "25": {
+        "status": "quoted",
+        "unit_price_inr": 14.93,
+        "quoted_value": 1493.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "26": {
+        "status": "quoted",
+        "unit_price_inr": 31.46,
+        "quoted_value": 3146.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "27": {
+        "status": "quoted",
+        "unit_price_inr": 22.73,
+        "quoted_value": 2273.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "28": {
+        "status": "quoted",
+        "unit_price_inr": 4.66,
+        "quoted_value": 466.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "29": {
+        "status": "quoted",
+        "unit_price_inr": 3.97,
+        "quoted_value": 397.0,
+        "quoted_basis": "per 100",
+        "currency": "INR"
+      },
+      "30": {
+        "status": "quoted",
+        "unit_price_inr": 55.58,
+        "quoted_value": 55.58,
+        "quoted_basis": "per piece",
+        "currency": "INR"
+      }
+    },
+    "B": {
+      "1": {
+        "status": "quoted",
+        "quoted_value": 6.24,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 6.02
+      },
+      "2": {
+        "status": "quoted",
+        "quoted_value": 7.03,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 6.78
+      },
+      "3": {
+        "status": "quoted",
+        "quoted_value": 9.44,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 9.11
+      },
+      "4": {
+        "status": "quoted",
+        "quoted_value": 10.28,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 9.92
+      },
+      "5": {
+        "status": "quoted",
+        "quoted_value": 13.32,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 12.85
+      },
+      "6": {
+        "status": "quoted",
+        "quoted_value": 14.67,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 14.16
+      },
+      "7": {
+        "status": "quoted",
+        "quoted_value": 17.83,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 17.21
+      },
+      "8": {
+        "status": "quoted",
+        "quoted_value": 20.63,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 19.91
+      },
+      "9": {
+        "status": "quoted",
+        "quoted_value": 3.89,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 3.75
+      },
+      "10": {
+        "status": "quoted",
+        "quoted_value": 18.46,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 17.81
+      },
+      "11": {
+        "status": "quoted",
+        "quoted_value": 30.34,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 29.28
+      },
+      "12": {
+        "status": "quoted",
+        "quoted_value": 40.45,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 39.03
+      },
+      "13": {
+        "status": "quoted",
+        "quoted_value": 48.77,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 47.06
+      },
+      "14": {
+        "status": "quoted",
+        "quoted_value": 56.04,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 54.08
+      },
+      "15": {
+        "status": "quoted",
+        "quoted_value": 58.42,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 56.38
+      },
+      "16": {
+        "status": "quoted",
+        "quoted_value": 68.6,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 66.2
+      },
+      "17": {
+        "status": "quoted",
+        "quoted_value": 68.18,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 65.79
+      },
+      "18": {
+        "status": "quoted",
+        "quoted_value": 85.48,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 82.49
+      },
+      "19": {
+        "status": "quoted",
+        "quoted_value": 71.68,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 69.17
+      },
+      "20": {
+        "status": "quoted",
+        "quoted_value": 110.13,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 106.28
+      },
+      "21": {
+        "status": "quoted",
+        "quoted_value": 198.19,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 191.25
+      },
+      "22": {
+        "status": "not_quoted"
+      },
+      "23": {
+        "status": "not_quoted"
+      },
+      "24": {
+        "status": "quoted",
+        "quoted_value": 10.14,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 9.79
+      },
+      "25": {
+        "status": "quoted",
+        "quoted_value": 13.43,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 12.96
+      },
+      "26": {
+        "status": "quoted",
+        "quoted_value": 27.57,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 26.61
+      },
+      "27": {
+        "status": "quoted",
+        "quoted_value": 21.71,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 20.95
+      },
+      "28": {
+        "status": "quoted",
+        "quoted_value": 4.35,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 4.2
+      },
+      "29": {
+        "status": "quoted",
+        "quoted_value": 3.62,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 3.49
+      },
+      "30": {
+        "status": "quoted",
+        "quoted_value": 51.55,
+        "quoted_basis": "per piece",
+        "currency": "INR",
+        "unit_price_inr": 49.75
+      }
+    },
+    "C": {
+      "1": {
+        "status": "quoted",
+        "quoted_value": 0.062,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 6.25,
+        "unit_price_inr_if_volume_disc": 6.12
+      },
+      "2": {
+        "status": "quoted",
+        "quoted_value": 0.072,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 7.26,
+        "unit_price_inr_if_volume_disc": 7.11
+      },
+      "3": {
+        "status": "quoted",
+        "quoted_value": 0.093,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 9.37,
+        "unit_price_inr_if_volume_disc": 9.18
+      },
+      "4": {
+        "status": "quoted",
+        "quoted_value": 0.105,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 10.58,
+        "unit_price_inr_if_volume_disc": 10.37
+      },
+      "5": {
+        "status": "quoted",
+        "quoted_value": 0.136,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 13.71,
+        "unit_price_inr_if_volume_disc": 13.43
+      },
+      "6": {
+        "status": "quoted",
+        "quoted_value": 0.142,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 14.31,
+        "unit_price_inr_if_volume_disc": 14.02
+      },
+      "7": {
+        "status": "quoted",
+        "quoted_value": 0.171,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 17.23,
+        "unit_price_inr_if_volume_disc": 17.23
+      },
+      "8": {
+        "status": "quoted",
+        "quoted_value": 0.211,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 21.26,
+        "unit_price_inr_if_volume_disc": 21.26
+      },
+      "9": {
+        "status": "quoted",
+        "quoted_value": 0.038,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 3.83,
+        "unit_price_inr_if_volume_disc": 3.75
+      },
+      "10": {
+        "status": "quoted",
+        "quoted_value": 0.189,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 19.05,
+        "unit_price_inr_if_volume_disc": 19.05
+      },
+      "11": {
+        "status": "quoted",
+        "quoted_value": 0.299,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 30.13,
+        "unit_price_inr_if_volume_disc": 29.53
+      },
+      "12": {
+        "status": "quoted",
+        "quoted_value": 0.39,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 39.3,
+        "unit_price_inr_if_volume_disc": 38.52
+      },
+      "13": {
+        "status": "quoted",
+        "quoted_value": 0.481,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 48.47,
+        "unit_price_inr_if_volume_disc": 48.47
+      },
+      "14": {
+        "status": "quoted",
+        "quoted_value": 0.556,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 56.03,
+        "unit_price_inr_if_volume_disc": 56.03
+      },
+      "15": {
+        "status": "quoted",
+        "quoted_value": 0.556,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 56.03,
+        "unit_price_inr_if_volume_disc": 56.03
+      },
+      "16": {
+        "status": "quoted",
+        "quoted_value": 0.682,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 68.73,
+        "unit_price_inr_if_volume_disc": 68.73
+      },
+      "17": {
+        "status": "quoted",
+        "quoted_value": 0.653,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 65.81,
+        "unit_price_inr_if_volume_disc": 65.81
+      },
+      "18": {
+        "status": "quoted",
+        "quoted_value": 0.833,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 83.95,
+        "unit_price_inr_if_volume_disc": 83.95
+      },
+      "19": {
+        "status": "quoted",
+        "quoted_value": 0.729,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 73.47,
+        "unit_price_inr_if_volume_disc": 73.47
+      },
+      "20": {
+        "status": "quoted",
+        "quoted_value": 1.071,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 107.93,
+        "unit_price_inr_if_volume_disc": 107.93
+      },
+      "21": {
+        "status": "quoted",
+        "quoted_value": 2.007,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 202.26,
+        "unit_price_inr_if_volume_disc": 202.26
+      },
+      "22": {
+        "status": "quoted",
+        "quoted_value": 2.206,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 222.31,
+        "unit_price_inr_if_volume_disc": 222.31
+      },
+      "23": {
+        "status": "quoted",
+        "quoted_value": 3.164,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 318.86,
+        "unit_price_inr_if_volume_disc": 318.86
+      },
+      "24": {
+        "status": "quoted",
+        "quoted_value": 0.103,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 10.38,
+        "unit_price_inr_if_volume_disc": 10.17
+      },
+      "25": {
+        "status": "quoted",
+        "quoted_value": 0.134,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 13.5,
+        "unit_price_inr_if_volume_disc": 13.23
+      },
+      "26": {
+        "status": "quoted",
+        "quoted_value": 0.287,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 28.92,
+        "unit_price_inr_if_volume_disc": 28.92
+      },
+      "27": {
+        "status": "quoted",
+        "quoted_value": 0.218,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 21.97,
+        "unit_price_inr_if_volume_disc": 21.97
+      },
+      "28": {
+        "status": "quoted",
+        "quoted_value": 0.041,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 4.13,
+        "unit_price_inr_if_volume_disc": 4.05
+      },
+      "29": {
+        "status": "quoted",
+        "quoted_value": 0.038,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 3.83,
+        "unit_price_inr_if_volume_disc": 3.75
+      },
+      "30": {
+        "status": "quoted",
+        "quoted_value": 0.496,
+        "quoted_basis": "per piece",
+        "currency": "USD",
+        "unit_price_inr": 49.98,
+        "unit_price_inr_if_volume_disc": 49.98
+      }
+    },
+    "D": {
+      "1": {
+        "status": "quoted",
+        "quoted_value": 7.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 6.36
+      },
+      "2": {
+        "status": "quoted",
+        "quoted_value": 8.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 7.2
+      },
+      "3": {
+        "status": "quoted",
+        "quoted_value": 12.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 10.17
+      },
+      "4": {
+        "status": "quoted",
+        "quoted_value": 13.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 11.02
+      },
+      "5": {
+        "status": "quoted",
+        "quoted_value": 15.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 13.14
+      },
+      "6": {
+        "status": "quoted",
+        "quoted_value": 17.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 14.83
+      },
+      "7": {
+        "status": "quoted",
+        "quoted_value": 20.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 16.95,
+        "printed_struck": 21.5,
+        "note": "handwritten correction overrides printed value"
+      },
+      "8": {
+        "status": "quoted",
+        "quoted_value": 26.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 22.03
+      },
+      "9": {
+        "status": "quoted",
+        "quoted_value": 5.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 4.24
+      },
+      "10": {
+        "status": "quoted",
+        "quoted_value": 23.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 19.49
+      },
+      "11": {
+        "status": "quoted",
+        "quoted_value": 37.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 31.78
+      },
+      "12": {
+        "status": "quoted",
+        "quoted_value": 50.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 42.37
+      },
+      "13": {
+        "status": "quoted",
+        "quoted_value": 59.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 50.42
+      },
+      "14": {
+        "status": "quoted",
+        "quoted_value": 69.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 58.9
+      },
+      "15": {
+        "status": "quoted",
+        "quoted_value": 71.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 60.17,
+        "note": "cell is blurred in photo"
+      },
+      "16": {
+        "status": "quoted",
+        "quoted_value": 86.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 73.31
+      },
+      "17": {
+        "status": "quoted",
+        "quoted_value": 80.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 67.8
+      },
+      "18": {
+        "status": "quoted",
+        "quoted_value": 112.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 94.92
+      },
+      "19": {
+        "status": "quoted",
+        "quoted_value": 89.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 75.42
+      },
+      "20": {
+        "status": "quoted",
+        "quoted_value": 134.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 113.56
+      },
+      "21": {
+        "status": "quoted",
+        "quoted_value": 259.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 219.49
+      },
+      "22": {
+        "status": "quoted",
+        "quoted_value": 298.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 252.54
+      },
+      "23": {
+        "status": "quoted",
+        "quoted_value": 394.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 333.9
+      },
+      "24": {
+        "status": "not_quoted"
+      },
+      "25": {
+        "status": "not_quoted"
+      },
+      "26": {
+        "status": "quoted",
+        "quoted_value": 35.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 30.08
+      },
+      "27": {
+        "status": "quoted",
+        "quoted_value": 27.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 22.88
+      },
+      "28": {
+        "status": "included",
+        "note": "Pads FREE with 5-ply carton orders"
+      },
+      "29": {
+        "status": "quoted",
+        "quoted_value": 4.5,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 3.81
+      },
+      "30": {
+        "status": "quoted",
+        "quoted_value": 67.0,
+        "quoted_basis": "per piece incl. GST",
+        "currency": "INR",
+        "unit_price_inr": 56.78
+      }
+    },
+    "E": {
+      "1": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 5.92,
+        "unit_price_inr": 6.39,
+        "after_clarification": 6.62
+      },
+      "2": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 6.55,
+        "unit_price_inr": 7.07,
+        "after_clarification": 7.32
+      },
+      "3": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 9.24,
+        "unit_price_inr": 9.97,
+        "after_clarification": 10.32
+      },
+      "4": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 10.05,
+        "unit_price_inr": 10.84,
+        "after_clarification": 11.22
+      },
+      "5": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 12.97,
+        "unit_price_inr": 13.99,
+        "after_clarification": 14.48
+      },
+      "6": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 14.27,
+        "unit_price_inr": 15.39,
+        "after_clarification": 15.93
+      },
+      "7": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 17.72,
+        "unit_price_inr": 19.12,
+        "after_clarification": 19.79
+      },
+      "8": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 20.37,
+        "unit_price_inr": 21.98,
+        "after_clarification": 22.75
+      },
+      "9": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 3.33,
+        "unit_price_inr": 3.6,
+        "after_clarification": 3.72
+      },
+      "10": {
+        "status": "quoted",
+        "quoted_value": 38,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 18.16,
+        "unit_price_inr": 19.59,
+        "after_clarification": 20.27
+      },
+      "11": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 31.13,
+        "unit_price_inr": 33.36,
+        "after_clarification": 34.54
+      },
+      "12": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 41.37,
+        "unit_price_inr": 44.32,
+        "after_clarification": 45.89
+      },
+      "13": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 49.73,
+        "unit_price_inr": 53.28,
+        "after_clarification": 55.16
+      },
+      "14": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 55.93,
+        "unit_price_inr": 59.92,
+        "after_clarification": 62.04
+      },
+      "15": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 58.81,
+        "unit_price_inr": 63.01,
+        "after_clarification": 65.24
+      },
+      "16": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 69.41,
+        "unit_price_inr": 74.36,
+        "after_clarification": 76.99
+      },
+      "17": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 68.61,
+        "unit_price_inr": 73.51,
+        "after_clarification": 76.11
+      },
+      "18": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 87.93,
+        "unit_price_inr": 94.21,
+        "after_clarification": 97.54
+      },
+      "19": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 73.51,
+        "unit_price_inr": 78.76,
+        "after_clarification": 81.55
+      },
+      "20": {
+        "status": "quoted",
+        "quoted_value": 42,
+        "quoted_basis": "per kg",
+        "currency": "INR",
+        "unit_price_inr_ex_works_est": 112.58,
+        "unit_price_inr": 120.62,
+        "after_clarification": 124.89
+      },
+      "21": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 212.1
+      },
+      "22": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 238.87
+      },
+      "23": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 354.52
+      },
+      "24": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 10.79
+      },
+      "25": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 14.33
+      },
+      "26": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 29.18
+      },
+      "27": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 22.86
+      },
+      "28": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 4.55
+      },
+      "29": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 3.89
+      },
+      "30": {
+        "status": "inferred_last_year",
+        "unit_price_inr": 54.54
+      }
+    }
+  },
+  "answers": {
+    "A": {
+      "1": "Yes (cert attached, valid to 2028-06-30)",
+      "2": "Yes",
+      "3": "Yes",
+      "4": 900,
+      "5": 10,
+      "6": 1200,
+      "7": "Yes",
+      "8": 4,
+      "9": "65% recycled",
+      "10": "No (medium enterprise, above MSME threshold)"
+    },
+    "B": {
+      "1": "Yes (cert attached)",
+      "2": "Yes",
+      "3": "Yes",
+      "4": 1500,
+      "5": 7,
+      "6": 300,
+      "7": "Yes",
+      "8": 4,
+      "9": "FSC certified",
+      "10": "No"
+    },
+    "C": {
+      "1": "Yes (cert attached, but EXPIRED 2026-03-31)",
+      "2": "Yes",
+      "3": "Yes (VN tax code)",
+      "4": 3000,
+      "5": 45,
+      "6": 800,
+      "7": "Yes",
+      "8": 6,
+      "9": "FSC Mix 70%",
+      "10": "Not applicable (overseas)"
+    },
+    "D": {
+      "1": "Yes (cert attached, valid to 2027-09-14)",
+      "2": "Yes (BCT + burst tester; ECT outsourced)",
+      "3": "Yes",
+      "4": 250,
+      "5": 12,
+      "6": 2500,
+      "7": "No",
+      "8": 2,
+      "9": "about 80% recycled",
+      "10": "Yes, UDYAM-MH-26-0178342"
+    },
+    "E": null
+  },
+  "answers_E_after": {
+    "1": "Yes (cert attached, valid to 2027-11-30)",
+    "2": "Yes",
+    "3": "Yes",
+    "4": 600,
+    "5": 7,
+    "6": 900,
+    "7": "Yes",
+    "8": 3,
+    "9": "70% recycled",
+    "10": "No"
+  },
+  "certificates": {
+    "A": {
+      "holder": "Deccan Corrufab Pvt Ltd",
+      "cert_no": "QMS/IN/21/44817",
+      "issued": "2025-07-01",
+      "valid_until": "2028-06-30",
+      "body": "Bharat Quality Assurance Services (fictional)"
+    },
+    "B": {
+      "holder": "Zentrix Packaging Solutions Pvt Ltd",
+      "cert_no": "ZQ-9001-2024-0871",
+      "issued": "2024-02-10",
+      "valid_until": "2027-02-09",
+      "body": "Global Cert Registrar Ltd (fictional)"
+    },
+    "C": {
+      "holder": "Mekong Boardworks Co., Ltd.",
+      "cert_no": "VN-QMS-2023-11902",
+      "issued": "2023-04-01",
+      "valid_until": "2026-03-31",
+      "body": "Asia Pacific Certification JSC (fictional)"
+    },
+    "D": {
+      "holder": "Kesarwadi Carton Works",
+      "cert_no": "QMS/IN/24/90215",
+      "issued": "2024-09-15",
+      "valid_until": "2027-09-14",
+      "body": "Bharat Quality Assurance Services (fictional)"
+    },
+    "E": {
+      "holder": "Indrayani Corrupack Pvt Ltd",
+      "cert_no": "QMS/IN/24/77310",
+      "issued": "2024-12-01",
+      "valid_until": "2027-11-30",
+      "body": "Bharat Quality Assurance Services (fictional)"
+    }
+  },
+  "market": {
+    "1": 6.99,
+    "2": 7.67,
+    "3": 10.57,
+    "4": 11.44,
+    "5": 14.59,
+    "6": 15.99,
+    "7": 19.72,
+    "8": 22.58,
+    "9": 4.2,
+    "10": 20.19,
+    "11": 33.96,
+    "12": 44.93,
+    "13": 53.88,
+    "14": 60.52,
+    "15": 63.61,
+    "16": 74.96,
+    "17": 74.11,
+    "18": 94.81,
+    "19": 79.36,
+    "20": 121.22,
+    "21": 219.88,
+    "22": 250.77,
+    "23": 364.53,
+    "24": 11.09,
+    "25": 15.02,
+    "26": 30.26,
+    "27": 23.65,
+    "28": 4.75,
+    "29": 3.99,
+    "30": 56.65
+  },
+  "weights": {
+    "1": 0.1559,
+    "2": 0.1725,
+    "3": 0.2432,
+    "4": 0.2645,
+    "5": 0.3413,
+    "6": 0.3754,
+    "7": 0.4664,
+    "8": 0.5361,
+    "9": 0.0877,
+    "10": 0.4778,
+    "11": 0.7413,
+    "12": 0.985,
+    "13": 1.184,
+    "14": 1.3316,
+    "15": 1.4003,
+    "16": 1.6525,
+    "17": 1.6336,
+    "18": 2.0935,
+    "19": 1.7503,
+    "20": 2.6804,
+    "21": 4.6656,
+    "22": 5.3227,
+    "23": 7.7431,
+    "24": 0.2017,
+    "25": 0.2773,
+    "26": 0.532,
+    "27": 0.4118,
+    "28": 0.1138,
+    "29": 0.0948,
+    "30": 1.2184
+  },
+  "constants": {
+    "E_WEIGHT_FACTOR": 1.04,
+    "E_FREIGHT_ACTUAL": 2.8
+  }
+}

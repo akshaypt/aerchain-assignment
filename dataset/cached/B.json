@@ -1,0 +1,1229 @@
+{
+  "extraction": {
+    "vendor_identity": {
+      "name_on_document": "Zentrix Packaging Solutions Pvt Ltd",
+      "gstin": "27AAKCZ7730M1ZJ",
+      "tax_id": null,
+      "address": "Gat No. 1142, Wagholi, Pune 412207",
+      "bank_account_name": "ZENTRIX TRADING CO.",
+      "claims": [
+        "SERVING INDIAN INDUSTRY SINCE 2001",
+        "Monthly capacity 1,500 MT per month",
+        "Two plants (Wagholi & Ranjangaon) for business continuity",
+        "Fully equipped QC lab (BCT/ECT/Burst/Cobb/GSM)",
+        "FSC certified"
+      ]
+    },
+    "items": [
+      {
+        "vendor_ref": "1",
+        "vendor_description": "Carton RSC 3-ply 250x200x150 mm",
+        "rfx_line_no": 1,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 250x200x150 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 6.24,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "1 Carton RSC 3-ply 250x200x150 mm 250x200x150 3 6.24",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 1'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "2",
+        "vendor_description": "Carton RSC 3-ply 300x200x150 mm",
+        "rfx_line_no": 2,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 300x200x150 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 7.03,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "2 Carton RSC 3-ply 300x200x150 mm 300x200x150 3 7.03",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 2'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "3",
+        "vendor_description": "Carton RSC 3-ply 300x250x200 mm",
+        "rfx_line_no": 3,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 300x250x200 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 9.44,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "3 Carton RSC 3-ply 300x250x200 mm 300x250x200 3 9.44",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 3'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "4",
+        "vendor_description": "Carton RSC 3-ply 350x250x200 mm",
+        "rfx_line_no": 4,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 350x250x200 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 10.28,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "4 Carton RSC 3-ply 350x250x200 mm 350x250x200 3 10.28",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 4'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5",
+        "vendor_description": "Carton RSC 3-ply 400x300x200 mm",
+        "rfx_line_no": 5,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 400x300x200 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 13.32,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "5 Carton RSC 3-ply 400x300x200 mm 400x300x200 3 13.32",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 5'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "6",
+        "vendor_description": "Carton RSC 3-ply 400x300x250 mm",
+        "rfx_line_no": 6,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 400x300x250 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 14.67,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "6 Carton RSC 3-ply 400x300x250 mm 400x300x250 3 14.67",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 6'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "7",
+        "vendor_description": "Carton RSC 3-ply 450x350x250 mm",
+        "rfx_line_no": 7,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 450x350x250 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 17.83,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "7 Carton RSC 3-ply 450x350x250 mm 450x350x250 3 17.83",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 7'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "8",
+        "vendor_description": "Carton RSC 3-ply 500x350x300 mm",
+        "rfx_line_no": 8,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 500x350x300 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 20.63,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "8 Carton RSC 3-ply 500x350x300 mm 500x350x300 3 20.63",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 8'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "9",
+        "vendor_description": "Carton RSC 3-ply 200x150x100 mm",
+        "rfx_line_no": 9,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 200x150x100 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 3.89,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "9 Carton RSC 3-ply 200x150x100 mm 200x150x100 3 3.89",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 9'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "10",
+        "vendor_description": "Carton RSC 3-ply 350x350x350 mm",
+        "rfx_line_no": 10,
+        "match_reason": "Exact match on item type (RSC), 3-ply, and dimensions 350x350x350 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 18.46,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "10 Carton RSC 3-ply 350x350x350 mm 350x350x350 3 18.46",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 10'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "11",
+        "vendor_description": "Carton RSC 5-ply 400x300x300 mm",
+        "rfx_line_no": 11,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 400x300x300 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 30.34,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "11 Carton RSC 5-ply 400x300x300 mm 400x300x300 5 30.34",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 11'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "12",
+        "vendor_description": "Carton RSC 5-ply 450x350x350 mm",
+        "rfx_line_no": 12,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 450x350x350 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 40.45,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "12 Carton RSC 5-ply 450x350x350 mm 450x350x350 5 40.45",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 12'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "13",
+        "vendor_description": "Carton RSC 5-ply 500x400x350 mm",
+        "rfx_line_no": 13,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 500x400x350 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 48.77,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "13 Carton RSC 5-ply 500x400x350 mm 500x400x350 5 48.77",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 13'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "14",
+        "vendor_description": "Carton RSC 5-ply 550x400x400 mm",
+        "rfx_line_no": 14,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 550x400x400 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 56.04,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "14 Carton RSC 5-ply 550x400x400 mm 550x400x400 5 56.04",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 14'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "15",
+        "vendor_description": "Carton RSC 5-ply 600x400x400 mm",
+        "rfx_line_no": 15,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 600x400x400 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 58.42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "15 Carton RSC 5-ply 600x400x400 mm 600x400x400 5 58.42",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 15'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "16",
+        "vendor_description": "Carton RSC 5-ply 600x450x450 mm",
+        "rfx_line_no": 16,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 600x450x450 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 68.6,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "16 Carton RSC 5-ply 600x450x450 mm 600x450x450 5 68.60",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 16'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "17",
+        "vendor_description": "Carton RSC 5-ply 650x450x400 mm",
+        "rfx_line_no": 17,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 650x450x400 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 68.18,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "17 Carton RSC 5-ply 650x450x400 mm 650x450x400 5 68.18",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 17'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "18",
+        "vendor_description": "Carton RSC 5-ply 700x500x500 mm",
+        "rfx_line_no": 18,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 700x500x500 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 85.48,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "18 Carton RSC 5-ply 700x500x500 mm 700x500x500 5 85.48",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 18'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "19",
+        "vendor_description": "Carton RSC 5-ply 500x500x500 mm",
+        "rfx_line_no": 19,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 500x500x500 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 71.68,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "19 Carton RSC 5-ply 500x500x500 mm 500x500x500 5 71.68",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 19'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "20",
+        "vendor_description": "Carton RSC 5-ply 800x600x500 mm",
+        "rfx_line_no": 20,
+        "match_reason": "Exact match on item type (RSC), 5-ply, and dimensions 800x600x500 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 110.13,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "20 Carton RSC 5-ply 800x600x500 mm 800x600x500 5 110.13",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 20'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "21",
+        "vendor_description": "Carton RSC 7-ply 800x600x600 mm",
+        "rfx_line_no": 21,
+        "match_reason": "Exact match on item type (RSC), 7-ply, and dimensions 800x600x600 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 198.19,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "21 Carton RSC 7-ply 800x600x600 mm 800x600x600 7 198.19",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 21'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "22",
+        "vendor_description": "Carton RSC 7-ply 1000x600x600 mm",
+        "rfx_line_no": 22,
+        "match_reason": "Exact match on item type (RSC), 7-ply, and dimensions 1000x600x600 mm",
+        "match_confidence": "high",
+        "status": "regret",
+        "price_value": null,
+        "currency": "INR",
+        "price_per_qty": null,
+        "price_unit": null,
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "22 Carton RSC 7-ply 1000x600x600 mm 1000x600x600 7 Regret*",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 22'"
+        },
+        "legibility": "not_applicable",
+        "notes": "7-ply cartons above 800 mm length are presently outside machine deckle"
+      },
+      {
+        "vendor_ref": "23",
+        "vendor_description": "Carton RSC 7-ply 1200x800x600 mm",
+        "rfx_line_no": 23,
+        "match_reason": "Exact match on item type (RSC), 7-ply, and dimensions 1200x800x600 mm",
+        "match_confidence": "high",
+        "status": "regret",
+        "price_value": null,
+        "currency": "INR",
+        "price_per_qty": null,
+        "price_unit": null,
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "23 Carton RSC 7-ply 1200x800x600 mm 1200x800x600 7 Regret*",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 23'"
+        },
+        "legibility": "not_applicable",
+        "notes": "7-ply cartons above 800 mm length are presently outside machine deckle"
+      },
+      {
+        "vendor_ref": "24",
+        "vendor_description": "Die-cut mailer box 3-ply E-flute 300x220x80 mm",
+        "rfx_line_no": 24,
+        "match_reason": "Exact match on item type (MAILER), 3-ply E-flute, and dimensions 300x220x80 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 10.14,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "24 Die-cut mailer box 3-ply E-flute 300x220x80 mm 300x220x80 3 10.14",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 1 table row 'Item 24'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "25",
+        "vendor_description": "Die-cut mailer box 3-ply E-flute 350x250x100 mm",
+        "rfx_line_no": 25,
+        "match_reason": "Exact match on item type (MAILER), 3-ply E-flute, and dimensions 350x250x100 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 13.43,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "25 Die-cut mailer box 3-ply E-flute 350x250x100 mm 350x250x100 3 13.43",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 25'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "26",
+        "vendor_description": "Partition set 12-cell 5-ply (for line 13) 12-cell set",
+        "rfx_line_no": 26,
+        "match_reason": "Exact match on item type (PARTITION), 12-cell set, 5-ply, for line 13",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 27.57,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "set",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "26 Partition set 12-cell 5-ply (for line 13) 12-cell set 5 27.57",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 26'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "27",
+        "vendor_description": "Partition set 6-cell 5-ply (for line 15) 6-cell set",
+        "rfx_line_no": 27,
+        "match_reason": "Exact match on item type (PARTITION), 6-cell set, 5-ply, for line 15",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 21.71,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "set",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "27 Partition set 6-cell 5-ply (for line 15) 6-cell set 5 21.71",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 27'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "28",
+        "vendor_description": "Corrugated pad 3-ply 600x400 mm",
+        "rfx_line_no": 28,
+        "match_reason": "Exact match on item type (PAD), 3-ply, and dimensions 600x400 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 4.35,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "28 Corrugated pad 3-ply 600x400 mm 600x400 3 4.35",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 28'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "29",
+        "vendor_description": "Corrugated pad 3-ply 500x400 mm",
+        "rfx_line_no": 29,
+        "match_reason": "Exact match on item type (PAD), 3-ply, and dimensions 500x400 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 3.62,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "29 Corrugated pad 3-ply 500x400 mm 500x400 3 3.62",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 29'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "30",
+        "vendor_description": "Open sleeve 5-ply 800x600x500 mm",
+        "rfx_line_no": 30,
+        "match_reason": "Exact match on item type (SLEEVE), 5-ply, and dimensions 800x600x500 mm",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 51.55,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "30 Open sleeve 5-ply 800x600x500 mm 800x600x500 5 51.55",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 table row 'Item 30'"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      }
+    ],
+    "previous_contract_reference": {
+      "present": false,
+      "applies_to": "none",
+      "lines": [],
+      "verbatim": null
+    },
+    "discounts": [
+      {
+        "kind": "trade",
+        "percent": 3.5,
+        "condition": "applied on all invoices",
+        "condition_type": "none",
+        "threshold_value": null,
+        "verbatim": "* Rates shown are list rates. A trade discount of 3.5% shall be applied on all invoices.",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 2 footnote"
+        }
+      }
+    ],
+    "freight": {
+      "included": true,
+      "rate_value": null,
+      "rate_unit": null,
+      "verbatim": "Freight: included."
+    },
+    "tax": {
+      "basis": "ex_tax",
+      "gst_percent": null,
+      "verbatim": "All rates are per piece (per set for partitions), exclusive of GST, delivered at your Chakan plant."
+    },
+    "commercial": {
+      "incoterm": "Delivered at Chakan plant",
+      "payment_terms": "45 days",
+      "payment_days": 45,
+      "advance_percent": null,
+      "validity": "31-03-2028",
+      "lead_time_days": 7,
+      "moq": null,
+      "price_variation_clause": null,
+      "currency": "INR"
+    },
+    "questionnaire": [
+      {
+        "q_no": 1,
+        "answer": "Yes - certificate enclosed",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Q1 ISO 9001:2015 certificate Yes - certificate enclosed",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q1'"
+        }
+      },
+      {
+        "q_no": 2,
+        "answer": "Yes - fully equipped QC lab (BCT/ECT/Burst/Cobb/GSM).",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Q2 In-house BCT / ECT / Burst lab Yes - fully equipped QC lab (BCT/ECT/Burst/Cobb/GSM).",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q2'"
+        }
+      },
+      {
+        "q_no": 3,
+        "answer": "Yes",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Q3 GST registered & filing Yes",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q3'"
+        }
+      },
+      {
+        "q_no": 4,
+        "answer": "1,500 MT per month",
+        "value_yes_no": null,
+        "value_number": 1500,
+        "verbatim": "Q4 Monthly capacity 1,500 MT per month",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q4'"
+        }
+      },
+      {
+        "q_no": 5,
+        "answer": "7 days",
+        "value_yes_no": null,
+        "value_number": 7,
+        "verbatim": "Q5 Lead time to Chakan 7 days",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q5'"
+        }
+      },
+      {
+        "q_no": 6,
+        "answer": "300 PPM",
+        "value_yes_no": null,
+        "value_number": 300,
+        "verbatim": "Q6 Defect rate (PPM) 300 PPM",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q6'"
+        }
+      },
+      {
+        "q_no": 7,
+        "answer": "Yes - two plants (Wagholi & Ranjangaon).",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Q7 Backup plant / BCP Yes - two plants (Wagholi & Ranjangaon).",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q7'"
+        }
+      },
+      {
+        "q_no": 8,
+        "answer": "4 colour flexo + offset lamination",
+        "value_yes_no": null,
+        "value_number": 4,
+        "verbatim": "Q8 Flexo colours 4 colour flexo + offset lamination",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q8'"
+        }
+      },
+      {
+        "q_no": 9,
+        "answer": "FSC certified",
+        "value_yes_no": null,
+        "value_number": null,
+        "verbatim": "Q9 Recycled / FSC FSC certified",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q9'"
+        }
+      },
+      {
+        "q_no": 10,
+        "answer": "No",
+        "value_yes_no": "no",
+        "value_number": null,
+        "verbatim": "Q10 MSME (Udyam) No",
+        "source": {
+          "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+          "locator": "page 3 table row 'Q10'"
+        }
+      }
+    ],
+    "documents": [
+      {
+        "doc": "ISO_9001_2015_Certificate.pdf",
+        "type": "iso_certificate",
+        "holder": "Zentrix Packaging Solutions Pvt Ltd",
+        "cert_no": "ZQ-9001-2024-0871",
+        "standard": "ISO 9001:2015",
+        "issued_on": "2024-02-10",
+        "valid_until": "2027-02-09",
+        "issuer": "GLOBAL CERT REGISTRAR LTD (FICTIONAL)"
+      }
+    ],
+    "weights": [],
+    "unresolved": [
+      "Bank account name mismatch: footer states 'A/c Name: ZENTRIX TRADING CO.' while the quoting entity is 'Zentrix Packaging Solutions Pvt Ltd'; clarify legal payee name.",
+      "Quotation validity is printed as '31-03-2028' on a quotation dated '09 December 2026' (over 15 months validity); verify whether this is intentional or a typographical error for 31-03-2027.",
+      "Board GSM composition (e.g., 150/120/150, 180/120/150/120/180, 200/140/180/140/180/140/200) is not stated on the supplier's quotation; confirm compliance with RFx board specifications.",
+      "Applicable GST percentage is not stated ('exclusive of GST').",
+      "Lines 22 and 23 (7-ply RSC cartons 1000x600x600 mm and 1200x800x600 mm) are regretted as length above 800 mm exceeds machine deckle.",
+      "Q9 response states 'FSC certified' without stating recycled fibre content percentage or enclosing an FSC certificate.",
+      "ISO 9001:2015 certificate (ZQ-9001-2024-0871) expires on 2027-02-09 and carries 'FICTIONAL' / demo wording."
+    ]
+  },
+  "usage": {
+    "input": 11697,
+    "output": 8225
+  },
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "checks": [
+    {
+      "rfx_line_no": 1,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ground": [
+    {
+      "rfx_line_no": 1,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "Zentrix_Quotation_ZPS-QT-1287.pdf",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ms": 37748
+}

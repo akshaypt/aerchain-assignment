@@ -1,0 +1,767 @@
+{
+  "extraction": {
+    "vendor_identity": {
+      "name_on_document": "Indrayani Corrupack Pvt Ltd",
+      "gstin": null,
+      "tax_id": null,
+      "address": "Talegaon",
+      "bank_account_name": null,
+      "claims": []
+    },
+    "items": [
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 1,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 1 (PKG-1001).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 2,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 2 (PKG-1002).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 3,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 3 (PKG-1003).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 4,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 4 (PKG-1004).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 5,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 5 (PKG-1005).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 6,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 6 (PKG-1006).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 7,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 7 (PKG-1007).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 8,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 8 (PKG-1008).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 9,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 9 (PKG-1009).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "3-ply",
+        "vendor_description": "the 3-ply",
+        "rfx_line_no": 10,
+        "match_reason": "Supplier quoted '38 for the 3-ply', mapped to regular 3-ply RSC corrugated box line 10 (PKG-1010).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "38 for the 3-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": "Currency INR and unit per kg inherited from '₹42/kg for the 5-ply' in the same sentence."
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 11,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 11 (PKG-1011).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 12,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 12 (PKG-1012).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 13,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 13 (PKG-1013).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 14,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 14 (PKG-1014).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 15,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 15 (PKG-1015).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 16,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 16 (PKG-1016).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 17,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 17 (PKG-1017).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 18,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 18 (PKG-1018).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 19,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 19 (PKG-1019).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "5-ply",
+        "vendor_description": "the 5-ply",
+        "rfx_line_no": 20,
+        "match_reason": "Supplier quoted '₹42/kg for the 5-ply', mapped to regular 5-ply RSC corrugated box line 20 (PKG-1020).",
+        "match_confidence": "medium",
+        "status": "quoted",
+        "price_value": 42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "kg",
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "₹42/kg for the 5-ply",
+        "source": {
+          "doc": "email body",
+          "locator": "para 2"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      }
+    ],
+    "previous_contract_reference": {
+      "present": true,
+      "applies_to": "remaining_lines",
+      "lines": [],
+      "verbatim": "rest same as last year"
+    },
+    "discounts": [],
+    "freight": {
+      "included": false,
+      "rate_value": null,
+      "rate_unit": null,
+      "verbatim": "freight extra"
+    },
+    "tax": {
+      "basis": "unknown",
+      "gst_percent": null,
+      "verbatim": null
+    },
+    "commercial": {
+      "incoterm": null,
+      "payment_terms": null,
+      "payment_days": null,
+      "advance_percent": null,
+      "validity": null,
+      "lead_time_days": null,
+      "moq": null,
+      "price_variation_clause": null,
+      "currency": "INR"
+    },
+    "questionnaire": [],
+    "documents": [],
+    "weights": [],
+    "unresolved": [
+      "Ambiguous whether '38 for the 3-ply' applies only to 3-ply RSC boxes (lines 1-10) or also to 3-ply E-flute die-cut mailers (lines 24-25) and 3-ply corrugated pads (lines 28-29).",
+      "Ambiguous whether '₹42/kg for the 5-ply' applies only to 5-ply RSC boxes (lines 11-20) or also to 5-ply partition sets (lines 26-27) and 5-ply open sleeve (line 30).",
+      "'rest same as last year' does not specify actual prices or contract reference for remaining lines (7-ply RSC boxes lines 21-23, and non-RSC items lines 24-30 if not covered by the per-kg family rates).",
+      "Per-kg rates provided for 3-ply and 5-ply boxes without stating box weights per piece.",
+      "Freight is stated as 'freight extra' with no freight rate, unit, or Incoterm/delivery basis specified.",
+      "Tax basis (GST extra or inclusive) and GST percentage are not stated.",
+      "Commercial terms (payment terms, quote validity, lead time, MOQ) are not stated.",
+      "Supplier questionnaire (Q1-Q10) and supporting documents (such as ISO 9001:2015 certificate and GSTIN) were not provided."
+    ]
+  },
+  "usage": {
+    "input": 7158,
+    "output": 3782
+  },
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "checks": [
+    {
+      "rfx_line_no": 1,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ground": [
+    {
+      "rfx_line_no": 1,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "email body",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ms": 24921
+}

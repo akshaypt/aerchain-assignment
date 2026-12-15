@@ -1,0 +1,1008 @@
+{
+  "extraction": {
+    "vendor_identity": {
+      "name_on_document": "KESARWADI CARTON WORKS",
+      "gstin": "27BQRPK6614L1Z7",
+      "tax_id": null,
+      "address": "Gat No. 87, Kharabwadi, Chakan, Pune 410501",
+      "bank_account_name": null,
+      "claims": [
+        "MSME registered (UDYAM-MH-26-0178342)"
+      ]
+    },
+    "items": [
+      {
+        "vendor_ref": "Sr 1",
+        "vendor_description": "10 x 8 x 6 | 3 PLY BOX",
+        "rfx_line_no": 1,
+        "match_reason": "3-ply box 10 x 8 x 6 inches matches RFx line 1 (250x200x150 mm, ~9.8x7.9x5.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 7.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "7.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 1"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 2",
+        "vendor_description": "12 x 8 x 6 | 3 PLY BOX",
+        "rfx_line_no": 2,
+        "match_reason": "3-ply box 12 x 8 x 6 inches matches RFx line 2 (300x200x150 mm, ~11.8x7.9x5.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 8.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "8.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 2"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 3",
+        "vendor_description": "12 x 10 x 8 | 3 PLY BOX",
+        "rfx_line_no": 3,
+        "match_reason": "3-ply box 12 x 10 x 8 inches matches RFx line 3 (300x250x200 mm, ~11.8x9.8x7.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 12,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "12.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 3"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 4",
+        "vendor_description": "14 x 10 x 8 | 3 PLY BOX",
+        "rfx_line_no": 4,
+        "match_reason": "3-ply box 14 x 10 x 8 inches matches RFx line 4 (350x250x200 mm, ~13.8x9.8x7.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 13,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "13.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 4"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 5",
+        "vendor_description": "16 x 12 x 8 | 3 PLY BOX",
+        "rfx_line_no": 5,
+        "match_reason": "3-ply box 16 x 12 x 8 inches matches RFx line 5 (400x300x200 mm, ~15.7x11.8x7.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 15.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "15.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 5"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 6",
+        "vendor_description": "16 x 12 x 10 | 3 PLY BOX",
+        "rfx_line_no": 6,
+        "match_reason": "3-ply box 16 x 12 x 10 inches matches RFx line 6 (400x300x250 mm, ~15.7x11.8x9.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 17.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "17.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 6"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 7",
+        "vendor_description": "18 x 14 x 10 | 3 PLY BOX",
+        "rfx_line_no": 7,
+        "match_reason": "3-ply box 18 x 14 x 10 inches matches RFx line 7 (450x350x250 mm, ~17.7x13.8x9.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 20,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "20.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 7"
+        },
+        "legibility": "corrected",
+        "notes": "Printed value 21.50 is struck out and replaced by handwritten 20.00."
+      },
+      {
+        "vendor_ref": "Sr 8",
+        "vendor_description": "20 x 14 x 12 | 3 PLY BOX",
+        "rfx_line_no": 8,
+        "match_reason": "3-ply box 20 x 14 x 12 inches matches RFx line 8 (500x350x300 mm, ~19.7x13.8x11.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 26,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "26.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 8"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 9",
+        "vendor_description": "8 x 6 x 4 | 3 PLY BOX",
+        "rfx_line_no": 9,
+        "match_reason": "3-ply box 8 x 6 x 4 inches matches RFx line 9 (200x150x100 mm, ~7.9x5.9x3.9 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "5.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 9"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 10",
+        "vendor_description": "14 x 14 x 14 | 3 PLY BOX",
+        "rfx_line_no": 10,
+        "match_reason": "3-ply box 14 x 14 x 14 inches matches RFx line 10 (350x350x350 mm, ~13.8x13.8x13.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 23,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "23.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 10"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 11",
+        "vendor_description": "16 x 12 x 12 | 5 PLY BOX",
+        "rfx_line_no": 11,
+        "match_reason": "5-ply box 16 x 12 x 12 inches matches RFx line 11 (400x300x300 mm, ~15.7x11.8x11.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 37.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "37.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 11"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 12",
+        "vendor_description": "18 x 14 x 14 | 5 PLY BOX",
+        "rfx_line_no": 12,
+        "match_reason": "5-ply box 18 x 14 x 14 inches matches RFx line 12 (450x350x350 mm, ~17.7x13.8x13.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 50,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "50.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 12"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 13",
+        "vendor_description": "20 x 16 x 14 | 5 PLY BOX",
+        "rfx_line_no": 13,
+        "match_reason": "5-ply box 20 x 16 x 14 inches matches RFx line 13 (500x400x350 mm, ~19.7x15.7x13.8 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 59.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "59.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 13"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 14",
+        "vendor_description": "22 x 16 x 16 | 5 PLY BOX",
+        "rfx_line_no": 14,
+        "match_reason": "5-ply box 22 x 16 x 16 inches matches RFx line 14 (550x400x400 mm, ~21.7x15.7x15.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 69.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "69.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 14"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 15",
+        "vendor_description": "24 x 16 x 16 | 5 PLY BOX",
+        "rfx_line_no": 15,
+        "match_reason": "5-ply box 24 x 16 x 16 inches matches RFx line 15 (600x400x400 mm, ~23.6x15.7x15.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 75,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "75.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 15"
+        },
+        "legibility": "unclear",
+        "notes": "Rate figure is smudged/blurred on the photo; best reading is 75.00."
+      },
+      {
+        "vendor_ref": "Sr 16",
+        "vendor_description": "24 x 18 x 18 | 5 PLY BOX",
+        "rfx_line_no": 16,
+        "match_reason": "5-ply box 24 x 18 x 18 inches matches RFx line 16 (600x450x450 mm, ~23.6x17.7x17.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 86.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "86.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 16"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 17",
+        "vendor_description": "26 x 18 x 16 | 5 PLY BOX",
+        "rfx_line_no": 17,
+        "match_reason": "5-ply box 26 x 18 x 16 inches matches RFx line 17 (650x450x400 mm, ~25.6x17.7x15.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 80,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "80.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 17"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 18",
+        "vendor_description": "28 x 20 x 20 | 5 PLY BOX",
+        "rfx_line_no": 18,
+        "match_reason": "5-ply box 28 x 20 x 20 inches matches RFx line 18 (700x500x500 mm, ~27.6x19.7x19.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 112,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "112.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 18"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 19",
+        "vendor_description": "20 x 20 x 20 | 5 PLY BOX",
+        "rfx_line_no": 19,
+        "match_reason": "5-ply box 20 x 20 x 20 inches matches RFx line 19 (500x500x500 mm, ~19.7x19.7x19.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 89,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "89.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 19"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 20",
+        "vendor_description": "31 x 24 x 20 | 5 PLY BOX",
+        "rfx_line_no": 20,
+        "match_reason": "5-ply box 31 x 24 x 20 inches matches RFx line 20 (800x600x500 mm, ~31.5x23.6x19.7 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 134,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "134.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 20"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 21",
+        "vendor_description": "31 x 24 x 24 | 7 PLY BOX",
+        "rfx_line_no": 21,
+        "match_reason": "7-ply box 31 x 24 x 24 inches matches RFx line 21 (800x600x600 mm, ~31.5x23.6x23.6 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 259,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "259.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 21"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 22",
+        "vendor_description": "39 x 24 x 24 | 7 PLY BOX",
+        "rfx_line_no": 22,
+        "match_reason": "7-ply box 39 x 24 x 24 inches matches RFx line 22 (1000x600x600 mm, ~39.4x23.6x23.6 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 298,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "298.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 22"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 23",
+        "vendor_description": "47 x 31 x 24 | 7 PLY BOX",
+        "rfx_line_no": 23,
+        "match_reason": "7-ply box 47 x 31 x 24 inches matches RFx line 23 (1200x800x600 mm, ~47.2x31.5x23.6 in) rounded to whole inches.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 394,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "394.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 23"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Mailer box (die cut) - Line 24",
+        "vendor_description": "Mailer box (die cut) 300x220x80 mm",
+        "rfx_line_no": 24,
+        "match_reason": "Supplier states they do not manufacture die-cut mailer boxes at present, matching RFx line 24 (Die-cut mailer box 3-ply E-flute 300x220x80 mm).",
+        "match_confidence": "high",
+        "status": "regret",
+        "price_value": null,
+        "currency": null,
+        "price_per_qty": null,
+        "price_unit": null,
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "Mailer box (die cut) we are not doing at present.",
+        "source": {
+          "doc": "email body",
+          "locator": "para 4"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Mailer box (die cut) - Line 25",
+        "vendor_description": "Mailer box (die cut) 350x250x100 mm",
+        "rfx_line_no": 25,
+        "match_reason": "Supplier states they do not manufacture die-cut mailer boxes at present, matching RFx line 25 (Die-cut mailer box 3-ply E-flute 350x250x100 mm).",
+        "match_confidence": "high",
+        "status": "regret",
+        "price_value": null,
+        "currency": null,
+        "price_per_qty": null,
+        "price_unit": null,
+        "tax_basis": "unknown",
+        "delivery_basis": "unknown",
+        "verbatim": "Mailer box (die cut) we are not doing at present.",
+        "source": {
+          "doc": "email body",
+          "locator": "para 4"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 24",
+        "vendor_description": "12 KHANA PARTITION (20x16x14) | 5 PLY",
+        "rfx_line_no": 26,
+        "match_reason": "12-khana (12-cell) 5-ply partition for 20x16x14 in box matches RFx line 26 (Partition set 12-cell 5-ply for line 13, 500x400x350 mm).",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 35.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "35.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 24"
+        },
+        "legibility": "clear",
+        "notes": "Column header states 'Rate Rs/pc' whereas RFx unit is 'set'."
+      },
+      {
+        "vendor_ref": "Sr 25",
+        "vendor_description": "6 KHANA PARTITION (24x16x16) | 5 PLY",
+        "rfx_line_no": 27,
+        "match_reason": "6-khana (6-cell) 5-ply partition for 24x16x16 in box matches RFx line 27 (Partition set 6-cell 5-ply for line 15, 600x400x400 mm).",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 27,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "27.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 25"
+        },
+        "legibility": "clear",
+        "notes": "Column header states 'Rate Rs/pc' whereas RFx unit is 'set'."
+      },
+      {
+        "vendor_ref": "Sr 26",
+        "vendor_description": "PAD 24 x 16 | 3 PLY",
+        "rfx_line_no": 28,
+        "match_reason": "3-ply pad 24 x 16 inches matches RFx line 28 (Corrugated pad 3-ply 600x400 mm, ~23.6x15.7 in).",
+        "match_confidence": "high",
+        "status": "included_free",
+        "price_value": null,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "FREE*",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 26"
+        },
+        "legibility": "clear",
+        "notes": "Footnote states: '* Pads FREE with 5 ply box orders.'"
+      },
+      {
+        "vendor_ref": "Sr 27",
+        "vendor_description": "PAD 20 x 16 | 3 PLY",
+        "rfx_line_no": 29,
+        "match_reason": "3-ply pad 20 x 16 inches matches RFx line 29 (Corrugated pad 3-ply 500x400 mm, ~19.7x15.7 in).",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 4.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "4.50",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 27"
+        },
+        "legibility": "clear",
+        "notes": null
+      },
+      {
+        "vendor_ref": "Sr 28",
+        "vendor_description": "SLEEVE 31 x 24 x 20 | 5 PLY",
+        "rfx_line_no": 30,
+        "match_reason": "5-ply sleeve 31 x 24 x 20 inches matches RFx line 30 (Open sleeve 5-ply 800x600x500 mm, ~31.5x23.6x19.7 in).",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 67,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "tax_inclusive",
+        "delivery_basis": "delivered",
+        "verbatim": "67.00",
+        "source": {
+          "doc": "IMG_20261210_210832.jpg",
+          "locator": "photo row Sr 28"
+        },
+        "legibility": "clear",
+        "notes": null
+      }
+    ],
+    "previous_contract_reference": {
+      "present": false,
+      "applies_to": "none",
+      "lines": [],
+      "verbatim": null
+    },
+    "discounts": [],
+    "freight": {
+      "included": true,
+      "rate_value": null,
+      "rate_unit": null,
+      "verbatim": "Delivery Chakan/Talegaon free."
+    },
+    "tax": {
+      "basis": "tax_inclusive",
+      "gst_percent": null,
+      "verbatim": "Rates INCLUSIVE of GST."
+    },
+    "commercial": {
+      "incoterm": "Delivered Chakan/Talegaon",
+      "payment_terms": "Payment 30 days.",
+      "payment_days": 30,
+      "advance_percent": null,
+      "validity": null,
+      "lead_time_days": 12,
+      "moq": null,
+      "price_variation_clause": "Rates subject to change as per paper market.",
+      "currency": "INR"
+    },
+    "questionnaire": [
+      {
+        "q_no": 1,
+        "answer": "yes, certificate attached",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "1. ISO - yes, certificate attached",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 1"
+        }
+      },
+      {
+        "q_no": 2,
+        "answer": "we have BCT tester and burst tester. ECT we get done outside",
+        "value_yes_no": null,
+        "value_number": null,
+        "verbatim": "2. Lab - we have BCT tester and burst tester. ECT we get done outside",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 2"
+        }
+      },
+      {
+        "q_no": 3,
+        "answer": "yes regular",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "3. GST - yes regular",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 3"
+        }
+      },
+      {
+        "q_no": 4,
+        "answer": "250 ton per month",
+        "value_yes_no": null,
+        "value_number": 250,
+        "verbatim": "4. Capacity - 250 ton per month",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 4"
+        }
+      },
+      {
+        "q_no": 5,
+        "answer": "12 days",
+        "value_yes_no": null,
+        "value_number": 12,
+        "verbatim": "5. Lead time - 12 days",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 5"
+        }
+      },
+      {
+        "q_no": 6,
+        "answer": "approx 2500 ppm",
+        "value_yes_no": null,
+        "value_number": 2500,
+        "verbatim": "6. Complaints - approx 2500 ppm",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 6"
+        }
+      },
+      {
+        "q_no": 7,
+        "answer": "no, single unit",
+        "value_yes_no": "no",
+        "value_number": null,
+        "verbatim": "7. Backup plant - no, single unit",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 7"
+        }
+      },
+      {
+        "q_no": 8,
+        "answer": "2 colour",
+        "value_yes_no": null,
+        "value_number": 2,
+        "verbatim": "8. Printing - 2 colour",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 8"
+        }
+      },
+      {
+        "q_no": 9,
+        "answer": "around 80%",
+        "value_yes_no": null,
+        "value_number": 80,
+        "verbatim": "9. Recycled - around 80%",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 9"
+        }
+      },
+      {
+        "q_no": 10,
+        "answer": "yes, Udyam no. UDYAM-MH-26-0178342",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "10. MSME - yes, Udyam no. UDYAM-MH-26-0178342",
+        "source": {
+          "doc": "email body",
+          "locator": "para 3 item 10"
+        }
+      }
+    ],
+    "documents": [
+      {
+        "doc": "ISO_9001_2015_Certificate.pdf",
+        "type": "iso_certificate",
+        "holder": "Kesarwadi Carton Works",
+        "cert_no": "QMS/IN/24/90215",
+        "standard": "ISO 9001:2015",
+        "issued_on": "2024-09-15",
+        "valid_until": "2027-09-14",
+        "issuer": "BHARAT QUALITY ASSURANCE SERVICES (FICTIONAL)"
+      }
+    ],
+    "weights": [],
+    "unresolved": [
+      "Photo row Sr 15 (RFx line 15, 24 x 16 x 16 5 PLY BOX) rate is smudged/blurred (tentatively read as 75.00); confirm exact rate with supplier.",
+      "Photo row Sr 7 (RFx line 7, 18 x 14 x 10 3 PLY BOX) has printed 21.50 struck out and handwritten 20.00; confirm 20.00 is the final binding rate.",
+      "Photo row Sr 26 (RFx line 28, PAD 24 x 16 3 PLY) states 'FREE*' with footnote '* Pads FREE with 5 ply box orders.'; clarify standalone price if ordered without 5-ply boxes, quantity ratio/conditions for free pads, and whether the footnote also applies to Sr 27 (PAD 20 x 16 quoted at 4.50 without asterisk).",
+      "GST percentage included in 'Rates INCLUSIVE of GST.' is not stated; confirm the applicable GST % embedded in the prices.",
+      "Paper/board GSM specifications (e.g. 150/120/150, 180/120/150/120/180, 200/140/180/140/180/140/200) are not stated on the rate card; confirm compliance with RFx board specifications.",
+      "Validity period is not explicitly stated (titled 'RATE LIST 2026-27') and rates are 'subject to change as per paper market' without a defined index or formula; clarify quote validity and price-variation mechanism.",
+      "Photo rows Sr 24 and Sr 25 (RFx lines 26 and 27, 12-cell and 6-cell partitions) use table header 'Rate Rs/pc' while RFx unit is 'set'; confirm quoted rate covers the complete multi-cell partition set."
+    ]
+  },
+  "usage": {
+    "input": 9244,
+    "output": 7533
+  },
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "checks": [
+    {
+      "rfx_line_no": 1,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 22,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 23,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "IMG_20261210_210832.jpg",
+      "method": "second_read",
+      "ok": false,
+      "detail": "Second read failed: 429 [{\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-4-hydrogen, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 20h31m45.010046573s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"location\":\"global\",\"model\":\"gemini-4-hydrogen\"},\"quotaValue\":\"20\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"73905s\"}]}}]"
+    }
+  ],
+  "ground": [],
+  "ms": 119726
+}

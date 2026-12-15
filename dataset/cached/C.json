@@ -1,0 +1,1255 @@
+{
+  "extraction": {
+    "vendor_identity": {
+      "name_on_document": "MEKONG BOARDWORKS CO., LTD.",
+      "gstin": null,
+      "tax_id": "3702581946",
+      "address": "Lot C7, My Phuoc 3 Industrial Park, Ben Cat, Binh Duong, Vietnam",
+      "bank_account_name": null,
+      "claims": [
+        "Exporting corrugated packaging to customers in India, Bangladesh and the Middle East for eleven years",
+        "Monthly capacity is approximately 3,000 tonnes across two corrugators",
+        "Operates two plants (Binh Duong and Dong Nai)",
+        "Board carries FSC Mix certification with roughly 70% recycled fibre",
+        "ISO 9001:2015 certified"
+      ]
+    },
+    "items": [
+      {
+        "vendor_ref": "item 1",
+        "vendor_description": "three-ply regular slotted cartons, item 1",
+        "rfx_line_no": 1,
+        "match_reason": "Supplier explicitly maps to buyer item 1 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.062,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 1 at USD 0.062",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted per carton on CIF Nhava Sheva basis, exclusive of Indian customs duty, port and clearing charges"
+      },
+      {
+        "vendor_ref": "item 2",
+        "vendor_description": "three-ply regular slotted cartons, item 2",
+        "rfx_line_no": 2,
+        "match_reason": "Supplier explicitly maps to buyer item 2 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.072,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 2 at USD 0.072",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 3",
+        "vendor_description": "three-ply regular slotted cartons, item 3",
+        "rfx_line_no": 3,
+        "match_reason": "Supplier explicitly maps to buyer item 3 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.093,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 3 at USD 0.093",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 4",
+        "vendor_description": "three-ply regular slotted cartons, item 4",
+        "rfx_line_no": 4,
+        "match_reason": "Supplier explicitly maps to buyer item 4 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.105,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 4 at USD 0.105",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 5",
+        "vendor_description": "three-ply regular slotted cartons, item 5",
+        "rfx_line_no": 5,
+        "match_reason": "Supplier explicitly maps to buyer item 5 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.136,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 5 at USD 0.136",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 6",
+        "vendor_description": "three-ply regular slotted cartons, item 6",
+        "rfx_line_no": 6,
+        "match_reason": "Supplier explicitly maps to buyer item 6 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.142,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 6 at USD 0.142",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 7",
+        "vendor_description": "three-ply regular slotted cartons, item 7",
+        "rfx_line_no": 7,
+        "match_reason": "Supplier explicitly maps to buyer item 7 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.171,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 7 at USD 0.171",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 8",
+        "vendor_description": "three-ply regular slotted cartons, item 8",
+        "rfx_line_no": 8,
+        "match_reason": "Supplier explicitly maps to buyer item 8 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.211,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 8 at USD 0.211",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 9",
+        "vendor_description": "three-ply regular slotted cartons, item 9",
+        "rfx_line_no": 9,
+        "match_reason": "Supplier explicitly maps to buyer item 9 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.038,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 9 at USD 0.038",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 10",
+        "vendor_description": "three-ply regular slotted cartons, item 10",
+        "rfx_line_no": 10,
+        "match_reason": "Supplier explicitly maps to buyer item 10 (3-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.189,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 10 at USD 0.189",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 11",
+        "vendor_description": "five-ply range, item 11",
+        "rfx_line_no": 11,
+        "match_reason": "Supplier explicitly maps to buyer item 11 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.299,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 11 at USD 0.299",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 12",
+        "vendor_description": "five-ply range, item 12",
+        "rfx_line_no": 12,
+        "match_reason": "Supplier explicitly maps to buyer item 12 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.39,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 12 at USD 0.390",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 13",
+        "vendor_description": "five-ply range, item 13",
+        "rfx_line_no": 13,
+        "match_reason": "Supplier explicitly maps to buyer item 13 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.481,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 13 at USD 0.481",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 14",
+        "vendor_description": "five-ply range, item 14",
+        "rfx_line_no": 14,
+        "match_reason": "Supplier explicitly maps to buyer item 14 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.556,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 14 at USD 0.556",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 15",
+        "vendor_description": "five-ply range, item 15",
+        "rfx_line_no": 15,
+        "match_reason": "Supplier explicitly maps to buyer item 15 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.556,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 15 at USD 0.556",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 16",
+        "vendor_description": "five-ply range, item 16",
+        "rfx_line_no": 16,
+        "match_reason": "Supplier explicitly maps to buyer item 16 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.682,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 16 at USD 0.682",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 17",
+        "vendor_description": "five-ply range, item 17",
+        "rfx_line_no": 17,
+        "match_reason": "Supplier explicitly maps to buyer item 17 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.653,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 17 at USD 0.653",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 18",
+        "vendor_description": "five-ply range, item 18",
+        "rfx_line_no": 18,
+        "match_reason": "Supplier explicitly maps to buyer item 18 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.833,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 18 at USD 0.833",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 19",
+        "vendor_description": "five-ply range, item 19",
+        "rfx_line_no": 19,
+        "match_reason": "Supplier explicitly maps to buyer item 19 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.729,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 19 at USD 0.729",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 20",
+        "vendor_description": "five-ply range, item 20",
+        "rfx_line_no": 20,
+        "match_reason": "Supplier explicitly maps to buyer item 20 (5-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 1.071,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "item 20 at USD 1.071",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 7"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 21",
+        "vendor_description": "heavy duty seven-ply cartons (item 21)",
+        "rfx_line_no": 21,
+        "match_reason": "Supplier explicitly maps to buyer item 21 (7-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 2.007,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "heavy duty seven-ply cartons (items 21, 22 and 23) are offered at USD 2.007, USD 2.206 and USD 3.164 per carton respectively",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 22",
+        "vendor_description": "heavy duty seven-ply cartons (item 22)",
+        "rfx_line_no": 22,
+        "match_reason": "Supplier explicitly maps to buyer item 22 (7-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 2.206,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "heavy duty seven-ply cartons (items 21, 22 and 23) are offered at USD 2.007, USD 2.206 and USD 3.164 per carton respectively",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 23",
+        "vendor_description": "heavy duty seven-ply cartons (item 23)",
+        "rfx_line_no": 23,
+        "match_reason": "Supplier explicitly maps to buyer item 23 (7-ply RSC)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 3.164,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "heavy duty seven-ply cartons (items 21, 22 and 23) are offered at USD 2.007, USD 2.206 and USD 3.164 per carton respectively",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 24",
+        "vendor_description": "E-flute die-cut mailers, item 24",
+        "rfx_line_no": 24,
+        "match_reason": "Supplier explicitly maps to buyer item 24 (E-flute die-cut mailer)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.103,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "E-flute die-cut mailers, items 24 and 25, come to USD 0.103 and USD 0.134",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 25",
+        "vendor_description": "E-flute die-cut mailers, item 25",
+        "rfx_line_no": 25,
+        "match_reason": "Supplier explicitly maps to buyer item 25 (E-flute die-cut mailer)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.134,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "E-flute die-cut mailers, items 24 and 25, come to USD 0.103 and USD 0.134",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 26",
+        "vendor_description": "Partition sets for item 26",
+        "rfx_line_no": 26,
+        "match_reason": "Supplier explicitly maps to buyer item 26 (partition set)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.287,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "set",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "Partition sets for items 26 and 27 are USD 0.287 and USD 0.218 per set",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 27",
+        "vendor_description": "Partition sets for item 27",
+        "rfx_line_no": 27,
+        "match_reason": "Supplier explicitly maps to buyer item 27 (partition set)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.218,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "set",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "Partition sets for items 26 and 27 are USD 0.287 and USD 0.218 per set",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 28",
+        "vendor_description": "three-ply pads (item 28)",
+        "rfx_line_no": 28,
+        "match_reason": "Supplier explicitly maps to buyer item 28 (3-ply corrugated pad)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.041,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "the three-ply pads (items 28 and 29) are USD 0.041 and USD 0.038 per piece",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 29",
+        "vendor_description": "three-ply pads (item 29)",
+        "rfx_line_no": 29,
+        "match_reason": "Supplier explicitly maps to buyer item 29 (3-ply corrugated pad)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.038,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "the three-ply pads (items 28 and 29) are USD 0.041 and USD 0.038 per piece",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "item 30",
+        "vendor_description": "five-ply sleeve, item 30",
+        "rfx_line_no": 30,
+        "match_reason": "Supplier explicitly maps to buyer item 30 (5-ply open sleeve)",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 0.496,
+        "currency": "USD",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "cif",
+        "verbatim": "and the five-ply sleeve, item 30, is USD 0.496.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 8"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      }
+    ],
+    "previous_contract_reference": {
+      "present": false,
+      "applies_to": "none",
+      "lines": [],
+      "verbatim": null
+    },
+    "discounts": [
+      {
+        "kind": "volume",
+        "percent": 2,
+        "condition": "orders above 50,000 units per SKU",
+        "condition_type": "sku_quantity_threshold",
+        "threshold_value": 50000,
+        "verbatim": "For orders above 50,000 units per SKU we are pleased to offer an additional discount of 2%.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 9"
+        }
+      }
+    ],
+    "freight": {
+      "included": true,
+      "rate_value": null,
+      "rate_unit": null,
+      "verbatim": "prices are CIF Nhava Sheva, exclusive of Indian customs duty, port and clearing charges, which are for the buyer's account."
+    },
+    "tax": {
+      "basis": "ex_tax",
+      "gst_percent": null,
+      "verbatim": "prices are CIF Nhava Sheva, exclusive of Indian customs duty, port and clearing charges, which are for the buyer's account."
+    },
+    "commercial": {
+      "incoterm": "CIF Nhava Sheva",
+      "payment_terms": "30% advance with the purchase order and the balance 70% against scanned copy of the Bill of Lading",
+      "payment_days": null,
+      "advance_percent": 30,
+      "validity": "90 days",
+      "lead_time_days": 45,
+      "moq": null,
+      "price_variation_clause": null,
+      "currency": "USD"
+    },
+    "questionnaire": [
+      {
+        "q_no": 1,
+        "answer": "ISO 9001:2015 certified with certificate attached",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "we are ISO 9001:2015 certified and a copy of our certificate is attached.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 2,
+        "answer": "In-house quality laboratory performs BCT, ECT, burst and Cobb tests on every production lot",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Our quality laboratory performs BCT, ECT, burst and Cobb tests on every production lot.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 3,
+        "answer": "Registered with Vietnamese tax authority (tax code 3702581946) and fully compliant",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "We are registered with the Vietnamese tax authority (tax code 3702581946) and are fully compliant.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 4,
+        "answer": "Approximately 3,000 tonnes/month across two corrugators",
+        "value_yes_no": null,
+        "value_number": 3000,
+        "verbatim": "Our monthly capacity is approximately 3,000 tonnes across two corrugators.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 5,
+        "answer": "45 days from PO including ocean transit (CIF Nhava Sheva)",
+        "value_yes_no": null,
+        "value_number": 45,
+        "verbatim": "Lead time is 45 days from PO including ocean transit.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 9"
+        }
+      },
+      {
+        "q_no": 6,
+        "answer": "Around 800 PPM over the last twelve months",
+        "value_yes_no": null,
+        "value_number": 800,
+        "verbatim": "Our complaint rate over the last twelve months was around 800 PPM.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 7,
+        "answer": "Operates two plants (Binh Duong and Dong Nai) providing business continuity",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "We operate two plants (Binh Duong and Dong Nai), which provides business continuity.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 8,
+        "answer": "Up to six colours flexo",
+        "value_yes_no": null,
+        "value_number": 6,
+        "verbatim": "We can print up to six colours flexo.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 9,
+        "answer": "FSC Mix certification with roughly 70% recycled fibre",
+        "value_yes_no": "yes",
+        "value_number": 70,
+        "verbatim": "Our board carries FSC Mix certification with roughly 70% recycled fibre.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      },
+      {
+        "q_no": 10,
+        "answer": "Indian MSME registration is not applicable as an overseas company",
+        "value_yes_no": "not_applicable",
+        "value_number": null,
+        "verbatim": "As an overseas company, Indian MSME registration is not applicable to us.",
+        "source": {
+          "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+          "locator": "para 10"
+        }
+      }
+    ],
+    "documents": [
+      {
+        "doc": "ISO_9001_2015_Certificate.pdf",
+        "type": "iso_certificate",
+        "holder": "Mekong Boardworks Co., Ltd.",
+        "cert_no": "VN-QMS-2023-11902",
+        "standard": "ISO 9001:2015",
+        "issued_on": "2023-04-01",
+        "valid_until": "2026-03-31",
+        "issuer": "ASIA PACIFIC CERTIFICATION JSC (FICTIONAL)"
+      }
+    ],
+    "weights": [],
+    "unresolved": [
+      "Attached ISO 9001:2015 certificate (VN-QMS-2023-11902) expired on 2026-03-31, prior to the offer date of 2026-12-09; request current renewed certificate.",
+      "Prices and 45-day lead time are quoted CIF Nhava Sheva, excluding Indian customs duty, port/clearing charges, and inland freight/transit to the Chakan plant.",
+      "Clarify whether the 2% volume discount for orders above 50,000 units per SKU applies per individual purchase order or cumulative annual volume.",
+      "Supplier did not explicitly restate board GSM grades or dimensions in the offer letter to confirm compliance with RFx specs.",
+      "Supplier claims FSC Mix certification in Q9, but no FSC certificate was attached."
+    ]
+  },
+  "usage": {
+    "input": 9000,
+    "output": 10000
+  },
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "checks": [
+    {
+      "rfx_line_no": 1,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 22,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 23,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ground": [
+    {
+      "rfx_line_no": 1,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 22,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 23,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "Mekong_Boardworks_Offer_VAL-RFQ-PKG-2026-031.docx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price and quoted text found in source"
+    }
+  ],
+  "ms": 39332
+}

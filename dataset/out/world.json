@@ -1,0 +1,1272 @@
+{
+  "today": "2026-12-15",
+  "buyer": {
+    "company": "Vardhan Appliances Ltd (fictional)",
+    "plant": "Chakan Plant, Pune",
+    "buyer": "Priya Kulkarni, Category Manager - Packaging",
+    "approver": "Rajesh Menon, VP Procurement"
+  },
+  "rfx": {
+    "ref": "VAL/RFQ/PKG/2026-031",
+    "title": "Corrugated packaging annual rate contract FY 2027-28 (Chakan plant)",
+    "category": "Corrugated packaging",
+    "currency": "INR",
+    "issued_on": "2026-12-01",
+    "due_on": "2026-12-10",
+    "terms": {
+      "delivery": "Delivered to Chakan plant (DAP)",
+      "price_basis": "Ex-GST, per piece / per set",
+      "payment": "60 days from GRN",
+      "validity": "Rate contract 2027-04-01 to 2028-03-31",
+      "quality": "BCT and burst test report with every lot"
+    },
+    "lines": [
+      {
+        "line_no": 1,
+        "code": "PKG-1001",
+        "description": "Corrugated box RSC 3-ply 250x200x150 mm",
+        "uom": "piece",
+        "annual_qty": 95500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 250,
+          "W_mm": 200,
+          "H_mm": 150
+        }
+      },
+      {
+        "line_no": 2,
+        "code": "PKG-1002",
+        "description": "Corrugated box RSC 3-ply 300x200x150 mm",
+        "uom": "piece",
+        "annual_qty": 127000,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 300,
+          "W_mm": 200,
+          "H_mm": 150
+        }
+      },
+      {
+        "line_no": 3,
+        "code": "PKG-1003",
+        "description": "Corrugated box RSC 3-ply 300x250x200 mm",
+        "uom": "piece",
+        "annual_qty": 95500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 300,
+          "W_mm": 250,
+          "H_mm": 200
+        }
+      },
+      {
+        "line_no": 4,
+        "code": "PKG-1004",
+        "description": "Corrugated box RSC 3-ply 350x250x200 mm",
+        "uom": "piece",
+        "annual_qty": 79500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 350,
+          "W_mm": 250,
+          "H_mm": 200
+        }
+      },
+      {
+        "line_no": 5,
+        "code": "PKG-1005",
+        "description": "Corrugated box RSC 3-ply 400x300x200 mm",
+        "uom": "piece",
+        "annual_qty": 63500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 400,
+          "W_mm": 300,
+          "H_mm": 200
+        }
+      },
+      {
+        "line_no": 6,
+        "code": "PKG-1006",
+        "description": "Corrugated box RSC 3-ply 400x300x250 mm",
+        "uom": "piece",
+        "annual_qty": 63500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 400,
+          "W_mm": 300,
+          "H_mm": 250
+        }
+      },
+      {
+        "line_no": 7,
+        "code": "PKG-1007",
+        "description": "Corrugated box RSC 3-ply 450x350x250 mm",
+        "uom": "piece",
+        "annual_qty": 47500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 450,
+          "W_mm": 350,
+          "H_mm": 250
+        }
+      },
+      {
+        "line_no": 8,
+        "code": "PKG-1008",
+        "description": "Corrugated box RSC 3-ply 500x350x300 mm",
+        "uom": "piece",
+        "annual_qty": 39500,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 500,
+          "W_mm": 350,
+          "H_mm": 300
+        }
+      },
+      {
+        "line_no": 9,
+        "code": "PKG-1009",
+        "description": "Corrugated box RSC 3-ply 200x150x100 mm",
+        "uom": "piece",
+        "annual_qty": 159000,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 200,
+          "W_mm": 150,
+          "H_mm": 100
+        }
+      },
+      {
+        "line_no": 10,
+        "code": "PKG-1010",
+        "description": "Corrugated box RSC 3-ply 350x350x350 mm",
+        "uom": "piece",
+        "annual_qty": 32000,
+        "spec": {
+          "type": "RSC",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 350,
+          "W_mm": 350,
+          "H_mm": 350
+        }
+      },
+      {
+        "line_no": 11,
+        "code": "PKG-1011",
+        "description": "Corrugated box RSC 5-ply 400x300x300 mm",
+        "uom": "piece",
+        "annual_qty": 63500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 400,
+          "W_mm": 300,
+          "H_mm": 300
+        }
+      },
+      {
+        "line_no": 12,
+        "code": "PKG-1012",
+        "description": "Corrugated box RSC 5-ply 450x350x350 mm",
+        "uom": "piece",
+        "annual_qty": 55500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 450,
+          "W_mm": 350,
+          "H_mm": 350
+        }
+      },
+      {
+        "line_no": 13,
+        "code": "PKG-1013",
+        "description": "Corrugated box RSC 5-ply 500x400x350 mm",
+        "uom": "piece",
+        "annual_qty": 47500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 500,
+          "W_mm": 400,
+          "H_mm": 350
+        }
+      },
+      {
+        "line_no": 14,
+        "code": "PKG-1014",
+        "description": "Corrugated box RSC 5-ply 550x400x400 mm",
+        "uom": "piece",
+        "annual_qty": 39500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 550,
+          "W_mm": 400,
+          "H_mm": 400
+        }
+      },
+      {
+        "line_no": 15,
+        "code": "PKG-1015",
+        "description": "Corrugated box RSC 5-ply 600x400x400 mm",
+        "uom": "piece",
+        "annual_qty": 39500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 600,
+          "W_mm": 400,
+          "H_mm": 400
+        }
+      },
+      {
+        "line_no": 16,
+        "code": "PKG-1016",
+        "description": "Corrugated box RSC 5-ply 600x450x450 mm",
+        "uom": "piece",
+        "annual_qty": 32000,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 600,
+          "W_mm": 450,
+          "H_mm": 450
+        }
+      },
+      {
+        "line_no": 17,
+        "code": "PKG-1017",
+        "description": "Corrugated box RSC 5-ply 650x450x400 mm",
+        "uom": "piece",
+        "annual_qty": 24000,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 650,
+          "W_mm": 450,
+          "H_mm": 400
+        }
+      },
+      {
+        "line_no": 18,
+        "code": "PKG-1018",
+        "description": "Corrugated box RSC 5-ply 700x500x500 mm",
+        "uom": "piece",
+        "annual_qty": 19000,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 700,
+          "W_mm": 500,
+          "H_mm": 500
+        }
+      },
+      {
+        "line_no": 19,
+        "code": "PKG-1019",
+        "description": "Corrugated box RSC 5-ply 500x500x500 mm",
+        "uom": "piece",
+        "annual_qty": 24000,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 500,
+          "W_mm": 500,
+          "H_mm": 500
+        }
+      },
+      {
+        "line_no": 20,
+        "code": "PKG-1020",
+        "description": "Corrugated box RSC 5-ply 800x600x500 mm",
+        "uom": "piece",
+        "annual_qty": 12500,
+        "spec": {
+          "type": "RSC",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 800,
+          "W_mm": 600,
+          "H_mm": 500
+        }
+      },
+      {
+        "line_no": 21,
+        "code": "PKG-1021",
+        "description": "Corrugated box RSC 7-ply 800x600x600 mm",
+        "uom": "piece",
+        "annual_qty": 9500,
+        "spec": {
+          "type": "RSC",
+          "ply": 7,
+          "board_build_gsm": "200/140/180/140/180/140/200",
+          "board_gsm": 1369.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 800,
+          "W_mm": 600,
+          "H_mm": 600
+        }
+      },
+      {
+        "line_no": 22,
+        "code": "PKG-1022",
+        "description": "Corrugated box RSC 7-ply 1000x600x600 mm",
+        "uom": "piece",
+        "annual_qty": 6500,
+        "spec": {
+          "type": "RSC",
+          "ply": 7,
+          "board_build_gsm": "200/140/180/140/180/140/200",
+          "board_gsm": 1369.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 1000,
+          "W_mm": 600,
+          "H_mm": 600
+        }
+      },
+      {
+        "line_no": 23,
+        "code": "PKG-1023",
+        "description": "Corrugated box RSC 7-ply 1200x800x600 mm",
+        "uom": "piece",
+        "annual_qty": 5000,
+        "spec": {
+          "type": "RSC",
+          "ply": 7,
+          "board_build_gsm": "200/140/180/140/180/140/200",
+          "board_gsm": 1369.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 1200,
+          "W_mm": 800,
+          "H_mm": 600
+        }
+      },
+      {
+        "line_no": 24,
+        "code": "PKG-1024",
+        "description": "Die-cut mailer box 3-ply E-flute 300x220x80 mm",
+        "uom": "piece",
+        "annual_qty": 79500,
+        "spec": {
+          "type": "MAILER",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 300,
+          "W_mm": 220,
+          "H_mm": 80,
+          "blank_mm": [
+            760,
+            560
+          ],
+          "flute": "E"
+        }
+      },
+      {
+        "line_no": 25,
+        "code": "PKG-1025",
+        "description": "Die-cut mailer box 3-ply E-flute 350x250x100 mm",
+        "uom": "piece",
+        "annual_qty": 63500,
+        "spec": {
+          "type": "MAILER",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "1-colour flexo",
+          "L_mm": 350,
+          "W_mm": 250,
+          "H_mm": 100,
+          "blank_mm": [
+            900,
+            650
+          ],
+          "flute": "E"
+        }
+      },
+      {
+        "line_no": 26,
+        "code": "PKG-1026",
+        "description": "Partition set 12-cell 5-ply (for line 13)",
+        "uom": "set",
+        "annual_qty": 24000,
+        "spec": {
+          "type": "PARTITION",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "plain",
+          "cells": 12,
+          "for_line": 13,
+          "board_area_m2": 0.62
+        }
+      },
+      {
+        "line_no": 27,
+        "code": "PKG-1027",
+        "description": "Partition set 6-cell 5-ply (for line 15)",
+        "uom": "set",
+        "annual_qty": 19000,
+        "spec": {
+          "type": "PARTITION",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "plain",
+          "cells": 6,
+          "for_line": 15,
+          "board_area_m2": 0.48
+        }
+      },
+      {
+        "line_no": 28,
+        "code": "PKG-1028",
+        "description": "Corrugated pad 3-ply 600x400 mm",
+        "uom": "piece",
+        "annual_qty": 79500,
+        "spec": {
+          "type": "PAD",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "plain",
+          "sheet_mm": [
+            600,
+            400
+          ]
+        }
+      },
+      {
+        "line_no": 29,
+        "code": "PKG-1029",
+        "description": "Corrugated pad 3-ply 500x400 mm",
+        "uom": "piece",
+        "annual_qty": 63500,
+        "spec": {
+          "type": "PAD",
+          "ply": 3,
+          "board_build_gsm": "150/120/150",
+          "board_gsm": 474.0,
+          "bf": 18,
+          "print": "plain",
+          "sheet_mm": [
+            500,
+            400
+          ]
+        }
+      },
+      {
+        "line_no": 30,
+        "code": "PKG-1030",
+        "description": "Open sleeve 5-ply 800x600x500 mm",
+        "uom": "piece",
+        "annual_qty": 12500,
+        "spec": {
+          "type": "SLEEVE",
+          "ply": 5,
+          "board_build_gsm": "180/120/150/120/180",
+          "board_gsm": 858.0,
+          "bf": 20,
+          "print": "1-colour flexo",
+          "L_mm": 800,
+          "W_mm": 600,
+          "H_mm": 500
+        }
+      }
+    ],
+    "questionnaire": [
+      {
+        "q_no": 1,
+        "text": "Do you hold a valid ISO 9001:2015 certificate? Attach a copy.",
+        "type": "yes_no_doc",
+        "knockout": true,
+        "weight": 0
+      },
+      {
+        "q_no": 2,
+        "text": "Do you have an in-house lab for Box Compression (BCT), Edge Crush (ECT) and Burst Strength testing?",
+        "type": "yes_no",
+        "knockout": true,
+        "weight": 0
+      },
+      {
+        "q_no": 3,
+        "text": "Are you registered for GST and filing returns regularly? (Overseas suppliers: equivalent tax registration)",
+        "type": "yes_no",
+        "knockout": true,
+        "weight": 0
+      },
+      {
+        "q_no": 4,
+        "text": "Monthly converting capacity (tonnes/month)",
+        "type": "number",
+        "knockout": false,
+        "weight": 15,
+        "rule": ">=200 full marks, 100-199 half"
+      },
+      {
+        "q_no": 5,
+        "text": "Standard lead time from PO to delivery at Chakan (days)",
+        "type": "number",
+        "knockout": false,
+        "weight": 20,
+        "rule": "<=10 full, 11-15 half, >15 zero"
+      },
+      {
+        "q_no": 6,
+        "text": "Customer complaint / defect rate over last 12 months (PPM)",
+        "type": "number",
+        "knockout": false,
+        "weight": 20,
+        "rule": "<=1500 full, 1501-3000 half, >3000 zero"
+      },
+      {
+        "q_no": 7,
+        "text": "Do you have a backup plant or documented business continuity plan?",
+        "type": "yes_no",
+        "knockout": false,
+        "weight": 15
+      },
+      {
+        "q_no": 8,
+        "text": "Maximum flexo printing colours",
+        "type": "number",
+        "knockout": false,
+        "weight": 10,
+        "rule": ">=2 full"
+      },
+      {
+        "q_no": 9,
+        "text": "Recycled fibre content (%) or FSC certification",
+        "type": "text",
+        "knockout": false,
+        "weight": 10,
+        "rule": "any disclosed = full"
+      },
+      {
+        "q_no": 10,
+        "text": "Are you registered as an MSME (Udyam)? Provide Udyam number.",
+        "type": "yes_no",
+        "knockout": false,
+        "weight": 10,
+        "rule": "disclosed either way = full"
+      }
+    ],
+    "pass_rule": {
+      "knockouts_must_be_verified_yes": true,
+      "min_score": 60,
+      "max_score": 100
+    }
+  },
+  "vendors": [
+    {
+      "key": "A",
+      "name": "Deccan Corrufab Pvt Ltd",
+      "short": "Deccan Corrufab",
+      "city": "Bhosari, Pune",
+      "state": "Maharashtra",
+      "pan": "AAHCD4821K",
+      "country": "IN",
+      "contact": "Vikram Joshi",
+      "email": "sales@deccancorrufab.example",
+      "gstin": "27AAHCD4821K1ZI"
+    },
+    {
+      "key": "B",
+      "name": "Zentrix Packaging Solutions Pvt Ltd",
+      "short": "Zentrix Packaging",
+      "city": "Wagholi, Pune",
+      "state": "Maharashtra",
+      "pan": "AAKCZ7730M",
+      "country": "IN",
+      "contact": "Rohit Malhotra",
+      "email": "rohit@zentrixpack.example",
+      "gstin": "27AAKCZ7730M1ZJ"
+    },
+    {
+      "key": "C",
+      "name": "Mekong Boardworks Co., Ltd.",
+      "short": "Mekong Boardworks",
+      "city": "Binh Duong",
+      "state": "Vietnam",
+      "pan": null,
+      "country": "VN",
+      "contact": "Nguyen Thi Lan",
+      "email": "export@mekongboard.example",
+      "gstin": null,
+      "tax_id": "VN 3702581946"
+    },
+    {
+      "key": "D",
+      "name": "Kesarwadi Carton Works",
+      "short": "Kesarwadi Carton",
+      "city": "Chakan, Pune",
+      "state": "Maharashtra",
+      "pan": "BQRPK6614L",
+      "country": "IN",
+      "contact": "Santosh Kesarwadi",
+      "email": "kesarwadicartons@gmail.example",
+      "gstin": "27BQRPK6614L1Z7"
+    },
+    {
+      "key": "E",
+      "name": "Indrayani Corrupack Pvt Ltd",
+      "short": "Indrayani Corrupack",
+      "city": "Talegaon, Pune",
+      "state": "Maharashtra",
+      "pan": "AADCI2290F",
+      "country": "IN",
+      "contact": "Meera Deshpande",
+      "email": "meera@indrayanicorrupack.example",
+      "gstin": "27AADCI2290F1ZP"
+    }
+  ],
+  "registry_simulated": {
+    "A": {
+      "gst": {
+        "gstin": "27AAHCD4821K1ZI",
+        "legal_name": "DECCAN CORRUFAB PRIVATE LIMITED",
+        "status": "Active",
+        "registered_on": "2017-07-01",
+        "returns_filed_last_12m": 12,
+        "state": "Maharashtra"
+      },
+      "mca": {
+        "cin": "U21012PN2009PTC134412",
+        "status": "Active",
+        "incorporated_on": "2009-03-18",
+        "paid_up_capital_inr": 25000000,
+        "directors": [
+          "Vikram Joshi",
+          "Anita Joshi"
+        ],
+        "director_disqualified": false
+      },
+      "udyam": null,
+      "litigation": [
+        {
+          "case_no": "COMS/412/2025",
+          "court": "Commercial Court, Pune",
+          "parties": "Saffron Home Appliances Pvt Ltd vs Deccan Corrufab Pvt Ltd",
+          "nature": "Commercial suit: alleged delivery default and recovery of INR 18.6 lakh",
+          "status": "Pending, next hearing 2027-01-21",
+          "matched_on": "CIN"
+        }
+      ],
+      "debarment": []
+    },
+    "B": {
+      "gst": {
+        "gstin": "27AAKCZ7730M1ZJ",
+        "legal_name": "ZENTRIX PACKAGING SOLUTIONS PRIVATE LIMITED",
+        "status": "Cancelled",
+        "cancelled_on": "2026-10-09",
+        "cancellation_reason": "Suo moto cancellation: returns not filed for continuous six months",
+        "registered_on": "2026-05-22",
+        "returns_filed_last_12m": 1,
+        "state": "Maharashtra"
+      },
+      "mca": {
+        "cin": "U22219PN2026PTC229871",
+        "status": "Active",
+        "incorporated_on": "2026-05-11",
+        "paid_up_capital_inr": 100000,
+        "directors": [
+          "Rohit Malhotra",
+          "Sameer Kale"
+        ],
+        "director_disqualified": false
+      },
+      "udyam": null,
+      "litigation": [],
+      "debarment": []
+    },
+    "C": {
+      "gst": null,
+      "mca": null,
+      "udyam": null,
+      "litigation": [],
+      "debarment": [],
+      "note": "Overseas entity: Indian registries not applicable. Verify via VN business registry, D&B report or trade references."
+    },
+    "D": {
+      "gst": {
+        "gstin": "27BQRPK6614L1Z7",
+        "legal_name": "SANTOSH RAMDAS KESARWADI",
+        "trade_name": "KESARWADI CARTON WORKS",
+        "status": "Active",
+        "registered_on": "2019-08-12",
+        "returns_filed_last_12m": 12,
+        "state": "Maharashtra"
+      },
+      "mca": null,
+      "udyam": {
+        "udyam_no": "UDYAM-MH-26-0178342",
+        "category": "Micro",
+        "registered_on": "2021-02-03"
+      },
+      "litigation": [
+        {
+          "case_no": "CC/2214/2023",
+          "court": "JMFC, Nashik",
+          "parties": "Shree Traders vs Kesarwadi Box Udyog",
+          "nature": "Cheque dishonour (NI Act s.138)",
+          "status": "Disposed 2024",
+          "matched_on": "name only (similar name, different city, no GSTIN/PAN match)"
+        }
+      ],
+      "debarment": []
+    },
+    "E": {
+      "gst": {
+        "gstin": "27AADCI2290F1ZP",
+        "legal_name": "INDRAYANI CORRUPACK PRIVATE LIMITED",
+        "status": "Active",
+        "registered_on": "2017-07-01",
+        "returns_filed_last_12m": 12,
+        "state": "Maharashtra"
+      },
+      "mca": {
+        "cin": "U21015PN2012PTC145590",
+        "status": "Active",
+        "incorporated_on": "2012-06-04",
+        "paid_up_capital_inr": 40000000,
+        "directors": [
+          "Meera Deshpande",
+          "Arun Deshpande"
+        ],
+        "director_disqualified": false
+      },
+      "udyam": null,
+      "litigation": [],
+      "debarment": []
+    }
+  },
+  "internal_history": {
+    "A": {
+      "vendor_since": "2023-04-01",
+      "pos_last_24m": 46,
+      "otif_pct": 91.5,
+      "quality_rejections_24m": 3,
+      "open_disputes": 0,
+      "spend_last_fy_inr": 5900000
+    },
+    "B": null,
+    "C": null,
+    "D": null,
+    "E": {
+      "vendor_since": "2020-09-01",
+      "pos_last_24m": 188,
+      "otif_pct": 96.2,
+      "quality_rejections_24m": 2,
+      "open_disputes": 0,
+      "spend_last_fy_inr": 26800000
+    }
+  },
+  "vendor_master_bank_account_name": {
+    "A": "Deccan Corrufab Pvt Ltd",
+    "E": "Indrayani Corrupack Pvt Ltd"
+  },
+  "price_history": [
+    {
+      "vendor_key": "E",
+      "line_no": 1,
+      "unit_price_inr": 6.82,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 66500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 2,
+      "unit_price_inr": 7.36,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 88500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 3,
+      "unit_price_inr": 10.24,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 66500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 4,
+      "unit_price_inr": 11.08,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 55500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 5,
+      "unit_price_inr": 13.93,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 44000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 6,
+      "unit_price_inr": 15.55,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 44000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 7,
+      "unit_price_inr": 19.05,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 33000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 8,
+      "unit_price_inr": 21.97,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 27500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 9,
+      "unit_price_inr": 4.06,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 111000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 10,
+      "unit_price_inr": 19.19,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 22000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 11,
+      "unit_price_inr": 32.6,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 44000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 12,
+      "unit_price_inr": 42.73,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 38500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 13,
+      "unit_price_inr": 52.66,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 33000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 14,
+      "unit_price_inr": 59.07,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 27500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 15,
+      "unit_price_inr": 61.99,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 27500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 16,
+      "unit_price_inr": 71.92,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 22000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 17,
+      "unit_price_inr": 70.57,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 16500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 18,
+      "unit_price_inr": 92.53,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 13000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 19,
+      "unit_price_inr": 77.61,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 16500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 20,
+      "unit_price_inr": 115.52,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 8500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 21,
+      "unit_price_inr": 212.1,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 6500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 22,
+      "unit_price_inr": 238.87,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 4500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 23,
+      "unit_price_inr": 354.52,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 3500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 24,
+      "unit_price_inr": 10.79,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 55500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 25,
+      "unit_price_inr": 14.33,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 44000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 26,
+      "unit_price_inr": 29.18,
+      "uom": "set",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 16500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 27,
+      "unit_price_inr": 22.86,
+      "uom": "set",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 13000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 28,
+      "unit_price_inr": 4.55,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 55500
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 29,
+      "unit_price_inr": 3.89,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 44000
+    },
+    {
+      "vendor_key": "E",
+      "line_no": 30,
+      "unit_price_inr": 54.54,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-014",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 8500
+    },
+    {
+      "vendor_key": "A",
+      "line_no": 5,
+      "unit_price_inr": 14.3,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-019",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 19000
+    },
+    {
+      "vendor_key": "A",
+      "line_no": 6,
+      "unit_price_inr": 15.67,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-019",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 19000
+    },
+    {
+      "vendor_key": "A",
+      "line_no": 11,
+      "unit_price_inr": 33.28,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-019",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 19000
+    },
+    {
+      "vendor_key": "A",
+      "line_no": 12,
+      "unit_price_inr": 44.03,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-019",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 16500
+    },
+    {
+      "vendor_key": "A",
+      "line_no": 13,
+      "unit_price_inr": 52.8,
+      "uom": "piece",
+      "basis": "delivered, ex-GST",
+      "contract_ref": "VAL/PKG/RC-2025-019",
+      "valid_from": "2025-04-01",
+      "valid_to": "2026-03-31",
+      "annual_qty_awarded": 14000
+    }
+  ],
+  "fx": [
+    {
+      "pair": "USD/INR",
+      "rate": 88.4,
+      "as_of": "2026-12-12",
+      "source": "Reference rate (simulated)"
+    }
+  ],
+  "assumptions": {
+    "freight_inr_per_kg_default": 3.0,
+    "gst_rate": 0.18,
+    "import_duty_rate": 0.11,
+    "import_clearing_rate": 0.03,
+    "kraft_board_floor_inr_per_kg": 33.0
+  }
+}

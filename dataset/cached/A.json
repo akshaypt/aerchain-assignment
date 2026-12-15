@@ -1,0 +1,1253 @@
+{
+  "extraction": {
+    "vendor_identity": {
+      "name_on_document": "DECCAN CORRUFAB PVT LTD",
+      "gstin": "27AAHCD4821K1ZI",
+      "tax_id": null,
+      "address": "Plot G-14, MIDC Bhosari, Pune 411026",
+      "bank_account_name": null,
+      "claims": [
+        "900 MT / month converting capacity",
+        "Approx 1200 PPM customer complaint / defect rate over last 12 months",
+        "Second unit at Chakan MIDC (Phase II) as backup plant",
+        "Medium enterprise (not registered as MSME)"
+      ]
+    },
+    "items": [
+      {
+        "vendor_ref": "DCF-7P-RSC-101",
+        "vendor_description": "7 Ply Brown Corrugated Box (RSC), 1 col print | 1200x800x600 | 7 | 200/140/180/140/180/140/200",
+        "rfx_line_no": 23,
+        "match_reason": "Exact match on 7-ply RSC corrugated box, dimensions 1200x800x600 mm, and board GSM 200/140/180/140/180/140/200.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 364.81,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "364.81 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G7:H7"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-7P-RSC-102",
+        "vendor_description": "7 Ply Brown Corrugated Box (RSC), 1 col print | 1000x600x600 | 7 | 200/140/180/140/180/140/200",
+        "rfx_line_no": 22,
+        "match_reason": "Exact match on 7-ply RSC corrugated box, dimensions 1000x600x600 mm, and board GSM 200/140/180/140/180/140/200.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 248.75,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "248.75 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G8:H8"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-7P-RSC-103",
+        "vendor_description": "7 Ply Brown Corrugated Box (RSC), 1 col print | 800x600x600 | 7 | 200/140/180/140/180/140/200",
+        "rfx_line_no": 21,
+        "match_reason": "Exact match on 7-ply RSC corrugated box, dimensions 800x600x600 mm, and board GSM 200/140/180/140/180/140/200.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 220.96,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "220.96 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G9:H9"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-104",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 800x600x500 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 20,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 800x600x500 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 125.24,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "125.24 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G10:H10"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-105",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 700x500x500 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 18,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 700x500x500 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 93.41,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "93.41 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G11:H11"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-106",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 500x500x500 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 19,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 500x500x500 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 81.75,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "81.75 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G12:H12"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-107",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 600x450x450 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 16,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 600x450x450 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 77.9,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "77.9 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G13:H13"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-108",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 650x450x400 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 17,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 650x450x400 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 76.14,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "76.14 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G14:H14"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-109",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 600x400x400 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 15,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 600x400x400 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 61.94,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "61.94 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G15:H15"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-110",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 550x400x400 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 14,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 550x400x400 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 59.39,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "59.39 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G16:H16"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-111",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 500x400x350 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 13,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 500x400x350 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 54.46,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "54.46 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G17:H17"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-112",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 450x350x350 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 12,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 450x350x350 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 43.42,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "43.42 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G18:H18"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-RSC-113",
+        "vendor_description": "5 Ply Brown Corrugated Box (RSC), 1 col print | 400x300x300 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 11,
+        "match_reason": "Exact match on 5-ply RSC corrugated box, dimensions 400x300x300 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 34.52,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "34.52 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G19:H19"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-114",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 500x350x300 | 3 | 150/120/150",
+        "rfx_line_no": 8,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 500x350x300 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 23.21,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "23.21 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G20:H20"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-115",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 350x350x350 | 3 | 150/120/150",
+        "rfx_line_no": 10,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 350x350x350 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 20.72,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "20.72 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G21:H21"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-116",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 450x350x250 | 3 | 150/120/150",
+        "rfx_line_no": 7,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 450x350x250 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 20.44,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "20.44 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G22:H22"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-117",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 400x300x250 | 3 | 150/120/150",
+        "rfx_line_no": 6,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 400x300x250 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 16.38,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "16.38 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G23:H23"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-118",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 400x300x200 | 3 | 150/120/150",
+        "rfx_line_no": 5,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 400x300x200 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 14.26,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "14.26 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G24:H24"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-119",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 350x250x200 | 3 | 150/120/150",
+        "rfx_line_no": 4,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 350x250x200 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 11.01,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "11.01 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G25:H25"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-120",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 300x250x200 | 3 | 150/120/150",
+        "rfx_line_no": 3,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 300x250x200 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 10.5,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "10.5 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G26:H26"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-121",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 300x200x150 | 3 | 150/120/150",
+        "rfx_line_no": 2,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 300x200x150 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 7.82,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "7.82 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G27:H27"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-122",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 250x200x150 | 3 | 150/120/150",
+        "rfx_line_no": 1,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 250x200x150 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 7.07,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "7.07 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G28:H28"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-3P-RSC-123",
+        "vendor_description": "3 Ply Brown Corrugated Box (RSC), 1 col print | 200x150x100 | 3 | 150/120/150",
+        "rfx_line_no": 9,
+        "match_reason": "Exact match on 3-ply RSC corrugated box, dimensions 200x150x100 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 4.21,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "4.21 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G29:H29"
+        },
+        "legibility": "not_applicable",
+        "notes": "Quoted with 1 colour print."
+      },
+      {
+        "vendor_ref": "DCF-5P-SLE-124",
+        "vendor_description": "5 Ply Sleeve (open both ends) | 800x600x500 | 5 | 180/120/150/120/180",
+        "rfx_line_no": 30,
+        "match_reason": "Exact match on 5-ply open sleeve, dimensions 800x600x500 mm, and board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 55.58,
+        "currency": "INR",
+        "price_per_qty": 1,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "55.58 | Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G30:H30"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "DCF-3P-MAI-125",
+        "vendor_description": "Die Cut Mailer Box, E flute, 3 Ply | 350x250x100 | 3 | 150/120/150",
+        "rfx_line_no": 25,
+        "match_reason": "Exact match on 3-ply E-flute die-cut mailer box, dimensions 350x250x100 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 1493,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "1493 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G31:H31"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "DCF-3P-MAI-126",
+        "vendor_description": "Die Cut Mailer Box, E flute, 3 Ply | 300x220x80 | 3 | 150/120/150",
+        "rfx_line_no": 24,
+        "match_reason": "Exact match on 3-ply E-flute die-cut mailer box, dimensions 300x220x80 mm, and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 1074,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "1074 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G32:H32"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "DCF-5P-PAR-127",
+        "vendor_description": "Partition 12 Cell 5 Ply (suits 500x400x350 box) | as per sample | 5 | 180/120/150/120/180",
+        "rfx_line_no": 26,
+        "match_reason": "Matches 12-cell 5-ply partition set for line 13 (500x400x350 mm box) with board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 3146,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "3146 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G33:H33"
+        },
+        "legibility": "not_applicable",
+        "notes": "Supplier unit stated as '100 Nos' whereas RFx line 26 unit is 'set'."
+      },
+      {
+        "vendor_ref": "DCF-5P-PAR-128",
+        "vendor_description": "Partition 6 Cell 5 Ply (suits 600x400x400 box) | as per sample | 5 | 180/120/150/120/180",
+        "rfx_line_no": 27,
+        "match_reason": "Matches 6-cell 5-ply partition set for line 15 (600x400x400 mm box) with board GSM 180/120/150/120/180.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 2273,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "2273 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G34:H34"
+        },
+        "legibility": "not_applicable",
+        "notes": "Supplier unit stated as '100 Nos' whereas RFx line 27 unit is 'set'."
+      },
+      {
+        "vendor_ref": "DCF-3P-PAD-129",
+        "vendor_description": "3 Ply Pad / Sheet | 600x400 | 3 | 150/120/150",
+        "rfx_line_no": 28,
+        "match_reason": "Exact match on 3-ply corrugated pad/sheet 600x400 mm and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 466,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "466 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G35:H35"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      },
+      {
+        "vendor_ref": "DCF-3P-PAD-130",
+        "vendor_description": "3 Ply Pad / Sheet | 500x400 | 3 | 150/120/150",
+        "rfx_line_no": 29,
+        "match_reason": "Exact match on 3-ply corrugated pad/sheet 500x400 mm and board GSM 150/120/150.",
+        "match_confidence": "high",
+        "status": "quoted",
+        "price_value": 397,
+        "currency": "INR",
+        "price_per_qty": 100,
+        "price_unit": "piece",
+        "tax_basis": "ex_tax",
+        "delivery_basis": "delivered",
+        "verbatim": "397 | 100 Nos",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Quotation!G36:H36"
+        },
+        "legibility": "not_applicable",
+        "notes": null
+      }
+    ],
+    "previous_contract_reference": {
+      "present": false,
+      "applies_to": "none",
+      "lines": [],
+      "verbatim": null
+    },
+    "discounts": [
+      {
+        "kind": "volume",
+        "percent": 2,
+        "condition": "total annual business value exceeding Rs 50 lakh, credited quarterly",
+        "condition_type": "award_value_threshold",
+        "threshold_value": 5000000,
+        "verbatim": "2% rebate on total annual business value exceeding Rs 50 lakh, credited quarterly",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Terms!C7"
+        }
+      }
+    ],
+    "freight": {
+      "included": true,
+      "rate_value": null,
+      "rate_unit": null,
+      "verbatim": "Ex-GST, delivered Chakan (freight included in rates)"
+    },
+    "tax": {
+      "basis": "ex_tax",
+      "gst_percent": 18,
+      "verbatim": "Rates are EXCLUSIVE of GST (18% extra)."
+    },
+    "commercial": {
+      "incoterm": "Delivered Chakan",
+      "payment_terms": "60 days from date of invoice",
+      "payment_days": 60,
+      "advance_percent": null,
+      "validity": "Rate contract till 31-Mar-2028, subject to kraft paper price variation clause",
+      "lead_time_days": 10,
+      "moq": "1,000 pcs per size per call-off",
+      "price_variation_clause": "Rates will be revised if kraft paper index moves by more than +/-5% from Nov-2026 base",
+      "currency": "INR"
+    },
+    "questionnaire": [
+      {
+        "q_no": 1,
+        "answer": "Yes, ISO 9001:2015 certified. Certificate copy attached separately.",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Yes, ISO 9001:2015 certified. Certificate copy attached separately.",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B2"
+        }
+      },
+      {
+        "q_no": 2,
+        "answer": "Yes - BCT, ECT, Burst & Cobb testers in-house",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Yes - BCT, ECT, Burst & Cobb testers in-house",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B3"
+        }
+      },
+      {
+        "q_no": 3,
+        "answer": "Yes, regular filer",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Yes, regular filer",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B4"
+        }
+      },
+      {
+        "q_no": 4,
+        "answer": "900 MT / month",
+        "value_yes_no": null,
+        "value_number": 900,
+        "verbatim": "900 MT / month",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B5"
+        }
+      },
+      {
+        "q_no": 5,
+        "answer": "10 days",
+        "value_yes_no": null,
+        "value_number": 10,
+        "verbatim": "10 days",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B6"
+        }
+      },
+      {
+        "q_no": 6,
+        "answer": "Approx 1200 PPM",
+        "value_yes_no": null,
+        "value_number": 1200,
+        "verbatim": "Approx 1200 PPM",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B7"
+        }
+      },
+      {
+        "q_no": 7,
+        "answer": "Yes, second unit at Chakan MIDC (Phase II)",
+        "value_yes_no": "yes",
+        "value_number": null,
+        "verbatim": "Yes, second unit at Chakan MIDC (Phase II)",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B8"
+        }
+      },
+      {
+        "q_no": 8,
+        "answer": "Up to 4 colour flexo",
+        "value_yes_no": null,
+        "value_number": 4,
+        "verbatim": "Up to 4 colour flexo",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B9"
+        }
+      },
+      {
+        "q_no": 9,
+        "answer": "Approx 65% recycled fibre",
+        "value_yes_no": null,
+        "value_number": 65,
+        "verbatim": "Approx 65% recycled fibre",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B10"
+        }
+      },
+      {
+        "q_no": 10,
+        "answer": "No, we are a medium enterprise",
+        "value_yes_no": "no",
+        "value_number": null,
+        "verbatim": "No, we are a medium enterprise",
+        "source": {
+          "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+          "locator": "Questionnaire!B11"
+        }
+      }
+    ],
+    "documents": [
+      {
+        "doc": "ISO_9001_2015_Certificate.pdf",
+        "type": "iso_certificate",
+        "holder": "Deccan Corrufab Pvt Ltd",
+        "cert_no": "QMS/IN/21/44817",
+        "standard": "ISO 9001:2015",
+        "issued_on": "2025-07-01",
+        "valid_until": "2028-06-30",
+        "issuer": "BHARAT QUALITY ASSURANCE SERVICES (FICTIONAL)"
+      }
+    ],
+    "weights": [],
+    "unresolved": [
+      "RFx lines 26 and 27 (partition sets) specify unit 'set', whereas supplier quoted DCF-5P-PAR-127 and DCF-5P-PAR-128 per '100 Nos' (with dimensions 'as per sample'); clarify whether '100 Nos' means 100 complete sets or 100 individual divider pieces.",
+      "Price variation clause (Terms!C6) specifies revision if the 'kraft paper index' moves more than +/-5% from Nov-2026 base, without naming the benchmark/index source or the revision formula.",
+      "Volume rebate (Terms!C7) states '2% rebate on total annual business value exceeding Rs 50 lakh, credited quarterly'; clarify whether the 2% applies to total annual spend or only spend above Rs 50 lakh, and whether calculation is pre-GST or post-GST.",
+      "Supplier quoted RSC boxes (RFx lines 1-23) with '1 col print'; clarify whether 2-4 colour printing (capability up to 4 colours per Q8) incurs additional cost."
+    ]
+  },
+  "usage": {
+    "input": 14059,
+    "output": 12035
+  },
+  "model": "gemini-4-hydrogen",
+  "provider": "gemini",
+  "checks": [
+    {
+      "rfx_line_no": 23,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 22,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 1,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    }
+  ],
+  "ground": [
+    {
+      "rfx_line_no": 23,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 22,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 21,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 20,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 18,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 19,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 16,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 17,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 15,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 14,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 13,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 12,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 11,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 8,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 10,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 7,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 6,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 5,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 4,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 3,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 2,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 1,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 9,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 30,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 25,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 24,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 26,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 27,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 28,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    },
+    {
+      "rfx_line_no": 29,
+      "doc": "DCF_Quotation_DCF-Q-26-27-0418.xlsx",
+      "method": "grounding",
+      "ok": true,
+      "detail": "Price found in source text"
+    }
+  ],
+  "ms": 74023
+}

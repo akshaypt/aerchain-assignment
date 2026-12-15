@@ -1,0 +1,10 @@
+{
+  "from": "Meera Deshpande <meera@indrayanicorrupack.example>",
+  "to": "Priya Kulkarni <priya.kulkarni@vardhanappliances.example>",
+  "subject": "Re: Clarification required - VAL/RFQ/PKG/2026-031",
+  "date": "2026-12-16T10:20:00+05:30",
+  "body": "Hi Priya,\n\nSorry for the short mail earlier. Answers to your points:\n\n1) Per-kg rates are on our standard board weight. Actual weight per box for the per-kg items:\n  Item  1    250x200x150 mm  3-ply  0.162 kg\n  Item  2    300x200x150 mm  3-ply  0.179 kg\n  Item  3    300x250x200 mm  3-ply  0.253 kg\n  Item  4    350x250x200 mm  3-ply  0.275 kg\n  Item  5    400x300x200 mm  3-ply  0.355 kg\n  Item  6    400x300x250 mm  3-ply  0.390 kg\n  Item  7    450x350x250 mm  3-ply  0.485 kg\n  Item  8    500x350x300 mm  3-ply  0.558 kg\n  Item  9    200x150x100 mm  3-ply  0.091 kg\n  Item 10    350x350x350 mm  3-ply  0.497 kg\n  Item 11    400x300x300 mm  5-ply  0.771 kg\n  Item 12    450x350x350 mm  5-ply  1.024 kg\n  Item 13    500x400x350 mm  5-ply  1.231 kg\n  Item 14    550x400x400 mm  5-ply  1.385 kg\n  Item 15    600x400x400 mm  5-ply  1.456 kg\n  Item 16    600x450x450 mm  5-ply  1.719 kg\n  Item 17    650x450x400 mm  5-ply  1.699 kg\n  Item 18    700x500x500 mm  5-ply  2.177 kg\n  Item 19    500x500x500 mm  5-ply  1.820 kg\n  Item 20    800x600x500 mm  5-ply  2.788 kg\n\n2) Freight to Chakan works out to Rs 2.80 per kg on full truck loads.\n3) 'Same as last year' means the rates in our current rate contract VAL/PKG/RC-2025-014 for all other items (7-ply, mailers, partitions, pads, sleeve). Those rates are delivered.\n\nQuestionnaire:\n1. ISO 9001 - Yes, certificate attached (valid till Nov 2027)\n2. In-house lab - Yes, BCT, ECT and burst\n3. GST - Yes, regular\n4. Capacity - 600 MT/month\n5. Lead time - 7 days\n6. Defects - 900 PPM\n7. Backup - Yes, second corrugator line and tie-up with sister unit\n8. Printing - 3 colour flexo\n9. Recycled - 70%\n10. MSME - No\n\nRegards,\nMeera",
+  "attachments": [
+    "ISO_9001_2015_Certificate.pdf"
+  ]
+}
