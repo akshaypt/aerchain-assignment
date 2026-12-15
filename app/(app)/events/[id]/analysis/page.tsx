@@ -55,14 +55,20 @@ export default function AnalysisPage() {
   // full screen: real browser full screen where allowed, a full-window view otherwise; Esc exits
   useEffect(() => {
     if (!full) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
-    const onFs = () => { if (!document.fullscreenElement) setFull(false); };
+    // Esc closes an open menu, dialog or panel first; only then does it leave full screen
+    const layerOpen = () => !!document.querySelector("[data-radix-popper-content-wrapper], [role=dialog]");
+    let layerWasOpen = false;
+    const onKeyCapture = (e: KeyboardEvent) => { if (e.key === "Escape") layerWasOpen = layerOpen(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !layerWasOpen) setFull(false); };
+    const onFs = () => { if (!document.fullscreenElement && !layerWasOpen && !layerOpen()) setFull(false); };
+    window.addEventListener("keydown", onKeyCapture, true);
     window.addEventListener("keydown", onKey);
     document.addEventListener("fullscreenchange", onFs);
     document.body.style.overflow = "hidden";
-    rootRef.current?.requestFullscreen?.().catch(() => {});
+    document.documentElement.requestFullscreen?.().catch(() => {});
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKeyCapture, true);
       document.removeEventListener("fullscreenchange", onFs);
       document.body.style.overflow = "";
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -99,10 +105,10 @@ export default function AnalysisPage() {
         <Popover.Root>
           <Popover.Trigger asChild><Button icon={<Settings2 className="size-4" />}>View</Button></Popover.Trigger>
           <Popover.Portal>
-            <Popover.Content align="start" sideOffset={6} className="fade-in z-[60] w-[300px] rounded-[10px] border border-border bg-white p-4 shadow-lg">
+            <Popover.Content align="start" sideOffset={6} collisionPadding={12} className="fade-in z-[60] max-h-[var(--radix-popover-content-available-height)] w-[320px] overflow-y-auto rounded-[10px] border border-border bg-white p-4 shadow-lg">
               <div className="space-y-3">
                 {hasBase && <Switch id="v-base" checked={showBase} onChange={setShowBase} label="Show current contract price" />}
-                <Switch id="v-risk" checked={hideRisk} onChange={setHideRisk} label="Hide suppliers that cannot be awarded" />
+                <Switch id="v-risk" checked={hideRisk} onChange={setHideRisk} label="Hide non-awardable suppliers" />
                 <Switch id="v-dense" checked={dense} onChange={setDense} label="Compact rows" />
               </div>
               <div className="mt-4 border-t border-border pt-3 text-[12.5px] text-fg-2">
@@ -112,7 +118,7 @@ export default function AnalysisPage() {
                   <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-danger">₹7.07</span>Highest price for the line</li>
                   <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-fg underline decoration-info decoration-dotted underline-offset-4">₹7.26</span>Assumption applied ({assumed})</li>
                   <li className="flex items-center gap-2"><span className="inline-flex items-center gap-1 text-[12px] font-semibold text-fg"><span className="size-1.5 rounded-full bg-warning" />₹4.24</span>Needs review ({review})</li>
-                  <li className="text-fg-3">+% is the gap to the lowest price. Prices are ₹ per unit, excluding GST, delivered to Chakan, after unconditional discounts.</li>
+                  <li className="text-fg-3">+% is the gap to the lowest price. ₹ per unit, ex-GST, delivered, after unconditional discounts.</li>
                 </ul>
               </div>
             </Popover.Content>
@@ -186,7 +192,7 @@ export default function AnalysisPage() {
                 {vendors.map((v) => (
                   <td key={v.vendor.id} className="tnum sticky bottom-0 z-[2] border-l border-t border-border bg-subtle px-3 py-2.5 text-right">
                     <span className={clsx("font-bold", v.trust.level === "blocked" ? "text-fg-3" : "text-fg")}>{money(v.total_normalized_quoted_lines)}</span>
-                    {v.lines_quoted < cmp.lines.length && <Tip content={`Priced ${v.lines_quoted} of ${cmp.lines.length} lines`}><span className="ml-1.5 cursor-help text-[11.5px] text-warning">{v.lines_quoted}/{cmp.lines.length}</span></Tip>}
+                    <Tip content={`Priced ${v.lines_quoted} of ${cmp.lines.length} lines`}><span className={clsx("ml-1.5 cursor-help text-[11.5px]", v.lines_quoted < cmp.lines.length ? "font-semibold text-warning" : "text-fg-4")}>{v.lines_quoted}/{cmp.lines.length}</span></Tip>
                   </td>
                 ))}
               </tr>
@@ -203,14 +209,14 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
   const q = qualification(v.questionnaire);
   const r = RISK[v.trust.level];
   const blocked = v.trust.level === "blocked";
-  const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger" }
-    : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success" }
-    : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning" }
-    : q.label === "Questionnaire pending" ? { t: "No questionnaire", c: "bg-muted text-fg-2" }
-    : { t: "Not qualified", c: "bg-muted text-fg-2" };
+  const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger", why: `Blocked by a risk check: ${v.trust.checks.find((c) => c.severity === "blocker")?.label || "high risk"}. Cannot be awarded under any rule.` }
+    : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success", why: "Passed the questionnaire." }
+    : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning", why: "A pass/fail question is only partly met. Included only if the award allows conditionally qualified suppliers." }
+    : q.label === "Questionnaire pending" ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received. Excluded only if the award requires qualified suppliers." }
+    : { t: "Not qualified", c: "bg-muted text-fg-2", why: "Did not pass the questionnaire. Excluded only if the award requires qualified suppliers; the buyer can switch that rule off." };
   return (
     <th className="sticky top-0 z-[3] whitespace-nowrap border-b border-l border-border bg-white px-3 py-2.5 text-right align-bottom font-normal">
-      <Tip content={<span className="block max-w-[260px]">{v.vendor.name}. {r.label}. {q.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced.</span>}>
+      <Tip content={<span className="block max-w-[280px]"><span className="block font-semibold">{v.vendor.name}</span><span className="block">{chip.t}: {chip.why}</span><span className="block text-white/80">{r.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced.</span></span>}>
         <span className="inline-flex cursor-default flex-col items-end gap-1">
           <span className="flex items-center gap-1.5 text-[13px] font-semibold text-fg"><span className={clsx("size-2 rounded-full", r.tone === "danger" ? "bg-danger" : r.tone === "warning" ? "bg-warning" : r.tone === "success" ? "bg-success" : "bg-fg-4")} />{v.vendor.short}<FileIcon name={file.file} className="size-3.5" /></span>
           <span className={clsx("rounded-full px-2 py-px text-[11px] font-semibold", chip.c)}>{chip.t}</span>
