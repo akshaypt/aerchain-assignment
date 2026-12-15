@@ -15,6 +15,8 @@ export default function AwardPage() {
   const { state, id } = useRfx();
   const cmp = state!.cmp;
   const [p, setP] = useState<ScenarioParams>(DEFAULT);
+  // the field keeps what the buyer types (including empty); the scenario only takes a valid number
+  const [kText, setKText] = useState<string | null>(null);
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem(`award:${id}`) || "null"); if (s?.params) setP({ ...DEFAULT, ...s.params }); } catch { /* ignore */ } }, [id]);
   useEffect(() => { localStorage.setItem(`award:${id}`, JSON.stringify({ params: p })); }, [p, id]);
   const r = useMemo(() => runScenario(cmp, p), [cmp, p]);
@@ -37,7 +39,19 @@ export default function AwardPage() {
       <Card title="Award rules" className="no-print sticky top-20">
         <div className="space-y-4">
           <Field label="Method"><Select label="Method" value={p.strategy} onChange={(v) => set("strategy", v as ScenarioParams["strategy"])} options={Object.entries(STRATEGY).map(([value, label]) => ({ value, label }))} /></Field>
-          {p.strategy === "best_k_vendors" && <Field label="Maximum suppliers" htmlFor="k"><Input id="k" type="number" min={1} max={5} value={p.k || 2} onChange={(e) => set("k", Number(e.target.value))} /></Field>}
+          {p.strategy === "best_k_vendors" && (() => {
+            const maxK = Math.max(1, cmp.vendors.filter((v) => v.responded).length);
+            const text = kText ?? String(p.k ?? 2);
+            const n = Number(text);
+            const bad = text.trim() === "" || !Number.isInteger(n) || n < 1 || n > maxK;
+            return (
+              <Field label="Maximum suppliers" htmlFor="k" hint={bad ? undefined : `Between 1 and ${maxK}`} error={bad ? `Enter a whole number from 1 to ${maxK}.` : undefined}>
+                <Input id="k" type="number" inputMode="numeric" min={1} max={maxK} step={1} value={text} aria-invalid={bad}
+                  onChange={(e) => { const v = e.target.value; setKText(v); const x = Number(v); if (v.trim() !== "" && Number.isInteger(x) && x >= 1 && x <= maxK) set("k", x); }}
+                  onBlur={() => { if (bad) setKText(null); }} />
+              </Field>
+            );
+          })()}
           {p.strategy === "single_vendor" && <Field label="Supplier"><Select label="Supplier" value={p.vendor_id || ""} onChange={(v) => set("vendor_id", v)} placeholder="Lowest total" options={cmp.vendors.map((v) => ({ value: v.vendor.id, label: v.vendor.short }))} /></Field>}
           <div className="space-y-3 border-t border-border pt-4">
             <Switch id="q" checked={!!p.require_questionnaire_pass} onChange={(v) => set("require_questionnaire_pass", v)} label="Qualified suppliers only" />
