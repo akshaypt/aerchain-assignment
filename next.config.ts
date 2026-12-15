@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   serverExternalPackages: ["sql.js", "unpdf", "mammoth", "exceljs"],
   outputFileTracingIncludes: {
-    "/api/**": ["./node_modules/sql.js/dist/sql-wasm.wasm", "./dataset/out/**/*"],
+    "/api/**": ["./node_modules/sql.js/dist/sql-wasm.wasm"],
   },
   turbopack: {
     rules: {
