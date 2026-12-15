@@ -61,8 +61,8 @@ export default function AnalysisPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 text-[12.5px] text-fg-3">
         <span>Unit prices in ₹, excl. GST, delivered to Chakan, after unconditional discounts. Select a price to see its source and calculation.</span>
         <span className="flex flex-wrap items-center gap-4">
-          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-[3px] border border-success bg-success-bg" />Lowest</span>
-          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-[3px] border border-danger bg-danger-bg" />Highest</span>
+          <span className="inline-flex items-center gap-1.5"><span className="rounded-[3px] bg-success-bg px-1 text-[11.5px] font-bold text-success">₹</span>Lowest per line</span>
+          <span className="inline-flex items-center gap-1.5"><span className="text-[11.5px] font-semibold text-danger">₹</span>Highest</span>
           <span className="inline-flex items-center gap-1.5"><Info className="size-3.5 text-info" />Assumption applied ({assumed})</span>
           <span className="inline-flex items-center gap-1.5"><AlertTriangle className="size-3.5 text-warning" />Needs review ({review})</span>
         </span>
@@ -73,8 +73,7 @@ export default function AnalysisPage() {
           <table className="dt">
             <thead>
               <tr>
-                <th className="sticky left-0 z-[3] w-[260px] min-w-[240px] bg-subtle align-bottom">Item</th>
-                <th className="num align-bottom">{labelsFor(cmp).qty}</th>
+                <th className="sticky left-0 !z-[4] w-[280px] min-w-[260px] border-r border-border bg-subtle align-bottom">Item<div className="mt-0.5 text-[12px] font-normal text-fg-3">{labelsFor(cmp).qty}</div></th>
                 {showLy && hasBase && <th className="num align-bottom"><Tip content="What we pay today for the same item and specification, whichever supplier holds it. Weighted by contracted volumes."><span className="cursor-help border-b border-dotted border-fg-4">Current price</span></Tip></th>}
                 {vendors.map((v) => {
                   const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
@@ -96,13 +95,12 @@ export default function AnalysisPage() {
             <tbody>
               {GROUPS.map((g) => (
                 <Fragment key={g.key}>
-                  <tr><td colSpan={3 + vendors.length} className="sticky left-0 bg-muted py-1.5 text-[12px] font-semibold text-fg-2">{g.label}</td></tr>
+                  <tr><td colSpan={1 + (showLy && hasBase ? 1 : 0) + vendors.length} className="bg-muted !p-0"><div className="sticky left-0 w-fit px-3 py-1.5 text-[12px] font-semibold text-fg-2">{g.label}</div></td></tr>
                   {cmp.lines.filter(g.test).map((l) => (
                     <tr key={l.line_no}>
-                      <td className="sticky left-0 z-[1] bg-white !py-2">
-                        <div className="flex gap-2.5"><span className="tnum w-5 shrink-0 text-right text-fg-4">{l.line_no}</span><span className="text-fg">{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span></div>
+                      <td className="sticky left-0 z-[1] border-r border-border bg-white !py-2">
+                        <div className="flex gap-2.5"><span className="tnum w-5 shrink-0 pt-px text-right text-fg-4">{l.line_no}</span><span className="min-w-0"><span className="block text-fg">{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span><span className="tnum block text-[12px] text-fg-3">{l.annual_qty.toLocaleString("en-IN")} {l.uom === "set" ? "sets" : "pcs"}</span></span></div>
                       </td>
-                      <td className="num text-fg-2">{l.annual_qty.toLocaleString("en-IN")}</td>
                       {showLy && hasBase && (() => {
                         const b = base(l.line_no);
                         if (!b || b.status === "none") return <td className="num text-fg-4">None</td>;
@@ -120,7 +118,6 @@ export default function AnalysisPage() {
             <tfoot>
               <tr className="bg-subtle">
                 <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">{labelsFor(cmp).value} of priced lines</td>
-                <td className="border-t border-border" />
                 {showLy && hasBase && <td className="border-t border-border" />}
                 {vendors.map((v) => <td key={v.vendor.id} className="tnum border-l border-t border-border px-3 py-3 text-right font-bold text-fg">{money(v.total_normalized_quoted_lines)}<div className="text-[11.5px] font-medium text-fg-3">{v.lines_quoted} of {cmp.lines.length} lines</div></td>)}
               </tr>
@@ -138,24 +135,25 @@ function PriceCell({ c, rng, mode, changed, onOpen, blocked }: { c: Cell; rng?: 
   const isLo = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.lo) < 0.005 && rng.hi > rng.lo;
   const isHi = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.hi) < 0.005 && rng.hi > rng.lo;
   const delta = c.normalized != null && rng && !isLo ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
-  let body: React.ReactNode;
-  if (c.status === "no_response") body = <span className="text-fg-4">No response</span>;
-  else if (c.status === "regret") body = <span className="text-fg-3">Declined</span>;
-  else if (c.status === "not_quoted") body = <span className="font-medium text-warning">Not quoted</span>;
-  else if (c.status === "included_free") body = <span className="font-medium text-warning">Free, conditional</span>;
-  else if (mode === "quoted") body = <span className="text-fg-2">{c.quoted}</span>;
-  else
-    body = (
-      <span className="flex flex-col items-end">
-        <span className={clsx("tnum", isLo ? "font-bold text-success" : isHi ? "font-semibold text-danger" : "font-semibold text-fg")}>{inr(c.normalized)}</span>
-        <span className="tnum text-[11.5px] text-fg-3">{c.overridden ? "Corrected" : c.status === "inferred" ? "Own current contract" : isLo ? "Lowest" : delta != null && !blocked ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : ""}</span>
-      </span>
-    );
+  const priced = c.normalized != null && c.status !== "regret" && c.status !== "no_response" && c.status !== "not_quoted" && c.status !== "included_free";
+  let main: React.ReactNode, sub: React.ReactNode = null;
+  if (c.status === "no_response") main = <span className="text-fg-4">No response</span>;
+  else if (c.status === "regret") main = <span className="text-fg-3">Declined</span>;
+  else if (c.status === "not_quoted") main = <span className="font-medium text-warning">Not quoted</span>;
+  else if (c.status === "included_free") { main = <span className="font-medium text-warning">Free</span>; sub = "with conditions"; }
+  else if (mode === "quoted") main = <span className="text-fg-2">{c.quoted}</span>;
+  else {
+    main = <span className={clsx("tnum", blocked ? "text-fg-3" : isLo ? "font-bold text-success" : isHi ? "font-semibold text-danger" : "font-semibold text-fg")}>{inr(c.normalized)}</span>;
+    sub = c.overridden ? "Corrected" : blocked ? "Not awardable" : isLo ? "Lowest" : delta != null ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : "";
+  }
   return (
-    <td className={clsx("border-l border-border !p-0", isLo && mode === "normalized" && "bg-success-bg/70", isHi && mode === "normalized" && "bg-danger-bg/50", blocked && "bg-muted/60 opacity-70", changed && "flash")}>
-      <button onClick={onOpen} className="flex min-h-[44px] w-full items-center justify-end gap-2 px-3 py-1 text-right transition-colors hover:bg-brand-50/70" aria-label={`Line ${c.line_no}, view price details`}>
-        {c.status !== "no_response" && c.status !== "regret" && <ConfidenceIcon c={c.confidence} reasons={c.reasons} />}
-        {body}
+    <td className={clsx("border-l border-border !p-0", isLo && mode === "normalized" && "bg-success-bg/60", blocked && "bg-muted/50", changed && "flash")}>
+      <button onClick={onOpen} className="flex min-h-[46px] w-full flex-col items-end justify-center px-3 py-1.5 text-right transition-colors hover:bg-brand-50/70 focus-visible:bg-brand-50/70" aria-label={`Line ${c.line_no}, view price details`}>
+        {main}
+        <span className="flex h-4 items-center gap-1 text-[11.5px] text-fg-3">
+          <span className="tnum">{sub}</span>
+          {priced && <ConfidenceIcon c={c.confidence} reasons={c.reasons} />}
+        </span>
       </button>
     </td>
   );
