@@ -2,7 +2,13 @@
 import { useState } from "react";
 import clsx from "clsx";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { ChevronDown, FileSpreadsheet } from "lucide-react";
+import { ChevronDown, Download, FileSpreadsheet } from "lucide-react";
+import { useRfx } from "./store";
+import { downloadWorkbook } from "./download";
+import { fileSlug, scenarioSheets, tableSheet } from "@/lib/exportSheets";
+import type { WorkbookSpec } from "@/lib/sheets";
+import type { Comparison } from "@/lib/types";
+import type { ScenarioResult } from "@/lib/scenario";
 import type { Artifact } from "@/lib/analyst";
 import { Badge, Button } from "./ui";
 import { inr, money, pct } from "./format";
@@ -23,9 +29,22 @@ export function ArtifactView({ a, onUseForAward }: { a: Artifact; onUseForAward?
   return <ScenarioCard a={a} onUse={onUseForAward} />;
 }
 
-const Frame = ({ title, children, footer }: { title: string; children: React.ReactNode; footer?: React.ReactNode }) => (
+/** Saves an analyst result as Excel. Uses the event in context so scenario files carry line details and KYB. */
+function DownloadXlsx({ build, label = "Download" }: { build: (cmp: Comparison) => WorkbookSpec; label?: string }) {
+  const { state, toast } = useRfx();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Button variant="ghost" size="sm" icon={<Download className="size-3.5" />} loading={busy} onClick={async () => {
+      setBusy(true);
+      try { await downloadWorkbook(build(state!.cmp)); } catch (e) { toast((e as Error).message); }
+      setBusy(false);
+    }}>{label}</Button>
+  );
+}
+
+const Frame = ({ title, children, footer, action }: { title: string; children: React.ReactNode; footer?: React.ReactNode; action?: React.ReactNode }) => (
   <div className="overflow-hidden rounded-[10px] border border-border bg-white shadow-sm">
-    <div className="border-b border-border px-4 py-2.5 text-[13.5px] font-semibold text-fg">{title}</div>
+    <div className="flex items-center justify-between gap-3 border-b border-border py-1.5 pl-4 pr-2 text-[13.5px] font-semibold text-fg"><span className="min-w-0 truncate py-1">{title}</span>{action}</div>
     {children}
     {footer}
   </div>
@@ -45,7 +64,7 @@ function TableArt({ a }: { a: Extract<Artifact, { kind: "table" }> }) {
   const [all, setAll] = useState(false);
   const rows = all ? a.rows : a.rows.slice(0, 10);
   return (
-    <Frame title={a.title} footer={a.rows.length > 10 && <button className="w-full border-t border-border py-2 text-[13px] font-semibold text-brand hover:bg-subtle" onClick={() => setAll(!all)}>{all ? "Show fewer rows" : `Show all ${a.rows.length} rows`}</button>}>
+    <Frame title={a.title} action={<DownloadXlsx build={() => ({ filename: fileSlug(a.title) || "table", sheets: [tableSheet(a.title, a.columns.map(titleCase), a.rows)] })} />} footer={a.rows.length > 10 && <button className="w-full border-t border-border py-2 text-[13px] font-semibold text-brand hover:bg-subtle" onClick={() => setAll(!all)}>{all ? "Show fewer rows" : `Show all ${a.rows.length} rows`}</button>}>
       <div className="scroll-thin overflow-x-auto">
         <table className="dt">
           <thead><tr>{a.columns.map((c) => <th key={c}>{titleCase(c)}</th>)}</tr></thead>
@@ -61,7 +80,7 @@ function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
   const tick = (v: number) => (big ? (Math.abs(v) >= 1e7 ? `${(v / 1e7).toFixed(1)} Cr` : `${(v / 1e5).toFixed(0)} L`) : v.toLocaleString("en-IN"));
   const fmt = (v: unknown) => (typeof v === "number" ? (big ? money(v) : inr(v)) : String(v));
   return (
-    <Frame title={a.title}>
+    <Frame title={a.title} action={<DownloadXlsx label="Download data" build={() => ({ filename: fileSlug(a.title) || "chart-data", sheets: [tableSheet(a.title, [titleCase(a.x), ...a.y.map(titleCase)], a.data.map((d) => [d[a.x], ...a.y.map((y) => d[y])]))] })} />}>
       <div className="h-[300px] px-2 pb-2 pt-4">
         <ResponsiveContainer width="100%" height="100%">
           {a.chart_type === "line" ? (
@@ -120,7 +139,10 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
       <div className="flex items-center gap-2 border-t border-border bg-subtle px-3 py-2">
         <Button variant="ghost" size="sm" icon={<ChevronDown className={clsx("size-4 transition-transform", open && "rotate-180")} />} onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"} line awards</Button>
         {r.conditional_discounts_applied.length > 0 && <Badge tone="success">Rebate included</Badge>}
-        {onUse && <Button size="sm" className="ml-auto" onClick={() => onUse(a)}>Use in award</Button>}
+        <span className="ml-auto flex items-center gap-1">
+          <DownloadXlsx build={(cmp) => ({ filename: `Scenario ${fileSlug(a.title)}`, sheets: scenarioSheets(cmp, r, a.title, scenarioRules(r)) })} />
+          {onUse && <Button size="sm" onClick={() => onUse(a)}>Use in award</Button>}
+        </span>
       </div>
       {open && (
         <div className="scroll-thin max-h-[340px] overflow-auto border-t border-border">
@@ -145,4 +167,16 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
       )}
     </div>
   );
+}
+
+function scenarioRules(r: ScenarioResult) {
+  const p = r.params;
+  return [
+    ({ lowest_per_line: "Lowest price per line", best_k_vendors: `Lowest total with at most ${p.k ?? 2} suppliers`, single_vendor: "Single supplier" } as Record<string, string>)[p.strategy],
+    p.require_questionnaire_pass ? (p.accept_borderline_questionnaire ? "qualified suppliers, including conditionally qualified" : "qualified suppliers only") : "questionnaire not required",
+    p.exclude_trust_blocked !== false ? "high-risk suppliers excluded" : "high-risk suppliers allowed",
+    p.require_kyb_verified ? "KYB-verified suppliers only" : "KYB-pending suppliers allowed (conditional)",
+    p.exclude_vendors?.length ? `excluded on request: ${p.exclude_vendors.join(", ")}` : "",
+    p.lines?.length ? `lines ${p.lines.join(", ")} only` : "",
+  ].filter(Boolean).join("; ");
 }

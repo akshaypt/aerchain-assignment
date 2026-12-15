@@ -7,7 +7,7 @@ import { PageSkeleton } from "./loading";
 import { deadline } from "./ResponseTracker";
 import { useRfx } from "./store";
 import { AppShell } from "./AppShell";
-import { Badge, ButtonLink, Skeleton } from "./ui";
+import { Badge, Button, ButtonLink, Skeleton, Tip } from "./ui";
 import { EvidenceSheet } from "./EvidenceDrawer";
 
 export function EventShell({ children }: { children: React.ReactNode }) {
@@ -53,7 +53,9 @@ export function EventShell({ children }: { children: React.ReactNode }) {
                 </dl>
               </div>
               <div className="flex gap-2">
-                <a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Export</a>
+                {anyIn
+                  ? <Tip content="Excel workbook with every price, the supplier summary, questionnaire, risk and KYB checks, and assumptions"><a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Comparison pack</a></Tip>
+                  : <Tip content="Available once quotations arrive"><span><Button icon={<Download className="size-4" />} disabled>Comparison pack</Button></span></Tip>}
                 {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Prepare award</ButtonLink>}
               </div>
             </div>

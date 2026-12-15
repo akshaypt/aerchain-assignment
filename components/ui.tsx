@@ -121,13 +121,13 @@ export function Checkbox({ checked, onChange, label, id, disabled }: { checked: 
   );
 }
 
-export function Switch({ checked, onChange, label, id }: { checked: boolean; onChange: (v: boolean) => void; label: string; id: string }) {
+export function Switch({ checked, onChange, label, id, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; id: string; disabled?: boolean }) {
   return (
-    <div className="inline-flex items-center gap-2">
-      <RSwitch.Root id={id} checked={checked} onCheckedChange={onChange} className="relative h-5 w-9 shrink-0 rounded-full bg-border-strong transition-colors data-[state=checked]:bg-brand">
+    <div className={clsx("inline-flex items-center gap-2", disabled && "opacity-50")}>
+      <RSwitch.Root id={id} checked={checked} disabled={disabled} onCheckedChange={onChange} className="relative h-5 w-9 shrink-0 rounded-full bg-border-strong transition-colors disabled:cursor-not-allowed data-[state=checked]:bg-brand">
         <RSwitch.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[18px]" />
       </RSwitch.Root>
-      <label htmlFor={id} className="cursor-pointer text-[13px] font-medium text-fg-2">{label}</label>
+      <label htmlFor={id} className={clsx("text-[13px] font-medium text-fg-2", disabled ? "cursor-not-allowed" : "cursor-pointer")}>{label}</label>
     </div>
   );
 }

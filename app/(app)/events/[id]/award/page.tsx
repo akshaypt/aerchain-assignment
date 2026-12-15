@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
-import { Printer } from "lucide-react";
+import { FileSpreadsheet, Printer } from "lucide-react";
+import { downloadWorkbook } from "@/components/download";
+import { fileSlug, scenarioSheets } from "@/lib/exportSheets";
 import { useRfx } from "@/components/store";
 import { PALETTE } from "@/components/Artifacts";
 import { Badge, Button, ButtonLink, Card, Empty, Field, Input, Select, Switch } from "@/components/ui";
@@ -12,7 +14,7 @@ const DEFAULT: ScenarioParams = { strategy: "lowest_per_line", require_questionn
 const STRATEGY: Record<string, string> = { lowest_per_line: "Lowest price per line", best_k_vendors: "Lowest total with a supplier limit", single_vendor: "Single supplier" };
 
 export default function AwardPage() {
-  const { state, id } = useRfx();
+  const { state, id, toast } = useRfx();
   const cmp = state!.cmp;
   const [p, setP] = useState<ScenarioParams>(DEFAULT);
   // the field keeps what the buyer types (including empty); the scenario only takes a valid number
@@ -31,6 +33,16 @@ export default function AwardPage() {
   const decisions = state!.audit.filter((a) => ["override", "issue_dismissed", "clarification_sent", "assumptions_changed", "reply_received"].includes(a.action));
   const actionLabel: Record<string, string> = { override: "Price corrected", issue_dismissed: "Item accepted as is", clarification_sent: "Clarification requested", assumptions_changed: "Assumptions changed", reply_received: "Supplier reply received" };
   const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  const rules = [STRATEGY[p.strategy] + (p.strategy === "best_k_vendors" ? ` (at most ${p.k ?? 2})` : p.strategy === "single_vendor" && p.vendor_id ? ` (${cmp.vendors.find((v) => v.vendor.id === p.vendor_id)?.vendor.short})` : ""),
+    p.require_questionnaire_pass ? (p.accept_borderline_questionnaire ? "qualified suppliers, including conditionally qualified" : "qualified suppliers only") : "questionnaire not required",
+    p.exclude_trust_blocked !== false ? "high-risk suppliers excluded" : "high-risk suppliers allowed",
+    p.require_kyb_verified ? "KYB-verified suppliers only" : "KYB-pending suppliers allowed (conditional)"].join("; ");
+  const [exporting, setExporting] = useState(false);
+  async function exportAward() {
+    setExporting(true);
+    try { await downloadWorkbook({ filename: `Award ${fileSlug(cmp.rfx.ref)}`, sheets: scenarioSheets(cmp, r, `Award recommendation: ${cmp.rfx.title}`, rules) }); } catch (e) { toast((e as Error).message); }
+    setExporting(false);
+  }
 
   if (!cmp.vendors.some((v) => v.responded))
     return <Card><Empty title="No responses to award yet" description="Award options appear once supplier quotations have been added and processed." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
@@ -55,11 +67,14 @@ export default function AwardPage() {
           {p.strategy === "single_vendor" && <Field label="Supplier"><Select label="Supplier" value={p.vendor_id || ""} onChange={(v) => set("vendor_id", v)} placeholder="Lowest total" options={cmp.vendors.map((v) => ({ value: v.vendor.id, label: v.vendor.short }))} /></Field>}
           <div className="space-y-3 border-t border-border pt-4">
             <Switch id="q" checked={!!p.require_questionnaire_pass} onChange={(v) => set("require_questionnaire_pass", v)} label="Qualified suppliers only" />
-            <Switch id="b" checked={!!p.accept_borderline_questionnaire} onChange={(v) => set("accept_borderline_questionnaire", v)} label="Include conditionally qualified" />
+            <div className="pl-4"><Switch id="b" checked={!!p.require_questionnaire_pass && !!p.accept_borderline_questionnaire} disabled={!p.require_questionnaire_pass} onChange={(v) => set("accept_borderline_questionnaire", v)} label="Include conditionally qualified" /></div>
             <Switch id="t" checked={p.exclude_trust_blocked !== false} onChange={(v) => set("exclude_trust_blocked", v)} label="Exclude high-risk suppliers" />
             <Switch id="kyb" checked={!!p.require_kyb_verified} onChange={(v) => set("require_kyb_verified", v)} label="KYB-verified suppliers only" />
           </div>
-          <Button className="w-full" icon={<Printer className="size-4" />} onClick={() => window.print()}>Print or save as PDF</Button>
+          <div className="space-y-2">
+            <Button className="w-full" icon={<FileSpreadsheet className="size-4" />} loading={exporting} disabled={!r.awards.length} onClick={exportAward}>Download award (Excel)</Button>
+            <Button className="w-full" icon={<Printer className="size-4" />} onClick={() => window.print()}>Print or save memo as PDF</Button>
+          </div>
         </div>
       </Card>
 

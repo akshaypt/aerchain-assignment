@@ -2,18 +2,15 @@
 import { Fragment, useMemo, useState } from "react";
 import clsx from "clsx";
 import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
+import { LINE_GROUPS, analysisSheet, fileSlug } from "@/lib/exportSheets";
+import { downloadWorkbook } from "@/components/download";
 import { post, useRfx } from "@/components/store";
 import { Button, ButtonLink, Card, Dialog, Empty, Field, Input, Segmented, Switch } from "@/components/ui";
 import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
 import type { Cell, RfxLine } from "@/lib/types";
 
-const GROUPS: { key: string; label: string; test: (l: RfxLine) => boolean }[] = [
-  { key: "3", label: "3-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 3 },
-  { key: "5", label: "5-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 5 },
-  { key: "7", label: "7-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 7 },
-  { key: "x", label: "Mailers, partitions, pads and sleeves", test: (l) => l.spec.type !== "RSC" },
-];
+const GROUPS = LINE_GROUPS;
 
 export default function AnalysisPage() {
   const { state, id, openCell, changed, refresh, toast } = useRfx();
@@ -22,6 +19,7 @@ export default function AnalysisPage() {
   const [hideRisk, setHideRisk] = useState(false);
   const [showLy, setShowLy] = useState(true);
   const [assumptions, setAssumptions] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const vendors = cmp.vendors.filter((v) => !(hideRisk && v.trust.level === "blocked"));
   const cell = (vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
   const ly = (n: number) => cmp.history.filter((h) => h.line_no === n).sort((a, b) => a.unit_price_inr - b.unit_price_inr)[0]?.unit_price_inr ?? null;
@@ -49,7 +47,11 @@ export default function AnalysisPage() {
         </div>
         <div className="flex gap-2">
           <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setAssumptions(true)}>Assumptions</Button>
-          <a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Export</a>
+          <Button icon={<Download className="size-4" />} loading={exporting} onClick={async () => {
+            setExporting(true);
+            try { await downloadWorkbook({ filename: `Bid analysis ${fileSlug(cmp.rfx.ref)}`, sheets: [analysisSheet(cmp, { mode, hideRisk, showLy })] }); } catch (e) { toast((e as Error).message); }
+            setExporting(false);
+          }}>Export this view</Button>
         </div>
       </div>
 
