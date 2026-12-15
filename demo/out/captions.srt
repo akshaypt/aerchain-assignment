@@ -47,51 +47,51 @@ and today all of this ends up in an Excel
 sheet that nobody fully trusts.
 
 13
-00:00:38,326 --> 00:00:40,438
+00:00:38,331 --> 00:00:40,443
 So it starts with the RFQ.
 
 14
-00:00:40,478 --> 00:00:44,493
+00:00:40,483 --> 00:00:44,498
 Priya just types what she needs, in simple words.
 
 15
-00:00:45,133 --> 00:00:48,322
+00:00:45,138 --> 00:00:48,327
 The co-pilot writes the line items with specs,
 
 16
-00:00:48,362 --> 00:00:52,955
+00:00:48,367 --> 00:00:52,960
 the commercial terms, and a supplier questionnaire. All in one go.
 
 17
-00:00:56,707 --> 00:00:58,761
+00:00:56,715 --> 00:00:58,769
 Some questions are knockout.
 
 18
-00:00:58,801 --> 00:01:01,379
+00:00:58,809 --> 00:01:01,387
 Fail them, and the supplier is out.
 
 19
-00:01:01,419 --> 00:01:03,173
+00:01:01,427 --> 00:01:03,181
 The others carry points.
 
 20
-00:01:03,213 --> 00:01:06,838
+00:01:03,221 --> 00:01:06,846
 All of this is fixed before any supplier sees it,
 
 21
-00:01:06,878 --> 00:01:09,081
+00:01:06,886 --> 00:01:09,089
 and Priya can edit everything.
 
 22
-00:01:09,721 --> 00:01:10,682
+00:01:09,729 --> 00:01:10,690
 Before sending,
 
 23
-00:01:10,722 --> 00:01:13,619
+00:01:10,730 --> 00:01:13,627
 a quick checklist catches anything that will
 
 24
-00:01:13,659 --> 00:01:15,888
+00:01:13,667 --> 00:01:15,896
 make quotes hard to compare later.
 
 25
@@ -123,11 +123,11 @@ every price with the exact line it came from, the terms,
 and the questionnaire answers.
 
 32
-00:01:44,624 --> 00:01:47,860
+00:01:44,625 --> 00:01:47,861
 But the AI does not do any maths here.
 
 33
-00:01:47,900 --> 00:01:50,791
+00:01:47,901 --> 00:01:50,792
 All calculations are done by code.
 
 34
@@ -151,31 +151,31 @@ without GST, delivered to the plant.
 Now it is apples to apples.
 
 39
-00:02:09,392 --> 00:02:10,726
+00:02:09,396 --> 00:02:10,730
 Click any price,
 
 40
-00:02:10,766 --> 00:02:15,621
+00:02:10,770 --> 00:02:15,625
 and you see where it came from and how it was calculated.
 
 41
-00:02:15,661 --> 00:02:21,032
+00:02:15,665 --> 00:02:21,036
 This one was quoted per kilo, so the box weight is an estimate,
 
 42
-00:02:21,072 --> 00:02:23,007
+00:02:21,076 --> 00:02:23,011
 and it says so clearly.
 
 43
-00:02:23,647 --> 00:02:26,156
+00:02:23,651 --> 00:02:26,160
 Photos are read twice, separately.
 
 44
-00:02:26,196 --> 00:02:30,430
+00:02:26,200 --> 00:02:30,434
 Here the number is blurred, so the system does not guess.
 
 45
-00:02:30,470 --> 00:02:34,779
+00:02:30,474 --> 00:02:34,783
 It flags it and keeps it aside till the supplier confirms.
 
 46
@@ -207,206 +207,206 @@ Supplier checks are right here also: registry checks,
 onboarding status and the questionnaire score.
 
 53
-00:03:02,325 --> 00:03:03,954
+00:03:02,326 --> 00:03:03,955
 Now the interesting part.
 
 54
-00:03:03,994 --> 00:03:06,423
+00:03:03,995 --> 00:03:06,424
 Priya stops clicking and simply asks.
 
 55
-00:03:07,063 --> 00:03:10,258
+00:03:07,064 --> 00:03:10,259
 First question: what is the cheapest award,
 
 56
-00:03:10,298 --> 00:03:11,989
+00:03:10,299 --> 00:03:11,990
 as per the RFQ's rules?
 
 57
-00:03:14,718 --> 00:03:18,183
+00:03:14,706 --> 00:03:18,171
 The AI does not calculate this on its own.
 
 58
-00:03:18,223 --> 00:03:22,189
+00:03:18,211 --> 00:03:22,177
 It looks up the data, runs a fixed award engine,
 
 59
-00:03:22,229 --> 00:03:24,609
+00:03:22,217 --> 00:03:24,597
 and then explains the result.
 
 60
-00:03:25,249 --> 00:03:26,764
+00:03:25,237 --> 00:03:26,752
 Who wins which items,
 
 61
-00:03:26,804 --> 00:03:30,096
+00:03:26,792 --> 00:03:30,084
 how it compares with today's contract prices,
 
 62
-00:03:30,136 --> 00:03:32,244
+00:03:30,124 --> 00:03:32,232
 and who is excluded, and why.
 
 63
-00:03:32,884 --> 00:03:36,031
+00:03:32,872 --> 00:03:36,019
 It also points out money left on the table.
 
 64
-00:03:36,071 --> 00:03:40,255
+00:03:36,059 --> 00:03:40,243
 Like a supplier excluded only for an expired certificate,
 
 65
-00:03:40,295 --> 00:03:42,775
+00:03:40,283 --> 00:03:42,763
 or free pads with five-ply orders.
 
 66
-00:03:43,415 --> 00:03:46,626
+00:03:43,403 --> 00:03:46,614
 Next, she asks how one price was calculated.
 
 67
-00:03:46,666 --> 00:03:49,582
+00:03:46,654 --> 00:03:49,570
 The answer comes straight from the data.
 
 68
-00:03:52,415 --> 00:03:55,547
+00:03:52,404 --> 00:03:55,536
 What the supplier wrote, each conversion step,
 
 69
-00:03:55,587 --> 00:03:57,823
+00:03:55,576 --> 00:03:57,812
 and whether a small change in the
 
 70
-00:03:57,863 --> 00:04:00,237
+00:03:57,852 --> 00:04:00,226
 assumption could change the winner.
 
 71
-00:04:00,877 --> 00:04:04,673
+00:04:00,866 --> 00:04:04,662
 If that blurred number is seventy-one and not seventy-five,
 
 72
-00:04:04,713 --> 00:04:06,299
+00:04:04,702 --> 00:04:06,288
 Kesarwadi wins this item.
 
 73
-00:04:06,339 --> 00:04:09,940
+00:04:06,328 --> 00:04:09,929
 So Priya will confirm with the supplier before awarding.
 
 74
-00:04:10,580 --> 00:04:11,879
+00:04:10,569 --> 00:04:11,868
 One last question.
 
 75
-00:04:11,919 --> 00:04:14,929
+00:04:11,908 --> 00:04:14,918
 What if no single supplier gets more than
 
 76
-00:04:14,969 --> 00:04:17,161
+00:04:14,958 --> 00:04:17,150
 sixty percent of the business?
 
 77
-00:04:20,437 --> 00:04:22,642
+00:04:20,426 --> 00:04:22,631
 It costs almost nothing extra.
 
 78
-00:04:22,682 --> 00:04:25,411
+00:04:22,671 --> 00:04:25,400
 So she makes that the award decision,
 
 79
-00:04:25,451 --> 00:04:27,432
+00:04:25,440 --> 00:04:27,421
 and writes down her reason.
 
 80
-00:04:30,223 --> 00:04:33,094
+00:04:29,946 --> 00:04:32,817
 The numbers are calculated again on the
 
 81
-00:04:33,134 --> 00:04:35,556
+00:04:32,857 --> 00:04:35,279
 server and saved with her reason.
 
 82
-00:04:35,596 --> 00:04:39,287
+00:04:35,319 --> 00:04:39,010
 So whatever gets approved is exactly what she saw.
 
 83
-00:04:40,326 --> 00:04:44,985
+00:04:40,058 --> 00:04:44,716
 The award page works as the note for her manager: who gets what,
 
 84
-00:04:45,025 --> 00:04:49,390
+00:04:44,756 --> 00:04:49,121
 savings versus current prices, and which rules were applied.
 
 85
-00:04:50,030 --> 00:04:51,806
+00:04:49,761 --> 00:04:51,537
 Conditions go along with it,
 
 86
-00:04:51,846 --> 00:04:54,983
+00:04:51,577 --> 00:04:54,715
 like finishing supplier onboarding before the PO,
 
 87
-00:04:55,023 --> 00:04:58,680
+00:04:54,755 --> 00:04:58,411
 plus a full record of every correction and clarification.
 
 88
-00:04:59,965 --> 00:05:03,649
+00:04:59,696 --> 00:05:03,380
 And she sends it for approval in one click.
 
 89
-00:05:05,039 --> 00:05:08,034
+00:05:04,772 --> 00:05:07,767
 Before trusting this with four crore rupees,
 
 90
-00:05:08,074 --> 00:05:11,965
+00:05:07,807 --> 00:05:11,698
 I tested it properly, without spending money on AI calls.
 
 91
-00:05:12,005 --> 00:05:16,378
+00:05:11,738 --> 00:05:16,112
 Fifty quotes across five formats, each messy in a different way:
 
 92
-00:05:16,418 --> 00:05:19,551
+00:05:16,152 --> 00:05:19,284
 blurred and tilted phone photos, scanned PDFs,
 
 93
-00:05:19,591 --> 00:05:22,930
+00:05:19,324 --> 00:05:22,663
 tables pasted as images, terms hidden in footers,
 
 94
-00:05:22,970 --> 00:05:24,034
+00:05:22,703 --> 00:05:23,767
 prices in euros.
 
 95
-00:05:25,574 --> 00:05:29,158
+00:05:25,307 --> 00:05:28,891
 Every step is checked against an answer key.
 
 96
-00:05:29,198 --> 00:05:33,523
+00:05:28,931 --> 00:05:33,256
 I also planted the kind of mistakes AI usually makes,
 
 97
-00:05:33,563 --> 00:05:35,665
+00:05:33,296 --> 00:05:35,398
 to see if they get caught.
 
 98
-00:05:35,705 --> 00:05:37,889
+00:05:35,438 --> 00:05:37,622
 201 out of 205 were caught.
 
 99
-00:05:37,929 --> 00:05:42,913
+00:05:37,662 --> 00:05:42,646
 The tests found eight real gaps, and all eight are fixed now.
 
 100
-00:05:44,453 --> 00:05:45,436
+00:05:44,186 --> 00:05:45,169
 So that's it.
 
 101
-00:05:45,476 --> 00:05:49,055
+00:05:45,209 --> 00:05:48,788
 The AI reads and reasons, the code calculates,
 
 102
-00:05:49,095 --> 00:05:50,786
+00:05:48,828 --> 00:05:50,519
 and the buyer decides.
 
 103
-00:05:50,826 --> 00:05:55,585
+00:05:50,559 --> 00:05:55,319
 And every number can be traced back to its source. Thank you.
 

@@ -31,13 +31,13 @@ Each line starts at the time shown. Keep each line within its time so it does no
 | 24 | 4:00.9 | 9.6s | If that blurred number is seventy-one and not seventy-five, Kesarwadi wins this item. So Priya will confirm with the supplier before awarding. |
 | 25 | 4:10.6 | 7.1s | One last question. What if no single supplier gets more than sixty percent of the business? |
 | 26 | 4:20.4 | 7.5s | It costs almost nothing extra. So she makes that the award decision, and writes down her reason. |
-| 27 | 4:30.2 | 9.6s | The numbers are calculated again on the server and saved with her reason. So whatever gets approved is exactly what she saw. |
-| 28 | 4:40.3 | 9.6s | The award page works as the note for her manager: who gets what, savings versus current prices, and which rules were applied. |
-| 29 | 4:50.0 | 9.2s | Conditions go along with it, like finishing supplier onboarding before the PO, plus a full record of every correction and clarification. |
-| 30 | 4:60.0 | 4.2s | And she sends it for approval in one click. |
-| 31 | 5:05.0 | 19.5s | Before trusting this with four crore rupees, I tested it properly, without spending money on AI calls. Fifty quotes across five formats, each messy in a different way: blurred and tilted phone photos, scanned PDFs, tables pasted as images, terms hidden in footers, prices in euros. |
-| 32 | 5:25.6 | 17.9s | Every step is checked against an answer key. I also planted the kind of mistakes AI usually makes, to see if they get caught. 201 out of 205 were caught. The tests found eight real gaps, and all eight are fixed now. |
-| 33 | 5:44.4 | 11.7s | So that's it. The AI reads and reasons, the code calculates, and the buyer decides. And every number can be traced back to its source. Thank you. |
+| 27 | 4:29.9 | 9.6s | The numbers are calculated again on the server and saved with her reason. So whatever gets approved is exactly what she saw. |
+| 28 | 4:40.1 | 9.6s | The award page works as the note for her manager: who gets what, savings versus current prices, and which rules were applied. |
+| 29 | 4:49.8 | 9.2s | Conditions go along with it, like finishing supplier onboarding before the PO, plus a full record of every correction and clarification. |
+| 30 | 4:59.7 | 4.2s | And she sends it for approval in one click. |
+| 31 | 5:04.8 | 19.5s | Before trusting this with four crore rupees, I tested it properly, without spending money on AI calls. Fifty quotes across five formats, each messy in a different way: blurred and tilted phone photos, scanned PDFs, tables pasted as images, terms hidden in footers, prices in euros. |
+| 32 | 5:25.3 | 17.9s | Every step is checked against an answer key. I also planted the kind of mistakes AI usually makes, to see if they get caught. 201 out of 205 were caught. The tests found eight real gaps, and all eight are fixed now. |
+| 33 | 5:44.2 | 11.7s | So that's it. The AI reads and reasons, the code calculates, and the buyer decides. And every number can be traced back to its source. Thank you. |
 
 ## Full script (paste into ElevenLabs as one piece if you prefer)
 
