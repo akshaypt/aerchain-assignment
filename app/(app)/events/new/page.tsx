@@ -8,6 +8,7 @@ import { Badge, Button, Card, Composer, Dialog, IconButton, KV } from "@/compone
 import { FileIcon } from "@/components/domain";
 import { EMPTY_DRAFT, lintDraft, type Draft } from "@/lib/draft";
 import { PublishDialog } from "@/components/PublishDialog";
+import { QuestionnaireEditor } from "@/components/QuestionnaireEditor";
 import { IMPORT_STAGES, StageList, TableSkeleton, ThinkingDots, runStaged } from "@/components/loading";
 
 type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string; stage?: string; kind?: "import" };
@@ -211,14 +212,7 @@ export default function NewEventPage() {
                   </div>
                 ) : <p className="px-5 py-8 text-center text-[13px] text-fg-3">No line items yet.</p>}
               </Card>
-              {draft.questionnaire.length > 0 && (
-                <Card title="Supplier questionnaire" flush>
-                  <table className="dt">
-                    <thead><tr><th className="num">#</th><th>Question</th><th>Type</th></tr></thead>
-                    <tbody>{draft.questionnaire.map((q) => <tr key={q.q_no}><td className="num text-fg-3">{q.q_no}</td><td>{q.text}</td><td>{q.knockout ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td></tr>)}</tbody>
-                  </table>
-                </Card>
-              )}
+              {draft.questionnaire.length > 0 && <QuestionnaireEditor draft={draft} setDraft={setDraft} />}
             </div>
           </div>
         )}

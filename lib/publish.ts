@@ -37,14 +37,14 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   const base = (await d.from("rfx").select("assumptions, buyer").eq("id", "rfq-2026-031").single()).data;
   const scored = draft.questionnaire.filter((q) => !q.knockout);
   const totalW = scored.reduce((s, q) => s + (q.weight || 0), 0);
-  const qs = draft.questionnaire.map((q, i) => ({ ...q, q_no: i + 1, weight: q.knockout ? 0 : totalW > 0 ? q.weight || 0 : Math.round(100 / Math.max(1, scored.length)) }));
+  const qs = draft.questionnaire.map((q, i) => ({ ...q, q_no: i + 1, weight: q.knockout ? 0 : totalW > 0 ? q.weight || 0 : Math.round(100 / Math.max(1, scored.length)), rule: q.knockout ? null : q.rule?.trim() || null }));
   const maxScore = qs.reduce((s, q) => s + q.weight, 0);
 
   const ins = await d.from("rfx").insert({
     id, ref, title: draft.title || "Untitled RFQ", category: draft.category || "Corrugated packaging", currency: draft.currency || "INR", status: "published",
     buyer: base?.buyer || {}, assumptions: base?.assumptions || {},
     terms: { delivery: draft.delivery_terms, price_basis: draft.price_basis, payment: draft.payment_terms, validity: draft.validity, quality: draft.other_terms.join("; "), freight: draft.freight, quote_unit: draft.quote_unit },
-    pass_rule: { min_score: Math.round(maxScore * 0.6), max_score: maxScore, knockouts_must_be_verified_yes: true },
+    pass_rule: { min_score: Math.round(maxScore * ((draft.pass_mark ?? 60) / 100)), max_score: maxScore, knockouts_must_be_verified_yes: true },
     issued_on: now.toISOString().slice(0, 10), due_on: draft.due_on || null,
   });
   if (ins.error) throw new Error(ins.error.message);
@@ -53,7 +53,7 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
     if (r.error) throw new Error(r.error.message);
   }
   if (qs.length) {
-    const r = await d.from("questionnaire").insert(qs.map((q) => ({ rfx_id: id, q_no: q.q_no, text: q.text, type: q.type, knockout: q.knockout, weight: q.weight, rule: null })));
+    const r = await d.from("questionnaire").insert(qs.map((q) => ({ rfx_id: id, q_no: q.q_no, text: q.text, type: q.type, knockout: q.knockout, weight: q.weight, rule: q.rule })));
     if (r.error) throw new Error(r.error.message);
   }
   const vendors = (await d.from("vendors").select("*").in("id", supplierIds)).data || [];

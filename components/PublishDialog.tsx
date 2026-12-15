@@ -54,12 +54,15 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
 
   const shown = useMemo(() => (suppliers || []).filter((s) => !q || `${s.name} ${s.city || ""} ${s.contact || ""}`.toLowerCase().includes(q.toLowerCase())), [suppliers, q]);
   const chosen = (suppliers || []).filter((s) => selected.has(s.id));
-  const lint = lintDraft(draft).filter((l) => !l.ok && l.key !== "due");
+  const allLint = lintDraft(draft);
+  const lint = allLint.filter((l) => !l.ok && l.key !== "due" && l.key !== "scoring");
+  const scoring = allLint.find((l) => l.key === "scoring" && !l.ok);
   const blockers = [
     !draft.title.trim() && "Add an RFQ title.",
     !draft.due_on ? "Set a response deadline." : draft.due_on <= todayIST() && `The response deadline (${fmtDate(draft.due_on)}) has passed. Set a future date in the draft.`,
     !draft.lines.length && "Add at least one line item.",
     !selected.size && "Select at least one supplier.",
+    scoring && `${scoring.label}. Set points and scoring rules in the draft's questionnaire before suppliers see it.`,
   ].filter(Boolean) as string[];
   const risky = chosen.filter((s) => s.kyb_summary.status === "blocked");
   const pendingKyb = chosen.filter((s) => s.kyb_summary.status === "pending");

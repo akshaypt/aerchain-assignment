@@ -7,12 +7,12 @@ function compactDraft(d: Draft) {
   const head = Object.entries({ title: d.title, category: d.category, plant: d.plant, due_on: d.due_on, currency: d.currency, price_basis: d.price_basis, delivery_terms: d.delivery_terms, freight: d.freight, payment_terms: d.payment_terms, validity: d.validity, quote_unit: d.quote_unit })
     .map(([k, v]) => `${k}=${v || "(empty)"}`).join("; ");
   const lines = d.lines.map((l) => `${l.line_no}|${l.description}|${l.item_type}|${l.ply ?? "?"}|${l.L_mm ? `${l.L_mm}x${l.W_mm}x${l.H_mm}` : "?"}|${l.board_gsm ?? "?"}|${l.annual_qty ?? "?"}|${l.uom}`).join("\n");
-  const qs = d.questionnaire.map((q) => `${q.q_no}. ${q.text}${q.knockout ? " [knockout]" : ""}`).join("\n");
+  const qs = d.questionnaire.map((q) => `${q.q_no}. ${q.text} [${q.type}] ${q.knockout ? "[pass/fail]" : `[${q.weight || 0} pts${q.rule ? `; rule: ${q.rule}` : ""}]`}`).join("\n");
   const gaps = lintDraft(d).filter((x) => !x.ok).map((x) => `- ${x.label}: ${x.fix}`).join("\n");
   return `Header: ${head}${d.other_terms.length ? `\nOther terms: ${d.other_terms.join("; ")}` : ""}
 Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|annual qty|unit:
 ${lines || "(none)"}
-Questionnaire (${d.questionnaire.length}):
+Questionnaire (${d.questionnaire.length}; pass mark ${d.pass_mark ?? 60}):
 ${qs || "(none)"}
 Comparability gaps:
 ${gaps || "(none)"}`;
@@ -44,10 +44,11 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
               title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD" }, currency: { type: "string" },
               price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" }, payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" },
               other_terms: { type: "array", items: { type: "string" } },
+              pass_mark: { type: "number", description: "Minimum questionnaire score out of 100 to qualify (default 60)" },
             },
           },
           lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
-          questionnaire: { type: "array", items: { type: "object", properties: { text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" } }, required: ["text", "type", "knockout"] } },
+          questionnaire: { type: "array", items: { type: "object", properties: { text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number", description: "Points for scored questions; scored points total 100; 0 for pass/fail" }, rule: { type: "string", description: "For number questions only: bands like '<=10 full, 11-15 half, >15 zero' or '>=200 full, 100-199 half, <100 zero'" } }, required: ["text", "type", "knockout", "weight"] } },
         },
       },
       run: async (i) => {
@@ -73,7 +74,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
           else for (const l of incoming) { const k = draft.lines.findIndex((x) => x.line_no === l.line_no); if (k >= 0) draft.lines[k] = { ...draft.lines[k], ...l }; else draft.lines.push({ ...base, ...l } as DraftLine); }
           draft.lines.sort((a, b) => a.line_no - b.line_no);
         }
-        if (inp.questionnaire?.length) draft.questionnaire = inp.questionnaire.map((q, k) => ({ ...q, weight: q.weight ?? 0, q_no: k + 1 }) as DraftQ);
+        if (inp.questionnaire?.length) draft.questionnaire = inp.questionnaire.map((q, k) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? q.rule || null : null, q_no: k + 1 }) as DraftQ);
         emit();
         return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label) };
       },
@@ -85,7 +86,7 @@ Reply in 2-4 short sentences: what you changed, then at most two questions about
 Prevent incomparable quotes: set tax basis (excluding GST), delivery basis (delivered to plant, freight included), quote unit (per piece; per set for partitions; never per kg), currency (INR), ply, board GSM and dimensions for every line, annual quantities, and pass/fail questions, called knockout in the data (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration).
 Line items: every line needs a specific description (e.g. "Corrugated box RSC 3-ply", "Die-cut mailer 3-ply E-flute", "Partition set 5-ply"), its type, its ply and its board GSM. Fill board GSM with the standard for the ply (3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200) unless the buyer gave one, and say so in your reply.
 Never invent quantities or dimensions the buyer did not give. Leave them empty and ask for them.
-In replies to the buyer, call knockout questions "pass/fail questions". Questionnaire: when creating one, include the three pass/fail questions (knockout: true) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content.
+In replies to the buyer, call knockout questions "pass/fail questions". Questionnaire: when creating one, include the three pass/fail questions (knockout: true) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content. Scored questions carry points that total exactly 100 (pass/fail questions carry 0), and every number question gets a scoring rule in the band format. Keep the pass mark at 60 unless the buyer says otherwise. Mention the points and pass mark briefly in your reply so the buyer can change them.
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 
 Current draft:

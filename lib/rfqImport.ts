@@ -23,7 +23,7 @@ const SCHEMA = {
     },
     questionnaire: {
       type: "array",
-      items: { type: "object", additionalProperties: false, required: ["q_no", "text", "type", "knockout", "weight"], properties: { q_no: { type: "integer" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" } } },
+      items: { type: "object", additionalProperties: false, required: ["q_no", "text", "type", "knockout", "weight", "rule"], properties: { q_no: { type: "integer" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" }, rule: { type: ["string", "null"] } } },
     },
     notes: { type: "array", items: { type: "string" } },
   },
@@ -41,7 +41,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
 - Every line item becomes one entry, keeping the document's numbering. Dimensions in millimetres (convert from cm or inches if the document says so, and mention it in notes). Board GSM as written (e.g. "150/120/150"). item_type: RSC box, die-cut mailer, partition, pad, sleeve or other.
 - Today is ${todayIST()}. due_on must be a future date: if the document's deadline has already passed or has no year, use an empty string and say so in notes.
 - Use an empty string for header fields the document does not state, and null for unknown numbers. Never fill gaps with assumptions.
-- Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying.
+- Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying. Copy points/weights and scoring bands if the document gives them (rule format: '<=10 full, 11-15 half, >15 zero'); otherwise weight 0 and rule null, and say in notes that scoring must be set.
 - notes: short, plain statements of anything ambiguous or missing that the buyer should fix before publishing.`,
     parts,
     schema: SCHEMA,

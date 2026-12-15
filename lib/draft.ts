@@ -1,10 +1,12 @@
 import { todayIST } from "./dates";
+import { ruleValid } from "./scoring";
 export type DraftLine = { line_no: number; description: string; item_type: string; ply: number | null; L_mm: number | null; W_mm: number | null; H_mm: number | null; board_gsm: string | null; annual_qty: number | null; uom: string };
-export type DraftQ = { q_no: number; text: string; type: "yes_no" | "yes_no_doc" | "number" | "text"; knockout: boolean; weight: number };
+export type DraftQ = { q_no: number; text: string; type: "yes_no" | "yes_no_doc" | "number" | "text"; knockout: boolean; weight: number; rule?: string | null };
 export type Draft = {
   title: string; category: string; plant: string; due_on: string; currency: string;
   price_basis: string; delivery_terms: string; freight: string; payment_terms: string; validity: string; quote_unit: string; other_terms: string[];
   lines: DraftLine[]; questionnaire: DraftQ[];
+  pass_mark?: number; // minimum score out of 100 to qualify, after every pass/fail question is met
 };
 export const EMPTY_DRAFT: Draft = { title: "", category: "", plant: "", due_on: "", currency: "INR", price_basis: "", delivery_terms: "", freight: "", payment_terms: "", validity: "", quote_unit: "", other_terms: [], lines: [], questionnaire: [] };
 
@@ -24,6 +26,11 @@ export function lintDraft(d: Draft): Lint[] {
   const qGaps = d.lines.filter((l) => !l.annual_qty);
   add("qty", d.lines.length > 0 && qGaps.length === 0, "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
   add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has pass/fail questions", "Pass/fail questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as pass/fail questions.");
+  const scored = d.questionnaire.filter((q) => !q.knockout);
+  const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
+  const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule));
+  const pm = d.pass_mark ?? 60;
+  if (d.questionnaire.length) add("scoring", scored.length > 0 && pts === 100 && !noRule.length && pm > 0 && pm <= 100, scored.length && pts !== 100 ? `Questionnaire points total ${pts}, not 100` : noRule.length ? `Scoring rule missing for ${noRule.length} numeric question${noRule.length > 1 ? "s" : ""}` : "Questionnaire scoring set", "Points and scoring rules must be fixed before suppliers respond, so the evaluation is defensible.", `Give the scored questions points that total 100 and a scoring rule for each numeric question${noRule.length ? ` (Q${noRule.map((q) => q.q_no).join(", Q")})` : ""}, for example "<=10 full, 11-15 half, >15 zero". Keep the pass mark at ${pm}.`);
   const pastDue = !!d.due_on && d.due_on <= todayIST();
   add("due", !!d.due_on && !pastDue, pastDue ? "Response deadline is in the past" : "Response deadline set", pastDue ? `The deadline ${d.due_on} has already passed. Suppliers need time to quote.` : "", "Set the response deadline to a date at least a week from today.");
   return L;

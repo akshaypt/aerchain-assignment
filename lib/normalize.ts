@@ -1,6 +1,7 @@
 import { kybSummary } from "./kyb";
 import { daysBetween, fmtDate, todayIST } from "./dates";
 import { computeBaseline, specKey, type HistoryRow } from "./baseline";
+import { ruleScore } from "./scoring";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -427,28 +428,11 @@ export function buildComparison(inp: Inputs): Comparison {
   }
 
   const issues = buildIssues(inp, summaries, cells);
-  return { rfx: inp.rfx, lines: inp.lines, vendors: summaries, cells, issues, fx: inp.fx.map((f) => (f.pair === "USD/INR" && fxOverride ? { ...f, rate: usdRate, source: "Buyer override" } : f)), history: inp.history, baseline: computeBaseline(inp.lines, inp.history), generated_at: new Date().toISOString() };
+  return { rfx: inp.rfx, lines: inp.lines, vendors: summaries, cells, issues, fx: inp.fx.map((f) => (f.pair === "USD/INR" && fxOverride ? { ...f, rate: usdRate, source: "Buyer override" } : f)), questions: inp.questions, history: inp.history, baseline: computeBaseline(inp.lines, inp.history), generated_at: new Date().toISOString() };
 }
 
 // ------------------------------------------------------------------ questionnaire
 const normName = (s: string | null | undefined) => (s || "").toLowerCase().replace(/private|pvt\.?|limited|ltd\.?|co\.,?|company|[.,]/g, "").replace(/\s+/g, " ").trim();
-
-function ruleScore(rule: string | null, n: number | null, weight: number): number {
-  if (n == null) return 0;
-  if (!rule) return weight;
-  const parts = rule.split(",").map((s) => s.trim());
-  for (const part of parts) {
-    const m = part.match(/^(>=|<=|>|<)\s*(\d+)\s+(full|half|zero)/);
-    const range = part.match(/^(\d+)\s*-\s*(\d+)\s+(full|half|zero)/);
-    const val = (w: string) => (w === "full" ? weight : w === "half" ? weight / 2 : 0);
-    if (m) {
-      const x = Number(m[2]);
-      const ok = m[1] === ">=" ? n >= x : m[1] === "<=" ? n <= x : m[1] === ">" ? n > x : n < x;
-      if (ok) return val(m[3]);
-    } else if (range && n >= Number(range[1]) && n <= Number(range[2])) return val(range[3]);
-  }
-  return 0;
-}
 
 function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionnaire {
   const E = m.extra;

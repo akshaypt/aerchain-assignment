@@ -155,6 +155,7 @@ export type Comparison = {
   cells: Cell[]; // vendor x line
   issues: Issue[];
   fx: { pair: string; rate: number; as_of: string; source: string }[];
+  questions: Question[];
   history: import("./baseline").HistoryRow[];
   baseline: import("./baseline").Baseline[];
   generated_at: string;

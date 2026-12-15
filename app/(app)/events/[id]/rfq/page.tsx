@@ -2,7 +2,8 @@
 import { CheckCircle2, AlertTriangle } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { Badge, Card, KV } from "@/components/ui";
-import { lintDraft, type Draft } from "@/lib/draft";
+import { lintDraft, type Draft, type DraftQ } from "@/lib/draft";
+import { describeScoring } from "@/lib/scoring";
 
 export default function RfqPage() {
   const { state } = useRfx();
@@ -13,11 +14,10 @@ export default function RfqPage() {
     title: r.title, category: r.category, plant: "Chakan", due_on: r.due_on, currency: r.currency, price_basis: r.terms.price_basis, delivery_terms: r.terms.delivery,
     freight: "Included in delivered price", payment_terms: r.terms.payment, validity: r.terms.validity, quote_unit: "Per piece / per set", other_terms: [],
     lines: cmp.lines.map((l) => ({ line_no: l.line_no, description: l.description, item_type: l.spec.type, ply: l.spec.ply, L_mm: l.spec.L_mm ?? null, W_mm: l.spec.W_mm ?? null, H_mm: l.spec.H_mm ?? null, board_gsm: l.spec.board_build_gsm || null, annual_qty: l.annual_qty, uom: l.uom })),
-    questionnaire: [{ q_no: 1, text: "", type: "yes_no_doc", knockout: true, weight: 0 }],
+    questionnaire: cmp.questions.map((q) => ({ q_no: q.q_no, text: q.text, type: q.type as DraftQ["type"], knockout: q.knockout, weight: Number(q.weight) || 0, rule: q.rule })),
+    pass_mark: r.pass_rule.min_score,
   };
-  const lint = lintDraft(asDraft);
-  const questions = state!.cmp.vendors.length ? null : null;
-  void questions;
+  const lint = lintDraft(asDraft).filter((x) => x.key !== "due");
   return (
     <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-6">
@@ -71,31 +71,20 @@ export default function RfqPage() {
 
 function Questionnaire() {
   const { state } = useRfx();
-  const qs = state!.cmp.vendors[0]?.questionnaire.answers.map((a) => a.q_no) || [];
-  void qs;
-  const QUESTIONS = [
-    ["ISO 9001:2015 certificate (attach copy)", true, "Pass / fail"],
-    ["In-house BCT, ECT and burst testing", true, "Pass / fail"],
-    ["GST registration and regular filing", true, "Pass / fail"],
-    ["Monthly converting capacity (tonnes)", false, "15 points"],
-    ["Lead time to Chakan (days)", false, "20 points"],
-    ["Defect rate, last 12 months (PPM)", false, "20 points"],
-    ["Backup plant or business continuity plan", false, "15 points"],
-    ["Maximum flexo printing colours", false, "10 points"],
-    ["Recycled fibre content or FSC certification", false, "10 points"],
-    ["MSME (Udyam) registration", false, "10 points"],
-  ] as const;
+  const cmp = state!.cmp;
+  const pr = cmp.rfx.pass_rule;
+  if (!cmp.questions.length) return null;
   return (
-    <Card title="Supplier questionnaire" description="Pass mark 60 of 100. All pass/fail questions must be met and verified. Scored answers are self-declared." flush>
+    <Card title="Supplier questionnaire" description={`Pass mark ${pr.min_score} of ${pr.max_score}. All pass/fail questions must be met and verified. Scored answers are self-declared.`} flush>
       <table className="dt">
         <thead><tr><th className="num">#</th><th>Question</th><th>Type</th><th>Scoring</th></tr></thead>
         <tbody>
-          {QUESTIONS.map(([q, ko, s], i) => (
-            <tr key={i}>
-              <td className="num text-fg-3">{i + 1}</td>
-              <td className="text-fg">{q}</td>
-              <td>{ko ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
-              <td className="text-fg-2">{s}</td>
+          {cmp.questions.map((q) => (
+            <tr key={q.q_no}>
+              <td className="num text-fg-3">{q.q_no}</td>
+              <td className="text-fg">{q.text}</td>
+              <td>{q.knockout ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
+              <td className="text-fg-2">{describeScoring({ ...q, weight: Number(q.weight) || 0 })}</td>
             </tr>
           ))}
         </tbody>
