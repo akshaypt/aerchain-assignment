@@ -9,3 +9,12 @@ dataset/html
 
 # local test screenshots
 /*.png
+
+# demo video working files
+/demo/build/frames/
+/demo/build/frames_old/
+/demo/build/assemble/
+/demo/build/*.log
+/demo/out/*.mp4
+/demo/__pycache__/
+/demo/build/*_sheet.jpg

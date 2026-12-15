@@ -1,0 +1,39 @@
+{
+  "slides": {
+    "title": "Hi, I'm Akshay. This is my build for Aerchain's assignment, Kill the Quote Spreadsheet. I'll show you one full flow, from writing an RFQ to an award decision you can defend. The AI reads and reasons, and the code does all the maths.",
+    "problem": "Meet Priya. She buys corrugated boxes for an appliance plant. One RFQ, thirty items, around four crore rupees a year. Five suppliers reply in five different formats, and today all of this ends up in an Excel sheet that nobody fully trusts.",
+    "tests1": "Before trusting this with four crore rupees, I tested it properly, without spending money on AI calls. Fifty quotes across five formats, each messy in a different way: blurred and tilted phone photos, scanned PDFs, tables pasted as images, terms hidden in footers, prices in euros.",
+    "tests2": "Every step is checked against an answer key. I also planted the kind of mistakes AI usually makes, to see if they get caught. 201 out of 205 were caught. The tests found eight real gaps, and all eight are fixed now.",
+    "close": "So that's it. The AI reads and reasons, the code calculates, and the buyer decides. And every number can be traced back to its source. Thank you."
+  },
+  "beats": {
+    "It starts with the RFQ. Priya describes what she needs, in plain words.": "So it starts with the RFQ. Priya just types what she needs, in simple words.",
+    "The co-pilot drafts the line items with their specifications, the commercial terms that keep quotes comparable, and a supplier questionnaire.": "The co-pilot writes the line items with specs, the commercial terms, and a supplier questionnaire. All in one go.",
+    "Knockout questions decide who qualifies. The rest carry points, scoring rules and a pass mark, all fixed before suppliers see them, and all editable.": "Some questions are knockout. Fail them, and the supplier is out. The others carry points. All of this is fixed before any supplier sees it, and Priya can edit everything.",
+    "A checklist catches anything that would make replies hard to compare, before the RFQ goes out.": "Before sending, a quick checklist catches anything that will make quotes hard to compare later.",
+    "Five suppliers replied, each in their own way: an Excel sheet, a PDF, a Word letter in dollars, a phone photo of a rate card, and an email that just says, same as last year.": "Now the quotes come in, and every supplier sends it differently. One Excel, one PDF, a Word letter in dollars, a phone photo of a rate card, and one email that just says, same as last year.",
+    "Each reply is read by the model into raw facts: every price with the exact text it came from, the terms, and the questionnaire answers.": "The AI reads each one and pulls out the facts: every price with the exact line it came from, the terms, and the questionnaire answers.",
+    "The model never converts or calculates anything. That part is code.": "But the AI does not do any maths here. All calculations are done by code.",
+    "Here is what the suppliers actually quoted. Rupees per piece, dollars, rupees per kilo.": "This is what suppliers actually quoted. Some in rupees per piece, some in dollars, some per kilo.",
+    "Code puts it all on one basis: rupees per piece, excluding GST, delivered to the plant. Now it is a fair comparison.": "The system brings everything to one basis: rupees per piece, without GST, delivered to the plant. Now it is apples to apples.",
+    "Every price opens to its source and its calculation. This one was quoted per kilo, so the box weight is estimated, and that assumption is marked.": "Click any price, and you see where it came from and how it was calculated. This one was quoted per kilo, so the box weight is an estimate, and it says so clearly.",
+    "Photos are read twice, independently. This rate is blurred, so instead of guessing, it is flagged and set aside until the supplier confirms.": "Photos are read twice, separately. Here the number is blurred, so the system does not guess. It flags it and keeps it aside till the supplier confirms.",
+    "Anything that needs a human lands in one list: a cancelled GST registration, a certificate that expired, a supplier who skipped the questionnaire, a blurred figure.": "Everything that needs a human is in one list. A cancelled GST number, an expired certificate, a supplier who skipped the questionnaire, a blurred price.",
+    "Each item says whether it blocks the award, and drafts the question to send to the supplier.": "Each item tells you if it blocks the award, and drafts the question to send to the supplier.",
+    "Supplier checks sit alongside: registry findings, onboarding status and the questionnaire score.": "Supplier checks are right here also: registry checks, onboarding status and the questionnaire score.",
+    "Then Priya stops clicking and starts asking.": "Now the interesting part. Priya stops clicking and simply asks.",
+    "What is the lowest-cost award under the RFQ's rules?": "First question: what is the cheapest award, as per the RFQ's rules?",
+    "The analyst never does arithmetic itself. It queries the data and runs a deterministic award engine, then explains the result.": "The AI does not calculate this on its own. It looks up the data, runs a fixed award engine, and then explains the result.",
+    "Who wins which lines, how it compares with today's contract prices, who is excluded and why.": "Who wins which items, how it compares with today's contract prices, and who is excluded, and why.",
+    "It also finds money worth chasing: a supplier excluded only for an expired certificate, or pads offered free with five-ply orders.": "It also points out money left on the table. Like a supplier excluded only for an expired certificate, or free pads with five-ply orders.",
+    "Ask how a price was built, and the answer comes from the data itself.": "Next, she asks how one price was calculated. The answer comes straight from the data.",
+    "What the supplier wrote, every conversion, and a range that shows whether the assumption could change the winner.": "What the supplier wrote, each conversion step, and whether a small change in the assumption could change the winner.",
+    "If the blurred figure is seventy-one rather than seventy-five, Kesarwadi wins the line. So Priya confirms before she awards.": "If that blurred number is seventy-one and not seventy-five, Kesarwadi wins this item. So Priya will confirm with the supplier before awarding.",
+    "One more question. What does it cost to keep any supplier at or below sixty percent?": "One last question. What if no single supplier gets more than sixty percent of the business?",
+    "Almost nothing. So she makes that her award decision, and records her reason.": "It costs almost nothing extra. So she makes that the award decision, and writes down her reason.",
+    "The numbers are recomputed on the server and frozen with her reason, so what gets approved is exactly what she saw.": "The numbers are calculated again on the server and saved with her reason. So whatever gets approved is exactly what she saw.",
+    "The award page is the memo for her approver: the split, the savings against current prices, and the rules applied.": "The award page works as the note for her manager: who gets what, savings versus current prices, and which rules were applied.",
+    "Conditions travel with it, like onboarding that must finish before a purchase order, and an audit trail of every correction and clarification.": "Conditions go along with it, like finishing supplier onboarding before the PO, plus a full record of every correction and clarification.",
+    "She submits it for approval with one click.": "And she sends it for approval in one click."
+  }
+}

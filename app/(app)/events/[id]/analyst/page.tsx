@@ -45,6 +45,9 @@ function LiveLine({ steps, writing }: { steps: Step[]; writing: boolean }) {
  * Earlier answers are sent back as text plus a short [Context] note of the tools they ran and their key results,
  * so a follow-up ("now cap it at 60%") can reuse the same scenario settings instead of guessing.
  */
+/** The model sometimes copies the [Context] note into its own answer ("[Context: ...]"): drop any such paragraph. */
+const stripContext = (md: string) => md.replace(/(^|\n)[ \t]*\[Context\b[\s\S]*?\][ \t]*(?=\n|$)/g, "").replace(/(^|\n)[ \t]*\[Context\b[\s\S]*$/, "").trim();
+
 function withContext(t: Turn): string {
   const notes = (t.steps || []).filter((s) => s.output !== undefined).map((s) => {
     const i = (s.input || {}) as Record<string, unknown>, o = (s.output || {}) as Record<string, unknown>;
@@ -58,12 +61,12 @@ function withContext(t: Turn): string {
     if (s.name === "export_excel") return `export_excel "${i.title}"`;
     return null;
   }).filter(Boolean);
-  const body = t.content || "(results shown above)";
+  const body = stripContext(t.content || "") || "(results shown above)";
   return notes.length ? `${body}\n\n[Context] ${notes.join(" | ").slice(0, 1500)}` : body;
 }
 
 /** A list item that starts with "+" (as in "+ freight") would render as a nested bullet: escape it. */
-const tidyMd = (md: string) => md.replace(/^(\s*(?:\d+\.|[-*])\s+)\+\s/gm, "$1\\+ ");
+const tidyMd = (md: string) => stripContext(md).replace(/^(\s*(?:\d+\.|[-*])\s+)\+\s/gm, "$1\\+ ");
 
 export default function AnalystPage() {
   const { id, state } = useRfx();
