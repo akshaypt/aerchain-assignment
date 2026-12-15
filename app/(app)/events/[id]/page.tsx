@@ -9,6 +9,7 @@ import { Badge, ButtonLink, Callout, Card, Stat } from "@/components/ui";
 import { KybBadge, FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
 import { money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
+import { ResponseTracker } from "@/components/ResponseTracker";
 
 const OPTIONS: { key: string; title: string; desc: string; params: ScenarioParams }[] = [
   { key: "strict", title: "Qualified suppliers only", desc: "Lowest price per line among suppliers that passed the questionnaire", params: { strategy: "lowest_per_line", require_questionnaire_pass: true } },
@@ -28,37 +29,10 @@ function Published() {
 }
 
 function Awaiting() {
-  const { state, id } = useRfx();
-  const cmp = state!.cmp;
-  const invites = state!.messages.filter((m) => m.kind === "invite");
   return (
     <div className="space-y-6">
       <Published />
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Stat label="Suppliers invited" value={cmp.vendors.length} />
-        <Stat label="Responses received" value={`0 of ${cmp.vendors.length}`} />
-        <Stat label="Line items" value={cmp.lines.length} />
-        <Stat label="Responses due" value={cmp.rfx.due_on ? new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Not set"} />
-      </div>
-      <Card title="Invitations" description="Comparison, clarifications and award options appear here once responses arrive." actions={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} flush>
-        <table className="dt">
-          <thead><tr><th>Supplier</th><th>Contact</th><th>Invited</th><th>KYB</th><th>Status</th></tr></thead>
-          <tbody>
-            {cmp.vendors.map((v) => {
-              const inv = invites.find((m) => m.vendor_id === v.vendor.id);
-              return (
-                <tr key={v.vendor.id}>
-                  <td className="whitespace-nowrap font-semibold text-fg">{v.vendor.name}</td>
-                  <td className="text-fg-2">{v.vendor.contact}<div className="text-[12px] text-fg-3">{v.vendor.email}</div></td>
-                  <td className="whitespace-nowrap text-fg-2">{inv ? when(inv.sent_at) : ""}</td>
-                  <td className="whitespace-nowrap"><KybBadge kyb={v.kyb} /></td>
-                  <td className="whitespace-nowrap"><Badge tone="neutral">Awaiting response</Badge></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </Card>
+      <ResponseTracker />
     </div>
   );
 }

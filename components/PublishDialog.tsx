@@ -9,6 +9,7 @@ import { Badge, Button, Checkbox, Field, IconButton, Input, Segmented, Textarea 
 import { KybBadge, KybChecklist } from "./domain";
 import type { KybSummary } from "@/lib/kyb";
 import { lintDraft, type Draft } from "@/lib/draft";
+import { fmtDate, todayIST } from "@/lib/dates";
 
 type Supplier = { id: string; name: string; short: string; city: string | null; country: string | null; contact: string | null; email: string | null; events: number; last_event: string | null; kyb_summary: KybSummary };
 const EMPTY_FORM = { loc: "IN" as "IN" | "OUT", name: "", contact: "", email: "", city: "", gstin: "", country: "", tax_id: "" };
@@ -56,7 +57,7 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
   const lint = lintDraft(draft).filter((l) => !l.ok && l.key !== "due");
   const blockers = [
     !draft.title.trim() && "Add an RFQ title.",
-    !draft.due_on && "Set a response deadline.",
+    !draft.due_on ? "Set a response deadline." : draft.due_on <= todayIST() && `The response deadline (${fmtDate(draft.due_on)}) has passed. Set a future date in the draft.`,
     !draft.lines.length && "Add at least one line item.",
     !selected.size && "Select at least one supplier.",
   ].filter(Boolean) as string[];

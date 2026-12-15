@@ -64,9 +64,9 @@ export function ConfidenceIcon({ c, reasons }: { c: Cell["confidence"]; reasons?
 }
 
 export function SeverityBadge({ s }: { s: "blocker" | "warning" | "info" }) {
-  if (s === "blocker") return <Badge tone="danger"><ShieldAlert className="size-3" />Critical</Badge>;
-  if (s === "warning") return <Badge tone="warning">Needs action</Badge>;
-  return <Badge tone="neutral">For information</Badge>;
+  if (s === "blocker") return <Badge tone="danger"><ShieldAlert className="size-3" />Blocks award</Badge>;
+  if (s === "warning") return <Badge tone="warning">Affects comparison</Badge>;
+  return <Badge tone="neutral">For review</Badge>;
 }
 
 import type { Issue } from "@/lib/types";

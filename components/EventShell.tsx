@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import { Download } from "lucide-react";
 import { PageSkeleton } from "./loading";
+import { deadline } from "./ResponseTracker";
 import { useRfx } from "./store";
 import { AppShell } from "./AppShell";
 import { Badge, ButtonLink, Skeleton } from "./ui";
@@ -43,11 +44,11 @@ export function EventShell({ children }: { children: React.ReactNode }) {
                   {[
                     ["Event ID", cmp.rfx.ref],
                     ["Type", "RFQ"],
-                    ["Responses due", cmp.rfx.due_on ? new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"],
+                    ["Responses due", cmp.rfx.due_on ? <>{new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}{deadline(cmp.rfx.due_on).overdue && cmp.vendors.some((v) => !v.responded) && <span className="ml-1.5 font-semibold text-warning">(passed)</span>}</> : "Not set"],
                     ["Responses", `${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length} suppliers`],
                     ["Owner", "Priya Kulkarni"],
                   ].map(([k, v]) => (
-                    <div key={k} className="flex gap-1.5"><dt className="text-fg-3">{k}</dt><dd className="font-medium text-fg">{v}</dd></div>
+                    <div key={k as string} className="flex gap-1.5"><dt className="text-fg-3">{k}</dt><dd className="font-medium text-fg">{v}</dd></div>
                   ))}
                 </dl>
               </div>

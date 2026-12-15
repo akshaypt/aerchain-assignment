@@ -1,4 +1,5 @@
 import { kybSummary } from "./kyb";
+import { daysBetween, fmtDate, todayIST } from "./dates";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -625,7 +626,12 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
   for (const s of vs) {
     const v = s.vendor;
     if (!s.responded) {
-      add({ vendor_id: v.id, severity: "warning", type: "NO_RESPONSE", title: "No response received", detail: "No quotation received yet.", lines: [], ask: "Please share your quotation for the enquiry." });
+      // Waiting for a quote before the deadline is normal, not an issue. It becomes one once the deadline has passed.
+      const due = inp.rfx.due_on, today = todayIST();
+      if (due && due < today) {
+        const days = daysBetween(due, today);
+        add({ vendor_id: v.id, severity: "warning", type: "NO_RESPONSE", title: "No quotation by the due date", detail: `Responses were due ${fmtDate(due)} (${days} day${days === 1 ? "" : "s"} ago). Send a reminder, or extend the deadline from the Overview.`, lines: [], ask: "We have not yet received your quotation, which was due on the stated date. Please share it, or let us know if you will not be quoting." });
+      }
       continue;
     }
     const vc = cells.filter((c) => c.vendor_id === v.id);

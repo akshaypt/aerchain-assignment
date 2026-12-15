@@ -1,3 +1,4 @@
+import { todayIST } from "./dates";
 export type DraftLine = { line_no: number; description: string; item_type: string; ply: number | null; L_mm: number | null; W_mm: number | null; H_mm: number | null; board_gsm: string | null; annual_qty: number | null; uom: string };
 export type DraftQ = { q_no: number; text: string; type: "yes_no" | "yes_no_doc" | "number" | "text"; knockout: boolean; weight: number };
 export type Draft = {
@@ -23,7 +24,8 @@ export function lintDraft(d: Draft): Lint[] {
   const qGaps = d.lines.filter((l) => !l.annual_qty);
   add("qty", d.lines.length > 0 && qGaps.length === 0, "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
   add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions define which suppliers qualify.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
-  add("due", !!d.due_on, "Response deadline set", "", "Set a due date.");
+  const pastDue = !!d.due_on && d.due_on <= todayIST();
+  add("due", !!d.due_on && !pastDue, pastDue ? "Response deadline is in the past" : "Response deadline set", pastDue ? `The deadline ${d.due_on} has already passed. Suppliers need time to quote.` : "", "Set the response deadline to a date at least a week from today.");
   return L;
 }
 

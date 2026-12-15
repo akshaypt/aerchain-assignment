@@ -1,3 +1,4 @@
+import { todayIST } from "./dates";
 /** Reads a buyer's existing RFQ document (Excel, Word, PDF, image or text) into an editable RFQ draft. */
 import { generateJSON } from "./llm";
 import { loadDocs, type LoadedDoc } from "./extract";
@@ -38,6 +39,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
     task: "extract",
     system: `You convert a procurement buyer's existing RFQ document into structured data. Copy what the document states; do not invent values.
 - Every line item becomes one entry, keeping the document's numbering. Dimensions in millimetres (convert from cm or inches if the document says so, and mention it in notes). Board GSM as written (e.g. "150/120/150"). item_type: RSC box, die-cut mailer, partition, pad, sleeve or other.
+- Today is ${todayIST()}. due_on must be a future date: if the document's deadline has already passed or has no year, use an empty string and say so in notes.
 - Use an empty string for header fields the document does not state, and null for unknown numbers. Never fill gaps with assumptions.
 - Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying.
 - notes: short, plain statements of anything ambiguous or missing that the buyer should fix before publishing.`,

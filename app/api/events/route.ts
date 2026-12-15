@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { todayIST } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { publishDraft } from "@/lib/publish";
 import type { Draft } from "@/lib/draft";
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   const { draft, supplier_ids, message } = (await req.json()) as { draft: Draft; supplier_ids: string[]; message: string };
   if (!draft?.title?.trim()) return NextResponse.json({ error: "Add an RFQ title before publishing." }, { status: 400 });
   if (!draft.due_on) return NextResponse.json({ error: "Set a response deadline before publishing." }, { status: 400 });
+  if (draft.due_on <= todayIST()) return NextResponse.json({ error: "The response deadline has passed. Set a future date before publishing." }, { status: 400 });
   if (!draft.lines?.length) return NextResponse.json({ error: "Add at least one line item before publishing." }, { status: 400 });
   if (!supplier_ids?.length) return NextResponse.json({ error: "Select at least one supplier." }, { status: 400 });
   try {

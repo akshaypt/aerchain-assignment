@@ -7,7 +7,7 @@ import { FileIcon } from "@/components/domain";
 import { when } from "@/components/format";
 import { READ_STAGES, StageList, WorkingBadge, runStaged } from "@/components/loading";
 
-const TYPE: Record<string, string> = { invite: "RFQ invitation", response: "Quotation", clarification_request: "Clarification request", clarification_reply: "Clarification reply" };
+const TYPE: Record<string, string> = { invite: "RFQ invitation", response: "Quotation", clarification_request: "Clarification request", clarification_reply: "Clarification reply", reminder: "Reminder", deadline_change: "Deadline change" };
 
 function StatusBadge({ m, busy }: { m: UIMessage; busy: boolean }) {
   if (m.direction === "out") return <Badge tone="neutral">Sent</Badge>;

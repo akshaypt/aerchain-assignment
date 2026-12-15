@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FileStack, Plus } from "lucide-react";
 import { TableSkeleton } from "@/components/loading";
+import { todayIST } from "@/lib/dates";
 import { AppShell } from "@/components/AppShell";
 import { Badge, ButtonLink, Card, Empty, Skeleton } from "@/components/ui";
 
@@ -40,7 +41,7 @@ export default function EventsPage() {
                     <td className="text-fg-2">{e.issued_on ? d(e.issued_on) : "Draft"}</td>
                     <td className="text-fg-2">{e.due_on ? d(e.due_on) : ""}</td>
                     <td className="num">{e.responded} of {e.suppliers}</td>
-                    <td>{e.responded ? <Badge tone="brand">Evaluation</Badge> : <Badge tone="info">Awaiting responses</Badge>}</td>
+                    <td className="whitespace-nowrap">{e.responded ? <Badge tone="brand">Evaluation</Badge> : e.due_on && e.due_on < todayIST() ? <Badge tone="warning">Past due</Badge> : <Badge tone="info">Awaiting responses</Badge>}</td>
                   </tr>
                 ))}
               </tbody>
