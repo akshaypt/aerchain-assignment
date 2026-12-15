@@ -106,8 +106,9 @@ body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webki
 .ld-bar > i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-100%); animation: ld-glint 1.4s ease-in-out infinite; }
 @keyframes ld-glint { to { transform: translateX(100%); } }
 .ld-steps { list-style: none; margin: 0; padding: 0; }
-.ld-steps li { display: flex; gap: 12px; align-items: center; padding: 6px 0; color: var(--color-fg-3); position: relative; font-size: 13.5px; transition: color .3s; }
-.ld-steps li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 28px; height: 12px; width: 2px; border-radius: 2px; background: var(--color-border); transition: background .4s; }
+.ld-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; line-height: 20px; color: var(--color-fg-3); position: relative; font-size: 13.5px; transition: color .3s; }
+.ld-steps li > span:last-child { padding-top: 1px; min-width: 0; }
+.ld-steps li:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 31px; bottom: -3px; width: 2px; border-radius: 2px; background: var(--color-border); transition: background .4s; }
 .ld-steps li.done:not(:last-child)::before { background: var(--color-brand-100); }
 .ld-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d9dbe6; flex: none; display: grid; place-items: center; transition: all .35s cubic-bezier(.2,.8,.2,1); }
 .ld-dot svg { opacity: 0; transform: scale(.4); transition: all .3s .05s; }
