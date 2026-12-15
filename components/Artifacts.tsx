@@ -135,9 +135,21 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
         </div>
       </div>
       {(r.excluded_vendors.length > 0 || r.caveats.length > 0) && (
-        <div className="mt-3 grid gap-4 border-t border-border px-4 py-3 text-[12.5px] md:grid-cols-2">
-          {r.excluded_vendors.length > 0 && <div><div className="mb-1 font-semibold text-fg-2">Excluded suppliers</div>{r.excluded_vendors.map((e) => <div key={e.vendor} className="text-fg-3"><span className="font-semibold text-fg">{e.vendor}:</span> {e.reasons.join("; ")}</div>)}</div>}
-          {r.caveats.length > 0 && <div><div className="mb-1 font-semibold text-warning">Considerations</div>{r.caveats.map((c, i) => <div key={i} className="text-fg-3">{c}</div>)}</div>}
+        <div className={clsx("mt-3 grid gap-x-8 gap-y-4 border-t border-border px-4 py-3 text-[12.5px]", r.excluded_vendors.length > 0 && r.caveats.length > 0 && "lg:grid-cols-2")}>
+          {r.excluded_vendors.length > 0 && (
+            <div className="min-w-0">
+              <div className="mb-1.5 font-semibold text-fg-2">Excluded suppliers</div>
+              <ul className="space-y-2">
+                {r.excluded_vendors.map((e) => (
+                  <li key={e.vendor} className="min-w-0">
+                    <div className="font-semibold text-fg">{e.vendor}</div>
+                    {e.reasons.map((x, k) => { const rr = excludedReason(x); return <div key={k} className="mt-0.5 flex items-baseline gap-2 text-fg-3"><span className={clsx("shrink-0 rounded-[4px] px-1.5 text-[11px] font-semibold leading-[18px]", rr.hard ? "bg-danger-bg text-danger" : "bg-muted text-fg-2")}>{rr.tag}</span><span className="min-w-0">{rr.text}</span></div>; })}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {r.caveats.length > 0 && <div className="min-w-0"><div className="mb-1.5 font-semibold text-warning">Considerations</div><ul className="space-y-1">{r.caveats.map((c, i) => <li key={i} className="text-fg-3">{c}</li>)}</ul></div>}
         </div>
       )}
       <div className="flex items-center gap-2 border-t border-border bg-subtle px-3 py-2">
@@ -185,4 +197,20 @@ function scenarioRules(r: ScenarioResult) {
     p.exclude_vendors?.length ? `excluded on request: ${p.exclude_vendors.join(", ")}` : "",
     p.lines?.length ? `lines ${p.lines.join(", ")} only` : "",
   ].filter(Boolean).join("; ");
+}
+
+/** Engine reasons ("trust blocker: ...") as a short tag plus a readable sentence. */
+export function excludedReason(x: string): { tag: string; text: string; hard: boolean } {
+  const tidy = (t: string) => { const y = t.trim().replace(/(\d{4})-(\d{2})-(\d{2})/g, (_, a, b, c) => new Date(`${a}-${b}-${c}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })); return y ? y[0].toUpperCase() + y.slice(1) : y; };
+  const m = x.match(/^(trust blocker|KYB blocked|KYB pending|questionnaire not cleared):\s*(.*)$/i);
+  if (m) {
+    const k = m[1].toLowerCase();
+    return { tag: k === "trust blocker" ? "Risk blocker" : k === "kyb blocked" ? "KYB blocked" : k === "kyb pending" ? "KYB pending" : "Not qualified", text: tidy(m[2]), hard: k !== "kyb pending" };
+  }
+  if (/^no response/i.test(x)) return { tag: "No quotation", text: "Did not respond to this RFQ", hard: false };
+  if (/^excluded by request/i.test(x)) return { tag: "Your choice", text: "Excluded in this scenario", hard: false };
+  if (/^not in requested vendor set/i.test(x)) return { tag: "Your choice", text: "Not among the suppliers chosen for this scenario", hard: false };
+  if (/^lead time/i.test(x)) return { tag: "Lead time", text: tidy(x), hard: false };
+  if (/^(asks|payment terms)/i.test(x)) return { tag: "Payment terms", text: tidy(x), hard: false };
+  return { tag: "Excluded", text: tidy(x), hard: false };
 }

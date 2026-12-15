@@ -64,7 +64,7 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     if (!v.responded) reasons.push("no response");
     if (excl.has(v.vendor.id)) reasons.push("excluded by request");
     if (only && !only.has(v.vendor.id)) reasons.push("not in requested vendor set");
-    if (params.exclude_trust_blocked && v.trust.level === "blocked") reasons.push(`trust blocker: ${v.trust.checks.find((c) => c.severity === "blocker")?.detail}`);
+    if (params.exclude_trust_blocked && v.trust.level === "blocked") { const bc = v.trust.checks.find((c) => c.severity === "blocker"); reasons.push(`trust blocker: ${bc ? `${bc.label}. ${bc.detail}` : "see risk checks"}`); }
     if (v.kyb.status === "blocked" && !(params.exclude_trust_blocked && v.trust.level === "blocked")) reasons.push(`KYB blocked: ${v.kyb.detail}`);
     if (params.require_kyb_verified && v.kyb.status === "pending") reasons.push(`KYB pending: ${v.kyb.pending.join(", ").toLowerCase() || "awaiting approval"}`);
     if (params.max_lead_time_days != null) {
@@ -231,12 +231,14 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
   const med = awards.filter((a) => a.confidence === "medium");
   if (low.length) caveats.push(`${low.length} awarded line(s) rest on low-confidence prices: ${low.map((a) => `L${a.line_no} (${a.vendor})`).join(", ")}. Confirm before issuing POs.`);
   if (med.length) {
-    const why = new Map<string, number>();
+    const why = new Map<string, { vendor: string; basis: string; n: number }>();
     for (const a of med) {
-      const c = cell(a.vendor_id, a.line_no);
-      for (const r of c.reasons.filter((r) => !/agrees|found in source/i.test(r))) why.set(`${a.vendor}: ${r}`, (why.get(`${a.vendor}: ${r}`) || 0) + 1);
+      const basis = a.basis || priceBasis(cell(a.vendor_id, a.line_no));
+      const k = `${a.vendor}|${basis}`;
+      why.set(k, { vendor: a.vendor, basis, n: (why.get(k)?.n || 0) + 1 });
     }
-    caveats.push(`${med.length} awarded line(s) at medium confidence. Reasons: ${[...why.entries()].map(([k, n]) => `${k} (${n} lines)`).join("; ")}.`);
+    const parts = [...why.values()].sort((x, y) => y.n - x.n).map((w) => `${w.vendor}, ${w.n} line${w.n === 1 ? "" : "s"} (${w.basis[0].toLowerCase() + w.basis.slice(1)})`);
+    caveats.push(`${med.length} awarded line${med.length === 1 ? "" : "s"} rely on a conversion or assumption: ${parts.join("; ")}. Each line's basis is under the line awards.`);
   }
   if (uncovered.length) caveats.push(`${uncovered.length} line(s) cannot be awarded under these rules.`);
   caveats.push(...capNotes);

@@ -6,7 +6,7 @@ import { AlertTriangle, CheckCircle2, FileSpreadsheet, Gavel, History, MessageSq
 import { downloadWorkbook } from "@/components/download";
 import { fileSlug, scenarioSheets } from "@/lib/exportSheets";
 import { useRfx } from "@/components/store";
-import { PALETTE } from "@/components/Artifacts";
+import { PALETTE, excludedReason } from "@/components/Artifacts";
 import { DecisionDialog } from "@/components/DecisionDialog";
 import { Badge, Button, ButtonLink, Callout, Card, Empty, Field, Input, Select, Skeleton, Switch } from "@/components/ui";
 import { inr, money, pct, when } from "@/components/format";
@@ -298,7 +298,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
       <section className="grid gap-8 border-b border-border px-8 py-6 lg:grid-cols-2">
         <div>
           <h3 className="t-section">Excluded suppliers</h3>
-          {r.excluded_vendors.length ? <ul className="mt-2 space-y-2 text-[13px]">{r.excluded_vendors.map((e) => <li key={e.vendor}><span className="font-semibold text-fg">{e.vendor}.</span> <span className="text-fg-2">{e.reasons.join("; ")}</span></li>)}</ul> : <p className="mt-2 text-[13px] text-fg-3">None.</p>}
+          {r.excluded_vendors.length ? <ul className="mt-2 space-y-2 text-[13px]">{r.excluded_vendors.map((e) => <li key={e.vendor}><div className="font-semibold text-fg">{e.vendor}</div>{e.reasons.map((x, k) => { const rr = excludedReason(x); return <div key={k} className="mt-0.5 flex items-baseline gap-2 text-fg-2"><span className={rr.hard ? "shrink-0 rounded-[4px] bg-danger-bg px-1.5 text-[11px] font-semibold leading-[18px] text-danger" : "shrink-0 rounded-[4px] bg-muted px-1.5 text-[11px] font-semibold leading-[18px] text-fg-2"}>{rr.tag}</span><span className="min-w-0">{rr.text}</span></div>; })}</li>)}</ul> : <p className="mt-2 text-[13px] text-fg-3">None.</p>}
         </div>
         <div>
           <h3 className="t-section">Risks and considerations</h3>
