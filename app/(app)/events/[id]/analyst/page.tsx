@@ -4,35 +4,17 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ChevronRight, RotateCcw, Sparkles } from "lucide-react";
-import { Spinner, ThinkingDots } from "@/components/loading";
+import { ChevronRight, Info, MessageSquareDashed, RotateCcw, Sparkles } from "lucide-react";
+import { ThinkingDots } from "@/components/loading";
 import { useRfx } from "@/components/store";
 import { ArtifactView } from "@/components/Artifacts";
-import { Button, Card, Composer } from "@/components/ui";
+import { Button, ButtonLink, Card, Composer, Empty } from "@/components/ui";
 import type { Artifact } from "@/lib/analyst";
+import { describeStep, suggestQuestions } from "@/lib/suggest";
 
 type Step = { id: string; name: string; input: unknown; output?: unknown };
 type Turn = { role: "user" | "assistant"; content: string; steps?: Step[]; artifacts?: Artifact[]; model?: string; error?: string; pending?: boolean };
 
-const SUGGESTED = [
-  "Split the award by lowest price per line, using only suppliers that passed the questionnaire.",
-  "Which supplier is cheapest overall on a like-for-like basis, and how reliable is that comparison?",
-  "Explain how Indrayani's price for line 15 was calculated.",
-  "What is the best split if we limit the award to two suppliers?",
-  "Which lines have only one credible bid or a large price gap?",
-  "If USD/INR moves to 92, which lines would Mekong still win?",
-  "Chart the annual cost by supplier for each product family.",
-  "Export the qualified-supplier award to Excel.",
-];
-
-const STEP_LABEL: Record<string, string> = {
-  query_data: "Queried bid data",
-  run_award_scenario: "Ran award scenario",
-  explain_price: "Retrieved price calculation",
-  make_table: "Built table",
-  make_chart: "Built chart",
-  export_excel: "Created Excel file",
-};
 
 const STEP_ACTIVE: Record<string, string> = {
   query_data: "Querying bid data",
@@ -43,8 +25,8 @@ const STEP_ACTIVE: Record<string, string> = {
   export_excel: "Creating Excel file",
 };
 
-function LiveSteps({ steps, writing }: { steps: Step[]; writing: boolean }) {
-  const rows = steps.map((st) => ({ key: st.id, label: st.output === undefined ? STEP_ACTIVE[st.name] || st.name : STEP_LABEL[st.name] || st.name, state: st.output === undefined ? "active" : "done" }));
+function LiveSteps({ steps, writing, vname }: { steps: Step[]; writing: boolean; vname: (id: string) => string }) {
+  const rows = steps.map((st) => ({ key: st.id, label: st.output === undefined ? STEP_ACTIVE[st.name] || st.name : describeStep(st, vname), state: st.output === undefined ? "active" : "done" }));
   if (rows.every((r) => r.state === "done")) rows.push({ key: "answer", label: writing ? "Writing the answer" : "Working out the next step", state: "active" });
   return (
     <ol role="status" aria-live="polite" className="ld-steps ld-fade rounded-[8px] border border-border bg-subtle px-3 py-1.5">
@@ -59,7 +41,11 @@ function LiveSteps({ steps, writing }: { steps: Step[]; writing: boolean }) {
 }
 
 export default function AnalystPage() {
-  const { id } = useRfx();
+  const { id, state } = useRfx();
+  const cmp = state!.cmp;
+  const vname = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid || v.vendor.short.toLowerCase().includes(vid.toLowerCase()))?.vendor.short || vid;
+  const responded = cmp.vendors.filter((v) => v.responded);
+  const suggestions = suggestQuestions(cmp);
   const router = useRouter();
   const key = `analyst:${id}`;
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -115,9 +101,28 @@ export default function AnalystPage() {
     router.push(`/events/${id}/award`);
   };
 
+  if (!responded.length) {
+    return (
+      <Card>
+        <Empty icon={<MessageSquareDashed className="size-5" />} title="The analyst works on received quotations"
+          description={`No quotations yet (0 of ${cmp.vendors.length} suppliers${cmp.rfx.due_on ? `, due ${new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : ""}). Once they arrive, you can ask about prices, award splits, risks and what-if changes here.`}
+          action={<ButtonLink href={`/events/${id}`}>View invitations</ButtonLink>} />
+      </Card>
+    );
+  }
+
   return (
     <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,1fr)_300px]">
       <div className="flex min-h-[calc(100vh-260px)] flex-col">
+        {responded.length < cmp.vendors.length && (
+          <div className="mb-4 flex items-start gap-2 rounded-[10px] border border-info-bd bg-info-bg px-3.5 py-2.5 text-[13px] text-fg">
+            <Info className="mt-0.5 size-4 shrink-0 text-info" />
+            <span>Answers are based on <b>{responded.length} of {cmp.vendors.length}</b> quotations received. Not yet quoted: {cmp.vendors.filter((v) => !v.responded).map((v) => v.vendor.short).join(", ")}.</span>
+          </div>
+        )}
+        {turns.length > 0 && (
+          <div className="mb-3 flex justify-end"><Button variant="ghost" size="sm" icon={<RotateCcw className="size-3.5" />} disabled={busy} onClick={() => { setTurns([]); localStorage.removeItem(key); }}>New chat</Button></div>
+        )}
         <div className="flex-1 space-y-6 pb-4">
           {!turns.length && (
             <Card>
@@ -139,8 +144,8 @@ export default function AnalystPage() {
               <div key={i} className="flex gap-3">
                 <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-brand-50 text-brand"><Sparkles className="size-4" /></span>
                 <div className="min-w-0 flex-1 space-y-3">
-                  {t.pending && !!t.steps?.length && <LiveSteps steps={t.steps} writing={!!t.content} />}
-                  {!t.pending && !!t.steps?.length && <Steps steps={t.steps} pending={false} />}
+                  {t.pending && !!t.steps?.length && <LiveSteps steps={t.steps} writing={!!t.content} vname={vname} />}
+                  {!t.pending && !!t.steps?.length && <Steps steps={t.steps} vname={vname} />}
                   {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
                   {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.content}</ReactMarkdown></div>}
                   {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
@@ -151,16 +156,16 @@ export default function AnalystPage() {
           )}
           <div ref={end} />
         </div>
-        <div className="sticky bottom-4">
+        <div className="sticky bottom-0 z-10 -mx-1 bg-bg px-1 pb-4 pt-3 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-gradient-to-b before:from-transparent before:to-bg">
           <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder="Ask a question about this event" />
           <p className="mt-1.5 px-1 text-[12px] text-fg-4">Answers use only this event&apos;s data. Every figure comes from a database query or the scenario engine.</p>
         </div>
       </div>
 
       <div className="sticky top-20 space-y-4">
-        <Card title="Suggested questions" flush actions={turns.length ? <Button variant="ghost" size="sm" icon={<RotateCcw className="size-3.5" />} onClick={() => { setTurns([]); localStorage.removeItem(key); }}>New chat</Button> : undefined}>
+        <Card title="Suggested questions" description="Based on this event's quotations" flush>
           <ul className="divide-y divide-border">
-            {SUGGESTED.map((s) => (
+            {suggestions.map((s) => (
               <li key={s}><button disabled={busy} onClick={() => ask(s)} className="w-full px-4 py-2.5 text-left text-[13px] leading-[18px] text-fg-2 hover:bg-subtle hover:text-fg disabled:opacity-50">{s}</button></li>
             ))}
           </ul>
@@ -170,27 +175,31 @@ export default function AnalystPage() {
   );
 }
 
-function Steps({ steps, pending }: { steps: Step[]; pending: boolean }) {
+function Steps({ steps, vname }: { steps: Step[]; vname: (id: string) => string }) {
   const [open, setOpen] = useState(false);
+  const [tech, setTech] = useState(false);
   return (
     <div className="rounded-[8px] border border-border bg-subtle">
-      <button onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] font-semibold text-fg-2">
-        {pending ? <Spinner className="size-3.5" /> : <ChevronRight className={clsx("size-3.5 transition-transform", open && "rotate-90")} />}
-        {pending ? "Working" : "How this was calculated"}
-        <span className="truncate font-normal text-fg-3">{steps.map((s) => STEP_LABEL[s.name] || s.name).join(", ")}</span>
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] font-semibold text-fg-2">
+        <ChevronRight className={clsx("size-3.5 shrink-0 transition-transform", open && "rotate-90")} />
+        <span className="shrink-0">How this was worked out</span>
+        <span className="truncate font-normal text-fg-3">{steps.length} step{steps.length === 1 ? "" : "s"}</span>
       </button>
       {open && (
-        <ol className="space-y-3 border-t border-border px-3 py-3">
-          {steps.map((s) => {
-            const inp = s.input as Record<string, unknown>;
-            return (
-              <li key={s.id} className="text-[12.5px]">
-                <div className="font-semibold text-fg">{STEP_LABEL[s.name] || s.name}</div>
-                <pre className="scroll-thin mt-1 overflow-x-auto rounded-[6px] border border-border bg-white p-2 text-[11.5px] leading-4 text-fg-2">{typeof inp?.sql === "string" ? inp.sql : JSON.stringify(inp, null, 2)}</pre>
+        <div className="border-t border-border px-3 py-2.5">
+          <ol className="ld-steps">
+            {steps.map((s) => (
+              <li key={s.id} className="done">
+                <span className="ld-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>
+                <span className="min-w-0">
+                  <span className="text-fg">{describeStep(s, vname)}</span>
+                  {tech && <pre className="scroll-thin mt-1 overflow-x-auto rounded-[6px] border border-border bg-white p-2 text-[11.5px] font-normal leading-4 text-fg-2">{typeof (s.input as Record<string, unknown>)?.sql === "string" ? String((s.input as Record<string, unknown>).sql) : JSON.stringify(s.input, null, 2)}</pre>}
+                </span>
               </li>
-            );
-          })}
-        </ol>
+            ))}
+          </ol>
+          <button onClick={() => setTech(!tech)} className="mt-1.5 text-[12px] font-semibold text-brand hover:underline">{tech ? "Hide technical details" : "Show technical details"}</button>
+        </div>
       )}
     </div>
   );
