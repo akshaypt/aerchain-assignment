@@ -1,0 +1,352 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Lingana Packaging Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": "ACME TRADING CO.",
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "7",
+    "vendor_description": "3 ply box 200x150x100 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.51,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 5.51",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F7"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 18.25,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 18.25",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F8"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "9",
+    "vendor_description": "3 ply box 500x350x300 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 28.6,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 28.60",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F9"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "10",
+    "vendor_description": "5 ply box 400x300x300 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 40.71,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 40.71",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F10"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "11",
+    "vendor_description": "5 ply box 450x350x350 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 54.21,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 54.21",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F11"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "12",
+    "vendor_description": "5 ply box 600x400x400 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 76.23,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 76.23",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F12"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "13",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.71,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 5.71",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F13"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "14",
+    "vendor_description": "3 ply mailer 300x220x80 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 12.74,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "₹ 12.74",
+    "source": {
+     "doc": "Lingana_Packaging_Quote.xlsx",
+     "locator": "Quotation!F14"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "tax_inclusive",
+   "gst_percent": 18,
+   "verbatim": "Prices per piece, inclusive of GST @18%."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "30 days",
+   "payment_days": 30,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 21,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "300 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 300,
+    "verbatim": "300 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "7 days",
+    "value_yes_no": null,
+    "value_number": 7,
+    "verbatim": "7 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "1800 PPM",
+    "value_yes_no": null,
+    "value_number": 1800,
+    "verbatim": "1800 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "1 colours",
+    "value_yes_no": null,
+    "value_number": 1,
+    "verbatim": "1 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "Yes, Udyam registered",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, Udyam registered",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Lingana Packaging Pvt Ltd",
+    "cert_no": "QMS/V2/T06/25",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Bank account name 'ACME TRADING CO.' differs from the quoting company"
+  ]
+ },
+ "second_reads": {}
+}

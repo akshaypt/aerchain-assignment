@@ -1,0 +1,426 @@
+[
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V3/Bhima_Packaging_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V5/IMG_20261219_441192.jpg",
+  "seed": 152,
+  "fx": "angled"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T01/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V3/Narmada_Packwell_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V5/IMG_20261214_249443.jpg",
+  "seed": 407,
+  "fx": "angled"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T02/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V3/Penganga_Cartons_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V5/IMG_20261211_515282.jpg",
+  "seed": 606,
+  "fx": "steep_angle"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T03/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V3/Sinhagad_Cartons_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V5/IMG_20261210_144472.jpg",
+  "seed": 400,
+  "fx": "dark_noisy"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T04/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V3/Saigon_Board_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/_tableimg.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/_tableimg.png",
+  "kind": "png",
+  "selector": ".t"
+ },
+ {
+  "kind": "docx_image",
+  "image": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/_tableimg.png",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/Pratapgad_Packaging_Offer.docx",
+  "before": [
+   "Pratapgad Packaging Pvt Ltd",
+   "Ref: VAL/RFQ/TEST/2026-005    Date: 09 December 2026",
+   "Dear Madam,",
+   "Please see our price table below (screenshot from our ERP)."
+  ],
+  "after": [
+   "Prices per piece, inclusive of GST @18%.",
+   "Delivery basis: Delivered to your Chakan plant, freight included.",
+   "Payment: 45 days.",
+   "Lead time: 21 days from PO.",
+   "Validity: Till 31-03-2028.",
+   "Bank: PRATAPGAD PACKAGING PVT LTD  A/c 50200071019",
+   "For Pratapgad Packaging Pvt Ltd"
+  ]
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V5/IMG_20261211_862359.jpg",
+  "seed": 611,
+  "fx": "rot90"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T05/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V3/_flat.png",
+  "kind": "png",
+  "selector": ".pg",
+  "then_pdf_image": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V3/Kalsubai_Box_Works_Quotation.pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V5/IMG_20261210_435394.jpg",
+  "seed": 284,
+  "fx": "motion"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T06/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V3/Daulatabad_Packaging_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V5/IMG_20261219_973492.jpg",
+  "seed": 378,
+  "fx": "glare"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T07/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V3/Baramati_Box_Works_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V5/IMG_20261216_332361.jpg",
+  "seed": 656,
+  "fx": "handwritten_ruled"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T08/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/_tableimg.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/_tableimg.png",
+  "kind": "png",
+  "selector": ".t"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/Ambegaon_Packaging_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V5/IMG_20261215_201016.jpg",
+  "seed": 926,
+  "fx": "screen"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T09/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V1/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V1/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V2/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V2/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V3/_quote.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V3/Bhor_Cartons_Quotation.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V3/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V3/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V4/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V4/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V5/_card.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V5/_flat.png",
+  "kind": "png",
+  "selector": ".card",
+  "then_photo": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V5/IMG_20261218_987655.jpg",
+  "seed": 616,
+  "fx": "crumple_lowres"
+ },
+ {
+  "html": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V5/_cert.html",
+  "out": "/home/user/aerchain-rfx/testsuite/out/T10/vendors/V5/ISO_9001_2015_Certificate.pdf",
+  "kind": "pdf"
+ }
+]

@@ -97,6 +97,7 @@ export function mergeExtractions(list: { msg: Message; ex: StoredExtraction }[])
     for (const k of ["name_on_document", "gstin", "tax_id", "address", "bank_account_name"] as const) if (vi[k]) extra.vendor_identity[k] = vi[k];
     extra.vendor_identity.claims.push(...(vi.claims || []));
     if (e.previous_contract_reference?.present) extra.previous_contract_reference = e.previous_contract_reference;
+    if (e.stated_total?.value != null) extra.stated_total = e.stated_total;
     for (const d of e.discounts || []) if (!extra.discounts.some((x) => x.kind === d.kind && x.percent === d.percent)) extra.discounts.push(d);
     else extra.discounts = extra.discounts.map((x) => (x.kind === d.kind && x.percent === d.percent ? d : x));
     if (e.freight) {
@@ -275,18 +276,23 @@ export function buildComparison(inp: Inputs): Comparison {
         flags.push({ code: "UNIT_UNKNOWN", severity: "warning", message: "Unit of the quoted price is unclear" });
       }
       kgForFreight = vendorWeight?.weight_kg ?? w.kg;
+      // A price in a currency with no exchange rate cannot be compared: it must not turn into a rupee figure.
+      const notComparable = (code: string, message: string) => {
+        lower("low");
+        flags.push({ code, severity: "blocker", message });
+        steps.push({ label: `${message}: not comparable until an exchange rate is set or the supplier quotes in INR`, value: "Not comparable" });
+        cell.normalized = null;
+        finalizeOverride();
+        cells.push({ ...cell, confidence });
+      };
+      if (cur === "USD" && !usdRate) { notComparable("NO_FX", "No USD/INR rate configured"); continue; }
+      if (cur !== "INR" && cur !== "USD") { notComparable("FX_MISSING", `Quoted in ${cur}; no ${cur}/INR rate is set`); continue; }
       if (cur === "USD") {
-        if (!usdRate) {
-          lower("low");
-          flags.push({ code: "NO_FX", severity: "blocker", message: "No USD/INR rate configured" });
-        } else {
+        {
           p = p * usdRate;
           steps.push({ label: `× ${usdRate} INR/USD (${fxOverride ? "buyer override" : `${usd?.source}, ${usd?.as_of}`})`, value: fmtINR(p, 4), assumption: true });
           reasons.push("Converted from USD");
         }
-      } else if (cur !== "INR") {
-        lower("low");
-        flags.push({ code: "FX_MISSING", severity: "blocker", message: `No FX rate for ${cur}` });
       }
       const taxBasis = it.tax_basis !== "unknown" ? it.tax_basis : E.tax.basis;
       if (taxBasis === "tax_inclusive") {
@@ -341,7 +347,17 @@ export function buildComparison(inp: Inputs): Comparison {
         reasons.push("Printed value corrected by hand");
         flags.push({ code: "HAND_CORRECTED", severity: "info", message: it.notes || "Handwritten correction used" });
       }
-      for (const c of merged.checks.get(l.line_no) || []) {
+      // a price read once from a scan or picture, with no text layer to confirm it and no second read, is not verified
+      const lineChecks = merged.checks.get(l.line_no) || [];
+      const fromDoc = lineChecks.filter((c) => c.doc === it.source?.doc);
+      const g0 = groundByDoc.get(it.source?.doc || "");
+      const textUnreliable = !!g0 && g0.ok / g0.n < 0.5;
+      if (it.price_value != null && (fromDoc.length === 0 || (textUnreliable && !fromDoc.some((c) => c.method === "second_read"))) && it.source?.doc !== "email body"
+        && !/\.(xlsx|xlsm|docx)$/i.test(it.source?.doc || "")) {
+        lower("medium");
+        reasons.push("Read once from a scanned page or picture; not independently checked");
+      }
+      for (const c of lineChecks) {
         if (c.method === "second_read" && !c.ok && (c.unavailable || /unavailable|failed/i.test(c.detail))) {
           lower("medium");
           reasons.push("Read from a photo once; independent second read not available");
@@ -379,8 +395,14 @@ export function buildComparison(inp: Inputs): Comparison {
       }
     }
 
+    // The quote's own arithmetic. When a grand total disagrees with the line amounts, the unit price prevails
+    // (the usual tender rule) and the buyer is told, because a wrong total can hide a wrong rate.
+    const amounts = [...merged.items.values()].filter((x) => x.status === "quoted" && x.amount != null);
+    const stated = E.stated_total?.value;
+    const doc_totals = stated != null && amounts.length >= 2 ? { stated, sum: Math.round(amounts.reduce((t, x) => t + x.amount!, 0) * 100) / 100, lines: amounts.length, verbatim: E.stated_total?.verbatim ?? null } : null;
+
     summaries.push({
-      vendor: v, responded, messages: merged.messageIds,
+      vendor: v, responded, messages: merged.messageIds, doc_totals,
       lines_quoted: 0, lines_total: inp.lines.length,
       terms: {
         ...E.commercial,
@@ -413,6 +435,36 @@ export function buildComparison(inp: Inputs): Comparison {
       const floor = (c.weight_kg || specWeight(l).kg) * A.kraft_board_floor_inr_per_kg;
       if (c.normalized! < floor) {
         c.flags.push({ code: "BELOW_MATERIAL_COST", severity: "warning", message: `Below estimated board cost alone (~${fmtINR(floor)} at ₹${A.kraft_board_floor_inr_per_kg}/kg). Possible error or quality risk.` });
+      }
+    }
+  }
+
+  // ---------------- row mix-ups: two adjacent prices that look swapped
+  // A supplier usually sits at a steady level against the other bidders. If two neighbouring lines move in opposite
+  // directions from that level and swapping them restores it, the prices were probably read from the wrong rows.
+  const peerMedian = (vid: string, n: number) => {
+    const o = cells.filter((c) => c.line_no === n && c.vendor_id !== vid && c.normalized != null && c.status === "quoted").map((c) => c.normalized!).sort((a, b) => a - b);
+    return o.length >= 2 ? o[Math.floor(o.length / 2)] : null;
+  };
+  for (const v of inp.vendors) {
+    const mine = cells.filter((c) => c.vendor_id === v.id && c.normalized != null && c.status === "quoted").sort((a, b) => a.line_no - b.line_no);
+    const idx = mine.map((c) => { const m = peerMedian(v.id, c.line_no); return m ? c.normalized! / m : null; });
+    const known = idx.filter((x): x is number => x != null).sort((a, b) => a - b);
+    if (known.length < 4) continue;
+    const level = known[Math.floor(known.length / 2)];
+    const T = 0.1;
+    for (let i = 0; i + 1 < mine.length; i++) {
+      const a = mine[i], b = mine[i + 1];
+      if (b.line_no !== a.line_no + 1 || idx[i] == null || idx[i + 1] == null) continue;
+      const da = idx[i]! / level - 1, db = idx[i + 1]! / level - 1;
+      const ma = peerMedian(v.id, a.line_no)!, mb = peerMedian(v.id, b.line_no)!;
+      const sa = b.normalized! / ma / level - 1, sb = a.normalized! / mb / level - 1;
+      if (Math.abs(da) > T && Math.abs(db) > T && Math.sign(da) !== Math.sign(db) && Math.abs(sa) < T / 2 && Math.abs(sb) < T / 2) {
+        for (const [c, other] of [[a, b], [b, a]] as const) {
+          c.flags.push({ code: "ROWS_SWAPPED", severity: "warning", message: `Lines ${a.line_no} and ${b.line_no} look swapped: each is out of step with this supplier's other prices, and swapping them fits. Check line ${c.line_no} against line ${other.line_no} in the source.` });
+          c.confidence = "low";
+          c.reasons.push("Possibly read from the wrong row");
+        }
       }
     }
   }
@@ -630,6 +682,9 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     const corrected = by("HAND_CORRECTED");
     if (corrected.length) add({ vendor_id: v.id, severity: "info", type: "HAND_CORRECTED", title: "Handwritten correction on rate card", detail: corrected.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "HAND_CORRECTED")?.message}`).join("\n"), lines: corrected.map((c) => c.line_no), ask: `Please confirm the handwritten rate for ${corrected.map((c) => `line ${c.line_no}`).join(", ")} is final.` });
     const missing = vc.filter((c) => c.flags.some((f) => f.code === "NOT_ADDRESSED"));
+    const dt = s.doc_totals;
+    if (dt && Math.abs(dt.stated - dt.sum) > Math.max(1, dt.sum * 0.005)) add({ vendor_id: v.id, severity: "info", type: "TOTALS", title: "Quote's totals do not add up", detail: `The grand total on the quote (${fmtINR(dt.stated)}) differs from the sum of its ${dt.lines} line amounts (${fmtINR(dt.sum)}). The comparison uses the unit prices, which normally prevail; confirm none of them is wrong.`, lines: [], ask: `The grand total in your quotation (${fmtINR(dt.stated)}) does not match the sum of the line amounts (${fmtINR(dt.sum)}). Please confirm your unit rates are correct and send a corrected total.` });
+    if (s.unresolved.length) add({ vendor_id: v.id, severity: "info", type: "READER_NOTES", title: `${s.unresolved.length} point${s.unresolved.length === 1 ? "" : "s"} noted while reading the quote`, detail: s.unresolved.map((u) => `• ${u}`).join("\n"), lines: [], ask: `While reviewing your quotation we noted the following. Please clarify:\n${s.unresolved.map((u) => `- ${u}`).join("\n")}` });
     if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${missing.length} line${missing.length > 1 ? "s" : ""} not addressed`, detail: `Lines ${ranges(missing.map((c) => c.line_no))} are absent from the response.`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
     const regret = vc.filter((c) => c.status === "regret");
     if (regret.length) add({ vendor_id: v.id, severity: "info", type: "REGRET", title: `${regret.length} line${regret.length > 1 ? "s" : ""} declined`, detail: `Lines ${ranges(regret.map((c) => c.line_no))} were declined by the supplier.`, lines: regret.map((c) => c.line_no), ask: null });
@@ -643,6 +698,8 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     if (inf.length) add({ vendor_id: v.id, severity: "info", type: "INFERRED", title: `${inf.length} prices taken from the supplier's current contract`, detail: `"${inf[0].source?.verbatim || "same as last year"}": resolved to contract prices for lines ${ranges(inf.map((c) => c.line_no))}.`, lines: inf.map((c) => c.line_no), ask: `For lines ${ranges(inf.map((c) => c.line_no))} you referred to last year's rates. Please confirm these are the rates in contract VAL/PKG/RC-2025-014 and that they are delivered prices.` });
     const free = by("CONDITIONAL_FREE");
     if (free.length) add({ vendor_id: v.id, severity: "warning", type: "FREE", title: `Line${free.length > 1 ? "s" : ""} ${free.map((c) => c.line_no).join(", ")} offered free with conditions`, detail: free[0].flags.find((f) => f.code === "CONDITIONAL_FREE")!.message, lines: free.map((c) => c.line_no), ask: `For line ${free.map((c) => c.line_no).join(", ")} you offered the item free with other orders. Please give a standalone price and the free-issue ratio.` });
+    const sw = by("ROWS_SWAPPED");
+    if (sw.length) add({ vendor_id: v.id, severity: "warning", type: "ROWS_SWAPPED", title: "Two prices may be on the wrong rows", detail: sw.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "ROWS_SWAPPED")!.message}`).join("\n"), lines: sw.map((c) => c.line_no), ask: `Please confirm your rates for ${sw.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join(" and ")}; we want to be sure each rate belongs to the right size.` });
     const out_ = by("OUTLIER");
     if (out_.length) add({ vendor_id: v.id, severity: "warning", type: "OUTLIER", title: `${out_.length} price${out_.length > 1 ? "s" : ""} far from other quotes`, detail: out_.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "OUTLIER")!.message}`).join("\n"), lines: out_.map((c) => c.line_no), ask: null });
     const below = by("BELOW_MATERIAL_COST");

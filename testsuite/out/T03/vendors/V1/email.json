@@ -1,0 +1,10 @@
+{
+ "from": "Sales Mula <sales@mula.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-003 - Mula Packaging",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Namaste madam,\n\nrates below as discussed, pls check\n\n3 ply 200x150x100 -- 53.80\n5 ply 600x400x400 -- 46.00\n5 ply 600x450x450 -- 47.90\n5 ply 700x500x500 -- 47.70\n7 ply 800x600x600 -- 47.40\n7 ply 1000x600x600 -- 49.10\n3 ply pad 600x400 -- 52.20\n3 ply pad 500x400 -- 52.80\n\nPrices per kg, exclusive of GST.\nDelivery basis: Delivered to your Chakan plant, freight included.\nPayment: 60 days from invoice.\nLead time: 10 days from PO.\nValidity: Till 31-03-2028.\n\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 220 tonnes per month\nQ5. 10 days\nQ6. 600 PPM\nQ7. No, single plant\nQ8. 2 colours\nQ9. About 70% recycled fibre\nQ10. No\n\nRegards,\nSales Mula\nMula Packaging Pvt Ltd\nBank: MULA PACKAGING PVT LTD  A/c 50200071014",
+ "attachments": [
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

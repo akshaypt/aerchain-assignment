@@ -1,0 +1,338 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Vasota Corrugated Pvt Ltd",
+   "gstin": "27AAASN6295T1ZK",
+   "tax_id": null,
+   "address": "Chakan, Pune",
+   "bank_account_name": null,
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 250x200x150 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 7.41,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "1 | 3 ply box 250x200x150 mm | 7.41",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 1"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 300x250x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 11.37,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "2 | 3 ply box 300x250x200 mm | 11.37",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 2"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "3 ply box 450x350x250 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 20.71,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "3 | 3 ply box 450x350x250 mm | 20.71",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 3"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "5 ply box 600x400x400 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 63.8,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "4 | 5 ply box 600x400x400 mm | 63.80",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 4"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 92.78,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "5 | 5 ply box 700x500x500 mm | 92.78",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 5"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "7 ply box 800x600x600 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 222.98,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "6 | 7 ply box 800x600x600 mm | 222.98",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 6"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Supplier's Sr 7 is the 500x400 pad, RFx line 8",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 4.95,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "7 | 3 ply pad 500x400 mm | 4.95",
+    "source": {
+     "doc": "IMG_20261211_862359.jpg",
+     "locator": "photo row Sr 7"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "45 days",
+   "payment_days": 45,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 12,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "450 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 450,
+    "verbatim": "450 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "10 days",
+    "value_yes_no": null,
+    "value_number": 10,
+    "verbatim": "10 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "2600 PPM",
+    "value_yes_no": null,
+    "value_number": 2600,
+    "verbatim": "2600 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "Yes, second plant",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, second plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "1 colours",
+    "value_yes_no": null,
+    "value_number": 1,
+    "verbatim": "1 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "No",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Vasota Corrugated Pvt Ltd",
+    "cert_no": "QMS/V5/T05/24",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Line 7 (pad 600x400) is not quoted"
+  ]
+ },
+ "second_reads": {
+  "1": 7.41,
+  "2": 11.37,
+  "3": 20.71,
+  "4": 63.8,
+  "5": 92.78,
+  "6": 222.98,
+  "8": 4.95
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Rajgad Corrugators Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": null,
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 200x150x100 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 4.65,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 3 ply box 200x150x100 mm our rate is 4.65.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 1"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 300x250x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 11.07,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 3 ply box 300x250x200 mm our rate is 11.07.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 2"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 15.74,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 3 ply box 400x300x200 mm our rate is 15.74.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 3"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "3 ply box 450x350x250 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 21.3,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 3 ply box 450x350x250 mm our rate is 21.30.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 4"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 500x400x350 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 55.16,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 5 ply box 500x400x350 mm our rate is 55.16.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 5"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "5 ply box 600x400x400 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 63.75,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 5 ply box 600x400x400 mm our rate is 63.75.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 6"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "7 ply box 1000x600x600 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 255.68,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 7 ply box 1000x600x600 mm our rate is 255.68.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 7"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.02,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "For the 3 ply pad 500x400 mm our rate is 5.02.",
+    "source": {
+     "doc": "Rajgad_Corrugators_Offer.docx",
+     "locator": "para 8"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "30 days",
+   "payment_days": 30,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 15,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "220 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 220,
+    "verbatim": "220 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "10 days",
+    "value_yes_no": null,
+    "value_number": 10,
+    "verbatim": "10 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "1200 PPM",
+    "value_yes_no": null,
+    "value_number": 1200,
+    "verbatim": "1200 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "Yes, second plant",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, second plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "4 colours",
+    "value_yes_no": null,
+    "value_number": 4,
+    "verbatim": "4 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "No",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Rajgad Corrugators Pvt Ltd",
+    "cert_no": "QMS/V4/T04/23",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": []
+ },
+ "second_reads": {}
+}

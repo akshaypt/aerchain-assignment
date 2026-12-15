@@ -44,6 +44,8 @@ export type Message = {
 // ---------------------------------------------------------------- extraction (LLM output, raw facts only)
 export type SourceRef = { doc: string; locator: string };
 export type ExtractedItem = {
+  /** Line amount exactly as printed (rate x quantity on the supplier's quote), when the quote shows one. */
+  amount?: number | null;
   vendor_ref: string;
   vendor_description: string;
   rfx_line_no: number | null;
@@ -76,6 +78,8 @@ export type Extraction = {
     bank_account_name: string | null; claims: string[];
   };
   items: ExtractedItem[];
+  /** Grand total exactly as printed on the quote, when it shows one (never computed by the model). */
+  stated_total?: { value: number | null; verbatim: string | null } | null;
   previous_contract_reference: { present: boolean; applies_to: "remaining_lines" | "listed_lines" | "none"; lines: number[]; verbatim: string | null };
   discounts: ExtractedDiscount[];
   freight: { included: boolean | null; rate_value: number | null; rate_unit: "per_kg" | "per_trip" | "percent" | "other" | null; verbatim: string | null };
@@ -89,6 +93,8 @@ export type Extraction = {
   documents: { doc: string; type: "iso_certificate" | "other"; holder: string | null; cert_no: string | null; standard: string | null; issued_on: string | null; valid_until: string | null; issuer: string | null }[];
   weights: { rfx_line_no: number; weight_kg: number; verbatim: string }[];
   unresolved: string[];
+  /** The quote's own arithmetic: its grand total against the sum of its printed line amounts. */
+  doc_totals?: { stated: number; sum: number; lines: number; verbatim: string | null } | null;
 };
 
 // ---------------------------------------------------------------- normalized comparison
@@ -136,6 +142,8 @@ export type VendorSummary = {
   total_normalized_quoted_lines: number;
   documents: Extraction["documents"];
   unresolved: string[];
+  /** The quote's own arithmetic: its grand total against the sum of its printed line amounts. */
+  doc_totals?: { stated: number; sum: number; lines: number; verbatim: string | null } | null;
 };
 export type Issue = {
   key: string;

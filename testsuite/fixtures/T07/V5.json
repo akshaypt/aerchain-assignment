@@ -1,0 +1,359 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Alandi Cartons Pvt Ltd",
+   "gstin": "27AABXC2376D1ZR",
+   "tax_id": null,
+   "address": "Talegaon, Pune",
+   "bank_account_name": null,
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 350x250x200 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 14.47,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "1 | 3 ply box 350x250x200 mm | 14.47",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 1"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 18.54,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "2 | 3 ply box 400x300x200 mm | 18.54",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 2"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "5 ply box 400x300x300 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 43.12,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "3 | 5 ply box 400x300x300 mm | 43.12",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 3"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "5 ply box 600x450x450 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 89.33,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "4 | 5 ply box 600x450x450 mm | 89.33",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 4"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 113.65,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "5 | 5 ply box 700x500x500 mm | 113.65",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 5"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "7 ply box 800x600x600 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 260.99,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "6 | 7 ply box 800x600x600 mm | 260.99",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 6"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "7 ply box 1000x600x600 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 299.54,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "7 | 7 ply box 1000x600x600 mm | 299.54",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 7"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply pad 600x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 6.91,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "tax_inclusive",
+    "delivery_basis": "delivered",
+    "verbatim": "8 | 3 ply pad 600x400 mm | 6.91",
+    "source": {
+     "doc": "IMG_20261219_973492.jpg",
+     "locator": "photo row Sr 8"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "tax_inclusive",
+   "gst_percent": 18,
+   "verbatim": "Prices per piece, inclusive of GST @18%."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "45 days",
+   "payment_days": 45,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 10,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "150 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 150,
+    "verbatim": "150 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "7 days",
+    "value_yes_no": null,
+    "value_number": 7,
+    "verbatim": "7 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "2600 PPM",
+    "value_yes_no": null,
+    "value_number": 2600,
+    "verbatim": "2600 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "2 colours",
+    "value_yes_no": null,
+    "value_number": 2,
+    "verbatim": "2 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "Yes, Udyam registered",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, Udyam registered",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Alandi Cartons Pvt Ltd",
+    "cert_no": "QMS/V5/T07/22",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": []
+ },
+ "second_reads": {
+  "1": 14.47,
+  "2": 18.54,
+  "3": 43.12,
+  "4": 89.33,
+  "5": 113.65,
+  "6": 260.99,
+  "7": 299.54,
+  "8": 6.91
+ }
+}

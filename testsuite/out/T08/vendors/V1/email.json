@@ -1,0 +1,10 @@
+{
+ "from": "Sales Dehu <sales@dehu.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-008 - Dehu Packaging",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nThank you for RFQ VAL/RFQ/TEST/2026-008. Our rates are as below:\n\n1. 3 ply box 200x150x100 mm - 4.23\n2. 3 ply box 300x200x150 mm - 7.55\n3. 3 ply box 400x300x200 mm - 13.86\n4. 3 ply box 500x350x300 mm - 21.29\n5. 5 ply box 500x400x350 mm - 49.20\n6. 7 ply box 1000x600x600 mm - 226.91\n7. 3 ply pad 600x400 mm - 5.30\n8. 3 ply mailer 300x220x80 mm - 9.65\n\nPrices per piece, exclusive of GST.\nDelivery basis: Ex-works, freight extra at actuals.\nPayment: 30 days.\nLead time: 12 days from PO.\nValidity: Till 31-03-2028.\n\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 450 tonnes per month\nQ5. 15 days\nQ6. 600 PPM\nQ7. Yes, second plant\nQ8. 2 colours\nQ9. About 70% recycled fibre\nQ10. Yes, Udyam registered\n\nRegards,\nSales Dehu\nDehu Packaging Pvt Ltd\nBank: DEHU PACKAGING PVT LTD  A/c 50200071014\nMob: +91 98220 41077 | Off: 020-2713 4455 | Fax: 020-2713 4456\nPlot 14/2, Sector 10, PCNTDA, Pune 411026\nGST 27AAXRE5311F1ZM | CIN U25202PN2011PTC139922 | Udyam UDYAM-MH-26-0011223\nDISCLAIMER: This e-mail and attachments are confidential. Rates are subject to our standard terms of sale (Rev 3, 2019), clause 7.2 and 12.5 apply. Please consider the environment before printing.",
+ "attachments": [
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

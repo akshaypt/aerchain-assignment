@@ -1,0 +1,569 @@
+{
+ "today": "2026-12-15",
+ "buyer": {
+  "company": "Vardhan Appliances Ltd (fictional)",
+  "plant": "Chakan Plant, Pune",
+  "buyer": "Priya Kulkarni, Category Manager - Packaging",
+  "approver": "Rajesh Menon, VP Procurement"
+ },
+ "rfx": {
+  "ref": "VAL/RFQ/TEST/2026-001",
+  "title": "Test RFQ 01: corrugated packaging",
+  "category": "Corrugated packaging",
+  "currency": "INR",
+  "issued_on": "2026-12-01",
+  "due_on": "2026-12-10",
+  "terms": {
+   "delivery": "Delivered to Chakan plant (DAP)",
+   "price_basis": "Ex-GST, per piece",
+   "payment": "60 days from GRN",
+   "validity": "Rate contract 2027-04-01 to 2028-03-31",
+   "qty_basis": "annual"
+  },
+  "lines": [
+   {
+    "line_no": 1,
+    "code": "TS01-101",
+    "description": "Corrugated box RSC 3-ply 450x350x250 mm",
+    "uom": "piece",
+    "annual_qty": 12000,
+    "spec": {
+     "type": "RSC",
+     "ply": 3,
+     "L_mm": 450,
+     "W_mm": 350,
+     "H_mm": 250,
+     "board_build_gsm": "150/120/150",
+     "board_gsm": 474.0,
+     "bf": 18,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 2,
+    "code": "TS01-102",
+    "description": "Corrugated box RSC 5-ply 400x300x300 mm",
+    "uom": "piece",
+    "annual_qty": 80000,
+    "spec": {
+     "type": "RSC",
+     "ply": 5,
+     "L_mm": 400,
+     "W_mm": 300,
+     "H_mm": 300,
+     "board_build_gsm": "180/120/150/120/180",
+     "board_gsm": 858.0,
+     "bf": 20,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 3,
+    "code": "TS01-103",
+    "description": "Corrugated box RSC 5-ply 500x400x350 mm",
+    "uom": "piece",
+    "annual_qty": 6000,
+    "spec": {
+     "type": "RSC",
+     "ply": 5,
+     "L_mm": 500,
+     "W_mm": 400,
+     "H_mm": 350,
+     "board_build_gsm": "180/120/150/120/180",
+     "board_gsm": 858.0,
+     "bf": 20,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 4,
+    "code": "TS01-104",
+    "description": "Corrugated box RSC 5-ply 600x450x450 mm",
+    "uom": "piece",
+    "annual_qty": 20000,
+    "spec": {
+     "type": "RSC",
+     "ply": 5,
+     "L_mm": 600,
+     "W_mm": 450,
+     "H_mm": 450,
+     "board_build_gsm": "180/120/150/120/180",
+     "board_gsm": 858.0,
+     "bf": 20,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 5,
+    "code": "TS01-105",
+    "description": "Corrugated box RSC 5-ply 600x400x400 mm",
+    "uom": "piece",
+    "annual_qty": 80000,
+    "spec": {
+     "type": "RSC",
+     "ply": 5,
+     "L_mm": 600,
+     "W_mm": 400,
+     "H_mm": 400,
+     "board_build_gsm": "180/120/150/120/180",
+     "board_gsm": 858.0,
+     "bf": 20,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 6,
+    "code": "TS01-106",
+    "description": "Corrugated box RSC 7-ply 800x600x600 mm",
+    "uom": "piece",
+    "annual_qty": 45000,
+    "spec": {
+     "type": "RSC",
+     "ply": 7,
+     "L_mm": 800,
+     "W_mm": 600,
+     "H_mm": 600,
+     "board_build_gsm": "200/140/180/140/180/140/200",
+     "board_gsm": 1369.0,
+     "bf": 20,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 7,
+    "code": "TS01-107",
+    "description": "Corrugated pad 3-ply 600x400 mm",
+    "uom": "piece",
+    "annual_qty": 60000,
+    "spec": {
+     "type": "PAD",
+     "ply": 3,
+     "sheet_mm": [
+      600,
+      400
+     ],
+     "board_build_gsm": "150/120/150",
+     "board_gsm": 474.0,
+     "bf": 18,
+     "print": "1-colour flexo"
+    }
+   },
+   {
+    "line_no": 8,
+    "code": "TS01-108",
+    "description": "Die-cut mailer box 3-ply 300x220x80 mm",
+    "uom": "piece",
+    "annual_qty": 80000,
+    "spec": {
+     "type": "MAILER",
+     "ply": 3,
+     "L_mm": 300,
+     "W_mm": 220,
+     "H_mm": 80,
+     "blank_mm": [
+      760,
+      560
+     ],
+     "board_build_gsm": "150/120/150",
+     "board_gsm": 474.0,
+     "bf": 18,
+     "print": "1-colour flexo"
+    }
+   }
+  ],
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "text": "Do you hold a valid ISO 9001:2015 certificate? Attach a copy.",
+    "type": "yes_no_doc",
+    "knockout": true,
+    "weight": 0
+   },
+   {
+    "q_no": 2,
+    "text": "Do you have an in-house lab for Box Compression (BCT), Edge Crush (ECT) and Burst Strength testing?",
+    "type": "yes_no",
+    "knockout": true,
+    "weight": 0
+   },
+   {
+    "q_no": 3,
+    "text": "Are you registered for GST and filing returns regularly? (Overseas suppliers: equivalent tax registration)",
+    "type": "yes_no",
+    "knockout": true,
+    "weight": 0
+   },
+   {
+    "q_no": 4,
+    "text": "Monthly converting capacity (tonnes/month)",
+    "type": "number",
+    "knockout": false,
+    "weight": 15,
+    "rule": ">=200 full marks, 100-199 half"
+   },
+   {
+    "q_no": 5,
+    "text": "Standard lead time from PO to delivery at Chakan (days)",
+    "type": "number",
+    "knockout": false,
+    "weight": 20,
+    "rule": "<=10 full, 11-15 half, >15 zero"
+   },
+   {
+    "q_no": 6,
+    "text": "Customer complaint / defect rate over last 12 months (PPM)",
+    "type": "number",
+    "knockout": false,
+    "weight": 20,
+    "rule": "<=1500 full, 1501-3000 half, >3000 zero"
+   },
+   {
+    "q_no": 7,
+    "text": "Do you have a backup plant or documented business continuity plan?",
+    "type": "yes_no",
+    "knockout": false,
+    "weight": 15
+   },
+   {
+    "q_no": 8,
+    "text": "Maximum flexo printing colours",
+    "type": "number",
+    "knockout": false,
+    "weight": 10,
+    "rule": ">=2 full"
+   },
+   {
+    "q_no": 9,
+    "text": "Recycled fibre content (%) or FSC certification",
+    "type": "text",
+    "knockout": false,
+    "weight": 10,
+    "rule": "any disclosed = full"
+   },
+   {
+    "q_no": 10,
+    "text": "Are you registered as an MSME (Udyam)? Provide Udyam number.",
+    "type": "yes_no",
+    "knockout": false,
+    "weight": 10,
+    "rule": "disclosed either way = full"
+   }
+  ],
+  "pass_rule": {
+   "knockouts_must_be_verified_yes": true,
+   "min_score": 60,
+   "max_score": 100
+  }
+ },
+ "vendors": [
+  {
+   "key": "V1",
+   "name": "Sahyadri Corrupack Pvt Ltd",
+   "short": "Sahyadri Corrupack",
+   "city": "Chakan, Pune",
+   "state": "Maharashtra",
+   "pan": "AAPYD7448M",
+   "country": "IN",
+   "contact": "Sales Sahyadri",
+   "email": "sales@sahyadri.example",
+   "gstin": "27AAPYD7448M1ZK",
+   "tax_id": null
+  },
+  {
+   "key": "V2",
+   "name": "Godavari Box Works Pvt Ltd",
+   "short": "Godavari Box Works",
+   "city": "Bhosari, Pune",
+   "state": "Maharashtra",
+   "pan": "AABGC7181F",
+   "country": "IN",
+   "contact": "Sales Godavari",
+   "email": "sales@godavari.example",
+   "gstin": "27AABGC7181F1ZH",
+   "tax_id": null
+  },
+  {
+   "key": "V3",
+   "name": "Bhima Packaging Pvt Ltd",
+   "short": "Bhima Packaging",
+   "city": "Talegaon, Pune",
+   "state": "Maharashtra",
+   "pan": "AATWP4619E",
+   "country": "IN",
+   "contact": "Sales Bhima",
+   "email": "sales@bhima.example",
+   "gstin": "27AATWP4619E1ZY",
+   "tax_id": null
+  },
+  {
+   "key": "V4",
+   "name": "Krishna Cartons Pvt Ltd",
+   "short": "Krishna Cartons",
+   "city": "Ranjangaon, Pune",
+   "state": "Maharashtra",
+   "pan": "AASUM4628R",
+   "country": "IN",
+   "contact": "Sales Krishna",
+   "email": "sales@krishna.example",
+   "gstin": "27AASUM4628R1ZE",
+   "tax_id": null
+  },
+  {
+   "key": "V5",
+   "name": "Pavana Corrugators Pvt Ltd",
+   "short": "Pavana Corrugators",
+   "city": "Shirwal, Satara",
+   "state": "Maharashtra",
+   "pan": "AAPDW9842Z",
+   "country": "IN",
+   "contact": "Sales Pavana",
+   "email": "sales@pavana.example",
+   "gstin": "27AAPDW9842Z1ZG",
+   "tax_id": null
+  }
+ ],
+ "registry_simulated": {
+  "V1": {
+   "gst": {
+    "gstin": "27AAPYD7448M1ZK",
+    "legal_name": "SAHYADRI CORRUPACK PVT LTD",
+    "status": "Active",
+    "registered_on": "2018-07-01",
+    "returns_filed_last_12m": 12,
+    "state": "Maharashtra"
+   },
+   "mca": {
+    "cin": "U21012PN2010PTC100000",
+    "status": "Active",
+    "incorporated_on": "2010-04-01",
+    "paid_up_capital_inr": 5000000,
+    "directors": [
+     "Director 0"
+    ],
+    "director_disqualified": false
+   },
+   "udyam": null,
+   "litigation": [],
+   "debarment": []
+  },
+  "V2": {
+   "gst": {
+    "gstin": "27AABGC7181F1ZH",
+    "legal_name": "GODAVARI BOX WORKS PVT LTD",
+    "status": "Active",
+    "registered_on": "2018-07-01",
+    "returns_filed_last_12m": 12,
+    "state": "Maharashtra"
+   },
+   "mca": {
+    "cin": "U21012PN2011PTC100001",
+    "status": "Active",
+    "incorporated_on": "2011-04-01",
+    "paid_up_capital_inr": 5000000,
+    "directors": [
+     "Director 1"
+    ],
+    "director_disqualified": false
+   },
+   "udyam": null,
+   "litigation": [],
+   "debarment": []
+  },
+  "V3": {
+   "gst": {
+    "gstin": "27AATWP4619E1ZY",
+    "legal_name": "BHIMA PACKAGING PVT LTD",
+    "status": "Active",
+    "registered_on": "2018-07-01",
+    "returns_filed_last_12m": 12,
+    "state": "Maharashtra"
+   },
+   "mca": {
+    "cin": "U21012PN2012PTC100002",
+    "status": "Active",
+    "incorporated_on": "2012-04-01",
+    "paid_up_capital_inr": 5000000,
+    "directors": [
+     "Director 2"
+    ],
+    "director_disqualified": false
+   },
+   "udyam": null,
+   "litigation": [],
+   "debarment": []
+  },
+  "V4": {
+   "gst": {
+    "gstin": "27AASUM4628R1ZE",
+    "legal_name": "KRISHNA CARTONS PVT LTD",
+    "status": "Active",
+    "registered_on": "2018-07-01",
+    "returns_filed_last_12m": 12,
+    "state": "Maharashtra"
+   },
+   "mca": {
+    "cin": "U21012PN2013PTC100003",
+    "status": "Active",
+    "incorporated_on": "2013-04-01",
+    "paid_up_capital_inr": 5000000,
+    "directors": [
+     "Director 3"
+    ],
+    "director_disqualified": false
+   },
+   "udyam": null,
+   "litigation": [],
+   "debarment": []
+  },
+  "V5": {
+   "gst": {
+    "gstin": "27AAPDW9842Z1ZG",
+    "legal_name": "PAVANA CORRUGATORS PVT LTD",
+    "status": "Active",
+    "registered_on": "2018-07-01",
+    "returns_filed_last_12m": 12,
+    "state": "Maharashtra"
+   },
+   "mca": {
+    "cin": "U21012PN2014PTC100004",
+    "status": "Active",
+    "incorporated_on": "2014-04-01",
+    "paid_up_capital_inr": 5000000,
+    "directors": [
+     "Director 4"
+    ],
+    "director_disqualified": false
+   },
+   "udyam": null,
+   "litigation": [],
+   "debarment": []
+  }
+ },
+ "internal_history": {
+  "V1": null,
+  "V2": null,
+  "V3": null,
+  "V4": null,
+  "V5": null
+ },
+ "vendor_master_bank_account_name": {
+  "V1": null,
+  "V2": null,
+  "V3": null,
+  "V4": null,
+  "V5": null
+ },
+ "price_history": [
+  {
+   "vendor_key": "V1",
+   "line_no": 1,
+   "line_code": "TS01-101",
+   "unit_price_inr": 19.13,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 10800
+  },
+  {
+   "vendor_key": "V1",
+   "line_no": 2,
+   "line_code": "TS01-102",
+   "unit_price_inr": 34.62,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 72000
+  },
+  {
+   "vendor_key": "V4",
+   "line_no": 3,
+   "line_code": "TS01-103",
+   "unit_price_inr": 53.14,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 5400
+  },
+  {
+   "vendor_key": "V1",
+   "line_no": 4,
+   "line_code": "TS01-104",
+   "unit_price_inr": 69.99,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 18000
+  },
+  {
+   "vendor_key": "V1",
+   "line_no": 5,
+   "line_code": "TS01-105",
+   "unit_price_inr": 58.6,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 72000
+  },
+  {
+   "vendor_key": "V4",
+   "line_no": 6,
+   "line_code": "TS01-106",
+   "unit_price_inr": 222.1,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 40500
+  },
+  {
+   "vendor_key": "V1",
+   "line_no": 7,
+   "line_code": "TS01-107",
+   "unit_price_inr": 5.53,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 54000
+  },
+  {
+   "vendor_key": "V1",
+   "line_no": 8,
+   "line_code": "TS01-108",
+   "unit_price_inr": 10.07,
+   "uom": "piece",
+   "basis": "delivered, ex-GST",
+   "contract_ref": "VAL/PKG/RC-2026-T01",
+   "valid_from": "2026-04-01",
+   "valid_to": "2027-03-31",
+   "annual_qty_awarded": 72000
+  }
+ ],
+ "fx": [
+  {
+   "pair": "USD/INR",
+   "rate": 88.4,
+   "as_of": "2026-12-12",
+   "source": "Reference rate (simulated)"
+  }
+ ],
+ "assumptions": {
+  "freight_inr_per_kg_default": 3.0,
+  "gst_rate": 0.18,
+  "import_duty_rate": 0.11,
+  "import_clearing_rate": 0.03,
+  "kraft_board_floor_inr_per_kg": 33.0
+ }
+}

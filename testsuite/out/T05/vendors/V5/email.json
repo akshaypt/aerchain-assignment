@@ -1,0 +1,11 @@
+{
+ "from": "Sales Vasota <sales@vasota.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-005 - Vasota Corrugated",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Namaste madam,\n\nRate list photo attached. Sizes as per your RFQ.\n\nQuestionnaire:\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 450 tonnes per month\nQ5. 10 days\nQ6. 2600 PPM\nQ7. Yes, second plant\nQ8. 1 colours\nQ9. About 70% recycled fibre\nQ10. No\n\nThanks\nSales Vasota\nSent from my phone",
+ "attachments": [
+  "IMG_20261211_862359.jpg",
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

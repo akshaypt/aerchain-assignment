@@ -1,0 +1,11 @@
+{
+ "from": "Sales Varna <sales@varna.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-003 - Varna Packaging",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nPlease find our quotation for VAL/RFQ/TEST/2026-003 attached.\n\nQuestionnaire answers:\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 220 tonnes per month\nQ5. 7 days\nQ6. 600 PPM\nQ7. No, single plant\nQ8. 2 colours\nQ9. About 70% recycled fibre\nQ10. Yes, Udyam registered\n\nRegards,\nSales Varna\nVarna Packaging Pvt Ltd",
+ "attachments": [
+  "Varna_Packaging_Offer.docx",
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

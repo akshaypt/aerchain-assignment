@@ -1,0 +1,11 @@
+{
+ "from": "Sales Wainganga <sales@wainganga.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-003 - Wainganga Boxes",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nPlease find our quotation for VAL/RFQ/TEST/2026-003 attached.\n\nQuestionnaire answers:\n\nRegards,\nSales Wainganga\nWainganga Boxes Pvt Ltd",
+ "attachments": [
+  "Wainganga_Boxes_Quote.xlsx",
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

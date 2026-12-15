@@ -1,0 +1,254 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Wainganga Boxes Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": null,
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "7",
+    "vendor_description": "3 ply box 200x150x100 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.03,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "5.03",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F7"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "5 ply box 600x400x400 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 71.03,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "71.03",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F8"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "9",
+    "vendor_description": "5 ply box 600x450x450 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 84.85,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "84.85",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F9"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "10",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 102.68,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "102.68",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F10"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "11",
+    "vendor_description": "7 ply box 800x600x600 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 236.23,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "236.23",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F11"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "12",
+    "vendor_description": "7 ply box 1000x600x600 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 278.04,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "278.04",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F12"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "13",
+    "vendor_description": "3 ply pad 600x400 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 6.4,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "6.4",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F13"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "14",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.47,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "5.47",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Quotation!F14"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [
+   {
+    "kind": "trade",
+    "percent": 3,
+    "condition": null,
+    "condition_type": "none",
+    "threshold_value": null,
+    "verbatim": "A trade discount of 3% applies on all invoices.",
+    "source": {
+     "doc": "Wainganga_Boxes_Quote.xlsx",
+     "locator": "Terms!A6"
+    }
+   }
+  ],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Terms!A2: Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Terms!A1: Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "45 days",
+   "payment_days": 45,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 21,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Wainganga Boxes Pvt Ltd",
+    "cert_no": "QMS/V2/T03/23",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Questionnaire not answered"
+  ]
+ },
+ "second_reads": {}
+}

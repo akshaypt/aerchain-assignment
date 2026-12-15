@@ -1,0 +1,11 @@
+{
+ "from": "Sales Godavari <sales@godavari.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-001 - Godavari Box Works",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nPlease find our quotation for VAL/RFQ/TEST/2026-001 attached.\n\nQuestionnaire answers:\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 300 tonnes per month\nQ5. 7 days\nQ6. 1200 PPM\nQ7. Yes, second plant\nQ8. 4 colours\nQ9. About 70% recycled fibre\nQ10. No\n\nRegards,\nSales Godavari\nGodavari Box Works Pvt Ltd",
+ "attachments": [
+  "Godavari_Box_Works_Quote.xlsx",
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

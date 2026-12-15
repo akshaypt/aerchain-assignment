@@ -25,8 +25,12 @@ export async function loadDocs(msg: Pick<Message, "subject" | "body" | "from_add
       } else if (lower.endsWith(".docx")) {
         const { value } = await mammoth.extractRawText({ buffer: f.data });
         const paras = value.split(/\n+/).map((p) => p.trim()).filter(Boolean);
-        const text = paras.map((p, i) => `[para ${i + 1}] ${p}`).join("\n");
-        docs.push({ name: f.name, kind: "docx", text, part: { type: "text", text: `=== DOCUMENT: "${f.name}" (Word document, paragraphs numbered) ===\n${text}` } });
+        // Word keeps headers, footers and pasted pictures outside the body text; suppliers put terms and even whole
+        // price tables there, so read them too: header/footer text is appended, pictures go to the model as images.
+        const extra = await docxExtras(f.data);
+        const text = [...paras.map((p, i) => `[para ${i + 1}] ${p}`), ...extra.texts.map((t) => `[${t.where}] ${t.text}`)].join("\n");
+        docs.push({ name: f.name, kind: "docx", text, part: { type: "text", text: `=== DOCUMENT: "${f.name}" (Word document, paragraphs numbered${extra.images.length ? `; ${extra.images.length} embedded picture(s) follow` : ""}) ===\n${text}` } });
+        extra.images.forEach((im, i) => docs.push({ name: `${f.name} (picture ${i + 1})`, kind: "image", text: null, part: { type: "image", mime: im.mime, base64: im.base64 } }));
       } else if (lower.endsWith(".pdf")) {
         let text: string | null = null;
         try {
@@ -48,6 +52,25 @@ export async function loadDocs(msg: Pick<Message, "subject" | "body" | "from_add
     }
   }
   return docs;
+}
+
+/** Header/footer text and embedded pictures of a .docx, which plain-text extraction leaves out. */
+async function docxExtras(buf: Buffer): Promise<{ texts: { where: string; text: string }[]; images: { mime: string; base64: string }[] }> {
+  const JSZip = (await import("jszip")).default;
+  const zip = await JSZip.loadAsync(buf);
+  const texts: { where: string; text: string }[] = [];
+  for (const name of Object.keys(zip.files).filter((n) => /^word\/(header|footer)\d*\.xml$/.test(n)).sort()) {
+    const xml = await zip.file(name)!.async("string");
+    const t = xml.replace(/<w:tab\/>/g, " ").replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
+    if (t) texts.push({ where: name.includes("footer") ? "footer" : "header", text: t.replace(/\s*\n\s*/g, " | ") });
+  }
+  const images: { mime: string; base64: string }[] = [];
+  for (const name of Object.keys(zip.files).filter((n) => /^word\/media\/.+\.(png|jpe?g)$/i.test(n)).sort()) {
+    const data = await zip.file(name)!.async("base64");
+    // logos and signatures are small; a pasted table or screenshot is not
+    if (data.length > 20000) images.push({ mime: /png$/i.test(name) ? "image/png" : "image/jpeg", base64: data });
+  }
+  return { texts, images };
 }
 
 async function xlsxToText(buf: Buffer): Promise<string> {
@@ -103,7 +126,8 @@ Rules:
 9. Documents: for any certificate, record holder name, certificate number, standard, issue date and expiry exactly as printed (ISO dates YYYY-MM-DD).
 10. weights: if the supplier states actual weights per box, record them per RFx line.
 11. vendor_identity: name, GSTIN or tax id, address and bank account name as printed on the documents, plus any claims about the company (e.g. "serving since 2001").
-12. unresolved: list anything ambiguous a buyer should clarify (missing lines, unclear basis, conditions that could be read two ways). Be specific.
+12. Arithmetic: if the quote prints line amounts and a grand total, record each item's amount and the grand total (stated_total) exactly as printed. Do not compute or correct them; the system checks them.
+13. unresolved: list anything ambiguous a buyer should clarify (missing lines, unclear basis, conditions that could be read two ways). Be specific.
 Use null where a fact is not stated. Never guess a price that is not on the page.`;
 
 const nul = (t: string | string[]) => ({ type: Array.isArray(t) ? [...t, "null"] : [t, "null"] });
@@ -112,7 +136,7 @@ const srcSchema = { type: "object", properties: { doc: { type: "string" }, locat
 export const EXTRACTION_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["vendor_identity", "items", "previous_contract_reference", "discounts", "freight", "tax", "commercial", "questionnaire", "documents", "weights", "unresolved"],
+  required: ["vendor_identity", "items", "stated_total", "previous_contract_reference", "discounts", "freight", "tax", "commercial", "questionnaire", "documents", "weights", "unresolved"],
   properties: {
     vendor_identity: {
       type: "object", additionalProperties: false,
@@ -123,7 +147,7 @@ export const EXTRACTION_SCHEMA = {
       type: "array",
       items: {
         type: "object", additionalProperties: false,
-        required: ["vendor_ref", "vendor_description", "rfx_line_no", "match_reason", "match_confidence", "status", "price_value", "currency", "price_per_qty", "price_unit", "tax_basis", "delivery_basis", "verbatim", "source", "legibility", "notes"],
+        required: ["vendor_ref", "vendor_description", "rfx_line_no", "match_reason", "match_confidence", "status", "price_value", "currency", "price_per_qty", "price_unit", "tax_basis", "delivery_basis", "verbatim", "source", "legibility", "notes", "amount"],
         properties: {
           vendor_ref: { type: "string" }, vendor_description: { type: "string" }, rfx_line_no: nul("integer"), match_reason: { type: "string" },
           match_confidence: { type: "string", enum: ["high", "medium", "low"] },
@@ -134,8 +158,14 @@ export const EXTRACTION_SCHEMA = {
           delivery_basis: { type: "string", enum: ["delivered", "ex_works", "cif", "fob", "unknown"] },
           verbatim: { type: "string" }, source: srcSchema,
           legibility: { type: "string", enum: ["clear", "unclear", "corrected", "not_applicable"] }, notes: nul("string"),
+          amount: { ...nul("number"), description: "The line amount exactly as printed on the quote (its own rate x quantity column), or null if the quote shows none. Never compute it." },
         },
       },
+    },
+    stated_total: {
+      type: "object", additionalProperties: false, required: ["value", "verbatim"],
+      description: "The quote's grand total exactly as printed, or nulls if it shows none. Never compute it.",
+      properties: { value: nul("number"), verbatim: nul("string") },
     },
     previous_contract_reference: {
       type: "object", additionalProperties: false, required: ["present", "applies_to", "lines", "verbatim"],
@@ -220,6 +250,9 @@ The supplier's message and attachments follow. Document names are given in === D
   // independent second read for anything taken from a photo / scan
   const checks = await verifyVisualReads(extraction, args.docs, args.lines);
   for (const it of extraction.items) {
+    // pages that need a visual read (scans, tables pasted as pictures) are checked by the second read, not the text layer
+    const doc = args.docs.find((d) => d.name === it.source?.doc);
+    if (doc && pdfNeedsVision(doc, extraction.items)) continue;
     const g = groundingCheck(it, args.docs);
     if (g) checks.push(g);
   }
@@ -236,13 +269,36 @@ function sanitize(e: Extraction, lines: RfxLine[]): Extraction {
 // ------------------------------------------------------------------ verification (grounding + double read)
 export type VerificationResult = { rfx_line_no: number; doc: string; method: "grounding" | "second_read"; ok: boolean; detail: string; second_value?: number | null; unavailable?: boolean };
 
+/** Numbers as printed: "1,234.50" (thousands comma) and "0,051" (decimal comma, e.g. EUR quotes) are both read. */
+export function printedNumbers(text: string): Set<number> {
+  const t = text.replace(/[₹]/g, "");
+  const out = new Set<number>();
+  for (const m of t.match(/\d[\d,]*(?:\.\d+)?/g) || []) out.add(Number(m.replace(/,/g, "")));
+  for (const m of t.match(/\d+,\d{1,3}(?![\d.,])/g) || []) out.add(Number(m.replace(",", ".")));
+  return out;
+}
+
+/** Does the document carry real text (page markers alone do not count)? */
+const hasText = (d: LoadedDoc) => !!d.text && /\d/.test(d.text.replace(/\[page \d+\]/g, ""));
+
+/** A PDF whose text layer is empty, or does not contain most of the prices read from it (a scan, or a table pasted as a picture). */
+export function pdfNeedsVision(doc: LoadedDoc, items: ExtractedItem[]): boolean {
+  if (doc.kind !== "pdf") return false;
+  if (!hasText(doc)) return true;
+  const mine = items.filter((it) => it.source?.doc === doc.name && it.price_value != null);
+  if (!mine.length) return false;
+  const nums = printedNumbers(doc.text!);
+  return mine.filter((it) => nums.has(it.price_value!)).length < mine.length / 2;
+}
+
 export function groundingCheck(item: ExtractedItem, docs: LoadedDoc[]): VerificationResult | null {
   if (item.rfx_line_no == null || item.price_value == null) return null;
   const doc = docs.find((d) => d.name === item.source?.doc) || null;
-  if (!doc || doc.text == null) return null;
-  const norm = (s: string) => s.toLowerCase().replace(/[,₹]/g, "").replace(/rs\.?/g, "").replace(/\s+/g, " ");
-  const hay = norm(doc.text);
-  const nums = new Set((hay.match(/\d+(?:\.\d+)?/g) || []).map((n) => Number(n)));
+  // no usable text layer (a scan): nothing to ground against; such pages get a second read instead
+  if (!doc || !hasText(doc)) return null;
+  const norm = (s: string) => s.toLowerCase().replace(/[₹]/g, "").replace(/rs\.?/g, "").replace(/\s+/g, " ");
+  const hay = norm(doc.text!);
+  const nums = printedNumbers(hay);
   const priceFound = [...nums].some((n) => Math.abs(n - item.price_value!) < 1e-6);
   const verb = norm(item.verbatim || "");
   const verbFound = verb.length > 3 && hay.includes(verb);
@@ -258,12 +314,13 @@ export function groundingCheck(item: ExtractedItem, docs: LoadedDoc[]): Verifica
 async function verifyVisualReads(e: Extraction, docs: LoadedDoc[], lines: RfxLine[]): Promise<VerificationResult[]> {
   const out: VerificationResult[] = [];
   for (const d of docs) {
-    if (d.kind !== "image" || !d.part) continue;
+    // photos, pictures pasted into documents, and PDFs whose text layer cannot confirm the prices are read twice
+    if (!d.part || !(d.kind === "image" || pdfNeedsVision(d, e.items))) continue;
     const items = e.items.filter((it) => it.source?.doc === d.name && it.rfx_line_no != null && it.status === "quoted");
     if (!items.length) continue;
     try {
       const r = await generateJSON<{ reads: { vendor_ref: string; description: string; value_text: string; value: number | null; confidence: string }[] }>({
-        system: "You verify transcriptions of photographed price lists. Read the image independently and carefully. Do not assume any value; read what is printed or handwritten.",
+        system: "You verify transcriptions of price lists from photos, scans and pictures. Read the document independently and carefully. Do not assume any value; read what is printed or handwritten.",
         parts: [
           d.part,
           {

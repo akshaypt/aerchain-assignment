@@ -1,0 +1,350 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Harihar Cartons Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": "HARIHAR CARTONS PVT LTD",
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "KC-726",
+    "vendor_description": "3 ply box 16 x 12 x 8 in",
+    "rfx_line_no": 2,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 16.82,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| KC-726 | 3 ply box 16 x 12 x 8 in | 16.82 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row KC-726"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "CB-804",
+    "vendor_description": "3 ply mailer 12 x 9 x 3 in",
+    "rfx_line_no": 8,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 11.9,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| CB-804 | 3 ply mailer 12 x 9 x 3 in | 11.90 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row CB-804"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "BX-765",
+    "vendor_description": "5 ply box 18 x 14 x 14 in",
+    "rfx_line_no": 5,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 49.89,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| BX-765 | 5 ply box 18 x 14 x 14 in | 49.89 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row BX-765"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "PK-791",
+    "vendor_description": "3 ply pad 20 x 16 in",
+    "rfx_line_no": 7,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.51,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| PK-791 | 3 ply pad 20 x 16 in | 5.51 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row PK-791"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "PK-739",
+    "vendor_description": "3 ply box 20 x 14 x 12 in",
+    "rfx_line_no": 3,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 26.64,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| PK-739 | 3 ply box 20 x 14 x 12 in | 26.64 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row PK-739"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "KC-778",
+    "vendor_description": "5 ply box 24 x 16 x 16 in",
+    "rfx_line_no": 6,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 71.86,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| KC-778 | 5 ply box 24 x 16 x 16 in | 71.86 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row KC-778"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "BX-713",
+    "vendor_description": "3 ply box 8 x 6 x 4 in",
+    "rfx_line_no": 1,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.15,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| BX-713 | 3 ply box 8 x 6 x 4 in | 5.15 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row BX-713"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "CB-752",
+    "vendor_description": "5 ply box 16 x 12 x 12 in",
+    "rfx_line_no": 4,
+    "match_reason": "Inch sizes rounded to whole inches match this line's mm size, ply and type",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 38.25,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "| CB-752 | 5 ply box 16 x 12 x 12 in | 38.25 |",
+    "source": {
+     "doc": "email body",
+     "locator": "table row CB-752"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "45 days",
+   "payment_days": 45,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 10,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "150 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 150,
+    "verbatim": "150 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "10 days",
+    "value_yes_no": null,
+    "value_number": 10,
+    "verbatim": "10 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "1800 PPM",
+    "value_yes_no": null,
+    "value_number": 1800,
+    "verbatim": "1800 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "1 colours",
+    "value_yes_no": null,
+    "value_number": 1,
+    "verbatim": "1 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "Yes, Udyam registered",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, Udyam registered",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Harihar Cartons Pvt Ltd",
+    "cert_no": "QMS/V1/T06/23",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": []
+ },
+ "second_reads": {}
+}

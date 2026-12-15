@@ -1,0 +1,10 @@
+{
+ "from": "Sales Indus <sales@indus.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-002 - Indus Boxboard",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nThank you for RFQ VAL/RFQ/TEST/2026-002. Our rates are as below:\n\nSr\tItem\tRate\n1\t3 ply box 200x150x100 mm\t484.00\n2\t3 ply box 500x350x300 mm\t2,528.00\n3\t5 ply box 400x300x300 mm\t3,604.00\n4\t5 ply box 450x350x350 mm\t4,719.00\n5\t5 ply box 500x400x350 mm\t5,907.00\n6\t5 ply box 600x400x400 mm\t6,741.00\n7\t7 ply box 800x600x600 mm\t22,969.00\n8\t3 ply pad 600x400 mm\t591.00\n\nPrices per 100 nos, exclusive of GST.\nDelivery basis: Delivered to your Chakan plant, freight included.\nPayment: 45 days.\nLead time: 10 days from PO.\nValidity: Till 31-03-2028.\n\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 220 tonnes per month\nQ5. 15 days\nQ6. 1200 PPM\nQ7. No, single plant\nQ8. 1 colours\nQ9. About 70% recycled fibre\nQ10. Yes, Udyam registered\n\nRegards,\nSales Indus\nIndus Boxboard Pvt Ltd\nBank: INDUS BOXBOARD PVT LTD  A/c 50200071014",
+ "attachments": [
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Ellora Cartons Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": "ELLORA CARTONS PVT LTD",
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 350x250x200 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 13.13,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "13.13",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F1"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 16.39,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "16.39",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F2"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "5 ply box 400x300x300 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 38.49,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "38.49",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F3"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "5 ply box 600x450x450 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 81.54,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "81.54",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F4"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 105.68,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "105.68",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F5"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "7 ply box 800x600x600 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size and ply; 'Rate (INR)' column used, not the 'Old' column",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 237.25,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "237.25",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F6"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "3 ply pad 600x400",
+    "rfx_line_no": 8,
+    "match_reason": "Supplier's Sr 7 is the 600x400 pad, RFx line 8",
+    "match_confidence": "high",
+    "status": "regret",
+    "price_value": null,
+    "currency": null,
+    "price_per_qty": null,
+    "price_unit": null,
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "Regret",
+    "source": {
+     "doc": "Ellora_Cartons_Quote.xlsx",
+     "locator": "Quotation!F8"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "60 days from invoice",
+   "payment_days": 60,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 7,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "450 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 450,
+    "verbatim": "450 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "10 days",
+    "value_yes_no": null,
+    "value_number": 10,
+    "verbatim": "10 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "1200 PPM",
+    "value_yes_no": null,
+    "value_number": 1200,
+    "verbatim": "1200 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "Yes, second plant",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, second plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "4 colours",
+    "value_yes_no": null,
+    "value_number": 4,
+    "verbatim": "4 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "Yes, Udyam registered",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, Udyam registered",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Ellora Cartons Pvt Ltd",
+    "cert_no": "QMS/V2/T07/22",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Line 7 (7-ply 1000x600x600) is not in the quotation",
+   "Column 'Old' holds different figures; the 'Rate (INR)' column was used"
+  ]
+ },
+ "second_reads": {}
+}

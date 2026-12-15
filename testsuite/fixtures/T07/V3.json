@@ -1,0 +1,353 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Daulatabad Packaging Pvt Ltd",
+   "gstin": "27AANXU7944F1ZL",
+   "tax_id": null,
+   "address": "Chakan, Pune",
+   "bank_account_name": "ACME TRADING CO.",
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 350x250x200 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Supplier offers 5-ply instead of the requested 3-ply for this size (note under the table): not the requested specification",
+    "match_confidence": "low",
+    "status": "quoted",
+    "price_value": 12.35,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "1 3 ply box 350x250x200 mm 12.35",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 1'"
+    },
+    "legibility": "not_applicable",
+    "notes": "Alternative offer: 5-ply at the same rate",
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 15.92,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "2 3 ply box 400x300x200 mm 15.92",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 2'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "5 ply box 400x300x300 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 34.3,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "3 5 ply box 400x300x300 mm 34.30",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 3'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "5 ply box 600x450x450 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 75.99,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "4 5 ply box 600x450x450 mm 75.99",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 4'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 94.86,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "5 5 ply box 700x500x500 mm 94.86",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 5'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "7 ply box 800x600x600 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 222.65,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "6 7 ply box 800x600x600 mm 222.65",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 6'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "7 ply box 1000x600x600 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 249.73,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "7 7 ply box 1000x600x600 mm 249.73",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 7'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply pad 600x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.79,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "8 3 ply pad 600x400 mm 5.79",
+    "source": {
+     "doc": "Daulatabad_Packaging_Quotation.pdf",
+     "locator": "page 1 table row 'Item 8'"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "45 days",
+   "payment_days": 45,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 21,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "450 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 450,
+    "verbatim": "450 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "12 days",
+    "value_yes_no": null,
+    "value_number": 12,
+    "verbatim": "12 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "2600 PPM",
+    "value_yes_no": null,
+    "value_number": 2600,
+    "verbatim": "2600 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "2 colours",
+    "value_yes_no": null,
+    "value_number": 2,
+    "verbatim": "2 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "Yes, Udyam registered",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, Udyam registered",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Daulatabad Packaging Pvt Ltd",
+    "cert_no": "QMS/V3/T07/27",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Item 1: 5-ply offered instead of 3-ply",
+   "Bank account name 'ACME TRADING CO.' differs from the quoting company"
+  ]
+ },
+ "second_reads": {}
+}

@@ -1,0 +1,512 @@
+[
+ {
+  "event": "T01",
+  "vendor": "V1",
+  "format": "email",
+  "style": "plain",
+  "edges": [
+   "clean"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T01",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "simple",
+  "edges": [
+   "clean"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T01",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "clean",
+  "edges": [
+   "clean"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T01",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "table",
+  "edges": [
+   "clean"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T01",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "angled",
+  "edges": [
+   "clean"
+  ],
+  "risk": "partial_knockout"
+ },
+ {
+  "event": "T02",
+  "vendor": "V1",
+  "format": "email",
+  "style": "tab_table",
+  "edges": [
+   "per_100"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T02",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "letterhead_merged",
+  "edges": [
+   "per_100"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T02",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "two_page",
+  "edges": [
+   "trade_discount"
+  ],
+  "risk": "gst_cancelled"
+ },
+ {
+  "event": "T02",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "merged_header",
+  "edges": [
+   "usd_cif"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T02",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "angled",
+  "edges": [
+   "blur"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T03",
+  "vendor": "V1",
+  "format": "email",
+  "style": "hinglish",
+  "edges": [
+   "per_kg"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T03",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "sheet_per_ply",
+  "edges": [
+   "terms_sheet",
+   "trade_discount"
+  ],
+  "risk": "no_questionnaire"
+ },
+ {
+  "event": "T03",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "borderless",
+  "edges": [
+   "regret"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T03",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "two_tables",
+  "edges": [
+   "per_kg"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T03",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "steep_angle",
+  "edges": [
+   "hand_corrected"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T04",
+  "vendor": "V1",
+  "format": "email",
+  "style": "forwarded_old",
+  "edges": [
+   "gst_incl",
+   "missing"
+  ],
+  "risk": "expired_cert"
+ },
+ {
+  "event": "T04",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "transposed",
+  "edges": [
+   "per_kg",
+   "weights_given"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T04",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "landscape_many_cols",
+  "edges": [
+   "per_100"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T04",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "prose",
+  "edges": [
+   "prose_prices"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T04",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "dark_noisy",
+  "edges": [
+   "per_100"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T05",
+  "vendor": "V1",
+  "format": "email",
+  "style": "sentences",
+  "edges": [
+   "refer_previous"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T05",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "lastyear_vs_offered",
+  "edges": [
+   "usd_cif"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T05",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "proforma",
+  "edges": [
+   "usd_cif"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T05",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "table_image",
+  "edges": [
+   "gst_incl"
+  ],
+  "risk": "partial_knockout"
+ },
+ {
+  "event": "T05",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "rot90",
+  "edges": [
+   "missing"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T06",
+  "vendor": "V1",
+  "format": "email",
+  "style": "pipe_table",
+  "edges": [
+   "inches",
+   "own_codes"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T06",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "text_numbers",
+  "edges": [
+   "gst_incl"
+  ],
+  "risk": "bank_mismatch"
+ },
+ {
+  "event": "T06",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "scanned",
+  "edges": [
+   "scanned"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T06",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "bullets",
+  "edges": [
+   "conditional_free"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T06",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "motion",
+  "edges": [
+   "regret"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T07",
+  "vendor": "V1",
+  "format": "email",
+  "style": "revision",
+  "edges": [
+   "rebate"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T07",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "hidden_old_column",
+  "edges": [
+   "missing",
+   "regret"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T07",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "watermark",
+  "edges": [
+   "alt_offer"
+  ],
+  "risk": "bank_mismatch"
+ },
+ {
+  "event": "T07",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "footer_terms",
+  "edges": [
+   "rebate",
+   "short_validity"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T07",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "glare",
+  "edges": [
+   "gst_incl"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T08",
+  "vendor": "V1",
+  "format": "email",
+  "style": "long_signature",
+  "edges": [
+   "freight_no_rate"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T08",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "bundle_column",
+  "edges": [
+   "per_25"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T08",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "letter_mixed",
+  "edges": [
+   "gst_incl",
+   "rebate"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T08",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "codes_inches",
+  "edges": [
+   "inches"
+  ],
+  "risk": "expired_cert"
+ },
+ {
+  "event": "T08",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "handwritten_ruled",
+  "edges": [
+   "per_kg"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T09",
+  "vendor": "V1",
+  "format": "email",
+  "style": "mixed_symbols",
+  "edges": [
+   "slash_dash",
+   "regret"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T09",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "subtotals",
+  "edges": [
+   "totals_wrong"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T09",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "table_image",
+  "edges": [
+   "conditional_free"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T09",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "letter",
+  "edges": [
+   "refer_previous"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T09",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "screen",
+  "edges": [
+   "blur",
+   "hand_corrected"
+  ],
+  "risk": "gst_cancelled"
+ },
+ {
+  "event": "T10",
+  "vendor": "V1",
+  "format": "email",
+  "style": "eu_decimal",
+  "edges": [
+   "eur"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T10",
+  "vendor": "V2",
+  "format": "xlsx",
+  "style": "lbh_columns",
+  "edges": [
+   "freight_rate"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T10",
+  "vendor": "V3",
+  "format": "pdf",
+  "style": "lossy",
+  "edges": [
+   "inches",
+   "lossy_text_layer"
+  ],
+  "risk": null
+ },
+ {
+  "event": "T10",
+  "vendor": "V4",
+  "format": "docx",
+  "style": "remarks_col",
+  "edges": [
+   "freight_no_rate"
+  ],
+  "risk": "new_company_claim"
+ },
+ {
+  "event": "T10",
+  "vendor": "V5",
+  "format": "photo",
+  "style": "crumple_lowres",
+  "edges": [
+   "conditional_free"
+  ],
+  "risk": null
+ }
+]

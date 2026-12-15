@@ -1,0 +1,352 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Junnar Cartons Pvt Ltd",
+   "gstin": null,
+   "tax_id": null,
+   "address": null,
+   "bank_account_name": "JUNNAR CARTONS PVT LTD",
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 200x150x100 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 4.5,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "4.5",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 1, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 27000
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 300x250x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 11.4,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "11.4",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 2, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 684000
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "3 ply box 300x200x150 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 8.35,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "8.35",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 3, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 501000
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 15.55,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "15.55",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 4, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 699750
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 500x400x350 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 55.18,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "55.18",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 5, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 1103600
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "5 ply box 700x500x500 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 97.72,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "97.72",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 6, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 5863200
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "7 ply box 1000x600x600 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 256.43,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "256.43",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 7, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 7692900
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 4.83,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "4.83",
+    "source": {
+     "doc": "Junnar_Cartons_Quote.xlsx",
+     "locator": "Quotation row Sr 8, column F"
+    },
+    "legibility": "not_applicable",
+    "notes": null,
+    "amount": 217350
+   }
+  ],
+  "stated_total": {
+   "value": 18803456,
+   "verbatim": "Quotation!H20: Grand total 18803456"
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "60 days from invoice",
+   "payment_days": 60,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 12,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "220 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 220,
+    "verbatim": "220 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "12 days",
+    "value_yes_no": null,
+    "value_number": 12,
+    "verbatim": "12 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "2600 PPM",
+    "value_yes_no": null,
+    "value_number": 2600,
+    "verbatim": "2600 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "1 colours",
+    "value_yes_no": null,
+    "value_number": 1,
+    "verbatim": "1 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "No",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Junnar Cartons Pvt Ltd",
+    "cert_no": "QMS/V2/T09/22",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": [
+   "Grand total (Quotation!H20: 18,803,456) does not equal the sum of the sub-totals (16,788,800)"
+  ]
+ },
+ "second_reads": {}
+}

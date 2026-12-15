@@ -1,0 +1,358 @@
+{
+ "extraction": {
+  "vendor_identity": {
+   "name_on_document": "Mahuli Packaging Pvt Ltd",
+   "gstin": "27AAWKZ9600F1Z8",
+   "tax_id": null,
+   "address": "Waluj, Aurangabad",
+   "bank_account_name": null,
+   "claims": []
+  },
+  "items": [
+   {
+    "vendor_ref": "1",
+    "vendor_description": "3 ply box 200x150x100 mm",
+    "rfx_line_no": 1,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 4.99,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "1 | 3 ply box 200x150x100 mm | 4.99",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 1"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "2",
+    "vendor_description": "3 ply box 400x300x200 mm",
+    "rfx_line_no": 2,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 16.98,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "2 | 3 ply box 400x300x200 mm | 16.98",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 2"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "3",
+    "vendor_description": "3 ply box 500x350x300 mm",
+    "rfx_line_no": 3,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 26.03,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "3 | 3 ply box 500x350x300 mm | 26.03",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 3"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "4",
+    "vendor_description": "5 ply box 400x300x300 mm",
+    "rfx_line_no": 4,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 38.15,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "4 | 5 ply box 400x300x300 mm | 38.15",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 4"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "5",
+    "vendor_description": "5 ply box 450x350x350 mm",
+    "rfx_line_no": 5,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 48.28,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "5 | 5 ply box 450x350x350 mm | 48.28",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 5"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "6",
+    "vendor_description": "5 ply box 600x400x400 mm",
+    "rfx_line_no": 6,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 68.44,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "6 | 5 ply box 600x400x400 mm | 68.44",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 6"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "7",
+    "vendor_description": "3 ply pad 500x400 mm",
+    "rfx_line_no": 7,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "quoted",
+    "price_value": 5.41,
+    "currency": "INR",
+    "price_per_qty": 1,
+    "price_unit": "piece",
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "7 | 3 ply pad 500x400 mm | 5.41",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 7"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   },
+   {
+    "vendor_ref": "8",
+    "vendor_description": "3 ply mailer 300x220x80 mm",
+    "rfx_line_no": 8,
+    "match_reason": "Same size, ply and item type as the RFx line",
+    "match_confidence": "high",
+    "status": "regret",
+    "price_value": null,
+    "currency": null,
+    "price_per_qty": null,
+    "price_unit": null,
+    "tax_basis": "ex_tax",
+    "delivery_basis": "delivered",
+    "verbatim": "8 | 3 ply mailer 300x220x80 mm | Regret",
+    "source": {
+     "doc": "IMG_20261210_435394.jpg",
+     "locator": "photo row Sr 8"
+    },
+    "legibility": "clear",
+    "notes": null,
+    "amount": null
+   }
+  ],
+  "stated_total": {
+   "value": null,
+   "verbatim": null
+  },
+  "previous_contract_reference": {
+   "present": false,
+   "applies_to": "none",
+   "lines": [],
+   "verbatim": null
+  },
+  "discounts": [],
+  "freight": {
+   "included": true,
+   "rate_value": null,
+   "rate_unit": null,
+   "verbatim": "Delivered to your Chakan plant, freight included."
+  },
+  "tax": {
+   "basis": "ex_tax",
+   "gst_percent": null,
+   "verbatim": "Prices per piece, exclusive of GST."
+  },
+  "commercial": {
+   "incoterm": "Delivered Chakan plant",
+   "payment_terms": "30 days",
+   "payment_days": 30,
+   "advance_percent": null,
+   "validity": "Till 31-03-2028",
+   "lead_time_days": 7,
+   "moq": null,
+   "price_variation_clause": null,
+   "currency": "INR"
+  },
+  "questionnaire": [
+   {
+    "q_no": 1,
+    "answer": "Yes, certificate attached",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, certificate attached",
+    "source": {
+     "doc": "email body",
+     "locator": "Q1"
+    }
+   },
+   {
+    "q_no": 2,
+    "answer": "Yes, in-house lab for BCT, ECT and burst",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, in-house lab for BCT, ECT and burst",
+    "source": {
+     "doc": "email body",
+     "locator": "Q2"
+    }
+   },
+   {
+    "q_no": 3,
+    "answer": "Yes, registered and filing regularly",
+    "value_yes_no": "yes",
+    "value_number": null,
+    "verbatim": "Yes, registered and filing regularly",
+    "source": {
+     "doc": "email body",
+     "locator": "Q3"
+    }
+   },
+   {
+    "q_no": 4,
+    "answer": "450 tonnes per month",
+    "value_yes_no": null,
+    "value_number": 450,
+    "verbatim": "450 tonnes per month",
+    "source": {
+     "doc": "email body",
+     "locator": "Q4"
+    }
+   },
+   {
+    "q_no": 5,
+    "answer": "7 days",
+    "value_yes_no": null,
+    "value_number": 7,
+    "verbatim": "7 days",
+    "source": {
+     "doc": "email body",
+     "locator": "Q5"
+    }
+   },
+   {
+    "q_no": 6,
+    "answer": "1800 PPM",
+    "value_yes_no": null,
+    "value_number": 1800,
+    "verbatim": "1800 PPM",
+    "source": {
+     "doc": "email body",
+     "locator": "Q6"
+    }
+   },
+   {
+    "q_no": 7,
+    "answer": "No, single plant",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No, single plant",
+    "source": {
+     "doc": "email body",
+     "locator": "Q7"
+    }
+   },
+   {
+    "q_no": 8,
+    "answer": "1 colours",
+    "value_yes_no": null,
+    "value_number": 1,
+    "verbatim": "1 colours",
+    "source": {
+     "doc": "email body",
+     "locator": "Q8"
+    }
+   },
+   {
+    "q_no": 9,
+    "answer": "About 70% recycled fibre",
+    "value_yes_no": null,
+    "value_number": 70,
+    "verbatim": "About 70% recycled fibre",
+    "source": {
+     "doc": "email body",
+     "locator": "Q9"
+    }
+   },
+   {
+    "q_no": 10,
+    "answer": "No",
+    "value_yes_no": "no",
+    "value_number": null,
+    "verbatim": "No",
+    "source": {
+     "doc": "email body",
+     "locator": "Q10"
+    }
+   }
+  ],
+  "documents": [
+   {
+    "doc": "ISO_9001_2015_Certificate.pdf",
+    "type": "iso_certificate",
+    "holder": "Mahuli Packaging Pvt Ltd",
+    "cert_no": "QMS/V5/T06/24",
+    "standard": "ISO 9001:2015",
+    "issued_on": "2023-07-01",
+    "valid_until": "2028-06-30",
+    "issuer": "Test Certification Body (fictional)"
+   }
+  ],
+  "weights": [],
+  "unresolved": []
+ },
+ "second_reads": {
+  "1": 4.99,
+  "2": 16.98,
+  "3": 26.03,
+  "4": 38.15,
+  "5": 48.28,
+  "6": 68.44,
+  "7": 5.41
+ }
+}

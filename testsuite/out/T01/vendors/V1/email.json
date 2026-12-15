@@ -1,0 +1,10 @@
+{
+ "from": "Sales Sahyadri <sales@sahyadri.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-001 - Sahyadri Corrupack",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nThank you for RFQ VAL/RFQ/TEST/2026-001. Our rates are as below:\n\n1. 3 ply box 450x350x250 mm - 19.92\n2. 5 ply box 400x300x300 mm - 34.85\n3. 5 ply box 500x400x350 mm - 52.99\n4. 5 ply box 600x450x450 mm - 72.41\n5. 5 ply box 600x400x400 mm - 61.66\n6. 7 ply box 800x600x600 mm - 217.84\n7. 3 ply pad 600x400 mm - 5.77\n8. 3 ply mailer 300x220x80 mm - 10.53\n\nPrices per piece, exclusive of GST.\nDelivery basis: Delivered to your Chakan plant, freight included.\nPayment: 60 days from invoice.\nLead time: 12 days from PO.\nValidity: Till 31-03-2028.\n\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 450 tonnes per month\nQ5. 12 days\nQ6. 600 PPM\nQ7. Yes, second plant\nQ8. 2 colours\nQ9. About 70% recycled fibre\nQ10. Yes, Udyam registered\n\nRegards,\nSales Sahyadri\nSahyadri Corrupack Pvt Ltd\nBank: SAHYADRI CORRUPACK PVT LTD  A/c 50200071018",
+ "attachments": [
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}

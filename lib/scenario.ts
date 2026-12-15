@@ -289,7 +289,7 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     && !params.exclude_vendors?.length && !params.include_only_vendors?.length && !params.lines?.length && params.apply_conditional_discounts !== false && !params.assume_qualified?.length;
   if (!params._inner && !isDefault && !params.what_if) {
     const d = runScenario(cmp, { strategy: "lowest_per_line", lines: params.lines, _inner: true });
-    if (d.awards.length) comparisons.push({ label: "Lowest cost under the RFQ's rules (qualified and conditional suppliers)", value: d.total_value, note: d.by_vendor.map((b) => `${b.vendor} ${b.share_pct}%`).join(", "), scenario_vs_this_pct: pct(d.total_value), difference: r0(total - d.total_value) });
+    if (d.awards.length && Math.abs(total - d.total_value) >= 1) comparisons.push({ label: "Lowest cost under the RFQ's rules (qualified and conditional suppliers)", value: d.total_value, note: d.by_vendor.map((b) => `${b.vendor} ${b.share_pct}%`).join(", "), scenario_vs_this_pct: pct(d.total_value), difference: r0(total - d.total_value) });
   }
   {
     const withRebate = (vid: string, t: number) => { const r = rebateOf(vid); return r && t > r.threshold ? t * (1 - r.pct) : t; };

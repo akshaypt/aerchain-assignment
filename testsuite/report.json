@@ -1,0 +1,232 @@
+{
+ "tally": {
+  "email": {
+   "parse": {
+    "pass": 76,
+    "total": 76
+   },
+   "reading": {
+    "pass": 80,
+    "total": 80
+   },
+   "normalized": {
+    "pass": 80,
+    "total": 80
+   },
+   "confidence": {
+    "pass": 78,
+    "total": 78
+   },
+   "no_false_risk": {
+    "pass": 9,
+    "total": 9
+   },
+   "risk_caught": {
+    "pass": 1,
+    "total": 1
+   }
+  },
+  "xlsx": {
+   "parse": {
+    "pass": 78,
+    "total": 78
+   },
+   "reading": {
+    "pass": 80,
+    "total": 80
+   },
+   "normalized": {
+    "pass": 80,
+    "total": 80
+   },
+   "confidence": {
+    "pass": 78,
+    "total": 78
+   },
+   "no_false_risk": {
+    "pass": 8,
+    "total": 8
+   },
+   "risk_caught": {
+    "pass": 2,
+    "total": 2
+   },
+   "doc_inconsistency_flagged": {
+    "pass": 1,
+    "total": 1
+   }
+  },
+  "pdf": {
+   "parse": {
+    "pass": 78,
+    "total": 78
+   },
+   "reading": {
+    "pass": 80,
+    "total": 80
+   },
+   "normalized": {
+    "pass": 80,
+    "total": 80
+   },
+   "confidence": {
+    "pass": 79,
+    "total": 79
+   },
+   "no_false_risk": {
+    "pass": 8,
+    "total": 8
+   },
+   "risk_caught": {
+    "pass": 2,
+    "total": 2
+   }
+  },
+  "docx": {
+   "parse": {
+    "pass": 77,
+    "total": 77
+   },
+   "reading": {
+    "pass": 80,
+    "total": 80
+   },
+   "normalized": {
+    "pass": 80,
+    "total": 80
+   },
+   "confidence": {
+    "pass": 80,
+    "total": 80
+   },
+   "no_false_risk": {
+    "pass": 7,
+    "total": 7
+   },
+   "risk_caught": {
+    "pass": 3,
+    "total": 3
+   }
+  },
+  "photo": {
+   "parse": {
+    "pass": 77,
+    "total": 77
+   },
+   "reading": {
+    "pass": 80,
+    "total": 80
+   },
+   "normalized": {
+    "pass": 80,
+    "total": 80
+   },
+   "confidence": {
+    "pass": 78,
+    "total": 78
+   },
+   "risk_caught": {
+    "pass": 2,
+    "total": 2
+   },
+   "no_false_risk": {
+    "pass": 8,
+    "total": 8
+   }
+  },
+  "mutation": {
+   "digits transposed": {
+    "pass": 50,
+    "total": 50
+   },
+   "rows misaligned (two prices swapped)": {
+    "pass": 96,
+    "total": 100
+   },
+   "decimal point dropped": {
+    "pass": 46,
+    "total": 46
+   },
+   "per-100 read as per piece": {
+    "pass": 5,
+    "total": 5
+   },
+   "USD read as INR": {
+    "pass": 4,
+    "total": 4
+   }
+  },
+  "event": {
+   "awards only to awardable suppliers": {
+    "pass": 10,
+    "total": 10
+   },
+   "no low-confidence price wins by default": {
+    "pass": 10,
+    "total": 10
+   },
+   "total equals the sum of line values": {
+    "pass": 10,
+    "total": 10
+   },
+   "shares add up to 100%": {
+    "pass": 10,
+    "total": 10
+   },
+   "every line awarded or explained": {
+    "pass": 10,
+    "total": 10
+   },
+   "default option is recordable": {
+    "pass": 10,
+    "total": 10
+   },
+   "60% cap respected or explained": {
+    "pass": 10,
+    "total": 10
+   },
+   "like-for-like totals available": {
+    "pass": 10,
+    "total": 10
+   },
+   "scenario awards queryable": {
+    "pass": 10,
+    "total": 10
+   }
+  }
+ },
+ "fails": [
+  {
+   "event": "T04",
+   "vendor": "V2",
+   "format": "xlsx",
+   "layer": "misread not caught",
+   "line": 1,
+   "detail": "rows misaligned (two prices swapped): shown as 3.93 (high) with no warning"
+  },
+  {
+   "event": "T04",
+   "vendor": "V2",
+   "format": "xlsx",
+   "layer": "misread not caught",
+   "line": 2,
+   "detail": "rows misaligned (two prices swapped): shown as 12.84 (high) with no warning"
+  },
+  {
+   "event": "T07",
+   "vendor": "V2",
+   "format": "xlsx",
+   "layer": "misread not caught",
+   "line": 1,
+   "detail": "rows misaligned (two prices swapped): shown as 16.39 (high) with no warning"
+  },
+  {
+   "event": "T07",
+   "vendor": "V2",
+   "format": "xlsx",
+   "layer": "misread not caught",
+   "line": 2,
+   "detail": "rows misaligned (two prices swapped): shown as 13.13 (high) with no warning"
+  }
+ ]
+}

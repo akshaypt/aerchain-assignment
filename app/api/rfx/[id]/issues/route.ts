@@ -4,7 +4,7 @@ import { audit, db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 // Findings that only change when the data changes: they can be accepted with a reason, never marked resolved.
-const DATA_DRIVEN = new Set(["TRUST", "QUESTIONNAIRE_CONTRADICTION", "QUESTIONNAIRE", "UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "NO_RESPONSE", "MISSING_LINES"]);
+const DATA_DRIVEN = new Set(["TRUST", "QUESTIONNAIRE_CONTRADICTION", "QUESTIONNAIRE", "UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "NO_RESPONSE", "MISSING_LINES", "TOTALS", "ROWS_SWAPPED"]);
 
 export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;

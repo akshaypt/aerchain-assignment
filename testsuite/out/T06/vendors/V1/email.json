@@ -1,0 +1,10 @@
+{
+ "from": "Sales Harihar <sales@harihar.example>",
+ "to": "priya.kulkarni@vardhan.example",
+ "subject": "Quotation - VAL/RFQ/TEST/2026-006 - Harihar Cartons",
+ "date": "2026-12-09T11:00:00+05:30",
+ "body": "Dear Ms Kulkarni,\n\nThank you for RFQ VAL/RFQ/TEST/2026-006. Our rates are as below:\n\n| Sr | Item | Rate |\n|---|---|---|\n| KC-726 | 3 ply box 16 x 12 x 8 in | 16.82 |\n| CB-804 | 3 ply mailer 12 x 9 x 3 in | 11.90 |\n| BX-765 | 5 ply box 18 x 14 x 14 in | 49.89 |\n| PK-791 | 3 ply pad 20 x 16 in | 5.51 |\n| PK-739 | 3 ply box 20 x 14 x 12 in | 26.64 |\n| KC-778 | 5 ply box 24 x 16 x 16 in | 71.86 |\n| BX-713 | 3 ply box 8 x 6 x 4 in | 5.15 |\n| CB-752 | 5 ply box 16 x 12 x 12 in | 38.25 |\n\nPrices per piece, exclusive of GST.\nDelivery basis: Delivered to your Chakan plant, freight included.\nPayment: 45 days.\nLead time: 10 days from PO.\nValidity: Till 31-03-2028.\n\nQ1. Yes, certificate attached\nQ2. Yes, in-house lab for BCT, ECT and burst\nQ3. Yes, registered and filing regularly\nQ4. 150 tonnes per month\nQ5. 10 days\nQ6. 1800 PPM\nQ7. No, single plant\nQ8. 1 colours\nQ9. About 70% recycled fibre\nQ10. Yes, Udyam registered\n\nRegards,\nSales Harihar\nHarihar Cartons Pvt Ltd\nBank: HARIHAR CARTONS PVT LTD  A/c 50200071015",
+ "attachments": [
+  "ISO_9001_2015_Certificate.pdf"
+ ]
+}
