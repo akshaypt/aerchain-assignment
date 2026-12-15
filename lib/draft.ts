@@ -23,7 +23,7 @@ export function lintDraft(d: Draft): Lint[] {
   add("spec", d.lines.length > 0 && specGaps.length === 0, d.lines.length ? `Line items fully specified (${d.lines.length - specGaps.length} of ${d.lines.length})` : "Line items specified", "Incomplete specifications lead to quotes on different constructions.", `Complete ply, board GSM and L×W×H for lines ${specGaps.map((l) => l.line_no).slice(0, 12).join(", ") || "(none yet)"}.`);
   const qGaps = d.lines.filter((l) => !l.annual_qty);
   add("qty", d.lines.length > 0 && qGaps.length === 0, "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
-  add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions define which suppliers qualify.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
+  add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has pass/fail questions", "Pass/fail questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as pass/fail questions.");
   const pastDue = !!d.due_on && d.due_on <= todayIST();
   add("due", !!d.due_on && !pastDue, pastDue ? "Response deadline is in the past" : "Response deadline set", pastDue ? `The deadline ${d.due_on} has already passed. Suppliers need time to quote.` : "", "Set the response deadline to a date at least a week from today.");
   return L;

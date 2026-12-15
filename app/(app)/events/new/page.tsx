@@ -215,7 +215,7 @@ export default function NewEventPage() {
                 <Card title="Supplier questionnaire" flush>
                   <table className="dt">
                     <thead><tr><th className="num">#</th><th>Question</th><th>Type</th></tr></thead>
-                    <tbody>{draft.questionnaire.map((q) => <tr key={q.q_no}><td className="num text-fg-3">{q.q_no}</td><td>{q.text}</td><td>{q.knockout ? <Badge tone="danger">Knockout</Badge> : <Badge tone="neutral">Scored</Badge>}</td></tr>)}</tbody>
+                    <tbody>{draft.questionnaire.map((q) => <tr key={q.q_no}><td className="num text-fg-3">{q.q_no}</td><td>{q.text}</td><td>{q.knockout ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td></tr>)}</tbody>
                   </table>
                 </Card>
               )}

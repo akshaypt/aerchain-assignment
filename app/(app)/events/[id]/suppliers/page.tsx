@@ -2,8 +2,8 @@
 import { useRouter } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { useRfx } from "@/components/store";
-import { Card } from "@/components/ui";
-import { FileIcon, KybBadge, QualBadge, RiskBadge, responseFormat } from "@/components/domain";
+import { Card, Tip } from "@/components/ui";
+import { FileIcon, KybBadge, QualBadge, RiskBadge, questionnaireScore, responseFormat } from "@/components/domain";
 import { money } from "@/components/format";
 
 export default function SuppliersPage() {
@@ -14,7 +14,7 @@ export default function SuppliersPage() {
     <div className="space-y-4">
       <Card flush>
         <table className="dt">
-          <thead><tr><th>Supplier</th><th>KYB</th><th>Format</th><th className="num">Lines priced</th><th className="num">Score</th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
+          <thead><tr><th>Supplier</th><th>KYB</th><th>Format</th><th className="num">Lines priced</th><th className="num"><Tip content="Out of 100, from self-declared answers to the scored questions. Shown only when every pass/fail question is met."><span className="cursor-help border-b border-dotted border-fg-4">Questionnaire</span></Tip></th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
           <tbody>
             {cmp.vendors.map((v) => {
               const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
@@ -25,7 +25,7 @@ export default function SuppliersPage() {
                   <td className="whitespace-nowrap" onClick={(e) => e.stopPropagation()}><KybBadge kyb={v.kyb} /></td>
                   <td className="whitespace-nowrap"><span className="inline-flex items-center gap-1.5 text-fg-2"><FileIcon name={f.file} className="size-3.5" />{f.label}</span></td>
                   <td className="num">{v.lines_quoted} / {cmp.lines.length}</td>
-                  <td className="num">{v.questionnaire.submitted ? v.questionnaire.score : "None"}</td>
+                  <td className="num whitespace-nowrap">{(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); const el = <span className={qs.tone === "danger" ? "text-danger" : qs.tone === "warning" ? "text-warning" : qs.tone === "muted" ? "text-fg-3" : "text-fg"}>{qs.text}</span>; return qs.why ? <Tip content={qs.why}><span className="cursor-help">{el}</span></Tip> : el; })()}</td>
                   <td className="whitespace-nowrap"><QualBadge q={v.questionnaire} /></td>
                   <td className="whitespace-nowrap"><RiskBadge level={v.trust.level} /></td>
                   <td className="min-w-[200px] max-w-[300px] text-[12.5px] text-fg-2"><span className="line-clamp-2">{top ? top.label : "None"}</span></td>

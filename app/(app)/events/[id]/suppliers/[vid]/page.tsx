@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { AlertTriangle, ArrowLeft, CheckCircle2, CircleDashed, Info, MinusCircle, ShieldAlert } from "lucide-react";
 import { post, useRfx } from "@/components/store";
 import { Badge, Button, Callout, Card, KV, Stat, type Tone } from "@/components/ui";
-import { FileIcon, KybBadge, KybChecklist, QualBadge, RiskBadge } from "@/components/domain";
+import { FileIcon, KybBadge, KybChecklist, QualBadge, RiskBadge, questionnaireScore } from "@/components/domain";
 import { money } from "@/components/format";
 import type { TrustCheck, VendorQuestionnaire } from "@/lib/types";
 
@@ -61,7 +61,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat label="Lines priced" value={`${v.lines_quoted} of ${cmp.lines.length}`} />
         <Stat label="Value of priced lines" value={money(v.total_normalized_quoted_lines)} sub="Annual, normalized" />
-        <Stat label="Questionnaire score" value={v.questionnaire.submitted ? `${v.questionnaire.score} / 100` : "Not submitted"} sub={`Pass mark ${cmp.rfx.pass_rule.min_score}`} />
+        {(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); return <Stat label="Questionnaire score" value={qs.text === String(v.questionnaire.score) ? `${v.questionnaire.score} / 100` : qs.text} sub={qs.tone === "danger" ? "Score does not count: a pass/fail question was not met" : `Self-declared answers. Pass mark ${cmp.rfx.pass_rule.min_score}`} tone={qs.tone === "danger" ? "danger" : qs.tone === "warning" ? "warning" : undefined} />; })()}
         <Stat label="Risk findings" value={findings.length} sub={`${v.trust.checks.length} checks run`} tone={findings.length ? "warning" : undefined} />
       </div>
 
@@ -92,7 +92,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
         </div>
 
         <div className="space-y-6">
-          <Card title="Questionnaire" description={v.questionnaire.submitted ? v.questionnaire.reasons.join(". ") || "All knockout questions met." : "Not submitted."} flush>
+          <Card title="Questionnaire" description={v.questionnaire.submitted ? v.questionnaire.reasons.join(". ") || "All pass/fail questions met." : "Not submitted."} flush>
             {v.questionnaire.submitted ? (
               <table className="dt">
                 <thead><tr><th>Question</th><th>Answer</th><th>Status</th><th className="num">Points</th></tr></thead>
@@ -102,7 +102,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
                       <td className="text-fg-2">{Q_TEXT[a.q_no - 1] || `Q${a.q_no}`}</td>
                       <td className="max-w-[220px] text-fg"><div className="line-clamp-2">{a.answer}</div>{a.note && !["Self-declared", "Disclosed"].includes(a.note) && <div className="mt-0.5 text-[12px] text-fg-3">{a.note}</div>}</td>
                       <td><Badge tone={VER[a.verified].tone}>{VER[a.verified].t}</Badge></td>
-                      <td className="num text-fg-2">{a.max ? `${a.points} / ${a.max}` : "Knockout"}</td>
+                      <td className="num text-fg-2">{a.max ? `${a.points} / ${a.max}` : "Pass/fail"}</td>
                     </tr>
                   ))}
                 </tbody>

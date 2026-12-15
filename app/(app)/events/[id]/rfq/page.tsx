@@ -86,7 +86,7 @@ function Questionnaire() {
     ["MSME (Udyam) registration", false, "10 points"],
   ] as const;
   return (
-    <Card title="Supplier questionnaire" description="Pass mark 60 of 100. All knockout questions must be met and verified." flush>
+    <Card title="Supplier questionnaire" description="Pass mark 60 of 100. All pass/fail questions must be met and verified. Scored answers are self-declared." flush>
       <table className="dt">
         <thead><tr><th className="num">#</th><th>Question</th><th>Type</th><th>Scoring</th></tr></thead>
         <tbody>
@@ -94,7 +94,7 @@ function Questionnaire() {
             <tr key={i}>
               <td className="num text-fg-3">{i + 1}</td>
               <td className="text-fg">{q}</td>
-              <td>{ko ? <Badge tone="danger">Knockout</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
+              <td>{ko ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
               <td className="text-fg-2">{s}</td>
             </tr>
           ))}
