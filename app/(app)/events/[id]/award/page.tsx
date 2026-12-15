@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { Printer } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { PALETTE } from "@/components/Artifacts";
-import { Badge, Button, Card, Field, Input, Select, Switch } from "@/components/ui";
+import { Badge, Button, ButtonLink, Card, Empty, Field, Input, Select, Switch } from "@/components/ui";
 import { inr, money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
 
@@ -29,6 +29,8 @@ export default function AwardPage() {
   const actionLabel: Record<string, string> = { override: "Price corrected", issue_dismissed: "Item accepted as is", clarification_sent: "Clarification requested", assumptions_changed: "Assumptions changed", reply_received: "Supplier reply received" };
   const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
+  if (!cmp.vendors.some((v) => v.responded))
+    return <Card><Empty title="No responses to award yet" description="Award options appear once supplier quotations have been added and processed." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
   return (
     <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[300px_minmax(0,1fr)]">
       <Card title="Award rules" className="no-print sticky top-20">

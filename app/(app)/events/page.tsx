@@ -39,7 +39,7 @@ export default function EventsPage() {
                     <td className="text-fg-2">{e.issued_on ? d(e.issued_on) : "Draft"}</td>
                     <td className="text-fg-2">{e.due_on ? d(e.due_on) : ""}</td>
                     <td className="num">{e.responded} of {e.suppliers}</td>
-                    <td><Badge tone="brand">Evaluation</Badge></td>
+                    <td>{e.responded ? <Badge tone="brand">Evaluation</Badge> : <Badge tone="info">Awaiting responses</Badge>}</td>
                   </tr>
                 ))}
               </tbody>

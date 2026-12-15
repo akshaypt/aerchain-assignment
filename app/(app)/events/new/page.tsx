@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import { Badge, Button, Card, Composer, Dialog, IconButton, KV } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
 import { EMPTY_DRAFT, lintDraft, type Draft } from "@/lib/draft";
+import { PublishDialog } from "@/components/PublishDialog";
 
 type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string };
 const EXAMPLES = [
@@ -26,10 +27,12 @@ export default function NewEventPage() {
   const [toast, setToast] = useState<string | null>(null);
   const [confirmReplace, setConfirmReplace] = useState<File | null>(null);
   const [drag, setDrag] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { try { const s = JSON.parse(localStorage.getItem(key) || "null"); if (s) { setDraft(s.draft); setTurns(s.turns); } } catch { /* ignore */ } }, []);
-  useEffect(() => { if (!busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); end.current?.scrollIntoView({ block: "end" }); }, [draft, turns, busy]);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { try { const s = JSON.parse(localStorage.getItem(key) || "null"); if (s) { setDraft(s.draft); setTurns(s.turns); } } catch { /* ignore */ } setHydrated(true); }, []);
+  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); end.current?.scrollIntoView({ block: "end" }); }, [draft, turns, busy, hydrated]);
   const lint = lintDraft(draft);
   const issues = lint.filter((l) => !l.ok);
   const started = turns.length > 0 || draft.lines.length > 0;
@@ -107,7 +110,7 @@ export default function NewEventPage() {
           {started && (
             <div className="flex gap-2">
               <Button icon={<RotateCcw className="size-4" />} onClick={() => { setDraft(EMPTY_DRAFT); setTurns([]); }}>Start over</Button>
-              <Button variant="primary" disabled={!draft.lines.length || busy} onClick={() => flash("Publishing to suppliers is not enabled in this prototype.")}>Publish to suppliers</Button>
+              <Button variant="primary" disabled={!draft.lines.length || busy} onClick={() => setPublishing(true)}>Publish to suppliers</Button>
             </div>
           )}
         </div>
@@ -223,6 +226,7 @@ export default function NewEventPage() {
         footer={<><Button onClick={() => setConfirmReplace(null)}>Cancel</Button><Button variant="primary" onClick={() => confirmReplace && importFile(confirmReplace)}>Replace draft</Button></>}>
         <p className="text-[13.5px] text-fg-2">The conversation history is kept.</p>
       </Dialog>
+      <PublishDialog open={publishing} onOpenChange={setPublishing} draft={draft} onPublished={() => { localStorage.removeItem(key); }} />
       {toast && <div role="status" className="fade-in fixed bottom-6 right-6 z-[70] rounded-[10px] bg-fg px-4 py-3 text-[13.5px] font-medium text-white shadow-lg">{toast}</div>}
     </AppShell>
   );

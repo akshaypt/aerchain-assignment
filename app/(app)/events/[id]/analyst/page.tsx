@@ -41,11 +41,12 @@ export default function AnalystPage() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => { try { setTurns(JSON.parse(localStorage.getItem(key) || "[]")); } catch { /* ignore */ } }, [key]);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => { try { setTurns(JSON.parse(localStorage.getItem(key) || "[]")); } catch { /* ignore */ } setHydrated(true); }, [key]);
   useEffect(() => {
-    if (!busy) localStorage.setItem(key, JSON.stringify(turns));
+    if (hydrated && !busy) localStorage.setItem(key, JSON.stringify(turns));
     end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [turns, busy, key]);
+  }, [turns, busy, key, hydrated]);
 
   async function ask(q: string) {
     if (!q.trim() || busy) return;

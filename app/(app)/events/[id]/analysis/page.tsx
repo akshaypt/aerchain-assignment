@@ -3,7 +3,7 @@ import { Fragment, useMemo, useState } from "react";
 import clsx from "clsx";
 import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
 import { post, useRfx } from "@/components/store";
-import { Button, Card, Dialog, Field, Input, Segmented, Switch } from "@/components/ui";
+import { Button, ButtonLink, Card, Dialog, Empty, Field, Input, Segmented, Switch } from "@/components/ui";
 import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
 import type { Cell, RfxLine } from "@/lib/types";
@@ -37,6 +37,8 @@ export default function AnalysisPage() {
   const review = cmp.cells.filter((c) => c.normalized != null && c.confidence === "low").length;
   const assumed = cmp.cells.filter((c) => c.confidence === "medium").length;
 
+  if (!cmp.vendors.some((v) => v.responded))
+    return <Card><Empty title="No responses yet" description="The comparison appears when suppliers' quotations are added under Responses." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">

@@ -13,7 +13,8 @@ export function EventShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const base = `/events/${id}`;
   const cmp = state?.cmp;
-  const open = cmp?.issues.filter((i) => i.status === "open" && i.severity !== "info").length ?? 0;
+  const anyIn = cmp?.vendors.some((v) => v.responded) ?? false;
+  const open = !anyIn ? 0 : cmp?.issues.filter((i) => i.status === "open" && i.severity !== "info").length ?? 0;
   const unread = state?.messages.filter((m) => m.direction === "in" && (m.status === "received" || m.status === "processing")).length ?? 0;
   const tabs = [
     { href: "", label: "Overview" },
@@ -35,13 +36,13 @@ export function EventShell({ children }: { children: React.ReactNode }) {
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
                   <h1 className="t-page truncate">{cmp.rfx.title.replace(" (Chakan plant)", "")}</h1>
-                  <Badge tone="brand">Evaluation</Badge>
+                  {cmp.vendors.some((v) => v.responded) ? <Badge tone="brand">Evaluation</Badge> : <Badge tone="info">Published, awaiting responses</Badge>}
                 </div>
                 <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
                   {[
                     ["Event ID", cmp.rfx.ref],
                     ["Type", "RFQ"],
-                    ["Responses due", new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })],
+                    ["Responses due", cmp.rfx.due_on ? new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"],
                     ["Responses", `${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length} suppliers`],
                     ["Owner", "Priya Kulkarni"],
                   ].map(([k, v]) => (
@@ -51,7 +52,7 @@ export function EventShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex gap-2">
                 <a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Export</a>
-                <ButtonLink href={`${base}/award`} variant="primary">Prepare award</ButtonLink>
+                {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Prepare award</ButtonLink>}
               </div>
             </div>
             <nav className="mt-4 flex gap-1 overflow-x-auto" aria-label="Event sections">

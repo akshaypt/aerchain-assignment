@@ -1,11 +1,11 @@
 "use client";
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
 import { useRfx } from "@/components/store";
-import { Badge, Card, Stat } from "@/components/ui";
+import { Badge, ButtonLink, Callout, Card, Stat } from "@/components/ui";
 import { FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
 import { money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
@@ -16,11 +16,58 @@ const OPTIONS: { key: string; title: string; desc: string; params: ScenarioParam
   { key: "open", title: "All eligible suppliers", desc: "Lowest price per line, excluding high-risk suppliers", params: { strategy: "lowest_per_line" } },
 ];
 
-export default function Overview() {
+export default function Page() {
+  return <Suspense><Overview /></Suspense>;
+}
+
+function Published() {
+  const sp = useSearchParams();
+  const n = sp.get("published");
+  if (!n) return null;
+  return <Callout tone="success" title="Event published">Invitations were sent to {n} supplier{n === "1" ? "" : "s"}. Add their quotations under Responses as they arrive.</Callout>;
+}
+
+function Awaiting() {
+  const { state, id } = useRfx();
+  const cmp = state!.cmp;
+  const invites = state!.messages.filter((m) => m.kind === "invite");
+  return (
+    <div className="space-y-6">
+      <Published />
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <Stat label="Suppliers invited" value={cmp.vendors.length} />
+        <Stat label="Responses received" value={`0 of ${cmp.vendors.length}`} />
+        <Stat label="Line items" value={cmp.lines.length} />
+        <Stat label="Responses due" value={cmp.rfx.due_on ? new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short" }) : "Not set"} />
+      </div>
+      <Card title="Invitations" description="Comparison, clarifications and award options appear here once responses arrive." actions={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} flush>
+        <table className="dt">
+          <thead><tr><th>Supplier</th><th>Contact</th><th>Invited</th><th>Status</th></tr></thead>
+          <tbody>
+            {cmp.vendors.map((v) => {
+              const inv = invites.find((m) => m.vendor_id === v.vendor.id);
+              return (
+                <tr key={v.vendor.id}>
+                  <td className="whitespace-nowrap font-semibold text-fg">{v.vendor.name}</td>
+                  <td className="text-fg-2">{v.vendor.contact}<div className="text-[12px] text-fg-3">{v.vendor.email}</div></td>
+                  <td className="whitespace-nowrap text-fg-2">{inv ? when(inv.sent_at) : ""}</td>
+                  <td><Badge tone="neutral">Awaiting response</Badge></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </Card>
+    </div>
+  );
+}
+
+function Overview() {
   const { state, id } = useRfx();
   const router = useRouter();
   const cmp = state!.cmp;
   const base = `/events/${id}`;
+  const awaiting = !cmp.vendors.some((v) => v.responded);
   const opts = useMemo(() => OPTIONS.map((o) => ({ ...o, r: runScenario(cmp, o.params) })), [cmp]);
   const priced = cmp.cells.filter((c) => c.normalized != null).length;
   const review = cmp.cells.filter((c) => c.normalized != null && c.confidence === "low").length;
@@ -31,6 +78,8 @@ export default function Overview() {
   const name = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || "";
   const grouped = groupIssues(open);
   const attention = grouped.slice(0, 7);
+
+  if (awaiting) return <Awaiting />;
 
   function chooseOption(o: (typeof opts)[number]) {
     localStorage.setItem(`award:${id}`, JSON.stringify({ title: o.title, params: o.params }));
