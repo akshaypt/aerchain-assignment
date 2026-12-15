@@ -27,17 +27,16 @@ const STEP_ACTIVE: Record<string, string> = {
   export_excel: "Creating Excel file",
 };
 
-function LiveSteps({ steps, writing, vname }: { steps: Step[]; writing: boolean; vname: (id: string) => string }) {
-  const rows = steps.map((st) => ({ key: st.id, label: st.output === undefined ? STEP_ACTIVE[st.name] || st.name : describeStep(st, vname), state: st.output === undefined ? "active" : "done" }));
-  if (rows.every((r) => r.state === "done")) rows.push({ key: "answer", label: writing ? "Writing the answer" : "Working out the next step", state: "active" });
+/** The one thing being worked on now. It sits right under the output that is still growing. */
+function LiveLine({ steps, writing }: { steps: Step[]; writing: boolean }) {
+  const last = steps[steps.length - 1];
+  const label = last && last.output === undefined ? STEP_ACTIVE[last.name] || "Working" : writing ? "Writing the answer" : "Working out the next step";
   return (
-    <ol role="status" aria-live="polite" className="ld-steps ld-fade rounded-[8px] border border-border bg-subtle px-3 py-1.5">
-      {rows.map((r) => (
-        <li key={r.key} className={r.state}>
-          <span className="ld-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>
-          <span className={r.state === "active" ? "ld-text" : undefined}>{r.label}</span>
-        </li>
-      ))}
+    <ol role="status" aria-live="polite" className="ld-steps ld-fade">
+      <li className="active">
+        <span className="ld-dot" />
+        <span className="ld-text">{label}</span>
+      </li>
     </ol>
   );
 }
@@ -144,11 +143,12 @@ export default function AnalystPage() {
               <div key={i} className="flex gap-3">
                 <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-brand-50 text-brand"><Sparkles className="size-4" /></span>
                 <div className="min-w-0 flex-1 space-y-3">
-                  {t.pending && !!t.steps?.length && <LiveSteps steps={t.steps} writing={!!t.content} vname={vname} />}
-                  {!t.pending && !!t.steps?.length && <Steps steps={t.steps} vname={vname} />}
+                  {!!t.steps?.some((s) => s.output !== undefined) && <Steps steps={t.steps!} vname={vname} live={t.pending} />}
                   {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
                   {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.content}</ReactMarkdown></div>}
+                  {t.pending && !!t.content && <LiveLine steps={t.steps || []} writing />}
                   {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
+                  {t.pending && !t.content && !!t.steps?.length && <LiveLine steps={t.steps} writing={false} />}
                   {t.error && <div className="rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[13px] text-fg">{/^(The|Something)/.test(t.error) ? t.error : "The AI assistant isn't responding right now. Please try again in a few minutes."}</div>}
                 </div>
               </div>
@@ -176,20 +176,21 @@ export default function AnalystPage() {
   );
 }
 
-function Steps({ steps, vname }: { steps: Step[]; vname: (id: string) => string }) {
+function Steps({ steps, vname, live }: { steps: Step[]; vname: (id: string) => string; live?: boolean }) {
   const [open, setOpen] = useState(false);
   const [tech, setTech] = useState(false);
+  const done = steps.filter((s) => s.output !== undefined);
   return (
     <div className="rounded-[8px] border border-border bg-subtle">
       <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12.5px] font-semibold text-fg-2">
         <ChevronRight className={clsx("size-3.5 shrink-0 transition-transform", open && "rotate-90")} />
-        <span className="shrink-0">How this was worked out</span>
-        <span className="truncate font-normal text-fg-3">{steps.length} step{steps.length === 1 ? "" : "s"}</span>
+        <span className="shrink-0">{live ? "Working it out" : "How this was worked out"}</span>
+        <span className="truncate font-normal text-fg-3">{live ? `${done.length} step${done.length === 1 ? "" : "s"} done` : `${steps.length} step${steps.length === 1 ? "" : "s"}`}</span>
       </button>
       {open && (
         <div className="border-t border-border px-3 py-2.5">
           <ol className="ld-steps">
-            {steps.map((s) => (
+            {done.map((s) => (
               <li key={s.id} className="done">
                 <span className="ld-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 7" /></svg></span>
                 <span className="min-w-0">
