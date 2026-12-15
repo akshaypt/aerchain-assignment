@@ -11,6 +11,8 @@ import { ArtifactView } from "@/components/Artifacts";
 import { Button, ButtonLink, Card, Composer, Empty } from "@/components/ui";
 import type { Artifact } from "@/lib/analyst";
 import { describeStep, suggestQuestions } from "@/lib/suggest";
+import { DecisionDialog } from "@/components/DecisionDialog";
+import { runScenario } from "@/lib/scenario";
 
 type Step = { id: string; name: string; input: unknown; output?: unknown };
 type Turn = { role: "user" | "assistant"; content: string; steps?: Step[]; artifacts?: Artifact[]; model?: string; error?: string; pending?: boolean };
@@ -96,10 +98,8 @@ export default function AnalystPage() {
     setBusy(false);
   }
 
-  const useForAward = (a: Extract<Artifact, { kind: "scenario" }>) => {
-    localStorage.setItem(`award:${id}`, JSON.stringify({ title: a.title, params: a.result.params }));
-    router.push(`/events/${id}/award`);
-  };
+  const [deciding, setDeciding] = useState<Extract<Artifact, { kind: "scenario" }> | null>(null);
+  const useForAward = (a: Extract<Artifact, { kind: "scenario" }>) => setDeciding(a);
 
   if (!responded.length) {
     return (
@@ -162,6 +162,7 @@ export default function AnalystPage() {
         </div>
       </div>
 
+      {deciding && <DecisionDialog open onOpenChange={(o) => !o && setDeciding(null)} title={deciding.title} params={deciding.result.params} preview={runScenario(cmp, deciding.result.params)} source="analyst" />}
       <div className="sticky top-20 space-y-4">
         <Card title="Suggested questions" description="Based on this event's quotations" flush>
           <ul className="divide-y divide-border">

@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useMemo } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
@@ -10,6 +10,7 @@ import { KybBadge, FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, r
 import { money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
 import { ResponseTracker } from "@/components/ResponseTracker";
+import { DecisionDialog } from "@/components/DecisionDialog";
 
 const OPTIONS: { key: string; title: string; desc: string; params: ScenarioParams }[] = [
   { key: "strict", title: "Qualified suppliers only", desc: "Lowest price per line among suppliers that passed the questionnaire", params: { strategy: "lowest_per_line", require_questionnaire_pass: true } },
@@ -54,27 +55,26 @@ function Overview() {
   const grouped = groupIssues(open);
   const attention = grouped.slice(0, 7);
 
+  const [chosen, setChosen] = useState<(typeof opts)[number] | null>(null);
   if (awaiting) return <Awaiting />;
 
-  function chooseOption(o: (typeof opts)[number]) {
-    localStorage.setItem(`award:${id}`, JSON.stringify({ title: o.title, params: o.params }));
-    router.push(`${base}/award`);
-  }
+  function chooseOption(o: (typeof opts)[number]) { setChosen(o); }
 
   return (
     <div className="space-y-6">
+      {chosen && <DecisionDialog open onOpenChange={(o) => !o && setChosen(null)} title={chosen.title} params={chosen.params} preview={chosen.r} source="manual" />}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
-        <Stat label="Responses received" value={`${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length}`} sub="Due 10 Dec 2026" />
+        <Stat label="Responses received" value={`${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length}`} sub={cmp.rfx.due_on ? `Due ${new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : undefined} />
         <Stat label="Prices compared" value={`${priced} of ${cmp.lines.length * cmp.vendors.length}`} sub={review ? `${review} need review` : "All verified"} tone={review ? "warning" : undefined} />
         <Stat label="Open items" value={grouped.length} sub={critical.length ? `${critical.length} critical` : "None critical"} tone={critical.length ? "danger" : undefined} />
-        <Stat label="Lowest qualified total" value={money(best.total_value)} sub={bestLy?.value != null ? `${pct(bestLy.scenario_vs_this_pct)} vs last year's contract` : undefined} tone={(bestLy?.scenario_vs_this_pct ?? 0) <= 0 ? "success" : "warning"} />
+        <Stat label="Lowest qualified total" value={money(best.total_value)} sub={bestLy?.value != null ? `${pct(bestLy.scenario_vs_this_pct)} vs current contract prices` : undefined} tone={(bestLy?.scenario_vs_this_pct ?? 0) <= 0 ? "success" : "warning"} />
       </div>
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <Card title="Award options" description="Annual value at this year's volumes. Prices excl. GST, delivered to Chakan." flush>
             <table className="dt">
-              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">Annual value</th><th className="num">vs last year</th><th /></tr></thead>
+              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">Annual value</th><th className="num">vs current prices</th><th /></tr></thead>
               <tbody>
                 {opts.map((o) => {
                   const ly = o.r.comparisons[0];

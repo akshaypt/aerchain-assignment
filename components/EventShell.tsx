@@ -56,7 +56,7 @@ export function EventShell({ children }: { children: React.ReactNode }) {
                 {anyIn
                   ? <Tip content="Excel workbook with every price, the supplier summary, questionnaire, risk and KYB checks, and assumptions"><a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Comparison pack</a></Tip>
                   : <Tip content="Available once quotations arrive"><span><Button icon={<Download className="size-4" />} disabled>Comparison pack</Button></span></Tip>}
-                {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Prepare award</ButtonLink>}
+                {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Award decision</ButtonLink>}
               </div>
             </div>
             <nav className="mt-4 flex gap-1 overflow-x-auto" aria-label="Event sections">

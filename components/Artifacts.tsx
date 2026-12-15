@@ -116,12 +116,13 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
     <div className="overflow-hidden rounded-[10px] border border-border bg-white shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-4 px-4 pt-4">
         <div>
-          <div className="text-[12px] font-medium text-fg-3">Award scenario</div>
+          <div className="flex items-center gap-2 text-[12px] font-medium text-fg-3">Award option{r.hypothetical && <Badge tone="info">Hypothetical: {r.hypothetical}</Badge>}</div>
           <div className="text-[14px] font-bold text-fg">{a.title}</div>
+          {!!r.rules?.length && <div className="mt-0.5 max-w-[520px] text-[12px] text-fg-3">{r.rules.join("; ")}</div>}
         </div>
         <div className="text-right">
           <div className="tnum text-[22px] font-bold leading-7 text-fg">{money(r.total_value)}</div>
-          {ly?.value != null && <div className={clsx("tnum text-[12.5px] font-semibold", (ly.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly.scenario_vs_this_pct)} vs last year</div>}
+          {ly?.value != null && <div className={clsx("tnum text-[12.5px] font-semibold", (ly.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly.scenario_vs_this_pct)} vs current prices</div>}
         </div>
       </div>
       <div className="px-4 pt-3">
@@ -140,8 +141,10 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
         <Button variant="ghost" size="sm" icon={<ChevronDown className={clsx("size-4 transition-transform", open && "rotate-180")} />} onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"} line awards</Button>
         {r.conditional_discounts_applied.length > 0 && <Badge tone="success">Rebate included</Badge>}
         <span className="ml-auto flex items-center gap-1">
-          <DownloadXlsx build={(cmp) => ({ filename: `Scenario ${fileSlug(a.title)}`, sheets: scenarioSheets(cmp, r, a.title, scenarioRules(r)) })} />
-          {onUse && <Button size="sm" onClick={() => onUse(a)}>Use in award</Button>}
+          <DownloadXlsx build={(cmp) => ({ filename: `Scenario ${fileSlug(a.title)}`, sheets: scenarioSheets(cmp, r, a.title, (r.rules?.length ? r.rules : [scenarioRules(r)]).join("; ")) })} />
+          {onUse && (r.hypothetical
+            ? <span className="text-[12px] text-fg-3">What-if only: cannot be recorded</span>
+            : <Button size="sm" variant="primary" onClick={() => onUse(a)}>Make this the award decision</Button>)}
         </span>
       </div>
       {open && (

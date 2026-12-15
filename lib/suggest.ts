@@ -38,7 +38,7 @@ export function suggestQuestions(cmp: Comparison): string[] {
 
 const TABLES: Record<string, string> = {
   quotes: "quoted prices", vendors: "supplier details", lines: "line items", questionnaire_answers: "questionnaire answers",
-  trust_checks: "risk checks", issues: "open issues", price_history: "last year's prices",
+  trust_checks: "risk checks", issues: "open issues", current_prices: "current contract prices", contract_prices: "current contracts",
 };
 
 type StepLike = { name: string; input: unknown; output?: unknown };

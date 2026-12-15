@@ -16,6 +16,10 @@ export type ScenarioParams = {
   min_confidence?: "low" | "medium" | "high";
   lines?: number[];
   apply_conditional_discounts?: boolean;
+  max_share_pct?: number; // no supplier above this share of the awarded value
+  max_lead_time_days?: number; // suppliers quoting a longer lead time are not eligible
+  min_payment_days?: number; // suppliers asking shorter credit (or any advance) are not eligible
+  what_if?: Record<string, number> | null; // hypothetical market changes: the result is for exploration, not an award
 };
 
 export type Award = {
@@ -24,6 +28,8 @@ export type Award = {
 };
 export type ScenarioResult = {
   params: ScenarioParams;
+  rules: string[];
+  hypothetical: string | null;
   eligible_vendors: string[];
   excluded_vendors: { vendor: string; reasons: string[] }[];
   awards: Award[];
@@ -31,7 +37,7 @@ export type ScenarioResult = {
   by_vendor: { vendor: string; lines: number; value: number; share_pct: number }[];
   total_value: number;
   conditional_discounts_applied: { vendor: string; percent: number; condition: string; saving: number }[];
-  comparisons: { label: string; value: number | null; note: string; scenario_vs_this_pct: number | null }[];
+  comparisons: { label: string; value: number | null; note: string; scenario_vs_this_pct: number | null; compared_value?: number | null }[];
   awarded_vendor_notes: { vendor: string; kyb: string; trust: string; questionnaire: string; terms: string }[];
   caveats: string[];
 };
@@ -40,7 +46,8 @@ const rank = { low: 0, medium: 1, high: 2 } as const;
 const r0 = (n: number) => Math.round(n);
 
 export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult {
-  const params: ScenarioParams = { require_questionnaire_pass: false, exclude_trust_blocked: true, min_confidence: "low", apply_conditional_discounts: true, ...p };
+  // Low-confidence prices (unclear reads, disagreeing double reads, outliers) do not win lines unless the buyer asks.
+  const params: ScenarioParams = { require_questionnaire_pass: false, exclude_trust_blocked: true, min_confidence: "medium", apply_conditional_discounts: true, ...p };
   const name = (id: string) => cmp.vendors.find((v) => v.vendor.id === id)?.vendor.short || id;
   const resolve = (s: string) => {
     const t = s.toLowerCase();
@@ -59,6 +66,15 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     if (params.exclude_trust_blocked && v.trust.level === "blocked") reasons.push(`trust blocker: ${v.trust.checks.find((c) => c.severity === "blocker")?.detail}`);
     if (v.kyb.status === "blocked" && !(params.exclude_trust_blocked && v.trust.level === "blocked")) reasons.push(`KYB blocked: ${v.kyb.detail}`);
     if (params.require_kyb_verified && v.kyb.status === "pending") reasons.push(`KYB pending: ${v.kyb.pending.join(", ").toLowerCase() || "awaiting approval"}`);
+    if (params.max_lead_time_days != null) {
+      const lt = v.terms.lead_time_days;
+      if (lt != null && lt > params.max_lead_time_days) reasons.push(`lead time ${lt} days exceeds ${params.max_lead_time_days}`);
+    }
+    if (params.min_payment_days != null) {
+      const pd = v.terms.payment_days, adv = v.terms.advance_percent;
+      if (adv) reasons.push(`asks ${adv}% advance; rule requires at least ${params.min_payment_days} days' credit`);
+      else if (pd != null && pd < params.min_payment_days) reasons.push(`payment terms ${pd} days, below ${params.min_payment_days}`);
+    }
     if (params.require_questionnaire_pass && !v.questionnaire.passed && !(params.accept_borderline_questionnaire && v.questionnaire.borderline))
       reasons.push(`questionnaire not cleared: ${v.questionnaire.reasons.join("; ")}`);
     if (reasons.length) excluded.push({ vendor: v.vendor.short, reasons });
@@ -69,10 +85,18 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
   const usable = (c: Cell) => c.normalized != null && (c.status === "quoted" || c.status === "inferred") && rank[c.confidence] >= rank[params.min_confidence || "low"];
   const cell = (v: string, line: number) => cmp.cells.find((c) => c.vendor_id === v && c.line_no === line)!;
 
-  const bestIn = (set: string[], line: number) => {
-    const opts = set.map((v) => cell(v, line)).filter(usable).sort((a, b) => a.normalized! - b.normalized!);
-    return opts;
+  // Equal prices: higher confidence, then KYB-verified, then the supplier already holding the item.
+  const base = (n: number) => cmp.baseline?.find((b) => b.line_no === n);
+  const vs = (id: string) => cmp.vendors.find((v) => v.vendor.id === id)!;
+  const tieKey = (c: Cell) => [-rank[c.confidence], vs(c.vendor_id).kyb.status === "verified" ? 0 : 1, base(c.line_no)?.contracts.some((k) => k.vendor_id === c.vendor_id) ? 0 : 1];
+  const cmpCells = (a: Cell, b: Cell) => {
+    const d = a.normalized! - b.normalized!;
+    if (Math.abs(d) >= 0.005) return d;
+    const ka = tieKey(a), kb = tieKey(b);
+    for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i] - kb[i];
+    return 0;
   };
+  const bestIn = (set: string[], line: number) => set.map((v) => cell(v, line)).filter(usable).sort(cmpCells);
   const evalSet = (set: string[]) => {
     let total = 0, covered = 0;
     for (const l of lines) {
@@ -106,19 +130,50 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
   const uncovered: ScenarioResult["uncovered_lines"] = [];
   for (const l of lines) {
     const o = bestIn(chosenSet, l.line_no);
+    const unsure = chosenSet.map((v) => cell(v, l.line_no)).filter((c) => c.normalized != null && (c.status === "quoted" || c.status === "inferred") && rank[c.confidence] < rank[params.min_confidence || "low"]);
     if (!o.length) {
       const anyone = bestIn(cmp.vendors.map((v) => v.vendor.id), l.line_no);
-      uncovered.push({ line_no: l.line_no, description: l.description, reason: anyone.length ? `only quoted by excluded vendors (${anyone.map((c) => name(c.vendor_id)).join(", ")})` : "no usable quote from any vendor" });
+      uncovered.push({ line_no: l.line_no, description: l.description, reason: unsure.length ? `only prices that could not be read reliably (${unsure.map((c) => name(c.vendor_id)).join(", ")}): confirm or correct them to award this line` : anyone.length ? `only quoted by excluded vendors (${anyone.map((c) => name(c.vendor_id)).join(", ")})` : "no usable quote from any vendor" });
       continue;
     }
     const w = o[0], ru = o[1];
     const caveats = [...w.flags.filter((f) => f.severity !== "info" || f.code === "INFERRED_HISTORY").map((f) => f.message)];
+    for (const c of unsure.filter((c) => c.normalized! < w.normalized!)) caveats.push(`A lower price from ${name(c.vendor_id)} (${c.normalized!.toFixed(2)}) was set aside because it could not be read reliably. Confirm or correct it to consider it.`);
+    const tie = o.find((c, i) => i > 0 && Math.abs(c.normalized! - w.normalized!) < 0.005);
+    if (tie) caveats.push(`Tied with ${name(tie.vendor_id)} on price; decided by confidence, KYB status, then current supplier.`);
     if (w.confidence !== "high") caveats.unshift(`${w.confidence} confidence: ${w.reasons.slice(0, 2).join("; ")}`);
     awards.push({
       line_no: l.line_no, description: l.description, qty: l.annual_qty, vendor_id: w.vendor_id, vendor: name(w.vendor_id), unit_price: w.normalized!,
       value: w.normalized! * l.annual_qty, confidence: w.confidence, caveats,
       runner_up: ru ? { vendor: name(ru.vendor_id), unit_price: ru.normalized!, gap_pct: Math.round(((ru.normalized! - w.normalized!) / w.normalized!) * 1000) / 10 } : null,
     });
+  }
+
+  // share cap: move the cheapest-to-move lines off any supplier above the cap
+  const capNotes: string[] = [];
+  if (params.max_share_pct && params.strategy !== "single_vendor" && awards.length) {
+    const cap = params.max_share_pct / 100;
+    for (let guard = 0; guard < 400; guard++) {
+      const total0 = awards.reduce((s, a) => s + a.value, 0);
+      const share = new Map<string, number>();
+      for (const a of awards) share.set(a.vendor_id, (share.get(a.vendor_id) || 0) + a.value);
+      const over = [...share.entries()].filter(([, v]) => v / total0 > cap + 1e-9).sort((a, b) => b[1] - a[1])[0];
+      if (!over) break;
+      let best: { a: Award; to: Cell; per: number } | null = null;
+      for (const a of awards.filter((x) => x.vendor_id === over[0])) {
+        for (const alt of bestIn(chosenSet, a.line_no).filter((c) => c.vendor_id !== over[0])) {
+          const newVal = alt.normalized! * a.qty;
+          if (((share.get(alt.vendor_id) || 0) + newVal) / total0 > cap) continue;
+          const per = (newVal - a.value) / a.value;
+          if (!best || per < best.per) best = { a, to: alt, per };
+          break;
+        }
+      }
+      if (!best) { capNotes.push(`${name(over[0])} stays above the ${params.max_share_pct}% cap (${Math.round((over[1] / total0) * 100)}%): no other eligible supplier can take more of its lines.`); break; }
+      const prev = best.a.vendor;
+      Object.assign(best.a, { vendor_id: best.to.vendor_id, vendor: name(best.to.vendor_id), unit_price: best.to.normalized!, value: best.to.normalized! * best.a.qty, confidence: best.to.confidence, runner_up: null });
+      best.a.caveats.push(`Moved from ${prev} to respect the ${params.max_share_pct}% share cap (+${(best.per * 100).toFixed(1)}% on this line).`);
+    }
   }
 
   // conditional discounts that depend on the award itself
@@ -152,17 +207,18 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
   }
   const by_vendor = [...byV.entries()].map(([vendor, x]) => ({ vendor, lines: x.lines, value: r0(x.value), share_pct: Math.round((x.value / total) * 1000) / 10 })).sort((a, b) => b.value - a.value);
 
-  // reference points on the same awarded lines
-  const awardedLines = awards.map((a) => a.line_no);
-  const lastYear = awardedLines.reduce((s, n) => {
-    const h = cmp.history.filter((x) => x.line_no === n).sort((a, b) => a.unit_price_inr - b.unit_price_inr)[0];
-    const l = cmp.lines.find((x) => x.line_no === n)!;
-    return h ? s + h.unit_price_inr * l.annual_qty : s;
-  }, 0);
-  const lyCovered = awardedLines.filter((n) => cmp.history.some((x) => x.line_no === n)).length;
+  // baseline: what the same awarded items would cost at today's contract prices, at the awarded quantities
+  const matched = awards.filter((a) => base(a.line_no)?.status === "matched");
+  const baseValue = matched.reduce((s, a) => s + base(a.line_no)!.price! * a.qty, 0);
+  const awardedOnMatched = matched.reduce((s, a) => s + a.value, 0);
+  const specChanged = awards.filter((a) => base(a.line_no)?.status === "spec_changed").length;
   const pct = (v: number | null) => (v ? Math.round(((total - v) / v) * 1000) / 10 : null);
   const comparisons: ScenarioResult["comparisons"] = [
-    { label: "Last year's contract prices (same lines, this year's volumes)", value: lyCovered ? r0(lastYear) : null, note: `${lyCovered}/${awardedLines.length} lines have history; negative % = this scenario is cheaper`, scenario_vs_this_pct: lyCovered ? pct(lastYear) : null },
+    {
+      label: "Current contract prices (same items, awarded quantities)", value: matched.length ? r0(baseValue) : null, compared_value: matched.length ? r0(awardedOnMatched) : null,
+      note: matched.length ? `${matched.length} of ${awards.length} awarded lines have a current price${specChanged ? `; ${specChanged} changed specification` : ""}. Negative % = cheaper than today.` : "No awarded line has a current contract price for the same item and specification.",
+      scenario_vs_this_pct: matched.length ? Math.round(((awardedOnMatched - baseValue) / baseValue) * 1000) / 10 : null,
+    },
   ];
   if (params.strategy !== "single_vendor") {
     const singles = eligible.map((v) => ({ v, ...evalSet([v]) })).filter((x) => x.covered === lines.length).sort((a, b) => a.total - b.total);
@@ -182,6 +238,9 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     caveats.push(`${med.length} awarded line(s) at medium confidence. Reasons: ${[...why.entries()].map(([k, n]) => `${k} (${n} lines)`).join("; ")}.`);
   }
   if (uncovered.length) caveats.push(`${uncovered.length} line(s) cannot be awarded under these rules.`);
+  caveats.push(...capNotes);
+  const setAside = awards.filter((a) => a.caveats.some((c) => c.startsWith("A lower price from")));
+  if (setAside.length) caveats.push(`${setAside.length} line(s) went to a higher, reliable price because a lower one could not be read reliably: ${setAside.map((a) => `L${a.line_no}`).join(", ")}. Confirm those prices to reconsider.`);
   if (by_vendor.length > 3) caveats.push(`Split across ${by_vendor.length} vendors: more POs, quality audits and logistics to manage.`);
   const tiny = by_vendor.filter((b) => b.share_pct < 5);
   if (tiny.length) caveats.push(`${tiny.map((t) => t.vendor).join(", ")} would get under 5% of the value: consider consolidating.`);
@@ -202,8 +261,27 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
     };
   });
   return {
-    params, eligible_vendors: eligible.map(name), excluded_vendors: excluded, awarded_vendor_notes,
+    params, rules: describeRules(params, cmp), hypothetical: params.what_if && Object.keys(params.what_if).length ? Object.entries(params.what_if).map(([k, v]) => `${({ usd_inr: "USD/INR", freight_inr_per_kg_default: "default freight (INR/kg)", import_duty_rate: "import duty" } as Record<string, string>)[k] || k} ${k === "import_duty_rate" ? `${Math.round(v * 100)}%` : v}`).join(", ") : null,
+    eligible_vendors: eligible.map(name), excluded_vendors: excluded, awarded_vendor_notes,
     awards: awards.map((a) => ({ ...a, value: r0(a.value) })), uncovered_lines: uncovered, by_vendor, total_value: r0(total),
     conditional_discounts_applied: applied, comparisons, caveats,
   };
+}
+
+/** The rules in force, in plain words, for the memo, exports and the decision record. */
+export function describeRules(p: ScenarioParams, cmp?: Comparison): string[] {
+  const nm = (id: string) => cmp?.vendors.find((v) => v.vendor.id === id)?.vendor.short || id;
+  const out = [({ lowest_per_line: "Lowest price per line", best_k_vendors: `Lowest total with at most ${p.k ?? 2} suppliers`, single_vendor: `Single supplier${p.vendor_id ? ` (${nm(p.vendor_id)})` : ""}` } as Record<string, string>)[p.strategy]];
+  out.push(p.require_questionnaire_pass ? (p.accept_borderline_questionnaire ? "Qualified suppliers, including conditionally qualified" : "Qualified suppliers only") : "Questionnaire not required");
+  out.push(p.exclude_trust_blocked !== false ? "High-risk suppliers excluded" : "High-risk suppliers allowed");
+  out.push(p.require_kyb_verified ? "KYB-verified suppliers only" : "KYB-pending suppliers allowed (award conditional)");
+  out.push((p.min_confidence ?? "medium") === "low" ? "Low-confidence prices allowed" : p.min_confidence === "high" ? "Only high-confidence prices" : "Low-confidence prices set aside");
+  if (p.max_share_pct) out.push(`No supplier above ${p.max_share_pct}% of value`);
+  if (p.max_lead_time_days != null) out.push(`Lead time at most ${p.max_lead_time_days} days`);
+  if (p.min_payment_days != null) out.push(`Payment terms at least ${p.min_payment_days} days, no advance`);
+  if (p.exclude_vendors?.length) out.push(`Excluded on request: ${p.exclude_vendors.map(nm).join(", ")}`);
+  if (p.include_only_vendors?.length) out.push(`Only: ${p.include_only_vendors.map(nm).join(", ")}`);
+  if (p.lines?.length) out.push(`Lines ${p.lines.join(", ")} only`);
+  if (p.apply_conditional_discounts === false) out.push("Award-dependent rebates ignored");
+  return out;
 }

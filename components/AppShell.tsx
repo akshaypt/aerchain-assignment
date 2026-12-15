@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import clsx from "clsx";
-import { ChevronRight, FileStack, LogOut, Plus } from "lucide-react";
+import { ChevronRight, FileStack, LogOut, Plus, Scale } from "lucide-react";
 import { Avatar, Menu } from "./ui";
 
 export function Wordmark({ light }: { light?: boolean }) {
@@ -16,7 +16,7 @@ export function Wordmark({ light }: { light?: boolean }) {
 export function AppShell({ children, crumbs }: { children: React.ReactNode; crumbs?: { label: string; href?: string }[] }) {
   const path = usePathname();
   const router = useRouter();
-  const nav = [{ href: "/events", label: "Sourcing events", icon: FileStack }];
+  const nav = [{ href: "/events", label: "Sourcing events", icon: FileStack }, { href: "/method", label: "How decisions are made", icon: Scale }];
   return (
     <div className="flex min-h-screen">
       <aside className="no-print sticky top-0 flex h-screen w-[232px] shrink-0 flex-col border-r border-border bg-white">

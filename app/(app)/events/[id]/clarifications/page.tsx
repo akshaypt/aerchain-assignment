@@ -2,16 +2,21 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { BellRing, ClipboardCheck, Inbox, Mail, MoreHorizontal, Send, Sparkles, X } from "lucide-react";
+import { BellRing, ChevronRight, ClipboardCheck, Inbox, Mail, Send, Sparkles, X } from "lucide-react";
 import { READ_STAGES, StageList, ThinkingDots, runStaged } from "@/components/loading";
 import { post, useRfx } from "@/components/store";
-import { Badge, Button, ButtonLink, Card, Checkbox, Dialog, Empty, Field, IconButton, Input, Menu, Segmented, Select, Textarea } from "@/components/ui";
+import { Badge, Button, ButtonLink, Card, Checkbox, Dialog, Empty, Field, IconButton, Input, Segmented, Select, Sheet, Textarea } from "@/components/ui";
 import { SeverityBadge, groupIssues } from "@/components/domain";
 import { ranges } from "@/lib/normalize";
 import { when } from "@/components/format";
 import type { Issue } from "@/lib/types";
 
 type Row = Issue & { keys: string[] };
+// Findings that only change when the data changes (registry, documents, price reading, missing quotes).
+// They can be accepted with a reason, never "resolved" by a click.
+const DATA_DRIVEN = new Set(["RISK_GROUP", "TRUST", "QUESTIONNAIRE_CONTRADICTION", "QUESTIONNAIRE", "UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "NO_RESPONSE", "MISSING_LINES"]);
+// Findings fixed by correcting the affected prices.
+const PRICE_FIX = new Set(["UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "WEIGHT", "FREIGHT", "TAX_BASIS", "MATCH"]);
 type Draft = { subject: string; body: string };
 type Compose = { queue: { vid: string; keys: string[] }[]; i: number; drafts: Record<string, Draft | "loading" | "failed"> };
 
@@ -31,8 +36,10 @@ function Clarifications() {
   const [compose, setCompose] = useState<Compose | null>(null);
   const [sending, setSending] = useState(false);
   const [replying, setReplying] = useState<{ vid: string; stage: string } | null>(null);
-  const [accepting, setAccepting] = useState<Row | null>(null);
+  const [closing, setClosing] = useState<{ row: Row; mode: "dismissed" | "resolved" } | null>(null);
   const [note, setNote] = useState("");
+  const [detailKey, setDetailKey] = useState<string | null>(null);
+  const close = (row: Row, mode: "dismissed" | "resolved") => { setNote(""); setClosing({ row, mode }); };
   const vendor = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid);
   const name = (vid: string | null) => vendor(vid)?.vendor.short || "";
 
@@ -56,8 +63,8 @@ function Clarifications() {
   }).filter((x) => x && (!supplier || x.v.vendor.id === supplier)) as { v: (typeof cmp.vendors)[number]; req: NonNullable<typeof state>["messages"][number]; n: number }[];
 
   async function setIssue(keys: string[], s: string, n?: string) {
-    await post(`/api/rfx/${id}/issues`, { keys, status: s, note: n });
-    await refresh();
+    try { await post(`/api/rfx/${id}/issues`, { keys, status: s, note: n }); await refresh(); }
+    catch (e) { toast((e as Error).message); throw e; }
   }
 
   // ---- compose: one email per supplier, drafted by AI from the selected items
@@ -192,7 +199,7 @@ function Clarifications() {
                   const toggle = (v: boolean) => setPicked((p) => { const n = new Set(p); r.keys.forEach((k) => (v ? n.add(k) : n.delete(k))); return n; });
                   const closed = r.status === "resolved" || r.status === "dismissed";
                   return (
-                    <tr key={r.key} className={clsx(can && "cursor-pointer", on ? "bg-brand-50/60" : can && "hover:bg-subtle")} onClick={() => can && toggle(!on)}>
+                    <tr key={r.key} className={clsx("cursor-pointer", on ? "bg-brand-50/60" : "hover:bg-subtle")} onClick={() => setDetailKey(r.key)}>
                       {status === "open" && selectable.length > 0 && <td onClick={(e) => e.stopPropagation()}>{can && <Checkbox label={`Select: ${r.title}`} checked={on} onChange={toggle} />}</td>}
                       <td>
                         <div className="font-semibold text-fg">{r.title}</div>
@@ -208,13 +215,11 @@ function Clarifications() {
                           {r.status === "open" && r.type === "NO_RESPONSE" && <Button size="sm" icon={<BellRing className="size-3.5" />} onClick={() => r.vendor_id && remind(r.vendor_id)}>Send reminder</Button>}
                           {can && <Button size="sm" onClick={() => startCompose([{ vid: r.vendor_id!, keys: r.keys }])}>Ask supplier</Button>}
                           {r.status === "open" && !r.ask && (r.severity === "info"
-                            ? <Button size="sm" onClick={() => setIssue(r.keys, "resolved", "Reviewed")}>Mark reviewed</Button>
-                            : <Button size="sm" onClick={() => { setAccepting(r); setNote(""); }}>Accept as is</Button>)}
+                            ? <Button size="sm" onClick={() => setIssue(r.keys, "resolved", "Reviewed").catch(() => {})}>Mark reviewed</Button>
+                            : <Button size="sm" onClick={() => close(r, "dismissed")}>Accept as is</Button>)}
                           {r.status === "asked" && <Badge tone="brand">Requested</Badge>}
                           {closed && <Badge tone={r.status === "resolved" ? "success" : "neutral"}>{r.status === "resolved" ? "Resolved" : "Accepted as is"}</Badge>}
-                          <Menu trigger={<IconButton label={`More actions: ${r.title}`}><MoreHorizontal className="size-4" /></IconButton>} items={closed
-                            ? [{ label: "Reopen", onSelect: () => setIssue(r.keys, "open", "Reopened") }]
-                            : [{ label: "Accept as is…", onSelect: () => { setAccepting(r); setNote(""); } }, { label: "Mark resolved", onSelect: () => setIssue(r.keys, "resolved", "Marked resolved") }]} />
+                          <IconButton label={`Details: ${r.title}`} onClick={() => setDetailKey(r.key)}><ChevronRight className="size-4" /></IconButton>
                         </div>
                       </td>
                     </tr>
@@ -250,13 +255,75 @@ function Clarifications() {
         )}
       </Dialog>
 
-      <Dialog open={!!accepting} onOpenChange={(o) => !o && setAccepting(null)} title="Accept as is" description="The item is closed without asking the supplier. Your reason is recorded in the audit log and on the award memo."
-        footer={<><Button onClick={() => setAccepting(null)}>Cancel</Button><Button variant="primary" disabled={!note.trim()} onClick={async () => { await setIssue(accepting!.keys, "dismissed", note); setAccepting(null); toast("Item accepted and closed."); }}>Accept</Button></>}>
+      <Dialog open={!!closing} onOpenChange={(o) => !o && setClosing(null)} title={closing?.mode === "resolved" ? "Resolved outside the app" : "Accept as is"}
+        description={closing?.mode === "resolved" ? "Record how it was resolved, for example a phone call or an email outside Quote Desk. The note goes into the audit trail and onto the award memo." : "The item is closed without the supplier fixing it. Your reason goes into the audit trail and onto the award memo, so the approver sees the risk was taken knowingly."}
+        footer={<><Button onClick={() => setClosing(null)}>Cancel</Button><Button variant="primary" disabled={note.trim().length < 5} onClick={async () => { try { await setIssue(closing!.row.keys, closing!.mode, note.trim()); toast(closing!.mode === "resolved" ? "Recorded as resolved." : "Item accepted and closed."); setClosing(null); } catch { /* message already shown */ } }}>{closing?.mode === "resolved" ? "Record as resolved" : "Accept"}</Button></>}>
         <div className="space-y-3">
-          <div className="rounded-[8px] bg-subtle p-3 text-[13px]"><div className="font-semibold text-fg">{accepting?.title}</div><div className="mt-0.5 line-clamp-3 text-fg-3">{accepting?.detail}</div></div>
-          <Field label="Reason" htmlFor="why"><Textarea id="why" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Example: Quality team approved outsourced ECT testing" /></Field>
+          <div className="rounded-[8px] bg-subtle p-3 text-[13px]"><div className="font-semibold text-fg">{closing?.row.title}</div><div className="mt-0.5 line-clamp-3 whitespace-pre-line text-fg-3">{closing?.row.detail}</div></div>
+          {closing?.mode === "resolved" && closing.row.type !== "RISK_GROUP" && PRICE_FIX.has(closing.row.type) && <p className="text-[12.5px] text-warning">If the answer changes a price, correct that price instead, so the comparison and award use it.</p>}
+          <Field label={closing?.mode === "resolved" ? "How it was resolved" : "Reason"} htmlFor="why"><Textarea id="why" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder={closing?.mode === "resolved" ? "Example: Vikram Joshi confirmed by phone on 16 Dec that prices exclude GST" : "Example: Quality team approved outsourced ECT testing"} /></Field>
         </div>
       </Dialog>
+
+      {(() => {
+        const r = rows.find((x) => x.key === detailKey);
+        if (!r) return null;
+        const v = vendor(r.vendor_id);
+        const closed = r.status === "resolved" || r.status === "dismissed";
+        const findings = r.type === "RISK_GROUP" ? r.detail.split("\n") : [r.detail];
+        const hist = state!.audit.filter((a) => {
+          const d = a.detail as { keys?: string[]; issue_keys?: string[] };
+          return (d.keys || d.issue_keys || []).some((k) => r.keys.includes(k));
+        });
+        const LABEL: Record<string, string> = { issue_resolved: "Resolved", issue_dismissed: "Accepted as is", issue_open: "Reopened", issue_asked: "Requested", clarification_sent: "Clarification sent to supplier" };
+        return (
+          <Sheet open onOpenChange={(o) => !o && setDetailKey(null)} title={r.title} subtitle={<span className="flex flex-wrap items-center gap-2">{v?.vendor.name}<SeverityBadge s={r.severity} />{r.status === "asked" && <Badge tone="brand">Requested</Badge>}{closed && <Badge tone={r.status === "resolved" ? "success" : "neutral"}>{r.status === "resolved" ? "Resolved" : "Accepted as is"}</Badge>}</span>}>
+            <div className="space-y-6 px-6 pt-5">
+              <section>
+                <h3 className="mb-2 text-[12px] font-semibold text-fg-3">What was found</h3>
+                <ul className="space-y-2">
+                  {findings.map((f, i) => {
+                    const [head, ...rest] = f.split(": ");
+                    return <li key={i} className="rounded-[8px] border border-border p-3 text-[13px]">{r.type === "RISK_GROUP" ? <><div className="font-semibold text-fg">{head}</div><div className="mt-0.5 whitespace-pre-line text-fg-2">{rest.join(": ")}</div></> : <div className="whitespace-pre-line text-fg">{f}</div>}</li>;
+                  })}
+                </ul>
+              </section>
+              {r.lines.length > 0 && (
+                <section>
+                  <h3 className="mb-2 text-[12px] font-semibold text-fg-3">Affected lines</h3>
+                  <p className="mb-2 text-[12.5px] text-fg-3">{PRICE_FIX.has(r.type) ? "Open a price to see the source and calculation, and correct it if needed." : "Open a price to see its source and calculation."}</p>
+                  <div className="flex flex-wrap gap-1.5">{r.lines.map((n) => <button key={n} onClick={() => { setDetailKey(null); r.vendor_id && openCell(r.vendor_id, n); }} className="tnum rounded-[6px] border border-border px-2.5 py-1 text-[13px] font-medium text-brand hover:bg-brand-50">Line {n}</button>)}</div>
+                </section>
+              )}
+              {r.ask && (
+                <section>
+                  <h3 className="mb-2 text-[12px] font-semibold text-fg-3">Question for the supplier</h3>
+                  <p className="rounded-[8px] bg-subtle p-3 text-[13px] text-fg">{r.ask}</p>
+                </section>
+              )}
+              <section>
+                <h3 className="mb-2 text-[12px] font-semibold text-fg-3">History</h3>
+                {hist.length ? <ul className="space-y-1.5 text-[13px] text-fg-2">{hist.map((h) => { const d = h.detail as { note?: string }; return <li key={h.id}><span className="tnum text-fg-3">{when(h.ts)}</span> {LABEL[h.action] || h.action}{d.note ? `: ${d.note}` : ""}</li>; })}</ul> : <p className="text-[13px] text-fg-3">Raised by the automated checks when the quotation was read. No action yet.</p>}
+              </section>
+              <section className="sticky bottom-0 -mx-6 border-t border-border bg-white px-6 py-4">
+                {closed ? (
+                  <Button onClick={() => setIssue(r.keys, "open", "Reopened").then(() => toast("Item reopened."), () => {})}>Reopen</Button>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {r.type === "NO_RESPONSE" && r.status === "open" && <Button variant="primary" icon={<BellRing className="size-4" />} onClick={() => r.vendor_id && remind(r.vendor_id)}>Send reminder</Button>}
+                    {askable(r) && <Button variant="primary" onClick={() => { setDetailKey(null); startCompose([{ vid: r.vendor_id!, keys: r.keys }]); }}>Ask supplier</Button>}
+                    {r.severity === "info" && !r.ask
+                      ? <Button onClick={() => setIssue(r.keys, "resolved", "Reviewed").then(() => setDetailKey(null), () => {})}>Mark reviewed</Button>
+                      : <Button onClick={() => close(r, "dismissed")}>Accept as is</Button>}
+                    {!DATA_DRIVEN.has(r.type) && r.severity !== "info" && <Button variant="ghost" onClick={() => close(r, "resolved")}>Resolved outside the app</Button>}
+                  </div>
+                )}
+                {!closed && DATA_DRIVEN.has(r.type) && <p className="mt-2 text-[12px] text-fg-3">This clears by itself when the data changes, for example when the supplier&apos;s reply is read or a price is corrected. Until then it can only be accepted with a reason.</p>}
+              </section>
+            </div>
+          </Sheet>
+        );
+      })()}
     </div>
   );
 }

@@ -13,7 +13,7 @@ const RISK = { blocked: "High", caution: "Medium", clear: "Low", unknown: "Not a
 export const qualLabel = (q: VendorSummary["questionnaire"]) => (q.passed ? "Qualified" : q.borderline ? "Conditionally qualified" : !q.submitted ? "Questionnaire pending" : "Not qualified");
 const statusText = (c: Cell) => ({ no_response: "No response", regret: "Declined", not_quoted: "Not quoted", included_free: "Free, conditional" } as Record<string, string>)[c.status];
 const desc = (l: RfxLine) => l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "");
-const lastYear = (cmp: Comparison, n: number) => cmp.history.filter((h) => h.line_no === n).sort((a, b) => a.unit_price_inr - b.unit_price_inr)[0]?.unit_price_inr ?? null;
+const current = (cmp: Comparison, n: number): Cellv => { const b = cmp.baseline.find((x) => x.line_no === n); return !b || b.status === "none" ? null : b.status === "spec_changed" ? "Spec changed" : b.price; };
 const cellOf = (cmp: Comparison, vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
 const stamp = (cmp: Comparison) => `${cmp.rfx.ref}. Generated ${new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" })} IST.`;
 export const BASIS = "Unit prices in INR per piece or set, excluding GST, delivered to Chakan, after unconditional discounts.";
@@ -22,7 +22,7 @@ export const BASIS = "Unit prices in INR per piece or set, excluding GST, delive
 export function analysisSheet(cmp: Comparison, o: { mode: "normalized" | "quoted"; hideRisk: boolean; showLy: boolean }): SheetSpec {
   const vs = cmp.vendors.filter((v) => !(o.hideRisk && v.trust.level === "blocked"));
   const columns: SheetSpec["columns"] = [{ header: "Line", width: 6, fmt: "int" }, { header: "Item", width: 42 }, { header: "Annual qty", fmt: "int", width: 12 }];
-  if (o.showLy) columns.push({ header: "Last year", fmt: "inr", width: 12 });
+  if (o.showLy) columns.push({ header: "Current price", fmt: "inr", width: 13 });
   for (const v of vs) columns.push({ header: v.vendor.short, fmt: o.mode === "normalized" ? "inr" : "text", width: 18 });
   const rows: Cellv[][] = [], tones: SheetSpec["tones"] = [], groupRows: number[] = [];
   const off = columns.length - vs.length;
@@ -41,12 +41,12 @@ export function analysisSheet(cmp: Comparison, o: { mode: "normalized" | "quoted
         if (Math.abs(ok[i]! - lo) < 0.005) tones.push({ r: rows.length, c: off + i, tone: "good" });
         else if (Math.abs(ok[i]! - hi) < 0.005) tones.push({ r: rows.length, c: off + i, tone: "bad" });
       });
-      rows.push([l.line_no, desc(l), l.annual_qty, ...(o.showLy ? [lastYear(cmp, l.line_no)] : []), ...cells.map((c) => statusText(c) ?? (o.mode === "normalized" ? c.normalized : c.quoted))]);
+      rows.push([l.line_no, desc(l), l.annual_qty, ...(o.showLy ? [current(cmp, l.line_no)] : []), ...cells.map((c) => statusText(c) ?? (o.mode === "normalized" ? c.normalized : c.quoted))]);
     }
   }
   return {
     name: "Bid analysis", title: cmp.rfx.title,
-    notes: [stamp(cmp), o.mode === "normalized" ? BASIS : "Prices as each supplier wrote them, before any conversion.", `Green: lowest, red: highest among suppliers that can be awarded.${o.hideRisk ? " High-risk suppliers hidden." : ""}`],
+    notes: [stamp(cmp), o.mode === "normalized" ? BASIS : "Prices as each supplier wrote them, before any conversion.", `Green: lowest, red: highest among suppliers that can be awarded.${o.hideRisk ? " High-risk suppliers hidden." : ""}`, ...(o.showLy ? ["Current price: what we pay today for the same item and specification, volume-weighted across current contracts."] : [])],
     columns, rows, tones, groupRows,
     totalRow: o.mode === "normalized" ? ["", "Annual value of priced lines", null, ...(o.showLy ? [null] : []), ...vs.map((v) => Math.round(v.total_normalized_quoted_lines))] : undefined,
   };

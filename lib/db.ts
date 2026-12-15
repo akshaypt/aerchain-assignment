@@ -33,6 +33,7 @@ export async function loadInputs(rfxId: string, extraOverrides: Inputs["override
   const vendors = (must(rv, "vendors") as unknown as { vendors: Vendor }[]).map((x) => x.vendors).sort((a, b) => a.id.localeCompare(b.id));
   const order = ["deccan", "zentrix", "mekong", "kesarwadi", "indrayani"];
   vendors.sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
+  const codes = new Set((must(lines, "lines") as RfxLine[]).map((l) => l.code));
   const registry: Inputs["registry"] = {};
   for (const r of must(reg, "registry") as { vendor_id: string; data: Record<string, unknown> }[]) registry[r.vendor_id] = r.data;
   const internal: Inputs["internal"] = {};
@@ -48,7 +49,7 @@ export async function loadInputs(rfxId: string, extraOverrides: Inputs["override
     issueState: must(iss, "issues") as Inputs["issueState"],
     registry,
     internal,
-    history: (must(ph, "history") as Inputs["history"]).map((h) => ({ ...h, unit_price_inr: Number(h.unit_price_inr), annual_qty_awarded: Number(h.annual_qty_awarded) })),
+    history: (must(ph, "history") as Inputs["history"]).filter((h) => codes.has(h.line_code)).map((h) => ({ ...h, unit_price_inr: Number(h.unit_price_inr), annual_qty_awarded: Number(h.annual_qty_awarded) })),
     fx: (must(fx, "fx") as Inputs["fx"]).map((f) => ({ ...f, rate: Number(f.rate) })),
     today: DEMO_TODAY,
   };

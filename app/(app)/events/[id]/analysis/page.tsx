@@ -5,7 +5,7 @@ import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
 import { LINE_GROUPS, analysisSheet, fileSlug } from "@/lib/exportSheets";
 import { downloadWorkbook } from "@/components/download";
 import { post, useRfx } from "@/components/store";
-import { Button, ButtonLink, Card, Dialog, Empty, Field, Input, Segmented, Switch } from "@/components/ui";
+import { Button, ButtonLink, Card, Dialog, Empty, Field, Input, Segmented, Switch, Tip } from "@/components/ui";
 import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
 import type { Cell, RfxLine } from "@/lib/types";
@@ -22,7 +22,9 @@ export default function AnalysisPage() {
   const [exporting, setExporting] = useState(false);
   const vendors = cmp.vendors.filter((v) => !(hideRisk && v.trust.level === "blocked"));
   const cell = (vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
-  const ly = (n: number) => cmp.history.filter((h) => h.line_no === n).sort((a, b) => a.unit_price_inr - b.unit_price_inr)[0]?.unit_price_inr ?? null;
+  const base = (n: number) => cmp.baseline.find((b) => b.line_no === n);
+  const vname = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || vid;
+  const hasBase = cmp.baseline.some((b) => b.status === "matched");
   const range = useMemo(() => {
     const m = new Map<number, { lo: number; hi: number }>();
     for (const l of cmp.lines) {
@@ -42,14 +44,14 @@ export default function AnalysisPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-5">
           <Segmented label="Price view" value={mode} onChange={setMode} options={[{ value: "normalized", label: "Normalized" }, { value: "quoted", label: "As quoted" }]} />
-          <Switch id="ly" checked={showLy} onChange={setShowLy} label="Last year's price" />
+          {hasBase && <Switch id="ly" checked={showLy} onChange={setShowLy} label="Current price" />}
           <Switch id="risk" checked={hideRisk} onChange={setHideRisk} label="Hide high-risk suppliers" />
         </div>
         <div className="flex gap-2">
           <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setAssumptions(true)}>Assumptions</Button>
           <Button icon={<Download className="size-4" />} loading={exporting} onClick={async () => {
             setExporting(true);
-            try { await downloadWorkbook({ filename: `Bid analysis ${fileSlug(cmp.rfx.ref)}`, sheets: [analysisSheet(cmp, { mode, hideRisk, showLy })] }); } catch (e) { toast((e as Error).message); }
+            try { await downloadWorkbook({ filename: `Bid analysis ${fileSlug(cmp.rfx.ref)}`, sheets: [analysisSheet(cmp, { mode, hideRisk, showLy: showLy && hasBase })] }); } catch (e) { toast((e as Error).message); }
             setExporting(false);
           }}>Export this view</Button>
         </div>
@@ -72,7 +74,7 @@ export default function AnalysisPage() {
               <tr>
                 <th className="sticky left-0 z-[3] w-[260px] min-w-[240px] bg-subtle align-bottom">Item</th>
                 <th className="num align-bottom">Annual qty</th>
-                {showLy && <th className="num align-bottom">Last year</th>}
+                {showLy && hasBase && <th className="num align-bottom"><Tip content="What we pay today for the same item and specification, whichever supplier holds it. Weighted by contracted volumes."><span className="cursor-help border-b border-dotted border-fg-4">Current price</span></Tip></th>}
                 {vendors.map((v) => {
                   const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
                   const q = qualification(v.questionnaire);
@@ -100,7 +102,12 @@ export default function AnalysisPage() {
                         <div className="flex gap-2.5"><span className="tnum w-5 shrink-0 text-right text-fg-4">{l.line_no}</span><span className="text-fg">{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span></div>
                       </td>
                       <td className="num text-fg-2">{l.annual_qty.toLocaleString("en-IN")}</td>
-                      {showLy && <td className="num text-fg-3">{inr(ly(l.line_no))}</td>}
+                      {showLy && hasBase && (() => {
+                        const b = base(l.line_no);
+                        if (!b || b.status === "none") return <td className="num text-fg-4">None</td>;
+                        if (b.status === "spec_changed") return <td className="num text-fg-4"><Tip content="The item was contracted with a different specification, so its old price is not comparable."><span className="cursor-help">Spec changed</span></Tip></td>;
+                        return <td className="num text-fg-3"><Tip content={<span className="block max-w-[280px]">{b.contracts.map((c) => <span key={c.contract_ref + c.vendor_id} className="block">{vname(c.vendor_id)}: {inr(c.price)} for {c.qty.toLocaleString("en-IN")} pcs ({c.contract_ref}, {c.valid_from} to {c.valid_to})</span>)}{b.contracts.length > 1 && <span className="mt-1 block">Shown: volume-weighted average.</span>}</span>}><span className="cursor-help">{inr(b.price)}</span></Tip></td>;
+                      })()}
                       {vendors.map((v) => (
                         <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={v.trust.level === "blocked"} mode={mode} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />
                       ))}
@@ -113,7 +120,7 @@ export default function AnalysisPage() {
               <tr className="bg-subtle">
                 <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">Annual value of priced lines</td>
                 <td className="border-t border-border" />
-                {showLy && <td className="border-t border-border" />}
+                {showLy && hasBase && <td className="border-t border-border" />}
                 {vendors.map((v) => <td key={v.vendor.id} className="tnum border-l border-t border-border px-3 py-3 text-right font-bold text-fg">{money(v.total_normalized_quoted_lines)}<div className="text-[11.5px] font-medium text-fg-3">{v.lines_quoted} of {cmp.lines.length} lines</div></td>)}
               </tr>
             </tfoot>
@@ -140,7 +147,7 @@ function PriceCell({ c, rng, mode, changed, onOpen, blocked }: { c: Cell; rng?: 
     body = (
       <span className="flex flex-col items-end">
         <span className={clsx("tnum", isLo ? "font-bold text-success" : isHi ? "font-semibold text-danger" : "font-semibold text-fg")}>{inr(c.normalized)}</span>
-        <span className="tnum text-[11.5px] text-fg-3">{c.overridden ? "Corrected" : c.status === "inferred" ? "Last year's rate" : isLo ? "Lowest" : delta != null && !blocked ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : ""}</span>
+        <span className="tnum text-[11.5px] text-fg-3">{c.overridden ? "Corrected" : c.status === "inferred" ? "Own current contract" : isLo ? "Lowest" : delta != null && !blocked ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : ""}</span>
       </span>
     );
   return (

@@ -47,7 +47,15 @@ ok(await db.from("rfx_vendors").upsert(world.vendors.map((v: any) => ({ rfx_id: 
 ok(await db.from("registry_records").upsert(Object.entries(world.registry_simulated).map(([k, d]) => ({ vendor_id: VID[k], data: d, simulated: true }))), "reg");
 ok(await db.from("internal_history").upsert(Object.entries(world.internal_history).map(([k, d]) => ({ vendor_id: VID[k], data: d, bank_account_name: world.vendor_master_bank_account_name[k] || null }))), "hist");
 await db.from("price_history").delete().neq("id", 0);
-ok(await db.from("price_history").insert(world.price_history.map((h: any) => ({ vendor_id: VID[h.vendor_key], line_no: h.line_no, line_code: `PKG-${1000 + h.line_no}`, unit_price_inr: h.unit_price_inr, uom: h.uom, basis: h.basis, contract_ref: h.contract_ref, valid_from: h.valid_from, valid_to: h.valid_to, annual_qty_awarded: h.annual_qty_awarded }))), "ph");
+// Current contracts (FY 2026-27): Indrayani holds a full-year contract; Deccan a part-year one from October.
+// Each price is stamped with the specification it was contracted for, so a changed item never matches.
+const CONTRACT: Record<string, { ref: string; from: string; to: string }> = {
+  indrayani: { ref: "VAL/PKG/RC-2026-014", from: "2026-04-01", to: "2027-03-31" },
+  deccan: { ref: "VAL/PKG/RC-2026-047", from: "2026-10-01", to: "2027-03-31" },
+};
+const { specKey } = await import("../lib/baseline");
+const specOf = (n: number) => specKey(r.lines.find((l: any) => l.line_no === n));
+ok(await db.from("price_history").insert(world.price_history.map((h: any) => { const c = CONTRACT[VID[h.vendor_key]]; return { vendor_id: VID[h.vendor_key], line_no: h.line_no, line_code: `PKG-${1000 + h.line_no}`, spec_key: specOf(h.line_no), unit_price_inr: h.unit_price_inr, uom: h.uom, basis: h.basis, contract_ref: c?.ref ?? h.contract_ref, valid_from: c?.from ?? h.valid_from, valid_to: c?.to ?? h.valid_to, annual_qty_awarded: h.annual_qty_awarded }; })), "ph");
 ok(await db.from("fx_rates").upsert(world.fx.map((f: any) => ({ pair: f.pair, rate: f.rate, as_of: f.as_of, source: f.source }))), "fx");
 
 // outbound invitations (stubbed channel) so the timeline is complete

@@ -1,5 +1,6 @@
 import { kybSummary } from "./kyb";
 import { daysBetween, fmtDate, todayIST } from "./dates";
+import { computeBaseline, specKey, type HistoryRow } from "./baseline";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -130,7 +131,7 @@ export type Inputs = {
   issueState: { issue_key: string; status: string; note: string | null }[];
   registry: Record<string, Record<string, unknown>>;
   internal: Record<string, { data: Record<string, unknown> | null; bank_account_name: string | null }>;
-  history: { vendor_id: string; line_no: number; unit_price_inr: number; contract_ref: string; annual_qty_awarded: number; valid_from: string; valid_to: string }[];
+  history: HistoryRow[]; // contract prices for this event's item codes only
   fx: { pair: string; rate: number; as_of: string; source: string }[];
   today: string;
 };
@@ -185,7 +186,8 @@ export function buildComparison(inp: Inputs): Comparison {
       };
 
       const prevRef = E.previous_contract_reference;
-      const historyRow = inp.history.find((h) => h.vendor_id === v.id && h.line_no === l.line_no);
+      // the supplier's own current price for the same item and specification ("rest same as last year")
+      const historyRow = inp.history.filter((h) => h.vendor_id === v.id && h.line_code === l.code && (!h.spec_key || h.spec_key === specKey(l))).sort((a, b) => b.valid_from.localeCompare(a.valid_from))[0];
       const coveredByRef = prevRef.present && (prevRef.applies_to === "remaining_lines" || prevRef.lines.includes(l.line_no));
 
       if (!responded) {
@@ -200,7 +202,7 @@ export function buildComparison(inp: Inputs): Comparison {
           steps.push({ label: `Resolved from contract ${historyRow.contract_ref} (${historyRow.valid_from} to ${historyRow.valid_to})`, value: `${fmtINR(historyRow.unit_price_inr)} per ${l.uom}, delivered, ex-GST`, assumption: true });
           cell.normalized = historyRow.unit_price_inr;
           lower("medium");
-          reasons.push("Price inferred from last year's contract, not stated in this quote");
+          reasons.push("Price taken from the supplier's current contract (they wrote \"same as last year\"), not stated in this quote");
           flags.push({ code: "INFERRED_HISTORY", severity: "info", message: `Inferred from ${historyRow.contract_ref}; supplier did not state a number` });
           cell.source = { doc: "price history", locator: historyRow.contract_ref, verbatim: prevRef.verbatim || "", message_id: merged.messageIds.at(-1) || "" };
         } else {
@@ -425,7 +427,7 @@ export function buildComparison(inp: Inputs): Comparison {
   }
 
   const issues = buildIssues(inp, summaries, cells);
-  return { rfx: inp.rfx, lines: inp.lines, vendors: summaries, cells, issues, fx: inp.fx.map((f) => (f.pair === "USD/INR" && fxOverride ? { ...f, rate: usdRate, source: "Buyer override" } : f)), history: inp.history, generated_at: new Date().toISOString() };
+  return { rfx: inp.rfx, lines: inp.lines, vendors: summaries, cells, issues, fx: inp.fx.map((f) => (f.pair === "USD/INR" && fxOverride ? { ...f, rate: usdRate, source: "Buyer override" } : f)), history: inp.history, baseline: computeBaseline(inp.lines, inp.history), generated_at: new Date().toISOString() };
 }
 
 // ------------------------------------------------------------------ questionnaire
@@ -651,7 +653,7 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     const tax = by("TAX_BASIS_UNKNOWN");
     if (tax.length) add({ vendor_id: v.id, severity: "warning", type: "TAX_BASIS", title: "GST basis not stated", detail: "Prices are treated as excluding GST. If they include GST, they are overstated by 18%.", lines: tax.map((c) => c.line_no), ask: "Please confirm whether your rates are exclusive or inclusive of GST." });
     const inf = by("INFERRED_HISTORY");
-    if (inf.length) add({ vendor_id: v.id, severity: "info", type: "INFERRED", title: `${inf.length} prices taken from last year's contract`, detail: `"${inf[0].source?.verbatim || "same as last year"}": resolved to contract prices for lines ${ranges(inf.map((c) => c.line_no))}.`, lines: inf.map((c) => c.line_no), ask: `For lines ${ranges(inf.map((c) => c.line_no))} you referred to last year's rates. Please confirm these are the rates in contract VAL/PKG/RC-2025-014 and that they are delivered prices.` });
+    if (inf.length) add({ vendor_id: v.id, severity: "info", type: "INFERRED", title: `${inf.length} prices taken from the supplier's current contract`, detail: `"${inf[0].source?.verbatim || "same as last year"}": resolved to contract prices for lines ${ranges(inf.map((c) => c.line_no))}.`, lines: inf.map((c) => c.line_no), ask: `For lines ${ranges(inf.map((c) => c.line_no))} you referred to last year's rates. Please confirm these are the rates in contract VAL/PKG/RC-2025-014 and that they are delivered prices.` });
     const free = by("CONDITIONAL_FREE");
     if (free.length) add({ vendor_id: v.id, severity: "warning", type: "FREE", title: `Line${free.length > 1 ? "s" : ""} ${free.map((c) => c.line_no).join(", ")} offered free with conditions`, detail: free[0].flags.find((f) => f.code === "CONDITIONAL_FREE")!.message, lines: free.map((c) => c.line_no), ask: `For line ${free.map((c) => c.line_no).join(", ")} you offered the item free with other orders. Please give a standalone price and the free-issue ratio.` });
     const out_ = by("OUTLIER");

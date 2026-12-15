@@ -22,7 +22,8 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
     create table questionnaire_answers(vendor_id text, vendor text, q_no int, question text, knockout int, answer text, verification text, note text, points real, max_points real);
     create table trust_checks(vendor_id text, vendor text, check_name text, status text, severity text, detail text, source text, simulated int);
     create table issues(vendor_id text, vendor text, severity text, type text, title text, detail text, lines text, status text);
-    create table price_history(vendor_id text, vendor text, line_no int, unit_price_inr real, contract_ref text, valid_from text, valid_to text);`);
+    create table current_prices(line_no int, item_code text, status text, current_price_inr real, contracts text);
+    create table contract_prices(vendor_id text, vendor text, line_no int, item_code text, unit_price_inr real, annual_qty int, contract_ref text, valid_from text, valid_to text);`);
   const ins = (t: string, rows: unknown[][]) => {
     if (!rows.length) return;
     const st = d.prepare(`insert into ${t} values (${rows[0].map(() => "?").join(",")})`);
@@ -40,7 +41,9 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
   for (const v of cmp.vendors) ins("questionnaire_answers", v.questionnaire.answers.map((a) => [v.vendor.id, v.vendor.short, a.q_no, "", 0, a.answer, a.verified, a.note, a.points, a.max]));
   for (const v of cmp.vendors) ins("trust_checks", v.trust.checks.map((c) => [v.vendor.id, v.vendor.short, c.label, c.status, c.severity, c.detail, c.source, c.simulated ? 1 : 0]));
   ins("issues", cmp.issues.map((i) => [i.vendor_id, i.vendor_id ? name(i.vendor_id) : null, i.severity, i.type, i.title, i.detail, i.lines.join(","), i.status]));
-  ins("price_history", cmp.history.map((h) => [h.vendor_id, name(h.vendor_id), h.line_no, h.unit_price_inr, h.contract_ref, (h as { valid_from?: string }).valid_from || "", (h as { valid_to?: string }).valid_to || ""]));
+  const lineOf = (code: string) => cmp.lines.find((l) => l.code === code)?.line_no ?? null;
+  ins("current_prices", cmp.baseline.map((b) => [b.line_no, cmp.lines.find((l) => l.line_no === b.line_no)?.code ?? "", b.status, b.price, b.contracts.map((c) => `${name(c.vendor_id)} ${c.price} x ${c.qty} (${c.contract_ref}, ${c.valid_from} to ${c.valid_to})`).join("; ")]));
+  ins("contract_prices", cmp.history.map((h) => [h.vendor_id, name(h.vendor_id), lineOf(h.line_code), h.line_code, h.unit_price_inr, h.annual_qty_awarded, h.contract_ref, h.valid_from, h.valid_to]));
   return d;
 }
 
@@ -60,7 +63,8 @@ const SCHEMA_DOC = `Tables (SQLite):
 - questionnaire_answers(vendor_id, vendor, q_no, answer, verification [yes|no|contradicted|unverified|partial|n/a], note, points, max_points)
 - trust_checks(vendor_id, vendor, check_name, status, severity [ok|info|warning|blocker], detail, source, simulated)
 - issues(vendor_id, vendor, severity, type, title, detail, lines, status [open|asked|resolved|dismissed])
-- price_history(vendor_id, vendor, line_no, unit_price_inr, contract_ref, valid_from, valid_to)  -- last year's contract prices`;
+- current_prices(line_no, item_code, status [matched|spec_changed|none], current_price_inr, contracts)  -- BASELINE: what we pay today for the same item and specification, whichever supplier holds it, volume-weighted across current contracts. Use this for "vs current prices" comparisons; never call it last year's price.
+- contract_prices(vendor_id, vendor, line_no, item_code, unit_price_inr, annual_qty, contract_ref, valid_from, valid_to)  -- the individual current contracts behind the baseline (use for incumbent questions, e.g. how a supplier's new quote compares with its own contract)`;
 
 export function analystSystem(cmp: Comparison) {
   const v = cmp.vendors.map((x) => `${x.vendor.short} (id ${x.vendor.id}, ${x.vendor.country === "IN" ? x.vendor.city : x.vendor.state}; ${x.lines_quoted}/30 priced; trust ${x.trust.level}; questionnaire ${x.questionnaire.passed ? "passed" : x.questionnaire.borderline ? "borderline" : "not cleared"})`).join("\n");
@@ -77,7 +81,10 @@ How you work:
 - Only attribute a reason to a flag or caveat if a tool result states that reason.
 - Do not describe patterns (e.g. "wins mostly on heavy-duty boxes") unless a tool result in this conversation shows them. Differences between two scenarios: state both totals; compute the difference with query_data if you state it. Every number you state must come from a tool result in this conversation. Use query_data for lookups and aggregations, run_award_scenario for any award/split/what-if, explain_price for how a single price was derived.
 - When a question has an ambiguous term (e.g. "cleared the questionnaire", "cheapest", "risky"), state the interpretation you used in one line, and if a reasonable alternative changes the answer, run it too and show both.
-- Always surface what a buyer must know before acting: vendors excluded and why, awarded lines that rest on low-confidence or assumed prices (estimated weight/freight, FX, duty, inferred from last year), conditional discounts, trust flags. Keep this to a short "Watch-outs" list.
+- Always surface what a buyer must know before acting: vendors excluded and why, awarded lines that rest on low-confidence or assumed prices (estimated weight/freight, FX, duty, inferred from the supplier's current contract), conditional discounts, trust flags. Keep this to a short "Watch-outs" list.
+- Award decisions are made by the buyer, not by you. When the buyer settles on an option, run it with run_award_scenario and tell them to choose "Make this the award decision" on that card; it is then recorded with their reason and sent for approval from the Award page. Never claim an award has been decided or recorded.
+- Low-confidence prices are set aside by default (min_confidence medium); say so when it changes a winner, and only use min_confidence "low" if the buyer explicitly accepts unconfirmed prices. Scenarios with what_if are hypothetical and cannot be recorded as the award.
+- "vs current prices" compares the awarded value with today's contract prices for the same items and specifications at the awarded quantities, on the lines that have a current price; always state that coverage. Never call it last year's price.
 - Prefer make_table for any list longer than 5 rows and make_chart when a comparison is visual. Do not repeat a table's full contents in text; summarise the takeaway.
 - Money: INR with Indian grouping; use lakh (L) and crore (Cr) for large totals (1 Cr = 100 L = 10,000,000).
 - Be concise and decisive like a senior analyst: lead with the answer in 1-3 sentences, then the evidence, then watch-outs. Use short markdown headings only when the answer is long.
@@ -107,7 +114,10 @@ export async function runAnalyst(opts: { rfxId: string; inp: Inputs; cmp: Compar
       require_kyb_verified: { type: "boolean", description: "Only vendors whose KYB (onboarding) is complete. Default false: KYB-pending vendors can win, but their award is conditional" },
       exclude_vendors: { type: "array", items: { type: "string" } },
       include_only_vendors: { type: "array", items: { type: "string" } },
-      min_confidence: { type: "string", enum: ["low", "medium", "high"] },
+      min_confidence: { type: "string", enum: ["low", "medium", "high"], description: "Default medium: low-confidence prices (unclear reads, disagreeing double reads, outliers) are set aside. Use low only if the buyer explicitly accepts them." },
+      max_share_pct: { type: "number", description: "No supplier above this % of the awarded value (e.g. 60)" },
+      max_lead_time_days: { type: "number", description: "Exclude suppliers quoting a longer lead time" },
+      min_payment_days: { type: "number", description: "Exclude suppliers with shorter credit terms or any advance payment" },
       lines: { type: "array", items: { type: "integer" } },
       what_if: {
         type: "object",
@@ -134,13 +144,14 @@ export async function runAnalyst(opts: { rfxId: string; inp: Inputs; cmp: Compar
     },
     {
       name: "run_award_scenario",
-      description: "Compute an award scenario deterministically (eligibility rules, per-line winners, totals, vendor split, savings vs last year, award-dependent rebates, caveats). Also shown to the buyer as a scenario card.",
+      description: "Compute an award scenario deterministically (eligibility rules, per-line winners, totals, vendor split, change vs current contract prices on the same awarded items and quantities, award-dependent rebates, caveats). Also shown to the buyer as a scenario card.",
       parameters: scenarioSchema,
       run: async (i) => {
         const { what_if, title, ...p } = i as ScenarioParams & { what_if?: Record<string, number>; title: string };
-        const res = runScenario(withWhatIf(what_if), p);
+        const res = runScenario(withWhatIf(what_if), { ...p, what_if: what_if || null });
         emit({ kind: "scenario", title: title || "Scenario", result: res });
         return {
+          rules_applied: res.rules, hypothetical: res.hypothetical ? `HYPOTHETICAL (${res.hypothetical}): for exploration only, it cannot be recorded as the award decision` : null,
           total_value_inr: res.total_value, total_fmt: fmtINR(res.total_value, 0), by_vendor: res.by_vendor, eligible_vendors: res.eligible_vendors, excluded_vendors: res.excluded_vendors,
           uncovered_lines: res.uncovered_lines, comparisons: res.comparisons, rebates_applied: res.conditional_discounts_applied, awarded_vendor_notes: res.awarded_vendor_notes, caveats: res.caveats, what_if: what_if || null,
           awards: res.awards.map((a) => ({ line: a.line_no, vendor: a.vendor, unit: a.unit_price, value: a.value, confidence: a.confidence, runner_up: a.runner_up ? `${a.runner_up.vendor} +${a.runner_up.gap_pct}%` : null })),
