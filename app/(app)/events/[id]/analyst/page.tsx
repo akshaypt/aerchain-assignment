@@ -41,6 +41,30 @@ function LiveLine({ steps, writing }: { steps: Step[]; writing: boolean }) {
   );
 }
 
+/**
+ * Earlier answers are sent back as text plus a short [Context] note of the tools they ran and their key results,
+ * so a follow-up ("now cap it at 60%") can reuse the same scenario settings instead of guessing.
+ */
+function withContext(t: Turn): string {
+  const notes = (t.steps || []).filter((s) => s.output !== undefined).map((s) => {
+    const i = (s.input || {}) as Record<string, unknown>, o = (s.output || {}) as Record<string, unknown>;
+    if (s.name === "run_award_scenario") {
+      const { title, ...params } = i;
+      const split = ((o.by_vendor as { vendor: string; share_pct: number }[]) || []).map((b) => `${b.vendor} ${b.share_pct}%`).join(", ");
+      return `run_award_scenario "${title}" params ${JSON.stringify(params)} -> total ${o.total_fmt ?? o.total_value_inr}; ${split}${o.reference_only ? "; reference only" : ""}${o.hypothetical ? "; hypothetical" : ""}`;
+    }
+    if (s.name === "explain_price") return `explain_price ${i.vendor_id} line ${i.line_no}`;
+    if (s.name === "make_table" || s.name === "make_chart") return `${s.name} "${i.title}"`;
+    if (s.name === "export_excel") return `export_excel "${i.title}"`;
+    return null;
+  }).filter(Boolean);
+  const body = t.content || "(results shown above)";
+  return notes.length ? `${body}\n\n[Context] ${notes.join(" | ").slice(0, 1500)}` : body;
+}
+
+/** A list item that starts with "+" (as in "+ freight") would render as a nested bullet: escape it. */
+const tidyMd = (md: string) => md.replace(/^(\s*(?:\d+\.|[-*])\s+)\+\s/gm, "$1\\+ ");
+
 export default function AnalystPage() {
   const { id, state } = useRfx();
   const cmp = state!.cmp;
@@ -64,7 +88,9 @@ export default function AnalystPage() {
     if (!q.trim() || busy) return;
     setInput("");
     setBusy(true);
-    const history = [...turns.filter((t) => !t.error).map((t) => ({ role: t.role, content: t.content || "(results shown)" })), { role: "user" as const, content: q }];
+    // Failed answers are dropped with their question, so the model never sees two questions in a row.
+    const ok = turns.filter((t, i) => !t.error && !(t.role === "user" && turns[i + 1]?.error));
+    const history = [...ok.map((t) => ({ role: t.role, content: t.role === "assistant" ? withContext(t) : t.content })), { role: "user" as const, content: q }];
     setTurns((t) => [...t, { role: "user", content: q }, { role: "assistant", content: "", steps: [], artifacts: [], pending: true }]);
     const upd = (f: (t: Turn) => Turn) => setTurns((ts) => { const n = [...ts]; n[n.length - 1] = f(n[n.length - 1]); return n; });
     try {
@@ -145,7 +171,7 @@ export default function AnalystPage() {
                 <div className="min-w-0 flex-1 space-y-3">
                   {!!t.steps?.some((s) => s.output !== undefined) && <Steps steps={t.steps!} vname={vname} live={t.pending} />}
                   {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
-                  {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{t.content}</ReactMarkdown></div>}
+                  {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyMd(t.content)}</ReactMarkdown></div>}
                   {t.pending && !!t.content && <LiveLine steps={t.steps || []} writing />}
                   {t.artifacts?.map((a, j) => <ArtifactView key={j} a={a} onUseForAward={useForAward} />)}
                   {t.pending && !t.content && !!t.steps?.length && <LiveLine steps={t.steps} writing={false} />}

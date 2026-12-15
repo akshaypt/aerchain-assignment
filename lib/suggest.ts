@@ -1,4 +1,5 @@
 import type { Comparison } from "./types";
+import { awardable } from "./sensitivity";
 
 /**
  * Suggested questions for the AI analyst, built from this event's data (no AI call).
@@ -10,30 +11,37 @@ export function suggestQuestions(cmp: Comparison): string[] {
   if (!resp.length) return [];
   const out: string[] = [];
   const many = resp.length >= 2;
+  const ok = resp.filter(awardable);
   const name = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || vid;
 
-  if (many && resp.some((v) => v.questionnaire.submitted)) out.push("Split the award by lowest price per line, using only suppliers that passed the questionnaire.");
+  // 1. the decision itself, under the RFQ's own rules
+  if (many && ok.length) out.push("What is the lowest-cost award under the RFQ's rules, and what should I watch out for?");
+  // 2. like-for-like totals (suppliers rarely price the same lines)
   out.push(many ? "Which supplier is cheapest overall on a like-for-like basis, and how reliable is that comparison?" : `What is ${resp[0].vendor.short}'s total annual value, and how reliable are its prices?`);
-
-  // the most heavily converted price is the most useful one to explain
-  const PRIORITY = ["WEIGHT_ESTIMATED", "UNCLEAR_READ", "FREIGHT_ESTIMATED", "HAND_CORRECTED"];
-  const converted = cmp.cells
-    .filter((c) => c.normalized != null && resp.some((v) => v.vendor.id === c.vendor_id) && c.flags.some((f) => PRIORITY.includes(f.code)))
+  // 3. money left on the table by fixable exclusions
+  if (many && resp.some((v) => !awardable(v) && v.trust.level !== "blocked")) out.push("Who is excluded, and what would each one save us if they qualified?");
+  // 4. the most assumption-heavy price among suppliers that can actually win
+  const PRIORITY = ["WEIGHT_ESTIMATED", "UNCLEAR_READ", "FREIGHT_ESTIMATED", "HAND_CORRECTED", "TAX_BASIS_UNKNOWN"];
+  const pool = (ids: string[]) => cmp.cells
+    .filter((c) => c.normalized != null && ids.includes(c.vendor_id) && c.flags.some((f) => PRIORITY.includes(f.code)))
     .sort((a, b) => b.steps.length - a.steps.length || a.line_no - b.line_no);
-  const pick = converted[Math.floor(converted.length / 2)] || cmp.cells.filter((c) => c.normalized != null).sort((a, b) => b.steps.length - a.steps.length)[0];
-  if (pick) out.push(`Explain how ${name(pick.vendor_id)}'s price for line ${pick.line_no} was calculated.`);
-
-  if (resp.length >= 3) out.push("What is the best split if we limit the award to two suppliers?");
-  if (many) out.push("Which lines have only one credible bid or a large price gap?");
-
+  const cand = pool(ok.map((v) => v.vendor.id)).length ? pool(ok.map((v) => v.vendor.id)) : pool(resp.map((v) => v.vendor.id));
+  const pick = cand[Math.floor(cand.length / 2)];
+  if (pick) out.push(`Explain how ${name(pick.vendor_id)}'s price for line ${pick.line_no} was calculated, and could it change the winner?`);
+  // 5. against what we pay today
+  if (cmp.baseline?.some((b) => b.status === "matched")) out.push("How does the award compare with what we pay today, and which lines go up the most?");
+  // 6. concentration and splits
+  if (ok.length >= 3) out.push("What is the best split if we limit the award to two suppliers?");
+  else if (ok.length === 2) out.push("What does it cost to keep any one supplier at or below 60% of the value?");
+  // 7. currency exposure, only when a supplier that can win quotes in USD
   const usd = cmp.fx.find((f) => f.pair === "USD/INR");
-  const fxVendor = resp.find((v) => cmp.cells.some((c) => c.vendor_id === v.vendor.id && /USD|\$/.test(c.quoted || "")));
-  if (usd && fxVendor && many) out.push(`If USD/INR moves to ${Math.round(usd.rate + 3.6)}, which lines would ${fxVendor.vendor.short} still win?`);
-
-  if (many && resp.some((v) => v.kyb.status === "pending")) out.push("How does the award change if we only allow KYB-verified suppliers?");
-  if (many) out.push("Chart the annual cost by supplier for each product type.");
-  out.push(many ? "Export the qualified-supplier award to Excel." : "Export the received prices to Excel.");
-  return out.slice(0, 8);
+  const fxVendor = ok.find((v) => cmp.cells.some((c) => c.vendor_id === v.vendor.id && /USD|\$/.test(c.quoted || "")));
+  if (usd && fxVendor) out.push(`If USD/INR moves to ${Math.round(usd.rate + 3.6)}, what changes in the award?`);
+  // 8. onboarding
+  if (ok.some((v) => v.kyb.status === "pending")) out.push("How does the award change if we only allow KYB-verified suppliers?");
+  if (many) out.push("Where should I negotiate before awarding?");
+  out.push("Draft a short award recommendation for my approver.");
+  return out.slice(0, 9);
 }
 
 const TABLES: Record<string, string> = {

@@ -133,7 +133,9 @@ export function scenarioSheets(cmp: Comparison, r: ScenarioResult, title: string
       name: "Excluded and conditions", notes: [stamp(cmp)],
       columns: [{ header: "Type", width: 16 }, { header: "Supplier", width: 22 }, { header: "Detail", width: 100 }],
       rows: [
+        ...(r.reference_only ? [["Reference only", "", `Cannot be recorded as the award: ${r.reference_only}`] as Cellv[]] : []),
         ...r.excluded_vendors.map((e) => ["Excluded", e.vendor, e.reasons.join("; ")] as Cellv[]),
+        ...(r.opportunities || []).map((o) => ["Saving to confirm", o.vendor, `${o.value != null ? `Up to INR ${Math.round(o.value).toLocaleString("en-IN")}: ` : ""}${o.text}`] as Cellv[]),
         ...r.conditional_discounts_applied.map((d) => ["Rebate applied", d.vendor, `${d.percent}% if ${d.condition} (saving INR ${Math.round(d.saving).toLocaleString("en-IN")})`] as Cellv[]),
         ...r.comparisons.map((c) => ["Comparison", "", `${c.label}: ${c.value != null ? `INR ${Math.round(c.value).toLocaleString("en-IN")}` : "n/a"}${c.scenario_vs_this_pct != null ? ` (${c.scenario_vs_this_pct > 0 ? "+" : ""}${c.scenario_vs_this_pct}% vs this)` : ""}. ${c.note}`] as Cellv[]),
         ...r.caveats.map((c) => ["Caveat", "", c] as Cellv[]),

@@ -176,6 +176,8 @@ export async function runAgent(opts: {
   maxTokensPerCall?: number;
   maxToolResultChars?: number;
 }): Promise<string> {
+  // Development only: replay a scripted model so the full flow (tools, streaming, UI) runs without an AI provider.
+  if (process.env.ANALYST_SCRIPT && process.env.NODE_ENV !== "production") return runScripted(opts);
   assertConfigured();
   const model = modelFor("agent");
   const usage: Usage = { input: 0, output: 0, reasoning: 0, calls: 0 };
@@ -283,5 +285,33 @@ export async function runAgent(opts: {
     messages.push({ role: "user", content: results });
   }
   opts.onEvent({ type: "done", usage, model });
+  return finalText;
+}
+
+// ------------------------------------------------------------------ scripted model (development only)
+type ScriptTurn = { text?: string; calls?: { name: string; input: Record<string, unknown> }[] };
+type ScriptEntry = { q: string; turns: ScriptTurn[] };
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9₹%.]+/g, " ").trim();
+
+async function runScripted(opts: { history: ChatTurn[]; tools: ToolDef[]; onEvent: (e: AgentEvent) => void }): Promise<string> {
+  const fs = await import("fs");
+  const entries = JSON.parse(fs.readFileSync(process.env.ANALYST_SCRIPT!, "utf8")) as ScriptEntry[];
+  const q = norm(opts.history.filter((h) => h.role === "user").at(-1)?.content || "");
+  const hit = entries.find((e) => norm(e.q) === q) || entries.find((e) => q.includes(norm(e.q)) || norm(e.q).includes(q));
+  const toolMap = new Map(opts.tools.map((t) => [t.name, t]));
+  let finalText = "";
+  let n = 0;
+  for (const turn of hit?.turns || [{ text: `No scripted answer for: "${q}"` }]) {
+    for (const c of turn.calls || []) {
+      const id = `s${++n}`;
+      opts.onEvent({ type: "tool_call", id, name: c.name, input: c.input });
+      await new Promise((r) => setTimeout(r, 400));
+      let out: unknown;
+      try { out = await toolMap.get(c.name)!.run(c.input); } catch (e) { out = { error: (e as Error).message }; }
+      opts.onEvent({ type: "tool_result", id, name: c.name, output: out });
+    }
+    if (turn.text) { finalText = turn.text; opts.onEvent({ type: "text", text: turn.text }); }
+  }
+  opts.onEvent({ type: "done", usage: { input: 0, output: 0, calls: 0 }, model: "scripted" });
   return finalText;
 }

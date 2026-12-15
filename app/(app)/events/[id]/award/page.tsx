@@ -44,7 +44,7 @@ export default function AwardPage() {
     try {
       const turns = JSON.parse(localStorage.getItem(`analyst:${id}`) || "[]") as { artifacts?: Artifact[] }[];
       const seen = new Set<string>();
-      return turns.flatMap((t) => t.artifacts || []).filter((a): a is Extract<Artifact, { kind: "scenario" }> => a.kind === "scenario" && !a.result.hypothetical)
+      return turns.flatMap((t) => t.artifacts || []).filter((a): a is Extract<Artifact, { kind: "scenario" }> => a.kind === "scenario" && !a.result.hypothetical && !runScenario(cmp, a.result.params).reference_only)
         .filter((a) => { const k = JSON.stringify(a.result.params); if (seen.has(k)) return false; seen.add(k); return true; }).reverse().slice(0, 6);
     } catch { return []; }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,7 +115,8 @@ export default function AwardPage() {
         {manual ? (
           <RulesCard cmp={cmp} p={p} set={set} kText={kText} setKText={setKText}
             footer={<div className="space-y-2">
-              <Button variant="primary" className="w-full" icon={<Gavel className="size-4" />} disabled={!draftR.awards.length} onClick={() => setRecording({ title: "Award decision", params: p, source: "manual" })}>Record as award decision</Button>
+              {draftR.reference_only && <p className="text-[12.5px] leading-[18px] text-warning">For reference only: {draftR.reference_only}. Turn on &ldquo;Qualified suppliers only&rdquo; to record a decision.</p>}
+              <Button variant="primary" className="w-full" icon={<Gavel className="size-4" />} disabled={!draftR.awards.length || !!draftR.reference_only} onClick={() => setRecording({ title: "Award decision", params: p, source: "manual" })}>Record as award decision</Button>
               <Button variant="ghost" className="w-full" onClick={() => setManual(false)}>{cur ? "Back to recorded decision" : "Cancel"}</Button>
             </div>} />
         ) : (
@@ -219,7 +220,7 @@ function RulesCard({ cmp, p, set, kText, setKText, footer }: { cmp: Cmp; p: Scen
 function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; status: string; decision: Decision | null }) {
   const { state } = useRfx();
   const base = r.comparisons[0];
-  const single = r.comparisons[1];
+  const single = r.comparisons.find((c) => c.label.startsWith("Best single"));
   const awarded = [...new Set(r.awards.map((a) => a.vendor_id))];
   const kybPending = cmp.vendors.filter((v) => awarded.includes(v.vendor.id) && v.kyb.status === "pending");
   const openItems = cmp.issues.filter((i) => i.vendor_id && awarded.includes(i.vendor_id) && (i.status === "open" || i.status === "asked") && i.severity !== "info");
@@ -267,7 +268,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
             <dd className={clsx("tnum mt-1 text-[20px] font-bold", base?.scenario_vs_this_pct == null ? "text-fg-3" : base.scenario_vs_this_pct <= 0 ? "text-success" : "text-warning")}>{base?.scenario_vs_this_pct != null ? pct(base.scenario_vs_this_pct) : "No baseline"}</dd>
           </div>
           <div className="col-span-2 text-[12px] leading-[17px] text-fg-3">{base?.value != null ? `${money(base.compared_value ?? 0)} awarded vs ${money(base.value)} at today's contract prices for the same items and quantities. ` : ""}{base?.note}</div>
-          {single?.value != null && <div className="col-span-2 rounded-[10px] bg-subtle p-4"><dt className="text-[12px] text-fg-3">{single.label.replace("Best single eligible vendor covering all lines", "Best single supplier")}</dt><dd className="tnum mt-1 text-[15px] font-semibold text-fg">{money(single.value)}</dd></div>}
+          {single?.value != null && <div className="col-span-2 rounded-[10px] bg-subtle p-4"><dt className="text-[12px] text-fg-3">{single.label.replace(/Best single eligible (vendor|supplier) covering all lines/, "Best single supplier")}</dt><dd className="tnum mt-1 text-[15px] font-semibold text-fg">{money(single.value)}</dd></div>}
         </dl>
       </section>
 

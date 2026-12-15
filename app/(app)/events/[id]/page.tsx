@@ -14,9 +14,9 @@ import { ResponseTracker } from "@/components/ResponseTracker";
 import { DecisionDialog } from "@/components/DecisionDialog";
 
 const OPTIONS: { key: string; title: string; desc: string; params: ScenarioParams }[] = [
-  { key: "strict", title: "Qualified suppliers only", desc: "Lowest price per line among suppliers that passed the questionnaire", params: { strategy: "lowest_per_line", require_questionnaire_pass: true } },
-  { key: "borderline", title: "Qualified, including conditional", desc: "Also allows suppliers that partly meet one requirement", params: { strategy: "lowest_per_line", require_questionnaire_pass: true, accept_borderline_questionnaire: true } },
-  { key: "open", title: "All eligible suppliers", desc: "Lowest price per line, excluding high-risk suppliers", params: { strategy: "lowest_per_line" } },
+  { key: "strict", title: "Qualified suppliers only", desc: "Lowest price per line among suppliers that passed the questionnaire", params: { strategy: "lowest_per_line", require_questionnaire_pass: true, accept_borderline_questionnaire: false } },
+  { key: "borderline", title: "Qualified, including conditional", desc: "Also allows suppliers that partly meet one knockout question (the RFQ's rules)", params: { strategy: "lowest_per_line", require_questionnaire_pass: true, accept_borderline_questionnaire: true } },
+  { key: "open", title: "Ignoring the questionnaire", desc: "For reference: what the qualification rules cost. Cannot be recorded as the award", params: { strategy: "lowest_per_line", require_questionnaire_pass: false } },
 ];
 
 export default function Page() {
@@ -81,12 +81,12 @@ function Overview() {
                 {opts.map((o) => {
                   const ly = o.r.comparisons[0];
                   return (
-                    <tr key={o.key} className="row-link" onClick={() => chooseOption(o)}>
-                      <td><div className="font-semibold text-fg">{o.title}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
+                    <tr key={o.key} className={o.r.reference_only ? "bg-subtle/60" : "row-link"} onClick={() => !o.r.reference_only && chooseOption(o)}>
+                      <td><div className="flex items-center gap-2 font-semibold text-fg">{o.title}{o.r.reference_only && <Badge tone="neutral">Reference only</Badge>}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
                       <td className="text-fg-2">{o.r.by_vendor.map((b) => `${b.vendor} (${Math.round(b.share_pct)}%)`).join(", ") || "None"}{(() => { const p = o.r.by_vendor.filter((b) => cmp.vendors.find((v) => v.vendor.short === b.vendor)?.kyb.status === "pending").map((b) => b.vendor); return p.length ? <div className="text-[12px] text-warning">Conditional on KYB: {p.join(", ")}</div> : null; })()}</td>
                       <td className="num font-semibold">{money(o.r.total_value)}</td>
                       <td className={clsx("num font-semibold", (ly?.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly?.scenario_vs_this_pct)}</td>
-                      <td className="w-8 text-fg-4"><ChevronRight className="size-4" /></td>
+                      <td className="w-8 text-fg-4">{!o.r.reference_only && <ChevronRight className="size-4" />}</td>
                     </tr>
                   );
                 })}

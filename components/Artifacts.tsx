@@ -12,6 +12,8 @@ import type { Comparison } from "@/lib/types";
 import type { ScenarioResult } from "@/lib/scenario";
 import type { Artifact } from "@/lib/analyst";
 import { Badge, Button, Tip } from "./ui";
+import { priceBasis } from "@/lib/basis";
+import { awardable, sensitivity } from "@/lib/sensitivity";
 import { inr, money, pct } from "./format";
 
 export const PALETTE = ["#4316d8", "#9b38fc", "#f37a27", "#2753d6", "#0f7a4f", "#100e5b", "#c06bd8"];
@@ -27,7 +29,66 @@ export function ArtifactView({ a, onUseForAward }: { a: Artifact; onUseForAward?
         <span className="text-[13px] font-semibold text-brand">Download</span>
       </a>
     );
+  if (a.kind === "price") return <PriceCard a={a} />;
   return <ScenarioCard a={a} onUse={onUseForAward} />;
+}
+
+/** A price's build-up, drawn from the comparison itself (not from the model's words), with its source and sensitivity. */
+function PriceCard({ a }: { a: Extract<Artifact, { kind: "price" }> }) {
+  const { state, openCell } = useRfx();
+  const cmp = state!.cmp;
+  const c = cmp.cells.find((x) => x.vendor_id === a.vendor_id && x.line_no === a.line_no);
+  const v = cmp.vendors.find((x) => x.vendor.id === a.vendor_id);
+  const l = cmp.lines.find((x) => x.line_no === a.line_no);
+  if (!c || !v || !l) return null;
+  const sens = sensitivity(cmp, c);
+  const row = cmp.vendors.filter((o) => o.responded).map((o) => ({ o, x: cmp.cells.find((y) => y.vendor_id === o.vendor.id && y.line_no === l.line_no)! }))
+    .filter((r) => r.x?.normalized != null).sort((p, q) => p.x.normalized! - q.x.normalized!);
+  return (
+    <div className="overflow-hidden rounded-[10px] border border-border bg-white shadow-sm">
+      <div className="flex flex-wrap items-start justify-between gap-4 px-4 pt-4">
+        <div className="min-w-0">
+          <div className="text-[12px] font-medium text-fg-3">Price build-up</div>
+          <div className="text-[14px] font-bold text-fg">{v.vendor.short} · Line {l.line_no}</div>
+          <div className="text-[12px] text-fg-3">{l.description}</div>
+        </div>
+        <div className="text-right">
+          <div className="tnum text-[22px] font-bold leading-7 text-fg">{c.normalized != null ? inr(c.normalized) : "No price"}</div>
+          <div className="text-[12px] text-fg-3">per {l.uom}, excl. GST, delivered · {priceBasis(c)}</div>
+        </div>
+      </div>
+      {c.source && <div className="mx-4 mt-3 rounded-[8px] bg-subtle px-3 py-2 text-[12.5px] text-fg-2"><span className="font-semibold text-fg">Supplier wrote:</span> &ldquo;{c.source.verbatim}&rdquo; <span className="text-fg-3">({c.source.doc}, {c.source.locator})</span></div>}
+      {c.steps.length > 0 && (
+        <ol className="mx-4 mt-3 divide-y divide-border rounded-[8px] border border-border text-[12.5px]">
+          {c.steps.map((st, i) => (
+            <li key={i} className={clsx("flex items-baseline justify-between gap-4 px-3 py-1.5", i === c.steps.length - 1 && "bg-subtle font-semibold text-fg")}>
+              <span className="min-w-0 text-fg-2">{st.label}{st.assumption && <span className="ml-1.5 rounded-[4px] bg-info-bg px-1.5 text-[11px] font-semibold text-info">Assumption</span>}</span>
+              <span className="tnum shrink-0 text-fg">{st.value}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {sens && (
+        <div className={clsx("mx-4 mt-3 rounded-[8px] border px-3 py-2 text-[12.5px]", sens.rank_low === sens.rank_high ? "border-success/30 bg-success-bg" : "border-warning-bd bg-warning-bg")}>
+          <div className="text-fg"><span className="font-semibold">If the assumptions are off:</span> {inr(sens.low)} to {inr(sens.high)}. {sens.verdict}</div>
+          <ul className="mt-1 text-fg-3">{sens.cases.map((k) => <li key={k.label}>{k.label}: {inr(k.low)} to {inr(k.high)}</li>)}</ul>
+        </div>
+      )}
+      <div className="mx-4 mt-3 text-[12.5px]">
+        <div className="mb-1 font-semibold text-fg-2">Everyone on this line</div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          {row.map(({ o, x }) => (
+            <span key={o.vendor.id} className={clsx("tnum", o.vendor.id === v.vendor.id ? "font-semibold text-brand" : awardable(o) ? "text-fg-2" : "text-fg-4 line-through decoration-fg-4/60")} title={awardable(o) ? undefined : "Cannot be awarded under the RFQ's rules"}>
+              {o.vendor.short} {inr(x.normalized!)}{x.confidence === "low" ? " (unclear)" : ""}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 flex items-center border-t border-border bg-subtle px-3 py-2">
+        <Button variant="ghost" size="sm" onClick={() => openCell(c.vendor_id, c.line_no)}>Open source and checks</Button>
+      </div>
+    </div>
+  );
 }
 
 /** Saves an analyst result as Excel. Uses the event in context so scenario files carry line details and KYB. */
@@ -77,9 +138,11 @@ function TableArt({ a }: { a: Extract<Artifact, { kind: "table" }> }) {
 }
 
 function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
-  const big = a.data.some((d) => a.y.some((y) => Math.abs(Number(d[y])) >= 1e5));
-  const tick = (v: number) => (big ? (Math.abs(v) >= 1e7 ? `${(v / 1e7).toFixed(1)} Cr` : `${(v / 1e5).toFixed(0)} L`) : v.toLocaleString("en-IN"));
-  const fmt = (v: unknown) => (typeof v === "number" ? (big ? money(v) : inr(v)) : String(v));
+  // one unit per axis, chosen from the largest value, so ticks never mix lakh and crore
+  const max = Math.max(0, ...a.data.flatMap((d) => a.y.map((y) => Math.abs(Number(d[y]) || 0))));
+  const unit = max >= 1e7 ? { d: 1e7, s: " Cr" } : max >= 1e5 ? { d: 1e5, s: " L" } : null;
+  const tick = (v: number) => (v === 0 ? "0" : unit ? `${+(v / unit.d).toFixed(unit.d === 1e7 && max < 1e8 ? 1 : 0)}${unit.s}` : v.toLocaleString("en-IN"));
+  const fmt = (v: unknown) => (typeof v === "number" ? (unit ? money(v) : inr(v)) : String(v));
   return (
     <Frame title={a.title} action={<DownloadXlsx label="Download data" build={() => ({ filename: fileSlug(a.title) || "chart-data", sheets: [tableSheet(a.title, [titleCase(a.x), ...a.y.map(titleCase)], a.data.map((d) => [d[a.x], ...a.y.map((y) => d[y])]))] })} />}>
       <div className="h-[300px] px-2 pb-2 pt-4">
@@ -119,7 +182,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
     <div className="overflow-hidden rounded-[10px] border border-border bg-white shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-4 px-4 pt-4">
         <div>
-          <div className="flex items-center gap-2 text-[12px] font-medium text-fg-3">Award option{r.hypothetical && <Badge tone="info">Hypothetical: {r.hypothetical}</Badge>}</div>
+          <div className="flex items-center gap-2 text-[12px] font-medium text-fg-3">Award option{r.hypothetical && <Badge tone="info">Hypothetical: {r.hypothetical}</Badge>}{r.reference_only && <Badge tone="warning">Reference only</Badge>}</div>
           <div className="text-[14px] font-bold text-fg">{a.title}</div>
           {!!r.rules?.length && <div className="mt-0.5 max-w-[520px] text-[12px] text-fg-3">{r.rules.join("; ")}</div>}
         </div>
@@ -134,6 +197,30 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
           {r.by_vendor.map((b, i) => <span key={b.vendor} className="inline-flex items-center gap-1.5"><span className="size-2 rounded-full" style={{ background: PALETTE[i % PALETTE.length] }} /><span className="font-semibold text-fg">{b.vendor}</span><span className="tnum text-fg-3">{b.lines} lines, {money(b.value)}</span></span>)}
         </div>
       </div>
+      {r.reference_only && (
+        <div className="mx-4 mt-3 rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[12.5px] text-fg">
+          <span className="font-semibold">Cannot be recorded as the award.</span> {tidyDates(r.reference_only)}. It shows what the qualification rules cost; ask the supplier to fix the gap, then evaluate again.
+        </div>
+      )}
+      {r.what_if_changes && (
+        <div className="mx-4 mt-3 rounded-[8px] border border-info-bd bg-info-bg px-3 py-2 text-[12.5px] text-fg">
+          <span className="font-semibold">Against today&apos;s assumptions:</span> {money(r.what_if_changes.total_today)} today, {money(r.what_if_changes.total_what_if)} in this what-if ({pct(r.what_if_changes.change_pct)}).{" "}
+          {r.what_if_changes.lines.length ? <>{r.what_if_changes.lines.length} line{r.what_if_changes.lines.length === 1 ? " changes" : "s change"} supplier: {r.what_if_changes.lines.slice(0, 6).map((l) => `L${l.line_no} ${l.today} → ${l.what_if}`).join("; ")}{r.what_if_changes.lines.length > 6 ? "; and more" : ""}.</> : "No line changes supplier."}
+        </div>
+      )}
+      {!!r.opportunities?.length && (
+        <div className="mt-3 border-t border-border px-4 py-3 text-[12.5px]">
+          <div className="mb-1.5 font-semibold text-success">Possible savings to confirm</div>
+          <ul className="space-y-1.5">
+            {r.opportunities.map((o, i) => (
+              <li key={i} className="flex items-baseline gap-2 text-fg-2">
+                {o.value != null && <span className="tnum shrink-0 rounded-[4px] bg-success-bg px-1.5 text-[11px] font-semibold leading-[18px] text-success">up to {money(o.value)}</span>}
+                <span className="min-w-0">{tidyDates(o.text)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {(r.excluded_vendors.length > 0 || r.caveats.length > 0) && (
         <div className={clsx("mt-3 grid gap-x-8 gap-y-4 border-t border-border px-4 py-3 text-[12.5px]", r.excluded_vendors.length > 0 && r.caveats.length > 0 && "lg:grid-cols-2")}>
           {r.excluded_vendors.length > 0 && (
@@ -149,7 +236,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
               </ul>
             </div>
           )}
-          {r.caveats.length > 0 && <div className="min-w-0"><div className="mb-1.5 font-semibold text-warning">Considerations</div><ul className="space-y-1">{r.caveats.map((c, i) => <li key={i} className="text-fg-3">{c}</li>)}</ul></div>}
+          {r.caveats.length > 0 && <div className="min-w-0"><div className="mb-1.5 font-semibold text-warning">Considerations</div><ul className="space-y-1">{r.caveats.map((c, i) => <li key={i} className="text-fg-3">{tidyDates(c)}</li>)}</ul></div>}
         </div>
       )}
       <div className="flex items-center gap-2 border-t border-border bg-subtle px-3 py-2">
@@ -159,7 +246,9 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
           <DownloadXlsx build={(cmp) => ({ filename: `Scenario ${fileSlug(a.title)}`, sheets: scenarioSheets(cmp, r, a.title, (r.rules?.length ? r.rules : [scenarioRules(r)]).join("; ")) })} />
           {onUse && (r.hypothetical
             ? <span className="text-[12px] text-fg-3">What-if only: cannot be recorded</span>
-            : <Button size="sm" variant="primary" onClick={() => onUse(a)}>Make this the award decision</Button>)}
+            : r.reference_only
+              ? <span className="text-[12px] text-fg-3">Reference only: cannot be recorded</span>
+              : <Button size="sm" variant="primary" onClick={() => onUse(a)}>Make this the award decision</Button>)}
         </span>
       </div>
       {open && (
@@ -205,7 +294,8 @@ export function excludedReason(x: string): { tag: string; text: string; hard: bo
   const m = x.match(/^(trust blocker|KYB blocked|KYB pending|questionnaire not cleared):\s*(.*)$/i);
   if (m) {
     const k = m[1].toLowerCase();
-    return { tag: k === "trust blocker" ? "Risk blocker" : k === "kyb blocked" ? "KYB blocked" : k === "kyb pending" ? "KYB pending" : "Not qualified", text: tidy(m[2]), hard: k !== "kyb pending" };
+    const partly = k === "questionnaire not cleared" && /^knockout question only partly met/i.test(m[2]);
+    return { tag: k === "trust blocker" ? "Risk blocker" : k === "kyb blocked" ? "KYB blocked" : k === "kyb pending" ? "KYB pending" : partly ? "Conditional" : "Not qualified", text: tidy(m[2]), hard: k !== "kyb pending" && !partly };
   }
   if (/^no response/i.test(x)) return { tag: "No quotation", text: "Did not respond to this RFQ", hard: false };
   if (/^excluded by request/i.test(x)) return { tag: "Your choice", text: "Excluded in this scenario", hard: false };
@@ -213,4 +303,9 @@ export function excludedReason(x: string): { tag: string; text: string; hard: bo
   if (/^lead time/i.test(x)) return { tag: "Lead time", text: tidy(x), hard: false };
   if (/^(asks|payment terms)/i.test(x)) return { tag: "Payment terms", text: tidy(x), hard: false };
   return { tag: "Excluded", text: tidy(x), hard: false };
+}
+
+/** ISO dates from the engine ("2026-03-31") read better as "31 Mar 2026". */
+function tidyDates(t: string) {
+  return t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, (_, a, b, c) => new Date(`${a}-${b}-${c}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }));
 }

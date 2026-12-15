@@ -48,6 +48,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     const { cmp } = await loadComparison(id);
     const snapshot = runScenario(cmp, params);
     if (!snapshot.awards.length) return NextResponse.json({ error: "This option awards no lines, so it cannot be recorded." }, { status: 400 });
+    if (snapshot.reference_only) return NextResponse.json({ error: `This option cannot be recorded: ${snapshot.reference_only}. Ask the supplier to fix it, then evaluate again.` }, { status: 400 });
     const prev = ((await d.from("award_decisions").select("id, version, status").eq("rfx_id", id).order("version", { ascending: false })).data || []) as { id: number; version: number; status: string }[];
     const version = (prev[0]?.version || 0) + 1;
     const live = prev.filter((p) => p.status !== "superseded");
