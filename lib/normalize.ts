@@ -467,6 +467,9 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
         else if (yes && st === "Active") { verified = "yes"; note = "GST registration active (registry, simulated)"; }
         else if (yes && st) { verified = "contradicted"; note = `Answer says yes but GST registry shows ${st}`; }
         else verified = yes ? "unverified" : "no";
+      } else if (/either way/i.test(q.rule || "")) {
+        verified = "unverified";
+        note = "Disclosed";
       } else {
         const partial = !yes && !na && a.value_yes_no !== "no" && a.answer.trim().length > 0;
         verified = na ? "n/a" : yes ? "unverified" : partial ? "partial" : "no";
@@ -475,7 +478,7 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
       const passes = verified === "yes" || verified === "n/a" || (verified === "unverified" && yes && !(q.q_no === 1));
       if (q.knockout && verified === "partial") partialKnockouts.push(`Q${q.q_no}: ${a.answer}`);
       if (q.knockout && !passes) knock = false;
-      pts = q.weight ? (yes || na ? q.weight : 0) : 0;
+      pts = q.weight ? (yes || na || /either way/i.test(q.rule || "") ? q.weight : 0) : 0;
     } else if (q.type === "number") {
       pts = ruleScore(q.rule, a.value_number, q.weight);
       verified = "unverified"; note = "Self-declared";
