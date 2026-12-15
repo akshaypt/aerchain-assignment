@@ -211,7 +211,7 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
   const blocked = v.trust.level === "blocked";
   const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger", why: `Blocked by a risk check: ${v.trust.checks.find((c) => c.severity === "blocker")?.label || "high risk"}. Cannot be awarded under any rule.` }
     : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success", why: "Passed the questionnaire." }
-    : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning", why: "A pass/fail question is only partly met. Included only if the award allows conditionally qualified suppliers." }
+    : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning", why: "A knockout question is only partly met. Included only if the award allows conditionally qualified suppliers." }
     : q.label === "Questionnaire pending" ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received. Excluded only if the award requires qualified suppliers." }
     : { t: "Not qualified", c: "bg-muted text-fg-2", why: "Did not pass the questionnaire. Excluded only if the award requires qualified suppliers; the buyer can switch that rule off." };
   return (

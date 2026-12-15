@@ -32,20 +32,17 @@ export default function RfqPage() {
         <Card title="Commercial terms">
           <KV cols={2} items={[["Quantities", (() => { const b = qtyBasis(r.terms); return `${qtyLabels(b).basis}${b !== "total" ? `, actual orders may vary ±${r.terms.qty_variation_pct || 25}%` : ""}`; })()], ["Price basis", r.terms.price_basis], ["Delivery", r.terms.delivery], ["Payment terms", r.terms.payment], ["Contract period", r.terms.validity], ["Quality", r.terms.quality], ["Quote unit", "Per piece; per set for partitions"]]} />
         </Card>
-        <Card title="Line items" description={`${cmp.lines.length} items. Board construction is liner and flute GSM.`} flush>
+        <Card title="Line items" description={`${cmp.lines.length} items. Board (GSM) lists each liner and flute layer.`} flush>
           <div className="scroll-thin max-h-[560px] overflow-auto">
             <table className="dt">
-              <thead><tr><th className="num">#</th><th>Item code</th><th>Description</th><th className="num">Ply</th><th>Board (GSM)</th><th className="num">{qtyLabels(qtyBasis(r.terms)).qty}</th><th>Unit</th></tr></thead>
+              <thead><tr><th className="num w-10">#</th><th>Item</th><th>Board (GSM)</th><th className="num">{qtyLabels(qtyBasis(r.terms)).qty}</th></tr></thead>
               <tbody>
                 {cmp.lines.map((l) => (
                   <tr key={l.line_no}>
                     <td className="num text-fg-3">{l.line_no}</td>
-                    <td className="text-fg-2">{l.code}</td>
-                    <td className="text-fg">{l.description}</td>
-                    <td className="num">{l.spec.ply}</td>
-                    <td className="text-fg-2">{l.spec.board_build_gsm}</td>
-                    <td className="num">{l.annual_qty.toLocaleString("en-IN")}</td>
-                    <td className="text-fg-2">{l.uom === "set" ? "Set" : "Piece"}</td>
+                    <td className="min-w-[200px]"><div className="font-medium text-fg">{l.description.replace(/^Corrugated box /, "")}</div><div className="text-[12px] text-fg-3">{l.code}</div></td>
+                    <td className="whitespace-nowrap text-fg-2">{l.spec.board_build_gsm}</td>
+                    <td className="num">{l.annual_qty.toLocaleString("en-IN")} <span className="text-fg-3">{l.uom === "set" ? "sets" : "pcs"}</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -76,7 +73,7 @@ function Questionnaire() {
   const pr = cmp.rfx.pass_rule;
   if (!cmp.questions.length) return null;
   return (
-    <Card title="Supplier questionnaire" description={`Pass mark ${pr.min_score} of ${pr.max_score}. All pass/fail questions must be met and verified. Scored answers are self-declared.`} flush>
+    <Card title="Supplier questionnaire" description={`Pass mark ${pr.min_score} of ${pr.max_score}. All knockout questions must be met and verified. Scored answers are self-declared.`} flush>
       <table className="dt">
         <thead><tr><th className="num">#</th><th>Question</th><th>Type</th><th>Scoring</th></tr></thead>
         <tbody>
@@ -84,7 +81,7 @@ function Questionnaire() {
             <tr key={q.q_no}>
               <td className="num text-fg-3">{q.q_no}</td>
               <td className="text-fg">{q.text}</td>
-              <td>{q.knockout ? <Badge tone="danger">Pass/fail</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
+              <td>{q.knockout ? <Badge tone="danger">Knockout</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
               <td className="text-fg-2">{describeScoring({ ...q, weight: Number(q.weight) || 0 })}</td>
             </tr>
           ))}

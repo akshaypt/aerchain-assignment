@@ -40,11 +40,11 @@ export function qualification(q: VendorSummary["questionnaire"]) {
   if (!q.submitted) return { label: "Questionnaire pending", tone: "neutral" as const };
   return { label: "Not qualified", tone: "danger" as const };
 }
-/** The questionnaire score is shown only when it counts: after every pass/fail question is met. */
+/** The questionnaire score is shown only when it counts: after every knockout question is met. */
 export function questionnaireScore(q: VendorSummary["questionnaire"], passMark: number): { text: string; tone: "fg" | "warning" | "danger" | "muted"; why?: string; failed?: boolean } {
   if (!q.submitted) return { text: "Not received", tone: "muted" };
   if (q.borderline) return { text: `${q.score}, conditional`, tone: "warning", why: q.reasons.join("; ") };
-  if (!q.knockouts_ok) return { text: "Not scored", tone: "muted", failed: true, why: `Not scored because a pass/fail question was not met: ${q.reasons.join("; ")}` };
+  if (!q.knockouts_ok) return { text: "Not scored", tone: "muted", failed: true, why: `Not scored because a knockout question was not met: ${q.reasons.join("; ")}` };
   if (q.score < passMark) return { text: `${q.score}, below ${passMark}`, tone: "warning", why: `Pass mark is ${passMark}` };
   return { text: String(q.score), tone: "fg" };
 }

@@ -14,7 +14,7 @@ export default function SuppliersPage() {
     <div className="space-y-4">
       <Card flush>
         <table className="dt">
-          <thead><tr><th>Supplier</th><th>KYB</th><th>Format</th><th className="num">Lines priced</th><th className="num"><Tip content="Out of 100, from self-declared answers to the scored questions. Shown only when every pass/fail question is met."><span className="cursor-help border-b border-dotted border-fg-4">Questionnaire</span></Tip></th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
+          <thead><tr><th>Supplier</th><th>KYB</th><th>Format</th><th className="num">Lines priced</th><th className="num"><Tip content="Out of 100, from self-declared answers to the scored questions. Shown only when every knockout question is met."><span className="cursor-help border-b border-dotted border-fg-4">Questionnaire</span></Tip></th><th>Qualification</th><th>Risk</th><th>Key finding</th><th className="w-8" /></tr></thead>
           <tbody>
             {cmp.vendors.map((v) => {
               const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));

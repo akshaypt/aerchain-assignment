@@ -8,7 +8,7 @@ export type Draft = {
   lines: DraftLine[]; questionnaire: DraftQ[];
   pass_mark?: number;
   qty_basis?: "annual" | "period" | "total"; // what the quantities mean (default: estimated annual, rate contract)
-  qty_variation_pct?: number; // for estimated quantities: how far actual orders may vary // minimum score out of 100 to qualify, after every pass/fail question is met
+  qty_variation_pct?: number; // for estimated quantities: how far actual orders may vary // minimum score out of 100 to qualify, after every knockout question is met
 };
 export const EMPTY_DRAFT: Draft = { title: "", category: "", plant: "", due_on: "", currency: "INR", price_basis: "", delivery_terms: "", freight: "", payment_terms: "", validity: "", quote_unit: "", other_terms: [], lines: [], questionnaire: [] };
 
@@ -27,7 +27,7 @@ export function lintDraft(d: Draft): Lint[] {
   add("spec", d.lines.length > 0 && specGaps.length === 0, d.lines.length ? `Line items fully specified (${d.lines.length - specGaps.length} of ${d.lines.length})` : "Line items specified", "Incomplete specifications lead to quotes on different constructions.", `Complete ply, board GSM and L×W×H for lines ${specGaps.map((l) => l.line_no).slice(0, 12).join(", ") || "(none yet)"}.`);
   const qGaps = d.lines.filter((l) => !l.annual_qty);
   add("qty", d.lines.length > 0 && qGaps.length === 0, d.qty_basis === "total" ? "Total quantities given" : d.qty_basis === "period" ? "Quantities for the contract period given" : "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
-  add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has pass/fail questions", "Pass/fail questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as pass/fail questions.");
+  add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
   const scored = d.questionnaire.filter((q) => !q.knockout);
   const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule));

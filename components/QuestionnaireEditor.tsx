@@ -14,7 +14,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
   const pm = draft.pass_mark ?? 60;
   const upd = (n: number, patch: Partial<DraftQ>) => setDraft({ ...draft, questionnaire: qs.map((q) => (q.q_no === n ? { ...q, ...patch } : q)) });
   return (
-    <Card title="Supplier questionnaire" description="Pass/fail questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
+    <Card title="Supplier questionnaire" description="Knockout questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
       actions={
         <div className="flex shrink-0 items-center gap-4 whitespace-nowrap text-[13px]">
           <span className={clsx("tnum font-semibold", total === 100 ? "text-success" : "text-warning")}>Points {total} / 100</span>
@@ -25,7 +25,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
       }>
       <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
         <table className="dt min-w-[620px]">
-          <thead><tr><th className="num">#</th><th>Question</th><th>Pass/fail</th><th className="num">Points</th><th>Scoring rule</th></tr></thead>
+          <thead><tr><th className="num">#</th><th>Question</th><th>Knockout</th><th className="num">Points</th><th>Scoring rule</th></tr></thead>
           <tbody>
             {qs.map((q) => {
               const needsRule = !q.knockout && q.type === "number";
@@ -34,7 +34,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                 <tr key={q.q_no}>
                   <td className="num text-fg-3">{q.q_no}</td>
                   <td className="min-w-[200px]"><div className="text-fg">{q.text}</div><div className="text-[12px] text-fg-3">{TYPE[q.type]} answer</div></td>
-                  <td><Checkbox checked={q.knockout} label={`Pass/fail: question ${q.q_no}`} onChange={(v) => upd(q.q_no, { knockout: v, weight: v ? 0 : q.weight, rule: v ? null : q.rule })} /></td>
+                  <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => upd(q.q_no, { knockout: v, weight: v ? 0 : q.weight, rule: v ? null : q.rule })} /></td>
                   <td className="num">{q.knockout ? <span className="text-fg-4">None</span> : <span className="ml-auto block w-[72px]"><Input type="number" min={0} max={100} className="h-8 text-right" value={String(q.weight ?? 0)} onChange={(e) => upd(q.q_no, { weight: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} aria-label={`Points for question ${q.q_no}`} /></span>}</td>
                   <td className="min-w-[210px]">
                     {q.knockout ? <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>

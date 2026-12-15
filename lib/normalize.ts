@@ -492,9 +492,9 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
     answers.push({ q_no: q.q_no, answer: a?.answer || "Not answered", verified, note, points: pts, max: q.weight, source: a?.source || null });
   }
   if (!submitted) reasons.push("Questionnaire not submitted");
-  if (partialKnockouts.length) reasons.push(`Pass/fail question only partly met (${partialKnockouts.join("; ")})`);
+  if (partialKnockouts.length) reasons.push(`Knockout question only partly met (${partialKnockouts.join("; ")})`);
   for (const a of answers.filter((x) => x.verified === "contradicted")) reasons.push(`Q${a.q_no} contradicted: ${a.note}`);
-  if (!knock && !partialKnockouts.length && !answers.some((x) => x.verified === "contradicted")) reasons.push("Failed a pass/fail question (missing or answered no)");
+  if (!knock && !partialKnockouts.length && !answers.some((x) => x.verified === "contradicted")) reasons.push("Failed a knockout question (missing or answered no)");
   if (score < inp.rfx.pass_rule.min_score) reasons.push(`Score ${score} below pass mark ${inp.rfx.pass_rule.min_score}`);
   const passed = submitted && knock && score >= inp.rfx.pass_rule.min_score;
   const borderline = !passed && submitted && score >= inp.rfx.pass_rule.min_score && partialKnockouts.length > 0 && !answers.some((x) => x.verified === "contradicted");
