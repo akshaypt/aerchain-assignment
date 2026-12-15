@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowUp, ChevronRight, Loader2, RotateCcw, Sparkles } from "lucide-react";
+import { ChevronRight, Loader2, RotateCcw, Sparkles } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { ArtifactView } from "@/components/Artifacts";
-import { Button, Card } from "@/components/ui";
+import { Button, Card, Composer } from "@/components/ui";
 import type { Artifact } from "@/lib/analyst";
 
 type Step = { id: string; name: string; input: unknown; output?: unknown };
@@ -124,14 +124,10 @@ export default function AnalystPage() {
           )}
           <div ref={end} />
         </div>
-        <form className="sticky bottom-4" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
-          <div className="flex items-end gap-2 rounded-[12px] border border-border-strong bg-white p-2 shadow-md focus-within:border-brand focus-within:ring-3 focus-within:ring-brand-100">
-            <textarea rows={1} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }}
-              aria-label="Question" placeholder="Ask a question about this event" className="max-h-40 min-h-[36px] flex-1 resize-none bg-transparent px-2 py-2 text-[14px] outline-none placeholder:text-fg-4" />
-            <Button type="submit" variant="primary" className="size-9 px-0" disabled={busy || !input.trim()} aria-label="Send">{busy ? <Loader2 className="size-4 animate-spin" /> : <ArrowUp className="size-4" />}</Button>
-          </div>
+        <div className="sticky bottom-4">
+          <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder="Ask a question about this event" />
           <p className="mt-1.5 px-1 text-[12px] text-fg-4">Answers use only this event&apos;s data. Every figure comes from a database query or the scenario engine.</p>
-        </form>
+        </div>
       </div>
 
       <div className="sticky top-20 space-y-4">

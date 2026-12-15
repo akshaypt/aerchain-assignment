@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Checkbox as RCheckbox, Dialog as RDialog, DropdownMenu as RMenu, Switch as RSwitch, ToggleGroup, Tooltip as RTooltip, Select as RSelect } from "radix-ui";
-import { Check, ChevronDown, Info, Loader2, X } from "lucide-react";
+import { ArrowUp, Check, ChevronDown, Info, Loader2, X } from "lucide-react";
 
 // ------------------------------------------------------------------ Button
 type BtnProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "ghost" | "danger"; size?: "sm" | "md"; loading?: boolean; icon?: React.ReactNode };
@@ -30,6 +30,31 @@ export function ButtonLink({ href, variant = "secondary", size = "md", icon, cla
 export const IconButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }>(function IconButton({ label, className, children, ...p }, ref) {
   return <button ref={ref} aria-label={label} title={label} className={clsx("inline-grid size-8 place-items-center rounded-[8px] text-fg-3 hover:bg-muted hover:text-fg", className)} {...p}>{children}</button>;
 });
+
+/** Square icon-only primary action, e.g. send in a message composer. */
+export const SendButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }>(function SendButton({ busy, className, disabled, ...p }, ref) {
+  return (
+    <button ref={ref} type="submit" aria-label="Send" title="Send" disabled={disabled || busy}
+      className={clsx("grid size-9 shrink-0 place-items-center rounded-[8px] bg-brand text-white transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-border-strong disabled:text-white", className)} {...p}>
+      {busy ? <Loader2 className="size-[18px] animate-spin" /> : <ArrowUp className="size-[18px]" strokeWidth={2.25} />}
+    </button>
+  );
+});
+
+/** Message composer: one bordered field with a textarea and a send button. Focus ring on the container only. */
+export function Composer({ value, onChange, onSubmit, placeholder, busy, rows = 1, leading }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder: string; busy?: boolean; rows?: number; leading?: React.ReactNode }) {
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
+      className="flex items-end gap-2 rounded-[10px] border border-border-strong bg-white p-1.5 transition-colors focus-within:border-brand focus-within:ring-3 focus-within:ring-brand-100">
+      {leading}
+      <textarea rows={rows} value={value} aria-label={placeholder} placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSubmit(); } }}
+        className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] leading-5 text-fg outline-none focus-visible:outline-none placeholder:text-fg-4" />
+      <SendButton busy={busy} disabled={!value.trim()} />
+    </form>
+  );
+}
 
 // ------------------------------------------------------------------ Badge
 export type Tone = "neutral" | "success" | "warning" | "danger" | "info" | "brand";
@@ -78,7 +103,7 @@ export function Field({ label, hint, error, children, htmlFor }: { label: string
     </div>
   );
 }
-const inputCls = "w-full rounded-[8px] border border-border-strong bg-white px-3 text-[14px] text-fg placeholder:text-fg-4 transition-colors hover:border-fg-4 focus:border-brand focus:outline-none focus:ring-3 focus:ring-brand-100 disabled:bg-muted";
+const inputCls = "w-full rounded-[8px] border border-border-strong bg-white px-3 text-[14px] text-fg placeholder:text-fg-4 transition-colors hover:border-fg-4 focus:border-brand focus:outline-none focus-visible:outline-none focus:ring-3 focus:ring-brand-100 disabled:bg-muted";
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...p }, ref) {
   return <input ref={ref} className={clsx(inputCls, "h-9", className)} {...p} />;
 });

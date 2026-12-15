@@ -51,8 +51,10 @@
 html, body { background: var(--color-bg); color: var(--color-fg); }
 body { font-family: var(--font-sans); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
-:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
-::selection { background: var(--color-brand-100); }
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  ::selection { background: var(--color-brand-100); }
+}
 
 /* type scale: 24/20/16/14/13/12 */
 .t-page { font-size: 22px; line-height: 30px; font-weight: 700; color: var(--color-fg); letter-spacing: -0.01em; }

@@ -1,0 +1,47 @@
+/** Reads a buyer's existing RFQ document (Excel, Word, PDF, image or text) into an editable RFQ draft. */
+import { generateJSON } from "./llm";
+import { loadDocs, type LoadedDoc } from "./extract";
+import { EMPTY_DRAFT, type Draft } from "./draft";
+
+const nul = (t: string) => ({ type: [t, "null"] });
+const SCHEMA = {
+  type: "object", additionalProperties: false,
+  required: ["title", "category", "plant", "due_on", "currency", "price_basis", "delivery_terms", "freight", "payment_terms", "validity", "quote_unit", "other_terms", "lines", "questionnaire", "notes"],
+  properties: {
+    title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD or empty" },
+    currency: { type: "string" }, price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" },
+    payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" }, other_terms: { type: "array", items: { type: "string" } },
+    lines: {
+      type: "array",
+      items: {
+        type: "object", additionalProperties: false,
+        required: ["line_no", "description", "item_type", "ply", "L_mm", "W_mm", "H_mm", "board_gsm", "annual_qty", "uom"],
+        properties: { line_no: { type: "integer" }, description: { type: "string" }, item_type: { type: "string" }, ply: nul("integer"), L_mm: nul("number"), W_mm: nul("number"), H_mm: nul("number"), board_gsm: nul("string"), annual_qty: nul("number"), uom: { type: "string" } },
+      },
+    },
+    questionnaire: {
+      type: "array",
+      items: { type: "object", additionalProperties: false, required: ["q_no", "text", "type", "knockout", "weight"], properties: { q_no: { type: "integer" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number" } } },
+    },
+    notes: { type: "array", items: { type: "string" } },
+  },
+};
+
+export async function importRfq(files: { name: string; mime: string; data: Buffer }[]): Promise<{ draft: Draft; notes: string[] }> {
+  const docs: LoadedDoc[] = (await loadDocs({ subject: "RFQ document", body: "", from_addr: "buyer", sent_at: new Date().toISOString() }, files)).filter((d) => d.name !== "email body");
+  const parts = [{ type: "text" as const, text: `Read the buyer's RFQ document(s) and convert them into a structured RFQ draft. Document names: ${docs.map((d) => `"${d.name}"`).join(", ")}.` }];
+  for (const d of docs) if (d.part) parts.push(d.part as never);
+  const r = await generateJSON<Draft & { notes: string[] }>({
+    task: "extract",
+    system: `You convert a procurement buyer's existing RFQ document into structured data. Copy what the document states; do not invent values.
+- Every line item becomes one entry, keeping the document's numbering. Dimensions in millimetres (convert from cm or inches if the document says so, and mention it in notes). Board GSM as written (e.g. "150/120/150"). item_type: RSC box, die-cut mailer, partition, pad, sleeve or other.
+- Use an empty string for header fields the document does not state, and null for unknown numbers. Never fill gaps with assumptions.
+- Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying.
+- notes: short, plain statements of anything ambiguous or missing that the buyer should fix before publishing.`,
+    parts,
+    schema: SCHEMA,
+    schemaName: "rfq_draft",
+  });
+  const { notes, ...rest } = r.data;
+  return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "INR" }, notes: notes || [] };
+}
