@@ -10,6 +10,7 @@ import { KybBadge, KybChecklist } from "./domain";
 import type { KybSummary } from "@/lib/kyb";
 import { lintDraft, type Draft } from "@/lib/draft";
 import { fmtDate, todayIST } from "@/lib/dates";
+import { qtyClause, qtyLabels } from "@/lib/qty";
 
 type Supplier = { id: string; name: string; short: string; city: string | null; country: string | null; contact: string | null; email: string | null; events: number; last_event: string | null; kyb_summary: KybSummary };
 const EMPTY_FORM = { loc: "IN" as "IN" | "OUT", name: "", contact: "", email: "", city: "", gstin: "", country: "", tax_id: "" };
@@ -21,7 +22,7 @@ function template(d: Draft) {
 
 Vardhan Appliances Ltd invites {supplier} to quote for: ${d.title || "[RFQ title]"}.
 
-The attached RFQ lists ${d.lines.length} line item${d.lines.length === 1 ? "" : "s"}${d.questionnaire.length ? ` and a supplier questionnaire of ${d.questionnaire.length} questions` : ""}. Please quote ${d.quote_unit ? d.quote_unit.toLowerCase() : "per piece"}${d.price_basis ? `, ${d.price_basis.toLowerCase()}` : ""}${d.delivery_terms ? `, ${d.delivery_terms}` : ""}.${d.questionnaire.length ? " Please also return the completed questionnaire with copies of the requested certificates." : ""}
+The attached RFQ lists ${d.lines.length} line item${d.lines.length === 1 ? "" : "s"}${d.questionnaire.length ? ` and a supplier questionnaire of ${d.questionnaire.length} questions` : ""}. Please quote ${d.quote_unit ? d.quote_unit.toLowerCase() : "per piece"}${d.price_basis ? `, ${d.price_basis.toLowerCase()}` : ""}${d.delivery_terms ? `, ${d.delivery_terms}` : ""}.${d.questionnaire.length ? " Please also return the completed questionnaire with copies of the requested certificates." : ""} ${qtyClause(d.qty_basis || "annual", d.qty_variation_pct ?? 25, d.validity || undefined)}
 
 Responses are due by ${due}. Reply to this email with your quotation in any format.
 
@@ -194,7 +195,7 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
             ) : (
               <div className="space-y-5">
                 <dl className="grid grid-cols-3 gap-4 rounded-[10px] border border-border p-4 text-[13px]">
-                  {[["Responses due", draft.due_on ? new Date(draft.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"], ["Line items", String(draft.lines.length)], ["Questionnaire", `${draft.questionnaire.length} questions`], ["Suppliers invited", String(chosen.length)], ["Currency", draft.currency || "Not set"], ["Price basis", draft.price_basis || "Not set"]].map(([k, v]) => (
+                  {[["Responses due", draft.due_on ? new Date(draft.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"], ["Line items", String(draft.lines.length)], ["Quantities", `${qtyLabels(draft.qty_basis || "annual").short}${(draft.qty_basis || "annual") !== "total" ? `, ±${draft.qty_variation_pct ?? 25}%` : ""}`], ["Questionnaire", `${draft.questionnaire.length} questions`], ["Suppliers invited", String(chosen.length)], ["Currency", draft.currency || "Not set"], ["Price basis", draft.price_basis || "Not set"]].map(([k, v]) => (
                     <div key={k}><dt className="text-fg-3">{k}</dt><dd className="mt-0.5 font-semibold text-fg">{v}</dd></div>
                   ))}
                 </dl>

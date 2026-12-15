@@ -1,5 +1,6 @@
 "use client";
 import { Fragment, useMemo, useState } from "react";
+import { labelsFor } from "@/lib/qty";
 import clsx from "clsx";
 import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
 import { LINE_GROUPS, analysisSheet, fileSlug } from "@/lib/exportSheets";
@@ -73,7 +74,7 @@ export default function AnalysisPage() {
             <thead>
               <tr>
                 <th className="sticky left-0 z-[3] w-[260px] min-w-[240px] bg-subtle align-bottom">Item</th>
-                <th className="num align-bottom">Annual qty</th>
+                <th className="num align-bottom">{labelsFor(cmp).qty}</th>
                 {showLy && hasBase && <th className="num align-bottom"><Tip content="What we pay today for the same item and specification, whichever supplier holds it. Weighted by contracted volumes."><span className="cursor-help border-b border-dotted border-fg-4">Current price</span></Tip></th>}
                 {vendors.map((v) => {
                   const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
@@ -118,7 +119,7 @@ export default function AnalysisPage() {
             </tbody>
             <tfoot>
               <tr className="bg-subtle">
-                <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">Annual value of priced lines</td>
+                <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">{labelsFor(cmp).value} of priced lines</td>
                 <td className="border-t border-border" />
                 {showLy && hasBase && <td className="border-t border-border" />}
                 {vendors.map((v) => <td key={v.vendor.id} className="tnum border-l border-t border-border px-3 py-3 text-right font-bold text-fg">{money(v.total_normalized_quoted_lines)}<div className="text-[11.5px] font-medium text-fg-3">{v.lines_quoted} of {cmp.lines.length} lines</div></td>)}

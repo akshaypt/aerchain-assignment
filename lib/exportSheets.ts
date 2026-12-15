@@ -1,6 +1,7 @@
 import type { Cell, Comparison, RfxLine, VendorSummary } from "./types";
 import type { ScenarioResult } from "./scenario";
 import type { Cellv, SheetSpec } from "./sheets";
+import { labelsFor as ql } from "./qty";
 
 export const LINE_GROUPS: { key: string; label: string; test: (l: RfxLine) => boolean }[] = [
   { key: "3", label: "3-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 3 },
@@ -21,7 +22,7 @@ export const BASIS = "Unit prices in INR per piece or set, excluding GST, delive
 /** The Bid analysis grid exactly as shown: same suppliers, price view and last-year column. */
 export function analysisSheet(cmp: Comparison, o: { mode: "normalized" | "quoted"; hideRisk: boolean; showLy: boolean }): SheetSpec {
   const vs = cmp.vendors.filter((v) => !(o.hideRisk && v.trust.level === "blocked"));
-  const columns: SheetSpec["columns"] = [{ header: "Line", width: 6, fmt: "int" }, { header: "Item", width: 42 }, { header: "Annual qty", fmt: "int", width: 12 }];
+  const columns: SheetSpec["columns"] = [{ header: "Line", width: 6, fmt: "int" }, { header: "Item", width: 42 }, { header: ql(cmp).qty, fmt: "int", width: 12 }];
   if (o.showLy) columns.push({ header: "Current price", fmt: "inr", width: 13 });
   for (const v of vs) columns.push({ header: v.vendor.short, fmt: o.mode === "normalized" ? "inr" : "text", width: 18 });
   const rows: Cellv[][] = [], tones: SheetSpec["tones"] = [], groupRows: number[] = [];
@@ -48,7 +49,7 @@ export function analysisSheet(cmp: Comparison, o: { mode: "normalized" | "quoted
     name: "Bid analysis", title: cmp.rfx.title,
     notes: [stamp(cmp), o.mode === "normalized" ? BASIS : "Prices as each supplier wrote them, before any conversion.", `Green: lowest, red: highest among suppliers that can be awarded.${o.hideRisk ? " High-risk suppliers hidden." : ""}`, ...(o.showLy ? ["Current price: what we pay today for the same item and specification, volume-weighted across current contracts."] : [])],
     columns, rows, tones, groupRows,
-    totalRow: o.mode === "normalized" ? ["", "Annual value of priced lines", null, ...(o.showLy ? [null] : []), ...vs.map((v) => Math.round(v.total_normalized_quoted_lines))] : undefined,
+    totalRow: o.mode === "normalized" ? ["", `${ql(cmp).value} of priced lines`, null, ...(o.showLy ? [null] : []), ...vs.map((v) => Math.round(v.total_normalized_quoted_lines))] : undefined,
   };
 }
 
@@ -59,7 +60,7 @@ export function comparisonPack(cmp: Comparison): SheetSpec[] {
   const usd = cmp.fx.find((f) => f.pair === "USD/INR");
   const summary: SheetSpec = {
     name: "Summary", title: `${cmp.rfx.title}: supplier summary`, notes: [stamp(cmp), BASIS],
-    columns: [{ header: "Supplier", width: 30 }, { header: "Responded" }, { header: "Lines priced", fmt: "int" }, { header: "Annual value of priced lines", fmt: "inr0", width: 18 }, { header: "Qualification", width: 22 }, { header: "Questionnaire score (only if pass/fail met)", fmt: "int", width: 16 }, { header: "KYB", width: 12 }, { header: "Risk" }, { header: "Payment terms", width: 22 }, { header: "Lead time (days)", fmt: "int" }, { header: "Freight", width: 26 }, { header: "GST", width: 18 }],
+    columns: [{ header: "Supplier", width: 30 }, { header: "Responded" }, { header: "Lines priced", fmt: "int" }, { header: `${ql(cmp).value} of priced lines`, fmt: "inr0", width: 18 }, { header: "Qualification", width: 22 }, { header: "Questionnaire score (only if pass/fail met)", fmt: "int", width: 16 }, { header: "KYB", width: 12 }, { header: "Risk" }, { header: "Payment terms", width: 22 }, { header: "Lead time (days)", fmt: "int" }, { header: "Freight", width: 26 }, { header: "GST", width: 18 }],
     rows: vs.map((v) => [v.vendor.name, v.responded ? "Yes" : "No", v.lines_quoted, Math.round(v.total_normalized_quoted_lines), qualLabel(v.questionnaire), v.questionnaire.submitted && v.questionnaire.knockouts_ok ? v.questionnaire.score : v.questionnaire.borderline ? v.questionnaire.score : null, v.kyb.label, RISK[v.trust.level], v.terms.payment_terms, v.terms.lead_time_days, v.terms.freight, v.terms.tax]),
     tones: vs.flatMap((v, r) => [
       ...(v.trust.level === "blocked" ? [{ r, c: 7, tone: "bad" as const }] : []),
@@ -68,7 +69,7 @@ export function comparisonPack(cmp: Comparison): SheetSpec[] {
   };
   const grid = (name: string, val: (c: Cell) => Cellv, fmt: "inr" | "text"): SheetSpec => ({
     name, notes: [stamp(cmp)],
-    columns: [{ header: "Line", width: 6, fmt: "int" }, { header: "Item", width: 42 }, { header: "Annual qty", fmt: "int" }, ...vs.map((v) => ({ header: v.vendor.short, fmt, width: fmt === "text" ? 34 : 16 }))],
+    columns: [{ header: "Line", width: 6, fmt: "int" }, { header: "Item", width: 42 }, { header: ql(cmp).qty, fmt: "int" }, ...vs.map((v) => ({ header: v.vendor.short, fmt, width: fmt === "text" ? 34 : 16 }))],
     rows: cmp.lines.map((l) => [l.line_no, desc(l), l.annual_qty, ...vs.map((v) => val(cellOf(cmp, v.vendor.id, l.line_no)))]),
   });
   const qs: SheetSpec = {
@@ -119,12 +120,12 @@ export function scenarioSheets(cmp: Comparison, r: ScenarioResult, title: string
   return [
     {
       name: "Line award", title, notes: [stamp(cmp), `Rules: ${rules}`, BASIS],
-      columns: [{ header: "Line", fmt: "int", width: 6 }, { header: "Code", width: 11 }, { header: "Item", width: 40 }, { header: "Annual qty", fmt: "int" }, { header: "Supplier", width: 22 }, { header: "Unit price", fmt: "inr", width: 12 }, { header: "Annual value", fmt: "inr0", width: 15 }, { header: "Confidence", width: 11 }, { header: "Next best", width: 22 }, { header: "KYB", width: 24 }, { header: "Notes", width: 50 }],
+      columns: [{ header: "Line", fmt: "int", width: 6 }, { header: "Code", width: 11 }, { header: "Item", width: 40 }, { header: ql(cmp).qty, fmt: "int" }, { header: "Supplier", width: 22 }, { header: "Unit price", fmt: "inr", width: 12 }, { header: ql(cmp).value, fmt: "inr0", width: 15 }, { header: "Confidence", width: 11 }, { header: "Next best", width: 22 }, { header: "KYB", width: 24 }, { header: "Notes", width: 50 }],
       rows: awardRows, tones, totalRow: ["", "", "Total", null, "", null, r.total_value, "", "", "", ""],
     },
     {
       name: "Supplier split", notes: [stamp(cmp)],
-      columns: [{ header: "Supplier", width: 24 }, { header: "Lines", fmt: "int" }, { header: "Share", fmt: "pct" }, { header: "Annual value", fmt: "inr0", width: 15 }, { header: "Qualification", width: 22 }, { header: "KYB", width: 14 }, { header: "Risk" }],
+      columns: [{ header: "Supplier", width: 24 }, { header: "Lines", fmt: "int" }, { header: "Share", fmt: "pct" }, { header: ql(cmp).value, fmt: "inr0", width: 15 }, { header: "Qualification", width: 22 }, { header: "KYB", width: 14 }, { header: "Risk" }],
       rows: r.by_vendor.map((b) => { const vv = v(b.vendor); return [b.vendor, b.lines, b.share_pct / 100, b.value, vv ? qualLabel(vv.questionnaire) : null, vv?.kyb.label ?? null, vv ? RISK[vv.trust.level] : null]; }),
       totalRow: ["Total", r.awards.length, 1, r.total_value, "", "", ""],
     },

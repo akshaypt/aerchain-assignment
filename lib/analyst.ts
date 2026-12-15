@@ -1,3 +1,4 @@
+import { qtyBasis, qtyLabels } from "./qty";
 import path from "path";
 import initSqlJs, { Database } from "sql.js";
 import ExcelJS from "exceljs";
@@ -75,6 +76,7 @@ ${v}
 
 Data available through tools:
 ${SCHEMA_DOC}
+Quantity basis for this event: ${qtyLabels(qtyBasis(cmp.rfx.terms)).basis}. lines.annual_qty holds the RFQ quantity on that basis; call values "${qtyLabels(qtyBasis(cmp.rfx.terms)).value.toLowerCase()}" rather than annual unless the basis is annual.
 
 How you work:
 - NEVER do arithmetic in your head or invent numbers (including percentages and differences: use the *_pct fields the tools return, or query_data to compute).

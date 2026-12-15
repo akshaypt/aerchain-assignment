@@ -4,6 +4,7 @@ import { useRfx } from "@/components/store";
 import { Badge, Card, KV } from "@/components/ui";
 import { lintDraft, type Draft, type DraftQ } from "@/lib/draft";
 import { describeScoring } from "@/lib/scoring";
+import { qtyBasis, qtyLabels } from "@/lib/qty";
 
 export default function RfqPage() {
   const { state } = useRfx();
@@ -29,12 +30,12 @@ export default function RfqPage() {
           ]} />
         </Card>
         <Card title="Commercial terms">
-          <KV cols={2} items={[["Price basis", r.terms.price_basis], ["Delivery", r.terms.delivery], ["Payment terms", r.terms.payment], ["Contract period", r.terms.validity], ["Quality", r.terms.quality], ["Quote unit", "Per piece; per set for partitions"]]} />
+          <KV cols={2} items={[["Quantities", (() => { const b = qtyBasis(r.terms); return `${qtyLabels(b).basis}${b !== "total" ? `, actual orders may vary ±${r.terms.qty_variation_pct || 25}%` : ""}`; })()], ["Price basis", r.terms.price_basis], ["Delivery", r.terms.delivery], ["Payment terms", r.terms.payment], ["Contract period", r.terms.validity], ["Quality", r.terms.quality], ["Quote unit", "Per piece; per set for partitions"]]} />
         </Card>
         <Card title="Line items" description={`${cmp.lines.length} items. Board construction is liner and flute GSM.`} flush>
           <div className="scroll-thin max-h-[560px] overflow-auto">
             <table className="dt">
-              <thead><tr><th className="num">#</th><th>Item code</th><th>Description</th><th className="num">Ply</th><th>Board (GSM)</th><th className="num">Annual qty</th><th>Unit</th></tr></thead>
+              <thead><tr><th className="num">#</th><th>Item code</th><th>Description</th><th className="num">Ply</th><th>Board (GSM)</th><th className="num">{qtyLabels(qtyBasis(r.terms)).qty}</th><th>Unit</th></tr></thead>
               <tbody>
                 {cmp.lines.map((l) => (
                   <tr key={l.line_no}>

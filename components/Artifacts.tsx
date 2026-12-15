@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChevronDown, Download, FileSpreadsheet } from "lucide-react";
 import { useRfx } from "./store";
+import { labelsFor } from "@/lib/qty";
 import { downloadWorkbook } from "./download";
 import { fileSlug, scenarioSheets, tableSheet } from "@/lib/exportSheets";
 import type { WorkbookSpec } from "@/lib/sheets";
@@ -110,6 +111,8 @@ function ChartArt({ a }: { a: Extract<Artifact, { kind: "chart" }> }) {
 
 export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scenario" }>; onUse?: (r: Extract<Artifact, { kind: "scenario" }>) => void }) {
   const [open, setOpen] = useState(false);
+  const { state } = useRfx();
+  const ql = labelsFor(state!.cmp);
   const r = a.result;
   const ly = r.comparisons[0];
   return (
@@ -150,7 +153,7 @@ export function ScenarioCard({ a, onUse }: { a: Extract<Artifact, { kind: "scena
       {open && (
         <div className="scroll-thin max-h-[340px] overflow-auto border-t border-border">
           <table className="dt">
-            <thead><tr><th className="num">Line</th><th>Item</th><th>Supplier</th><th className="num">Unit price</th><th className="num">Annual value</th><th>Next best</th><th>Confidence</th></tr></thead>
+            <thead><tr><th className="num">Line</th><th>Item</th><th>Supplier</th><th className="num">Unit price</th><th className="num">{ql.value}</th><th>Next best</th><th>Confidence</th></tr></thead>
             <tbody>
               {r.awards.map((w) => (
                 <tr key={w.line_no}>

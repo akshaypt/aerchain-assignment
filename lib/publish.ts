@@ -43,7 +43,7 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   const ins = await d.from("rfx").insert({
     id, ref, title: draft.title || "Untitled RFQ", category: draft.category || "Corrugated packaging", currency: draft.currency || "INR", status: "published",
     buyer: base?.buyer || {}, assumptions: base?.assumptions || {},
-    terms: { delivery: draft.delivery_terms, price_basis: draft.price_basis, payment: draft.payment_terms, validity: draft.validity, quality: draft.other_terms.join("; "), freight: draft.freight, quote_unit: draft.quote_unit },
+    terms: { delivery: draft.delivery_terms, price_basis: draft.price_basis, payment: draft.payment_terms, validity: draft.validity, quality: draft.other_terms.join("; "), freight: draft.freight, quote_unit: draft.quote_unit, qty_basis: draft.qty_basis || "annual", qty_variation_pct: String(draft.qty_variation_pct ?? 25) },
     pass_rule: { min_score: Math.round(maxScore * ((draft.pass_mark ?? 60) / 100)), max_score: maxScore, knockouts_must_be_verified_yes: true },
     issued_on: now.toISOString().slice(0, 10), due_on: draft.due_on || null,
   });

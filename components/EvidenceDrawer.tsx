@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { labelsFor } from "@/lib/qty";
 import Link from "next/link";
 import clsx from "clsx";
 import { Tabs } from "radix-ui";
@@ -89,8 +90,8 @@ export function EvidenceSheet() {
 
                 <dl className="grid grid-cols-2 gap-4 rounded-[10px] border border-border bg-subtle p-4 text-[13px]">
                   <div><dt className="text-fg-3">As quoted</dt><dd className="mt-0.5 font-semibold text-fg">{c.quoted || "Not quoted"}</dd></div>
-                  <div><dt className="text-fg-3">Annual quantity</dt><dd className="tnum mt-0.5 font-semibold text-fg">{l.annual_qty.toLocaleString("en-IN")} {l.uom}s</dd></div>
-                  <div><dt className="text-fg-3">Annual value</dt><dd className="tnum mt-0.5 font-semibold text-fg">{c.normalized != null ? inr(c.normalized * l.annual_qty, 0) : "Not available"}</dd></div>
+                  <div><dt className="text-fg-3">{labelsFor(state!.cmp).qty}</dt><dd className="tnum mt-0.5 font-semibold text-fg">{l.annual_qty.toLocaleString("en-IN")} {l.uom}s</dd></div>
+                  <div><dt className="text-fg-3">{labelsFor(state!.cmp).value}</dt><dd className="tnum mt-0.5 font-semibold text-fg">{c.normalized != null ? inr(c.normalized * l.annual_qty, 0) : "Not available"}</dd></div>
                   <div><dt className="text-fg-3">Source</dt><dd className="mt-0.5 truncate font-semibold text-fg">{c.source?.doc || "None"}</dd></div>
                 </dl>
 

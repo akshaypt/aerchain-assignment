@@ -1,5 +1,6 @@
 "use client";
 import { Suspense, useMemo, useState } from "react";
+import { labelsFor } from "@/lib/qty";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
@@ -54,6 +55,7 @@ function Overview() {
   const name = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || "";
   const grouped = groupIssues(open);
   const attention = grouped.slice(0, 7);
+  const ql = labelsFor(cmp);
 
   const [chosen, setChosen] = useState<(typeof opts)[number] | null>(null);
   if (awaiting) return <Awaiting />;
@@ -72,9 +74,9 @@ function Overview() {
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-6">
-          <Card title="Award options" description="Annual value at this year's volumes. Prices excl. GST, delivered to Chakan." flush>
+          <Card title="Award options" description={`${ql.value} at the RFQ's ${ql.short} quantities. Prices excl. GST, delivered to Chakan.`} flush>
             <table className="dt">
-              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">Annual value</th><th className="num">vs current prices</th><th /></tr></thead>
+              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">{ql.value}</th><th className="num">vs current prices</th><th /></tr></thead>
               <tbody>
                 {opts.map((o) => {
                   const ly = o.r.comparisons[0];

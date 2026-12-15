@@ -28,7 +28,7 @@ if (args.has("--reset")) {
 
 const r = world.rfx;
 ok(await db.from("rfx").upsert({
-  id: RFX, ref: r.ref, title: r.title, category: r.category, currency: r.currency, status: "evaluating", buyer: world.buyer, terms: r.terms,
+  id: RFX, ref: r.ref, title: r.title, category: r.category, currency: r.currency, status: "evaluating", buyer: world.buyer, terms: { ...r.terms, qty_basis: "annual", qty_variation_pct: "25" },
   pass_rule: r.pass_rule, assumptions: world.assumptions, issued_on: r.issued_on, due_on: r.due_on,
 }), "rfx");
 ok(await db.from("rfx_lines").upsert(r.lines.map((l: any) => ({ rfx_id: RFX, line_no: l.line_no, code: l.code, description: l.description, uom: l.uom, annual_qty: l.annual_qty, spec: l.spec }))), "lines");

@@ -4,11 +4,12 @@ import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import { AlertTriangle, CheckCircle2, Download, FileUp, MessageSquareText, Paperclip, RotateCcw, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { Badge, Button, Card, Composer, Dialog, IconButton, KV } from "@/components/ui";
+import { Badge, Button, Card, Composer, Dialog, IconButton, Input, KV, Select } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
 import { EMPTY_DRAFT, lintDraft, type Draft } from "@/lib/draft";
 import { PublishDialog } from "@/components/PublishDialog";
 import { QuestionnaireEditor } from "@/components/QuestionnaireEditor";
+import { qtyLabels } from "@/lib/qty";
 import { IMPORT_STAGES, StageList, TableSkeleton, ThinkingDots, runStaged } from "@/components/loading";
 
 type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string; stage?: string; kind?: "import" };
@@ -192,11 +193,16 @@ export default function NewEventPage() {
               <Card title={draft.title || "Untitled RFQ"} description={draft.plant || undefined}>
                 <KV cols={3} items={[["Responses due", draft.due_on || null], ["Currency", draft.currency || null], ["Quote unit", draft.quote_unit || null], ["Price basis", draft.price_basis || null], ["Delivery", draft.delivery_terms || null], ["Freight", draft.freight || null], ["Payment terms", draft.payment_terms || null], ["Contract period", draft.validity || null]]} />
               </Card>
-              <Card title="Line items" description={`${draft.lines.length} items. Highlighted cells are missing.`} flush>
+              <Card title="Line items" description={`${draft.lines.length} items. Highlighted cells are missing.`} flush
+                actions={<div className="flex flex-wrap items-center gap-2 text-[13px] text-fg-2">
+                  <span>Quantities</span>
+                  <div className="w-[230px]"><Select label="Quantity basis" value={draft.qty_basis || "annual"} onChange={(v) => setDraft({ ...draft, qty_basis: v as Draft["qty_basis"] })} options={[{ value: "annual", label: "Estimated annual (rate contract)" }, { value: "period", label: "Estimated for contract period" }, { value: "total", label: "Firm total (one-time buy)" }]} /></div>
+                  {(draft.qty_basis || "annual") !== "total" && <label className="flex items-center gap-1.5">± <span className="w-[56px]"><Input type="number" min={0} max={50} className="h-9 text-right" value={draft.qty_variation_pct ?? 25} onChange={(e) => setDraft({ ...draft, qty_variation_pct: Math.max(0, Math.min(50, Number(e.target.value) || 0)) })} aria-label="Allowed variation in actual orders (%)" /></span>%</label>}
+                </div>}>
                 {!draft.lines.length && busy ? <div className="p-4"><TableSkeleton rows={6} cols={6} /></div> : draft.lines.length ? (
                   <div className="scroll-thin max-h-[480px] overflow-auto">
                     <table className="dt min-w-[720px]">
-                      <thead><tr><th className="num">#</th><th>Description</th><th>Type</th><th className="num">Ply</th><th>Size (mm)</th><th>Board (GSM)</th><th className="num">Annual qty</th></tr></thead>
+                      <thead><tr><th className="num">#</th><th>Description</th><th>Type</th><th className="num">Ply</th><th>Size (mm)</th><th>Board (GSM)</th><th className="num">{qtyLabels(draft.qty_basis || "annual").qty}</th></tr></thead>
                       <tbody>
                         {draft.lines.map((l) => (
                           <tr key={l.line_no}>

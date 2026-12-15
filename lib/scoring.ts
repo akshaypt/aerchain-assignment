@@ -2,7 +2,7 @@
  * Scoring rules for numeric questionnaire answers: comma-separated bands, each a comparison or range
  * followed by full, half or zero. Example: "<=10 full, 11-15 half, >15 zero".
  */
-const BAND = /^(?:(>=|<=|>|<)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?))\s+(full|half|zero)$/i;
+const BAND = /^(?:(>=|<=|>|<)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?))\s+(full|half|zero)\b[\w\s]*$/i;
 
 export function ruleValid(rule: string | null | undefined): boolean {
   if (!rule || !rule.trim()) return false;

@@ -10,7 +10,8 @@ function compactDraft(d: Draft) {
   const qs = d.questionnaire.map((q) => `${q.q_no}. ${q.text} [${q.type}] ${q.knockout ? "[pass/fail]" : `[${q.weight || 0} pts${q.rule ? `; rule: ${q.rule}` : ""}]`}`).join("\n");
   const gaps = lintDraft(d).filter((x) => !x.ok).map((x) => `- ${x.label}: ${x.fix}`).join("\n");
   return `Header: ${head}${d.other_terms.length ? `\nOther terms: ${d.other_terms.join("; ")}` : ""}
-Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|annual qty|unit:
+Quantity basis: ${d.qty_basis || "annual"}${(d.qty_basis || "annual") !== "total" ? ` (±${d.qty_variation_pct ?? 25}%)` : ""}
+Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|qty|unit:
 ${lines || "(none)"}
 Questionnaire (${d.questionnaire.length}; pass mark ${d.pass_mark ?? 60}):
 ${qs || "(none)"}
@@ -45,6 +46,8 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
               price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" }, payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" },
               other_terms: { type: "array", items: { type: "string" } },
               pass_mark: { type: "number", description: "Minimum questionnaire score out of 100 to qualify (default 60)" },
+              qty_basis: { type: "string", enum: ["annual", "period", "total"], description: "annual = estimated annual usage (rate contract, default); period = estimated for a contract period that is not 12 months; total = firm quantity for a one-time buy" },
+              qty_variation_pct: { type: "number", description: "For estimated quantities: how far actual orders may vary (default 25)" },
             },
           },
           lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
@@ -85,7 +88,7 @@ Edit the draft with ONE apply_changes call per turn that contains every change (
 Reply in 2-4 short sentences: what you changed, then at most two questions about facts only the buyer knows.
 Prevent incomparable quotes: set tax basis (excluding GST), delivery basis (delivered to plant, freight included), quote unit (per piece; per set for partitions; never per kg), currency (INR), ply, board GSM and dimensions for every line, annual quantities, and pass/fail questions, called knockout in the data (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration).
 Line items: every line needs a specific description (e.g. "Corrugated box RSC 3-ply", "Die-cut mailer 3-ply E-flute", "Partition set 5-ply"), its type, its ply and its board GSM. Fill board GSM with the standard for the ply (3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200) unless the buyer gave one, and say so in your reply.
-Never invent quantities or dimensions the buyer did not give. Leave them empty and ask for them.
+Quantities: rate contracts use estimated annual quantities (qty_basis annual); set period if the contract runs for another length, or total for a one-time purchase. If unclear, keep annual and ask. Never invent quantities or dimensions the buyer did not give. Leave them empty and ask for them.
 In replies to the buyer, call knockout questions "pass/fail questions". Questionnaire: when creating one, include the three pass/fail questions (knockout: true) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content. Scored questions carry points that total exactly 100 (pass/fail questions carry 0), and every number question gets a scoring rule in the band format. Keep the pass mark at 60 unless the buyer says otherwise. Mention the points and pass mark briefly in your reply so the buyer can change them.
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 

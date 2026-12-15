@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { labelsFor } from "@/lib/qty";
 import clsx from "clsx";
 import { AlertTriangle, CheckCircle2, FileSpreadsheet, Gavel, History, MessageSquareText, Printer, Send, SlidersHorizontal } from "lucide-react";
 import { downloadWorkbook } from "@/components/download";
@@ -246,7 +247,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
         <div>
           <h3 className="t-section">Recommendation</h3>
           <p className="mt-2 text-[14px] leading-6 text-fg">
-            Award {r.awards.length} of {cmp.lines.length} line items with an annual value of <strong>{money(r.total_value)}</strong>
+            Award {r.awards.length} of {cmp.lines.length} line items with {labelsFor(cmp).valueOf} of <strong>{money(r.total_value)}</strong>
             {r.by_vendor.length > 0 && <> to {r.by_vendor.map((b, i) => <span key={b.vendor}>{i > 0 && (i === r.by_vendor.length - 1 ? " and " : ", ")}<strong>{b.vendor}</strong> ({b.lines} lines)</span>)}</>}.
             {kybPending.length > 0 && <> The award to {kybPending.map((v) => v.vendor.short).join(" and ")} is conditional on completing supplier onboarding (KYB) before the first purchase order.</>}
           </p>
@@ -260,7 +261,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
           <div className="mt-4 text-[12.5px] text-fg-3"><span className="font-semibold text-fg-2">Rules applied: </span>{r.rules.join("; ")}.</div>
         </div>
         <dl className="grid grid-cols-2 content-start gap-4">
-          <div className="rounded-[10px] bg-subtle p-4"><dt className="text-[12px] text-fg-3">Annual value</dt><dd className="tnum mt-1 text-[20px] font-bold text-fg">{money(r.total_value)}</dd></div>
+          <div className="rounded-[10px] bg-subtle p-4"><dt className="text-[12px] text-fg-3">{labelsFor(cmp).value}</dt><dd className="tnum mt-1 text-[20px] font-bold text-fg">{money(r.total_value)}</dd></div>
           <div className="rounded-[10px] bg-subtle p-4">
             <dt className="text-[12px] text-fg-3">vs current prices</dt>
             <dd className={clsx("tnum mt-1 text-[20px] font-bold", base?.scenario_vs_this_pct == null ? "text-fg-3" : base.scenario_vs_this_pct <= 0 ? "text-success" : "text-warning")}>{base?.scenario_vs_this_pct != null ? pct(base.scenario_vs_this_pct) : "No baseline"}</dd>
@@ -274,7 +275,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
         <h3 className="t-section">Supplier split</h3>
         <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-muted">{r.by_vendor.map((b, i) => <div key={b.vendor} style={{ width: `${b.share_pct}%`, background: PALETTE[i] }} />)}</div>
         <table className="dt mt-4">
-          <thead><tr><th>Supplier</th><th>Qualification</th><th>KYB</th><th>Risk</th><th className="num">Lines</th><th className="num">Share</th><th className="num">Annual value</th></tr></thead>
+          <thead><tr><th>Supplier</th><th>Qualification</th><th>KYB</th><th>Risk</th><th className="num">Lines</th><th className="num">Share</th><th className="num">{labelsFor(cmp).value}</th></tr></thead>
           <tbody>
             {r.by_vendor.map((b, i) => {
               const n = r.awarded_vendor_notes.find((x) => x.vendor === b.vendor);
@@ -331,7 +332,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
         <h3 className="t-section">Line item award</h3>
         <div className="overflow-x-auto">
           <table className="dt mt-3 min-w-[760px]">
-            <thead><tr><th className="num">#</th><th>Item</th><th className="num">Annual qty</th><th>Supplier</th><th className="num">Unit price</th><th className="num">Current price</th><th className="num">Annual value</th><th>Next best</th></tr></thead>
+            <thead><tr><th className="num">#</th><th>Item</th><th className="num">{labelsFor(cmp).qty}</th><th>Supplier</th><th className="num">Unit price</th><th className="num">Current price</th><th className="num">Annual value</th><th>Next best</th></tr></thead>
             <tbody>
               {r.awards.map((a) => {
                 const b = cmp.baseline.find((x) => x.line_no === a.line_no);

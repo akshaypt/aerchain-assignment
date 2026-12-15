@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { labelsFor } from "@/lib/qty";
 import { useRouter } from "next/navigation";
 import { Gavel } from "lucide-react";
 import { useRfx } from "./store";
@@ -14,7 +15,7 @@ import type { ScenarioParams, ScenarioResult } from "@/lib/scenario";
 export function DecisionDialog({ open, onOpenChange, title, params, preview, source, onDone }: {
   open: boolean; onOpenChange: (v: boolean) => void; title: string; params: ScenarioParams; preview: ScenarioResult; source: "analyst" | "manual"; onDone?: () => void;
 }) {
-  const { id, toast } = useRfx();
+  const { id, toast, state } = useRfx();
   const router = useRouter();
   const [name, setName] = useState(title);
   const [why, setWhy] = useState("");
@@ -41,7 +42,7 @@ export function DecisionDialog({ open, onOpenChange, title, params, preview, sou
       footer={<><Button onClick={() => onOpenChange(false)}>Cancel</Button><Button variant="primary" icon={<Gavel className="size-4" />} loading={busy} disabled={why.trim().length < 10 || !name.trim()} onClick={record}>Record decision</Button></>}>
       <div className="space-y-4">
         <dl className="grid grid-cols-3 gap-3 rounded-[10px] bg-subtle p-3.5 text-[13px]">
-          <div><dt className="text-fg-3">Annual value</dt><dd className="tnum mt-0.5 font-bold text-fg">{money(preview.total_value)}</dd></div>
+          <div><dt className="text-fg-3">{labelsFor(state!.cmp).value}</dt><dd className="tnum mt-0.5 font-bold text-fg">{money(preview.total_value)}</dd></div>
           <div><dt className="text-fg-3">Lines awarded</dt><dd className="tnum mt-0.5 font-bold text-fg">{preview.awards.length}{preview.uncovered_lines.length ? ` (${preview.uncovered_lines.length} open)` : ""}</dd></div>
           <div><dt className="text-fg-3">vs current prices</dt><dd className="tnum mt-0.5 font-bold text-fg">{base?.scenario_vs_this_pct != null ? pct(base.scenario_vs_this_pct) : "No baseline"}</dd></div>
           <div className="col-span-3"><dt className="text-fg-3">Suppliers</dt><dd className="mt-0.5 text-fg">{preview.by_vendor.map((b) => `${b.vendor} ${b.share_pct}%`).join(", ")}</dd></div>
