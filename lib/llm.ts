@@ -31,8 +31,8 @@ const gemini = () =>
   (_gemini ??= new OpenAI({
     apiKey: process.env.GEMINI_API_KEY || "proxy-injected",
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
-    maxRetries: 3,
-    timeout: 240_000,
+    maxRetries: 0, // retries and model fallback are handled by geminiChain
+    timeout: 150_000,
   }));
 let _claude: Anthropic | null = null;
 const claude = () => (_claude ??= new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 3 }));
@@ -104,13 +104,14 @@ async function geminiChain<T extends { model?: string }>(task: "extract" | "agen
   let last: unknown;
   for (const m of chain) {
     try {
-      const r = await withRetry(() => call(m), 2);
+      const r = await withRetry(() => call(m), 1);
       if (!r.model) r.model = m;
       return r;
     } catch (e) {
       last = e;
       const status = (e as { status?: number }).status;
-      if (status !== 429 && status !== 503 && status !== 500 && status !== 404) throw e;
+      // quota, overload, not-available and timeouts all move on to the next model
+      if (status && status !== 429 && status !== 503 && status !== 500 && status !== 504 && status !== 404) throw e;
     }
   }
   throw last;
