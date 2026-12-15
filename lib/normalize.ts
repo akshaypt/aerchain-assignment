@@ -9,6 +9,19 @@ import type {
 } from "./types";
 import type { VerificationResult } from "./extract";
 
+/** 1,2,3,5,7,8 -> "1-3, 5, 7-8" */
+export function ranges(ns: number[]): string {
+  const a = [...new Set(ns)].sort((x, y) => x - y);
+  const out: string[] = [];
+  for (let i = 0; i < a.length; i++) {
+    let j = i;
+    while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    out.push(j > i ? `${a[i]}-${a[j]}` : `${a[i]}`);
+    i = j;
+  }
+  return out.join(", ");
+}
+
 export const fmtINR = (n: number, d = 2) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 // ------------------------------------------------------------------ weight from spec
@@ -610,44 +623,44 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
   for (const s of vs) {
     const v = s.vendor;
     if (!s.responded) {
-      add({ vendor_id: v.id, severity: "warning", type: "NO_RESPONSE", title: `${v.short} has not responded`, detail: "No quotation received yet.", lines: [], ask: "Please share your quotation for the enquiry." });
+      add({ vendor_id: v.id, severity: "warning", type: "NO_RESPONSE", title: "No response received", detail: "No quotation received yet.", lines: [], ask: "Please share your quotation for the enquiry." });
       continue;
     }
     const vc = cells.filter((c) => c.vendor_id === v.id);
     const by = (code: string) => vc.filter((c) => c.flags.some((f) => f.code === code));
     const unclear = [...by("UNCLEAR_READ"), ...by("SECOND_READ_DISAGREES")].filter((c, i, a) => a.findIndex((x) => x.line_no === c.line_no) === i);
-    if (unclear.length) add({ vendor_id: v.id, severity: "warning", type: "UNCLEAR", title: `Unreadable or uncertain price${unclear.length > 1 ? "s" : ""} from ${v.short}`, detail: unclear.map((c) => `Line ${c.line_no}: read as ${c.quoted}. ${c.flags.find((f) => f.code === "UNCLEAR_READ" || f.code === "SECOND_READ_DISAGREES")?.message}`).join("\n"), lines: unclear.map((c) => c.line_no), ask: `Please confirm your rate for ${unclear.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join(", ")}; it is not clearly legible in the copy we received.` });
+    if (unclear.length) add({ vendor_id: v.id, severity: "warning", type: "UNCLEAR", title: `Price${unclear.length > 1 ? "s" : ""} not clearly legible`, detail: unclear.map((c) => `Line ${c.line_no}: read as ${c.quoted}. ${c.flags.find((f) => f.code === "UNCLEAR_READ" || f.code === "SECOND_READ_DISAGREES")?.message}`).join("\n"), lines: unclear.map((c) => c.line_no), ask: `Please confirm your rate for ${unclear.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join(", ")}; it is not clearly legible in the copy we received.` });
     const corrected = by("HAND_CORRECTED");
-    if (corrected.length) add({ vendor_id: v.id, severity: "info", type: "HAND_CORRECTED", title: `Handwritten correction on ${v.short}'s rate card`, detail: corrected.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "HAND_CORRECTED")?.message}`).join("\n"), lines: corrected.map((c) => c.line_no), ask: `Please confirm the handwritten rate for ${corrected.map((c) => `line ${c.line_no}`).join(", ")} is final.` });
+    if (corrected.length) add({ vendor_id: v.id, severity: "info", type: "HAND_CORRECTED", title: "Handwritten correction on rate card", detail: corrected.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "HAND_CORRECTED")?.message}`).join("\n"), lines: corrected.map((c) => c.line_no), ask: `Please confirm the handwritten rate for ${corrected.map((c) => `line ${c.line_no}`).join(", ")} is final.` });
     const missing = vc.filter((c) => c.flags.some((f) => f.code === "NOT_ADDRESSED"));
-    if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${v.short} did not address ${missing.length} line${missing.length > 1 ? "s" : ""}`, detail: `Lines ${missing.map((c) => c.line_no).join(", ")} are absent from the response.`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
+    if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${missing.length} line${missing.length > 1 ? "s" : ""} not addressed`, detail: `Lines ${ranges(missing.map((c) => c.line_no))} are absent from the response.`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
     const regret = vc.filter((c) => c.status === "regret");
-    if (regret.length) add({ vendor_id: v.id, severity: "info", type: "REGRET", title: `${v.short} regretted ${regret.length} line${regret.length > 1 ? "s" : ""}`, detail: `Lines ${regret.map((c) => c.line_no).join(", ")}: explicitly declined.`, lines: regret.map((c) => c.line_no), ask: null });
+    if (regret.length) add({ vendor_id: v.id, severity: "info", type: "REGRET", title: `${regret.length} line${regret.length > 1 ? "s" : ""} declined`, detail: `Lines ${ranges(regret.map((c) => c.line_no))} were declined by the supplier.`, lines: regret.map((c) => c.line_no), ask: null });
     const est = by("WEIGHT_ESTIMATED");
-    if (est.length) add({ vendor_id: v.id, severity: "warning", type: "WEIGHT", title: `${v.short} quoted per kg: box weights are estimated`, detail: `${est.length} lines converted from per-kg using weights estimated from the spec. Actual board weight may differ by ±5%, moving the per-box price.`, lines: est.map((c) => c.line_no), ask: `You quoted per kg. Please share the actual weight per box (kg) for lines ${est.map((c) => c.line_no).join(", ")} so we can compare per-box prices.` });
+    if (est.length) add({ vendor_id: v.id, severity: "warning", type: "WEIGHT", title: "Quoted per kg; box weights estimated", detail: `${est.length} lines converted from per-kg prices using box weights estimated from the specification. Actual weights can differ by about 5%.`, lines: est.map((c) => c.line_no), ask: `You quoted per kg. Please share the actual weight per box (kg) for lines ${ranges(est.map((c) => c.line_no))} so we can compare per-box prices.` });
     const fr = by("FREIGHT_ESTIMATED");
-    if (fr.length) add({ vendor_id: v.id, severity: "warning", type: "FREIGHT", title: `${v.short}: "freight extra" with no rate`, detail: `Freight estimated at ₹${inp.rfx.assumptions.freight_inr_per_kg_default}/kg on ${fr.length} lines.`, lines: fr.map((c) => c.line_no), ask: "You mentioned freight is extra. Please confirm the freight charge to our Chakan plant (per kg or per trip)." });
+    if (fr.length) add({ vendor_id: v.id, severity: "warning", type: "FREIGHT", title: "Freight extra, rate not stated", detail: `Freight estimated at ₹${inp.rfx.assumptions.freight_inr_per_kg_default}/kg on ${fr.length} lines.`, lines: fr.map((c) => c.line_no), ask: "You mentioned freight is extra. Please confirm the freight charge to our Chakan plant (per kg or per trip)." });
     const tax = by("TAX_BASIS_UNKNOWN");
-    if (tax.length) add({ vendor_id: v.id, severity: "warning", type: "TAX_BASIS", title: `${v.short}: GST basis not stated`, detail: "Treated as ex-GST. If prices include GST, they are overstated by 18%.", lines: tax.map((c) => c.line_no), ask: "Please confirm whether your rates are exclusive or inclusive of GST." });
+    if (tax.length) add({ vendor_id: v.id, severity: "warning", type: "TAX_BASIS", title: "GST basis not stated", detail: "Prices are treated as excluding GST. If they include GST, they are overstated by 18%.", lines: tax.map((c) => c.line_no), ask: "Please confirm whether your rates are exclusive or inclusive of GST." });
     const inf = by("INFERRED_HISTORY");
-    if (inf.length) add({ vendor_id: v.id, severity: "info", type: "INFERRED", title: `${v.short}: ${inf.length} prices taken from last year's contract`, detail: `"${inf[0].source?.verbatim || "same as last year"}": resolved to contract prices for lines ${inf.map((c) => c.line_no).join(", ")}.`, lines: inf.map((c) => c.line_no), ask: `For lines ${inf.map((c) => c.line_no).join(", ")} you referred to last year's rates. Please confirm these are the rates in contract VAL/PKG/RC-2025-014 and that they are delivered prices.` });
+    if (inf.length) add({ vendor_id: v.id, severity: "info", type: "INFERRED", title: `${inf.length} prices taken from last year's contract`, detail: `"${inf[0].source?.verbatim || "same as last year"}": resolved to contract prices for lines ${ranges(inf.map((c) => c.line_no))}.`, lines: inf.map((c) => c.line_no), ask: `For lines ${ranges(inf.map((c) => c.line_no))} you referred to last year's rates. Please confirm these are the rates in contract VAL/PKG/RC-2025-014 and that they are delivered prices.` });
     const free = by("CONDITIONAL_FREE");
-    if (free.length) add({ vendor_id: v.id, severity: "warning", type: "FREE", title: `${v.short} offers line${free.length > 1 ? "s" : ""} ${free.map((c) => c.line_no).join(", ")} free with conditions`, detail: free[0].flags.find((f) => f.code === "CONDITIONAL_FREE")!.message, lines: free.map((c) => c.line_no), ask: `For line ${free.map((c) => c.line_no).join(", ")} you offered the item free with other orders. Please give a standalone price and the free-issue ratio.` });
+    if (free.length) add({ vendor_id: v.id, severity: "warning", type: "FREE", title: `Line${free.length > 1 ? "s" : ""} ${free.map((c) => c.line_no).join(", ")} offered free with conditions`, detail: free[0].flags.find((f) => f.code === "CONDITIONAL_FREE")!.message, lines: free.map((c) => c.line_no), ask: `For line ${free.map((c) => c.line_no).join(", ")} you offered the item free with other orders. Please give a standalone price and the free-issue ratio.` });
     const out_ = by("OUTLIER");
-    if (out_.length) add({ vendor_id: v.id, severity: "warning", type: "OUTLIER", title: `${v.short}: ${out_.length} price${out_.length > 1 ? "s" : ""} far from the pack`, detail: out_.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "OUTLIER")!.message}`).join("\n"), lines: out_.map((c) => c.line_no), ask: null });
+    if (out_.length) add({ vendor_id: v.id, severity: "warning", type: "OUTLIER", title: `${out_.length} price${out_.length > 1 ? "s" : ""} far from other quotes`, detail: out_.map((c) => `Line ${c.line_no}: ${c.flags.find((f) => f.code === "OUTLIER")!.message}`).join("\n"), lines: out_.map((c) => c.line_no), ask: null });
     const below = by("BELOW_MATERIAL_COST");
-    if (below.length) add({ vendor_id: v.id, severity: "warning", type: "BELOW_COST", title: `${v.short}: ${below.length} line${below.length > 1 ? "s" : ""} below material cost`, detail: `Lines ${below.map((c) => c.line_no).join(", ")} are priced below the estimated board cost alone.`, lines: below.map((c) => c.line_no), ask: null });
+    if (below.length) add({ vendor_id: v.id, severity: "warning", type: "BELOW_COST", title: `${below.length} line${below.length > 1 ? "s" : ""} below material cost`, detail: `Lines ${ranges(below.map((c) => c.line_no))} are priced below the estimated board cost.`, lines: below.map((c) => c.line_no), ask: null });
     const lowMatch = vc.filter((c) => c.reasons.some((r) => r.startsWith("Line match low")));
-    if (lowMatch.length) add({ vendor_id: v.id, severity: "warning", type: "MATCH", title: `${v.short}: uncertain line mapping`, detail: lowMatch.map((c) => `Line ${c.line_no}: ${c.reasons.find((r) => r.startsWith("Line match"))}`).join("\n"), lines: lowMatch.map((c) => c.line_no), ask: `Please confirm which of our line numbers your items correspond to: ${lowMatch.map((c) => c.line_no).join(", ")}.` });
+    if (lowMatch.length) add({ vendor_id: v.id, severity: "warning", type: "MATCH", title: "Uncertain line mapping", detail: lowMatch.map((c) => `Line ${c.line_no}: ${c.reasons.find((r) => r.startsWith("Line match"))}`).join("\n"), lines: lowMatch.map((c) => c.line_no), ask: `Please confirm which of our line numbers your items correspond to: ${lowMatch.map((c) => c.line_no).join(", ")}.` });
     const cond = vc.flatMap((c) => c.conditional.map((d) => ({ ...d, line: c.line_no }))).filter((d, i, a) => a.findIndex((x) => x.condition === d.condition) === i);
     for (const d of cond) {
       const ambiguous = d.condition_type === "sku_quantity_threshold";
-      add({ key: `${v.id}:COND:${d.condition}`, vendor_id: v.id, severity: ambiguous ? "warning" : "info", type: "CONDITIONAL_DISCOUNT", title: `${v.short}: conditional ${d.percent}% discount`, detail: `"${d.condition}". ${d.condition_type === "award_value_threshold" ? "Applied in award scenarios only when the awarded value crosses the threshold." : ambiguous ? "Unclear whether the threshold is per order or annual quantity. Not applied to the comparison until confirmed." : "Not applied automatically."}`, lines: [], ask: ambiguous ? `Your ${d.percent}% discount applies "${d.condition}". Is the 50,000-unit threshold per individual order or on the annual contracted quantity per SKU?` : null });
+      add({ key: `${v.id}:COND:${d.condition}`, vendor_id: v.id, severity: ambiguous ? "warning" : "info", type: "CONDITIONAL_DISCOUNT", title: `Conditional ${d.percent}% discount`, detail: `"${d.condition}". ${d.condition_type === "award_value_threshold" ? "Applied in award scenarios only when the awarded value crosses the threshold." : ambiguous ? "Unclear whether the threshold is per order or annual quantity. Not applied to the comparison until confirmed." : "Not applied automatically."}`, lines: [], ask: ambiguous ? `Your ${d.percent}% discount applies "${d.condition}". Is the 50,000-unit threshold per individual order or on the annual contracted quantity per SKU?` : null });
     }
     const q = s.questionnaire;
-    if (!q.submitted) add({ vendor_id: v.id, severity: "warning", type: "QUESTIONNAIRE", title: `${v.short} did not submit the questionnaire`, detail: "Cannot be counted as qualified until answered.", lines: [], ask: "Please complete the supplier questionnaire (10 questions) sent with the enquiry, with a copy of your ISO 9001 certificate." });
-    for (const a of q.answers.filter((x) => x.verified === "contradicted")) add({ key: `${v.id}:QCONTRA:${a.q_no}`, vendor_id: v.id, severity: "blocker", type: "QUESTIONNAIRE_CONTRADICTION", title: `${v.short}: Q${a.q_no} answer contradicted by evidence`, detail: a.note || "", lines: [], ask: /certificate/i.test(a.note || "") ? "The ISO 9001 certificate you attached has expired. Please share your current valid certificate." : null });
-    for (const t of s.trust.checks.filter((c) => c.severity === "blocker" || c.severity === "warning")) add({ key: `${v.id}:TRUST:${t.code}`, vendor_id: v.id, severity: t.severity as Issue["severity"], type: "TRUST", title: `${v.short}: ${t.label}`, detail: `${t.detail}${t.simulated ? " (source simulated in this demo)" : ""}`, lines: [], ask: null });
+    if (!q.submitted) add({ vendor_id: v.id, severity: "warning", type: "QUESTIONNAIRE", title: "Questionnaire not submitted", detail: "The supplier cannot qualify until the questionnaire is received.", lines: [], ask: "Please complete the supplier questionnaire (10 questions) sent with the enquiry, with a copy of your ISO 9001 certificate." });
+    for (const a of q.answers.filter((x) => x.verified === "contradicted")) add({ key: `${v.id}:QCONTRA:${a.q_no}`, vendor_id: v.id, severity: "blocker", type: "QUESTIONNAIRE_CONTRADICTION", title: `Questionnaire answer contradicted (Q${a.q_no})`, detail: a.note || "", lines: [], ask: /certificate/i.test(a.note || "") ? "The ISO 9001 certificate you attached has expired. Please share your current valid certificate." : null });
+    for (const t of s.trust.checks.filter((c) => c.severity === "blocker" || c.severity === "warning")) add({ key: `${v.id}:TRUST:${t.code}`, vendor_id: v.id, severity: t.severity as Issue["severity"], type: "TRUST", title: t.label, detail: `${t.detail}${t.simulated ? " (simulated source)" : ""}`, lines: [], ask: null });
   }
   const sevRank = { blocker: 0, warning: 1, info: 2 };
   return out.sort((a, b) => sevRank[a.severity] - sevRank[b.severity]);

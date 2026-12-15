@@ -1,0 +1,176 @@
+"use client";
+import { Fragment, useMemo, useState } from "react";
+import clsx from "clsx";
+import { AlertTriangle, Download, Info, SlidersHorizontal } from "lucide-react";
+import { post, useRfx } from "@/components/store";
+import { Badge, Button, Card, Dialog, Field, Input, Segmented, Switch } from "@/components/ui";
+import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
+import { inr, money } from "@/components/format";
+import type { Cell, RfxLine } from "@/lib/types";
+
+const GROUPS: { key: string; label: string; test: (l: RfxLine) => boolean }[] = [
+  { key: "3", label: "3-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 3 },
+  { key: "5", label: "5-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 5 },
+  { key: "7", label: "7-ply boxes", test: (l) => l.spec.type === "RSC" && l.spec.ply === 7 },
+  { key: "x", label: "Mailers, partitions, pads and sleeves", test: (l) => l.spec.type !== "RSC" },
+];
+
+export default function AnalysisPage() {
+  const { state, id, openCell, changed, refresh, toast } = useRfx();
+  const cmp = state!.cmp;
+  const [mode, setMode] = useState<"normalized" | "quoted">("normalized");
+  const [hideRisk, setHideRisk] = useState(false);
+  const [showLy, setShowLy] = useState(true);
+  const [assumptions, setAssumptions] = useState(false);
+  const vendors = cmp.vendors.filter((v) => !(hideRisk && v.trust.level === "blocked"));
+  const cell = (vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
+  const ly = (n: number) => cmp.history.filter((h) => h.line_no === n).sort((a, b) => a.unit_price_inr - b.unit_price_inr)[0]?.unit_price_inr ?? null;
+  const range = useMemo(() => {
+    const m = new Map<number, { lo: number; hi: number }>();
+    for (const l of cmp.lines) {
+      const xs = vendors.filter((v) => v.trust.level !== "blocked").map((v) => cell(v.vendor.id, l.line_no)).filter((c) => c.normalized != null).map((c) => c.normalized!);
+      if (xs.length) m.set(l.line_no, { lo: Math.min(...xs), hi: Math.max(...xs) });
+    }
+    return m;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cmp, vendors.length]);
+  const review = cmp.cells.filter((c) => c.normalized != null && c.confidence === "low").length;
+  const assumed = cmp.cells.filter((c) => c.confidence === "medium").length;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-5">
+          <Segmented label="Price view" value={mode} onChange={setMode} options={[{ value: "normalized", label: "Normalized" }, { value: "quoted", label: "As quoted" }]} />
+          <Switch id="ly" checked={showLy} onChange={setShowLy} label="Last year's price" />
+          <Switch id="risk" checked={hideRisk} onChange={setHideRisk} label="Hide high-risk suppliers" />
+        </div>
+        <div className="flex gap-2">
+          <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setAssumptions(true)}>Assumptions</Button>
+          <a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Export</a>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[12.5px] text-fg-3">
+        <span>Unit prices in ₹, excl. GST, delivered to Chakan, after unconditional discounts. Select a price to see its source and calculation.</span>
+        <span className="flex flex-wrap items-center gap-4">
+          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-[3px] border border-success bg-success-bg" />Lowest</span>
+          <span className="inline-flex items-center gap-1.5"><span className="size-3 rounded-[3px] border border-danger bg-danger-bg" />Highest</span>
+          <span className="inline-flex items-center gap-1.5"><Info className="size-3.5 text-info" />Assumption applied ({assumed})</span>
+          <span className="inline-flex items-center gap-1.5"><AlertTriangle className="size-3.5 text-warning" />Needs review ({review})</span>
+        </span>
+      </div>
+
+      <Card flush className="overflow-hidden">
+        <div className="scroll-thin max-h-[calc(100vh-300px)] overflow-auto">
+          <table className="dt">
+            <thead>
+              <tr>
+                <th className="sticky left-0 z-[3] w-[260px] min-w-[240px] bg-subtle align-bottom">Item</th>
+                <th className="num align-bottom">Annual qty</th>
+                {showLy && <th className="num align-bottom">Last year</th>}
+                {vendors.map((v) => {
+                  const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
+                  const q = qualification(v.questionnaire);
+                  const r = RISK[v.trust.level];
+                  return (
+                    <th key={v.vendor.id} className="min-w-[128px] border-l border-border align-bottom font-normal">
+                      <div className="text-[13px] font-bold text-fg">{v.vendor.short}</div>
+                      <div className="mt-0.5 flex items-center gap-1 text-[12px] text-fg-3"><FileIcon name={f.file} className="size-3" />{f.label}, {v.lines_quoted}/{cmp.lines.length}</div>
+                      <div className="mt-1.5 flex flex-col items-start gap-1">
+                        <Badge tone={r.tone} dot className="h-5 text-[11px]">{r.label}</Badge>
+                        <Badge tone={q.tone} className="h-5 text-[11px]">{q.label}</Badge>
+                      </div>
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody>
+              {GROUPS.map((g) => (
+                <Fragment key={g.key}>
+                  <tr><td colSpan={3 + vendors.length} className="sticky left-0 bg-muted py-1.5 text-[12px] font-semibold text-fg-2">{g.label}</td></tr>
+                  {cmp.lines.filter(g.test).map((l) => (
+                    <tr key={l.line_no}>
+                      <td className="sticky left-0 z-[1] bg-white !py-2">
+                        <div className="flex gap-2.5"><span className="tnum w-5 shrink-0 text-right text-fg-4">{l.line_no}</span><span className="text-fg">{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span></div>
+                      </td>
+                      <td className="num text-fg-2">{l.annual_qty.toLocaleString("en-IN")}</td>
+                      {showLy && <td className="num text-fg-3">{inr(ly(l.line_no))}</td>}
+                      {vendors.map((v) => (
+                        <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={v.trust.level === "blocked"} mode={mode} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />
+                      ))}
+                    </tr>
+                  ))}
+                </Fragment>
+              ))}
+            </tbody>
+            <tfoot className="sticky bottom-0 z-[2]">
+              <tr className="bg-subtle">
+                <td className="sticky left-0 border-t border-border bg-subtle px-3 py-3 font-semibold text-fg">Annual value of priced lines</td>
+                <td className="border-t border-border" />
+                {showLy && <td className="border-t border-border" />}
+                {vendors.map((v) => <td key={v.vendor.id} className="tnum border-l border-t border-border px-3 py-3 text-right font-bold text-fg">{money(v.total_normalized_quoted_lines)}<div className="text-[11.5px] font-medium text-fg-3">{v.lines_quoted} of {cmp.lines.length} lines</div></td>)}
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </Card>
+      <p className="text-[12px] text-fg-3">Totals are not comparable when suppliers price different lines. Use Award to compare like-for-like options.</p>
+      <AssumptionsDialog open={assumptions} onOpenChange={setAssumptions} onSaved={async () => { await refresh(); toast("Assumptions updated. Affected prices were recalculated."); }} />
+    </div>
+  );
+}
+
+function PriceCell({ c, rng, mode, changed, onOpen, blocked }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean }) {
+  const isLo = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.lo) < 0.005 && rng.hi > rng.lo;
+  const isHi = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.hi) < 0.005 && rng.hi > rng.lo;
+  const delta = c.normalized != null && rng && !isLo ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
+  let body: React.ReactNode;
+  if (c.status === "no_response") body = <span className="text-fg-4">No response</span>;
+  else if (c.status === "regret") body = <span className="text-fg-3">Declined</span>;
+  else if (c.status === "not_quoted") body = <span className="font-medium text-warning">Not quoted</span>;
+  else if (c.status === "included_free") body = <span className="font-medium text-warning">Free, conditional</span>;
+  else if (mode === "quoted") body = <span className="text-fg-2">{c.quoted}</span>;
+  else
+    body = (
+      <span className="flex flex-col items-end">
+        <span className={clsx("tnum", isLo ? "font-bold text-success" : isHi ? "font-semibold text-danger" : "font-semibold text-fg")}>{inr(c.normalized)}</span>
+        <span className="tnum text-[11.5px] text-fg-3">{c.overridden ? "Corrected" : c.status === "inferred" ? "Last year's rate" : isLo ? "Lowest" : delta != null && !blocked ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : ""}</span>
+      </span>
+    );
+  return (
+    <td className={clsx("border-l border-border !p-0", isLo && mode === "normalized" && "bg-success-bg/70", isHi && mode === "normalized" && "bg-danger-bg/50", blocked && "bg-muted/60 opacity-70", changed && "flash")}>
+      <button onClick={onOpen} className="flex min-h-[44px] w-full items-center justify-end gap-2 px-3 py-1 text-right transition-colors hover:bg-brand-50/70" aria-label={`Line ${c.line_no}, view price details`}>
+        {c.status !== "no_response" && c.status !== "regret" && <ConfidenceIcon c={c.confidence} reasons={c.reasons} />}
+        {body}
+      </button>
+    </td>
+  );
+}
+
+function AssumptionsDialog({ open, onOpenChange, onSaved }: { open: boolean; onOpenChange: (v: boolean) => void; onSaved: () => Promise<void> }) {
+  const { state, id } = useRfx();
+  const a = state!.cmp.rfx.assumptions;
+  const usd = state!.cmp.fx.find((f) => f.pair === "USD/INR");
+  const [f, setF] = useState({ usd: String(usd?.rate ?? ""), freight: String(a.freight_inr_per_kg_default), duty: String(Math.round(a.import_duty_rate * 100)), clearing: String(Math.round(a.import_clearing_rate * 100)), gst: String(Math.round(a.gst_rate * 100)), floor: String(a.kraft_board_floor_inr_per_kg) });
+  const [busy, setBusy] = useState(false);
+  const fld = (k: keyof typeof f, label: string, hint: string) => <Field label={label} hint={hint} htmlFor={`a-${k}`}><Input id={`a-${k}`} inputMode="decimal" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} /></Field>;
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange} title="Normalization assumptions" description="Used only where a supplier did not state the value. Changes recalculate all affected prices and are recorded in the audit log." width={600}
+      footer={<><Button onClick={() => onOpenChange(false)}>Cancel</Button><Button variant="primary" loading={busy} onClick={async () => {
+        setBusy(true);
+        await post(`/api/rfx/${id}/settings`, { fx_usd_inr: Number(f.usd), assumptions: { freight_inr_per_kg_default: Number(f.freight), import_duty_rate: Number(f.duty) / 100, import_clearing_rate: Number(f.clearing) / 100, gst_rate: Number(f.gst) / 100, kraft_board_floor_inr_per_kg: Number(f.floor) } });
+        await onSaved(); setBusy(false); onOpenChange(false);
+      }}>Save and recalculate</Button></>}>
+      <div className="grid grid-cols-2 gap-4">
+        {fld("usd", "USD to INR rate", `${usd?.source || ""}, ${usd?.as_of || ""}`)}
+        {fld("freight", "Freight (₹ per kg)", "For ex-works quotes without a freight rate")}
+        {fld("duty", "Import duty (%)", "Applied to CIF value")}
+        {fld("clearing", "Clearing and inland haulage (%)", "Port to Chakan")}
+        {fld("gst", "GST rate (%)", "Used to remove GST from inclusive quotes")}
+        {fld("floor", "Board cost floor (₹ per kg)", "Prices below this are flagged")}
+      </div>
+    </Dialog>
+  );
+}

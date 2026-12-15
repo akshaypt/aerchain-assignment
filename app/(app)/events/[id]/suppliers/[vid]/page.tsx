@@ -1,0 +1,122 @@
+"use client";
+import { use } from "react";
+import Link from "next/link";
+import clsx from "clsx";
+import { AlertTriangle, ArrowLeft, CheckCircle2, CircleDashed, Info, MinusCircle, ShieldAlert } from "lucide-react";
+import { useRfx } from "@/components/store";
+import { Badge, Callout, Card, KV, Stat, type Tone } from "@/components/ui";
+import { FileIcon, QualBadge, RiskBadge } from "@/components/domain";
+import { money } from "@/components/format";
+import type { TrustCheck, VendorQuestionnaire } from "@/lib/types";
+
+const VER: Record<VendorQuestionnaire["answers"][number]["verified"], { t: string; tone: Tone }> = {
+  yes: { t: "Verified", tone: "success" },
+  unverified: { t: "Self-declared", tone: "neutral" },
+  partial: { t: "Partly met", tone: "warning" },
+  contradicted: { t: "Contradicted", tone: "danger" },
+  no: { t: "Not met", tone: "danger" },
+  "n/a": { t: "Not applicable", tone: "neutral" },
+};
+const Q_TEXT = ["ISO 9001:2015 certificate", "In-house BCT, ECT and burst testing", "GST registration and filing", "Monthly capacity", "Lead time to Chakan", "Defect rate (12 months)", "Backup plant or continuity plan", "Flexo printing colours", "Recycled fibre or FSC", "MSME (Udyam) registration"];
+
+function Icon({ c }: { c: TrustCheck }) {
+  if (c.severity === "blocker") return <ShieldAlert className="size-4 text-danger" />;
+  if (c.severity === "warning") return <AlertTriangle className="size-4 text-warning" />;
+  if (c.status === "pass") return <CheckCircle2 className="size-4 text-success" />;
+  if (c.status === "n/a") return <MinusCircle className="size-4 text-fg-4" />;
+  return <Info className="size-4 text-info" />;
+}
+
+export default function SupplierDetail({ params }: { params: Promise<{ vid: string }> }) {
+  const { vid } = use(params);
+  const { state, id } = useRfx();
+  const cmp = state!.cmp;
+  const v = cmp.vendors.find((x) => x.vendor.id === vid);
+  if (!v) return <p className="text-fg-3">Supplier not found.</p>;
+  const checks = [...v.trust.checks].sort((a, b) => ({ blocker: 0, warning: 1, info: 2, ok: 3 })[a.severity] - ({ blocker: 0, warning: 1, info: 2, ok: 3 })[b.severity]);
+  const findings = checks.filter((c) => c.severity === "blocker" || c.severity === "warning");
+  const docs = state!.messages.filter((m) => m.vendor_id === vid && m.direction === "in").flatMap((m) => m.attachments.filter((a) => a.path));
+  return (
+    <div className="space-y-6">
+      <div>
+        <Link href={`/events/${id}/suppliers`} className="inline-flex items-center gap-1 text-[13px] font-semibold text-fg-3 hover:text-fg"><ArrowLeft className="size-4" />All suppliers</Link>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h2 className="text-[20px] font-bold text-fg">{v.vendor.name}</h2>
+          <RiskBadge level={v.trust.level} />
+          <QualBadge q={v.questionnaire} />
+        </div>
+        <p className="mt-1 text-[13px] text-fg-3">{v.vendor.city}{v.vendor.country !== "IN" ? `, ${v.vendor.state}` : ", Maharashtra"}. Contact {v.vendor.contact}, {v.vendor.email}</p>
+      </div>
+
+      {v.trust.level === "blocked" && <Callout tone="danger" title="Do not award until resolved">{findings.find((f) => f.severity === "blocker")?.detail}</Callout>}
+
+      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+        <Stat label="Lines priced" value={`${v.lines_quoted} of ${cmp.lines.length}`} />
+        <Stat label="Value of priced lines" value={money(v.total_normalized_quoted_lines)} sub="Annual, normalized" />
+        <Stat label="Questionnaire score" value={v.questionnaire.submitted ? `${v.questionnaire.score} / 100` : "Not submitted"} sub={`Pass mark ${cmp.rfx.pass_rule.min_score}`} />
+        <Stat label="Risk findings" value={findings.length} sub={`${v.trust.checks.length} checks run`} tone={findings.length ? "warning" : undefined} />
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Card title="Risk checks" description="Identity, registration, legal and history checks." flush>
+          <ul className="divide-y divide-border">
+            {checks.map((c, i) => (
+              <li key={i} className="flex gap-3 px-5 py-3">
+                <span className="mt-0.5"><Icon c={c} /></span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2"><span className="text-[13.5px] font-semibold text-fg">{c.label}</span><span className="text-[12px] text-fg-3">{c.source}</span></div>
+                  <p className="mt-0.5 text-[13px] text-fg-2">{c.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        <div className="space-y-6">
+          <Card title="Questionnaire" description={v.questionnaire.submitted ? v.questionnaire.reasons.join(". ") || "All knockout questions met." : "Not submitted."} flush>
+            {v.questionnaire.submitted ? (
+              <table className="dt">
+                <thead><tr><th>Question</th><th>Answer</th><th>Status</th><th className="num">Points</th></tr></thead>
+                <tbody>
+                  {v.questionnaire.answers.map((a) => (
+                    <tr key={a.q_no}>
+                      <td className="text-fg-2">{Q_TEXT[a.q_no - 1] || `Q${a.q_no}`}</td>
+                      <td className="max-w-[220px] text-fg"><div className="line-clamp-2">{a.answer}</div>{a.note && !["Self-declared", "Disclosed"].includes(a.note) && <div className="mt-0.5 text-[12px] text-fg-3">{a.note}</div>}</td>
+                      <td><Badge tone={VER[a.verified].tone}>{VER[a.verified].t}</Badge></td>
+                      <td className="num text-fg-2">{a.max ? `${a.points} / ${a.max}` : "Knockout"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className="flex items-center gap-2 px-5 py-6 text-[13px] text-fg-3"><CircleDashed className="size-4" />Request it from Clarifications.</div>
+            )}
+          </Card>
+
+          <Card title="Commercial terms">
+            <KV items={[["Delivery basis", v.terms.incoterm], ["Freight", v.terms.freight], ["GST", v.terms.tax], ["Payment terms", v.terms.payment_terms], ["Lead time", v.terms.lead_time_days != null ? `${v.terms.lead_time_days} days` : null], ["Validity", v.terms.validity], ["Price variation", v.terms.price_variation_clause], ["Discounts", v.terms.discounts.join("; ") || null]]} />
+          </Card>
+
+          <Card title="Documents" flush>
+            <ul className="divide-y divide-border">
+              {docs.map((a) => (
+                <li key={a.path} className="flex items-center gap-2.5 px-5 py-3 text-[13px]">
+                  <FileIcon name={a.name} />
+                  <span className="min-w-0 flex-1 truncate text-fg">{a.name}</span>
+                  {a.url && <a href={a.url} target="_blank" rel="noreferrer" className="font-semibold text-brand hover:underline">Open</a>}
+                </li>
+              ))}
+              {v.documents.map((d, i) => (
+                <li key={`c${i}`} className={clsx("px-5 py-3 text-[13px]")}>
+                  <div className="font-semibold text-fg">{d.standard || "Certificate"} {d.cert_no}</div>
+                  <div className="text-fg-3">{d.holder}. Issued {d.issued_on}, valid until {d.valid_until}. {d.issuer}</div>
+                </li>
+              ))}
+              {!docs.length && !v.documents.length && <li className="px-5 py-6 text-[13px] text-fg-3">No documents received.</li>}
+            </ul>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,86 @@
+"use client";
+import { AlertTriangle, FileSpreadsheet, FileText, FileType2, Image as ImageIcon, Info, Mail, ShieldAlert } from "lucide-react";
+import clsx from "clsx";
+import { Badge, Tip } from "./ui";
+import type { Cell, VendorSummary } from "@/lib/types";
+
+export function FileIcon({ name, className = "size-4" }: { name: string; className?: string }) {
+  const n = name.toLowerCase();
+  if (/\.xlsx?$/.test(n)) return <FileSpreadsheet className={clsx(className, "text-success")} aria-hidden />;
+  if (/\.pdf$/.test(n)) return <FileText className={clsx(className, "text-danger")} aria-hidden />;
+  if (/\.docx?$/.test(n)) return <FileType2 className={clsx(className, "text-info")} aria-hidden />;
+  if (/\.(jpe?g|png|heic|webp)$/.test(n)) return <ImageIcon className={clsx(className, "text-warning")} aria-hidden />;
+  return <Mail className={clsx(className, "text-fg-3")} aria-hidden />;
+}
+
+export function responseFormat(files: string[]) {
+  const main = files.find((f) => !/certificate/i.test(f));
+  if (!main) return { label: "Email text", file: "email" };
+  if (/\.xlsx?$/i.test(main)) return { label: "Excel", file: main };
+  if (/\.pdf$/i.test(main)) return { label: "PDF", file: main };
+  if (/\.docx?$/i.test(main)) return { label: "Word", file: main };
+  if (/\.(jpe?g|png)$/i.test(main)) return { label: "Photo", file: main };
+  return { label: "File", file: main };
+}
+
+export const RISK: Record<VendorSummary["trust"]["level"], { label: string; tone: "danger" | "warning" | "success" | "neutral" }> = {
+  blocked: { label: "High risk", tone: "danger" },
+  caution: { label: "Medium risk", tone: "warning" },
+  clear: { label: "Low risk", tone: "success" },
+  unknown: { label: "Not assessed", tone: "neutral" },
+};
+export function RiskBadge({ level }: { level: VendorSummary["trust"]["level"] }) {
+  const r = RISK[level];
+  return <Badge tone={r.tone} dot>{r.label}</Badge>;
+}
+
+export function qualification(q: VendorSummary["questionnaire"]) {
+  if (q.passed) return { label: "Qualified", tone: "success" as const };
+  if (q.borderline) return { label: "Conditionally qualified", tone: "warning" as const };
+  if (!q.submitted) return { label: "Questionnaire pending", tone: "neutral" as const };
+  return { label: "Not qualified", tone: "danger" as const };
+}
+export function QualBadge({ q }: { q: VendorSummary["questionnaire"] }) {
+  const x = qualification(q);
+  return <Badge tone={x.tone}>{x.label}</Badge>;
+}
+
+/** Confidence marker for a price cell: nothing for high, info for assumption-based, warning for needs-review. */
+export function ConfidenceIcon({ c, reasons }: { c: Cell["confidence"]; reasons?: string[] }) {
+  if (c === "high") return null;
+  const tip = (
+    <div>
+      <div className="font-semibold">{c === "low" ? "Needs review" : "Assumption applied"}</div>
+      {reasons?.slice(0, 3).map((r, i) => <div key={i} className="text-white/80">{r}</div>)}
+    </div>
+  );
+  return (
+    <Tip content={tip}>
+      <span className="inline-flex" aria-label={c === "low" ? "Needs review" : "Assumption applied"}>
+        {c === "low" ? <AlertTriangle className="size-3.5 text-warning" /> : <Info className="size-3.5 text-info" />}
+      </span>
+    </Tip>
+  );
+}
+
+export function SeverityBadge({ s }: { s: "blocker" | "warning" | "info" }) {
+  if (s === "blocker") return <Badge tone="danger"><ShieldAlert className="size-3" />Critical</Badge>;
+  if (s === "warning") return <Badge tone="warning">Needs action</Badge>;
+  return <Badge tone="neutral">For information</Badge>;
+}
+
+import type { Issue } from "@/lib/types";
+export type IssueRow = Issue & { keys: string[] };
+/** Collapses a supplier's risk findings into one row so one risky supplier does not flood a list. */
+export function groupIssues(issues: Issue[]): IssueRow[] {
+  const out: IssueRow[] = [];
+  for (const i of issues) {
+    const risk = i.type === "TRUST" || (i.type === "QUESTIONNAIRE_CONTRADICTION" && !i.ask);
+    if (!risk) { out.push({ ...i, keys: [i.key] }); continue; }
+    const g = out.find((x) => x.type === "RISK_GROUP" && x.vendor_id === i.vendor_id && x.status === i.status);
+    const line = `${i.title}: ${i.detail}`;
+    if (g) { g.detail += "\n" + line; g.keys.push(i.key); if (i.severity === "blocker") g.severity = "blocker"; g.title = `Supplier risk findings (${g.keys.length})`; }
+    else out.push({ ...i, type: "RISK_GROUP", key: `risk:${i.vendor_id}:${i.status}`, title: "Supplier risk finding", detail: line, keys: [i.key] });
+  }
+  return out.sort((a, b) => ({ blocker: 0, warning: 1, info: 2 })[a.severity] - ({ blocker: 0, warning: 1, info: 2 })[b.severity]);
+}
