@@ -684,7 +684,6 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     const missing = vc.filter((c) => c.flags.some((f) => f.code === "NOT_ADDRESSED"));
     const dt = s.doc_totals;
     if (dt && Math.abs(dt.stated - dt.sum) > Math.max(1, dt.sum * 0.005)) add({ vendor_id: v.id, severity: "info", type: "TOTALS", title: "Quote's totals do not add up", detail: `The grand total on the quote (${fmtINR(dt.stated)}) differs from the sum of its ${dt.lines} line amounts (${fmtINR(dt.sum)}). The comparison uses the unit prices, which normally prevail; confirm none of them is wrong.`, lines: [], ask: `The grand total in your quotation (${fmtINR(dt.stated)}) does not match the sum of the line amounts (${fmtINR(dt.sum)}). Please confirm your unit rates are correct and send a corrected total.` });
-    if (s.unresolved.length) add({ vendor_id: v.id, severity: "info", type: "READER_NOTES", title: `${s.unresolved.length} point${s.unresolved.length === 1 ? "" : "s"} noted while reading the quote`, detail: s.unresolved.map((u) => `• ${u}`).join("\n"), lines: [], ask: `While reviewing your quotation we noted the following. Please clarify:\n${s.unresolved.map((u) => `- ${u}`).join("\n")}` });
     if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${missing.length} line${missing.length > 1 ? "s" : ""} not addressed`, detail: `Lines ${ranges(missing.map((c) => c.line_no))} are absent from the response.`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
     const regret = vc.filter((c) => c.status === "regret");
     if (regret.length) add({ vendor_id: v.id, severity: "info", type: "REGRET", title: `${regret.length} line${regret.length > 1 ? "s" : ""} declined`, detail: `Lines ${ranges(regret.map((c) => c.line_no))} were declined by the supplier.`, lines: regret.map((c) => c.line_no), ask: null });
@@ -717,5 +716,17 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     for (const t of s.trust.checks.filter((c) => c.severity === "blocker" || c.severity === "warning")) add({ key: `${v.id}:TRUST:${t.code}`, vendor_id: v.id, severity: t.severity as Issue["severity"], type: "TRUST", title: t.label, detail: `${t.detail}${t.simulated ? " (simulated source)" : ""}`, lines: [], ask: null });
   }
   const sevRank = { blocker: 0, warning: 1, info: 2 };
+  // The reader's own open points, minus those an existing finding for the same supplier already covers.
+  const TOPIC: [RegExp, string[]][] = [
+    [/total/i, ["TOTALS"]], [/free/i, ["FREE"]], [/current contract|last year|previous/i, ["INFERRED"]], [/blur|legib|unclear|smudge/i, ["UNCLEAR"]],
+    [/struck|handwritten|hand-?corrected/i, ["HAND_CORRECTED", "UNCLEAR"]], [/expired|certificate|questionnaire|Q\d/i, ["QUESTIONNAIRE", "QUESTIONNAIRE_CONTRADICTION", "TRUST"]],
+    [/bank|GSTIN|GST registr|incorporat/i, ["TRUST"]], [/not quoted|missing|not in the quot|absent/i, ["MISSING_LINES"]], [/regret|declin/i, ["REGRET"]],
+    [/per kg|weight/i, ["WEIGHT"]], [/freight/i, ["FREIGHT"]], [/GST basis|GST|tax/i, ["TAX_BASIS"]], [/swap|wrong row/i, ["ROWS_SWAPPED"]],
+  ];
+  for (const s of vs) {
+    const have = new Set(out.filter((i) => i.vendor_id === s.vendor.id).map((i) => i.type));
+    const fresh = s.unresolved.filter((u) => !TOPIC.some(([re, types]) => re.test(u) && types.some((t) => have.has(t))));
+    if (fresh.length) add({ vendor_id: s.vendor.id, severity: "info", type: "READER_NOTES", title: `${fresh.length} point${fresh.length === 1 ? "" : "s"} to clarify, noted while reading the quote`, detail: fresh.map((u) => `• ${u}`).join("\n"), lines: [], ask: `While reviewing your quotation we noted the following. Please clarify:\n${fresh.map((u) => `- ${u}`).join("\n")}` });
+  }
   return out.sort((a, b) => sevRank[a.severity] - sevRank[b.severity]);
 }
