@@ -29,18 +29,20 @@ export function EventShell({ children }: { children: React.ReactNode }) {
     { href: "/award", label: "Award" },
   ];
   const active = tabs.slice().reverse().find((t) => (t.href === "" ? path === base : path.startsWith(base + t.href)));
+  // data-heavy tabs get a slim header so the grid has room
+  const slim = active?.href === "/analysis";
   return (
     <AppShell crumbs={[{ label: "Sourcing events", href: "/events" }, { label: cmp?.rfx.ref || "…" }]}>
-      <div className="no-print border-b border-border bg-white px-8 pt-5">
+      <div className={clsx("no-print border-b border-border bg-white px-8", slim ? "pt-3" : "pt-5")}>
         {cmp ? (
           <>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
-                  <h1 className="t-page truncate">{cmp.rfx.title.replace(" (Chakan plant)", "")}</h1>
+                  <h1 className={clsx("truncate", slim ? "text-[16px] font-bold leading-6 text-fg" : "t-page")}>{cmp.rfx.title.replace(" (Chakan plant)", "")}</h1>
                   {cmp.vendors.some((v) => v.responded) ? <Badge tone="brand">Evaluation</Badge> : <Badge tone="info">Published, awaiting responses</Badge>}
                 </div>
-                <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                <dl className={clsx("mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]", slim && "hidden")}>
                   {[
                     ["Event ID", cmp.rfx.ref],
                     ["Type", "RFQ"],
@@ -54,12 +56,12 @@ export function EventShell({ children }: { children: React.ReactNode }) {
               </div>
               <div className="flex gap-2">
                 {anyIn
-                  ? <Tip content="Excel workbook with every price, the supplier summary, questionnaire, risk and KYB checks, and assumptions"><a href={`/api/rfx/${id}/export`} className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-border-strong bg-white px-3.5 text-[14px] font-semibold text-fg hover:bg-subtle"><Download className="size-4" />Comparison pack</a></Tip>
+                  ? <Tip content="Excel workbook with every price, the supplier summary, questionnaire, risk and KYB checks, and assumptions"><a href={`/api/rfx/${id}/export`} className={clsx("inline-flex items-center gap-1.5 whitespace-nowrap rounded-[8px] border border-border-strong bg-white px-3.5 font-semibold text-fg hover:bg-subtle", slim ? "h-8 text-[13px]" : "h-9 text-[14px]")}><Download className="size-4" />Comparison pack</a></Tip>
                   : <Tip content="Available once quotations arrive"><span><Button icon={<Download className="size-4" />} disabled>Comparison pack</Button></span></Tip>}
-                {anyIn && <ButtonLink href={`${base}/award`} variant="primary">Award decision</ButtonLink>}
+                {anyIn && <ButtonLink href={`${base}/award`} variant="primary" size={slim ? "sm" : "md"}>Award decision</ButtonLink>}
               </div>
             </div>
-            <nav className="mt-4 flex gap-1 overflow-x-auto overflow-y-hidden" aria-label="Event sections">
+            <nav className={clsx("flex gap-1 overflow-x-auto overflow-y-hidden", slim ? "mt-1" : "mt-4")} aria-label="Event sections">
               {tabs.map((t) => (
                 <Link key={t.href} href={base + t.href} aria-current={active === t ? "page" : undefined}
                   className={clsx("relative flex h-10 items-center gap-1.5 whitespace-nowrap px-3 text-[13.5px] font-semibold transition-colors", active === t ? "text-brand" : "text-fg-3 hover:text-fg")}>
@@ -78,7 +80,7 @@ export function EventShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </div>
-      <main className="px-8 py-6">
+      <main className={clsx("px-8", slim ? "py-4" : "py-6")}>
         {error && <div className="mb-4 rounded-[10px] border border-danger-bd bg-danger-bg px-4 py-3 text-[13px] text-danger">{error}</div>}
         {state ? children : <PageSkeleton />}
       </main>

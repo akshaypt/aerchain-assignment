@@ -1,31 +1,40 @@
 "use client";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { labelsFor } from "@/lib/qty";
 import clsx from "clsx";
-import { AlertTriangle, Download, Info, Maximize2, Minimize2, SlidersHorizontal } from "lucide-react";
+import { Popover } from "radix-ui";
+import { Download, Maximize2, Minimize2, Settings2, SlidersHorizontal } from "lucide-react";
+import { labelsFor } from "@/lib/qty";
 import { LINE_GROUPS, analysisSheet, fileSlug } from "@/lib/exportSheets";
 import { downloadWorkbook } from "@/components/download";
 import { post, useRfx } from "@/components/store";
-import { Button, ButtonLink, Card, Dialog, Empty, Field, Input, Segmented, Switch, Tip } from "@/components/ui";
-import { ConfidenceIcon, FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
+import { Button, ButtonLink, Card, Dialog, Empty, Field, IconButton, Input, Segmented, Switch, Tip } from "@/components/ui";
+import { FileIcon, RISK, qualification, responseFormat } from "@/components/domain";
 import { inr, money } from "@/components/format";
-import type { Cell, RfxLine } from "@/lib/types";
+import type { Cell, VendorSummary } from "@/lib/types";
 
-const GROUPS = LINE_GROUPS;
-
+/**
+ * Bid analysis: a single, quiet comparison grid. One scroll area (the page itself does not scroll),
+ * one line per row, the lowest price per line as a green pill, everything secondary in the View menu.
+ */
 export default function AnalysisPage() {
   const { state, id, openCell, changed, refresh, toast } = useRfx();
   const cmp = state!.cmp;
+  const ql = labelsFor(cmp);
   const [mode, setMode] = useState<"normalized" | "quoted">("normalized");
   const [hideRisk, setHideRisk] = useState(false);
-  const [showLy, setShowLy] = useState(true);
+  const [showBase, setShowBase] = useState(true);
+  const [dense, setDense] = useState(false);
+  const [full, setFull] = useState(false);
   const [assumptions, setAssumptions] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [full, setFull] = useState(false);
-  const [dense, setDense] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const [gridH, setGridH] = useState<number | null>(null);
-  // One scroll area: the grid takes exactly the space left in the window, so the page itself does not scroll.
+
+  // short windows start in compact rows
+  useEffect(() => { if (window.innerHeight < 820) setDense(true); }, []);
+
+  // one scroll area: the grid takes exactly the height left in the window
   useLayoutEffect(() => {
     if (full) return;
     const fit = () => {
@@ -33,28 +42,38 @@ export default function AnalysisPage() {
       const top = el.getBoundingClientRect().top + window.scrollY;
       const main = el.closest("main");
       const pb = main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0;
-      setGridH(Math.max(260, Math.floor(window.innerHeight - top - pb - 1)));
+      setGridH(Math.max(220, Math.floor(window.innerHeight - top - pb - 1)));
     };
     fit();
-    // re-fit when anything above the grid changes height (web fonts loading, wrapping controls, banners)
     const ro = new ResizeObserver(fit);
     ro.observe(document.body);
     document.fonts?.ready.then(fit);
     window.addEventListener("resize", fit);
     return () => { ro.disconnect(); window.removeEventListener("resize", fit); };
-  }, [full, hideRisk, showLy]);
+  }, [full]);
+
+  // full screen: real browser full screen where allowed, a full-window view otherwise; Esc exits
   useEffect(() => {
     if (!full) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
+    const onFs = () => { if (!document.fullscreenElement) setFull(false); };
     window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onFs);
     document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+    rootRef.current?.requestFullscreen?.().catch(() => {});
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onFs);
+      document.body.style.overflow = "";
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    };
   }, [full]);
+
   const vendors = cmp.vendors.filter((v) => !(hideRisk && v.trust.level === "blocked"));
   const cell = (vid: string, n: number) => cmp.cells.find((c) => c.vendor_id === vid && c.line_no === n)!;
-  const base = (n: number) => cmp.baseline.find((b) => b.line_no === n);
-  const vname = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || vid;
   const hasBase = cmp.baseline.some((b) => b.status === "matched");
+  const withBase = showBase && hasBase;
+  const vname = (vid: string) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || vid;
   const range = useMemo(() => {
     const m = new Map<number, { lo: number; hi: number }>();
     for (const l of cmp.lines) {
@@ -66,126 +85,169 @@ export default function AnalysisPage() {
   }, [cmp, vendors.length]);
   const review = cmp.cells.filter((c) => c.normalized != null && c.confidence === "low").length;
   const assumed = cmp.cells.filter((c) => c.confidence === "medium").length;
+  const rowH = dense ? "h-9" : "h-11";
 
   if (!cmp.vendors.some((v) => v.responded))
-    return <Card><Empty title="No responses yet" description="The comparison appears when suppliers' quotations are added under Responses." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
+    return <Card><Empty title="No quotations yet" description="The comparison appears when suppliers' quotations are added under Responses." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
+
   return (
-    <div className={full ? "fixed inset-0 z-[45] flex flex-col gap-3 bg-bg px-5 py-4" : "space-y-2.5"}>
-      {full && (
-        <div className="flex items-center justify-between gap-4">
-          <div className="min-w-0"><div className="truncate text-[15px] font-bold text-fg">{cmp.rfx.title}</div><div className="text-[12px] text-fg-3">Bid analysis, full screen. Press Esc to exit.</div></div>
-          <Button icon={<Minimize2 className="size-4" />} onClick={() => setFull(false)}>Exit full screen</Button>
-        </div>
-      )}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <div ref={rootRef} className={full ? "fixed inset-0 z-[45] flex flex-col gap-3 bg-bg p-4" : "space-y-3"}>
+      {/* toolbar: one quiet row */}
+      <div className="flex items-center gap-3">
+        {full && <div className="mr-2 min-w-0 max-w-[340px]"><div className="truncate text-[14px] font-bold text-fg">{cmp.rfx.title}</div><div className="text-[11.5px] text-fg-3">Bid analysis. Esc to exit.</div></div>}
         <Segmented label="Price view" value={mode} onChange={setMode} options={[{ value: "normalized", label: "Normalized" }, { value: "quoted", label: "As quoted" }]} />
-        {hasBase && <Switch id="ly" checked={showLy} onChange={setShowLy} label="Current price" />}
-        <Switch id="risk" checked={hideRisk} onChange={setHideRisk} label="Hide high-risk" />
-        <Switch id="dense" checked={dense} onChange={setDense} label="Compact rows" />
-        <div className="ml-auto flex gap-2">
+        <Popover.Root>
+          <Popover.Trigger asChild><Button icon={<Settings2 className="size-4" />}>View</Button></Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Content align="start" sideOffset={6} className="fade-in z-[60] w-[300px] rounded-[10px] border border-border bg-white p-4 shadow-lg">
+              <div className="space-y-3">
+                {hasBase && <Switch id="v-base" checked={showBase} onChange={setShowBase} label="Show current contract price" />}
+                <Switch id="v-risk" checked={hideRisk} onChange={setHideRisk} label="Hide suppliers that cannot be awarded" />
+                <Switch id="v-dense" checked={dense} onChange={setDense} label="Compact rows" />
+              </div>
+              <div className="mt-4 border-t border-border pt-3 text-[12.5px] text-fg-2">
+                <div className="mb-2 font-semibold text-fg">How to read the grid</div>
+                <ul className="space-y-2">
+                  <li className="flex items-center gap-2"><span className="tnum rounded-full bg-success-bg px-2 py-px text-[12px] font-bold text-success">₹6.25</span>Lowest price for the line</li>
+                  <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-danger">₹7.07</span>Highest price for the line</li>
+                  <li className="flex items-center gap-2"><span className="tnum text-[12px] font-semibold text-fg underline decoration-info decoration-dotted underline-offset-4">₹7.26</span>Assumption applied ({assumed})</li>
+                  <li className="flex items-center gap-2"><span className="inline-flex items-center gap-1 text-[12px] font-semibold text-fg"><span className="size-1.5 rounded-full bg-warning" />₹4.24</span>Needs review ({review})</li>
+                  <li className="text-fg-3">+% is the gap to the lowest price. Prices are ₹ per unit, excluding GST, delivered to Chakan, after unconditional discounts.</li>
+                </ul>
+              </div>
+            </Popover.Content>
+          </Popover.Portal>
+        </Popover.Root>
+        <div className="ml-auto flex items-center gap-2">
           <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setAssumptions(true)}>Assumptions</Button>
           <Button icon={<Download className="size-4" />} loading={exporting} onClick={async () => {
             setExporting(true);
-            try { await downloadWorkbook({ filename: `Bid analysis ${fileSlug(cmp.rfx.ref)}`, sheets: [analysisSheet(cmp, { mode, hideRisk, showLy: showLy && hasBase })] }); } catch (e) { toast((e as Error).message); }
+            try { await downloadWorkbook({ filename: `Bid analysis ${fileSlug(cmp.rfx.ref)}`, sheets: [analysisSheet(cmp, { mode, hideRisk, showLy: withBase })] }); } catch (e) { toast((e as Error).message); }
             setExporting(false);
           }}>Export</Button>
-          {!full && <Button variant="primary" icon={<Maximize2 className="size-4" />} onClick={() => setFull(true)}>Full screen</Button>}
+          {full
+            ? <Button icon={<Minimize2 className="size-4" />} onClick={() => setFull(false)}>Exit full screen</Button>
+            : <Tip content="Full screen"><IconButton label="Full screen" className="size-9 border border-border-strong bg-white text-fg hover:bg-subtle" onClick={() => setFull(true)}><Maximize2 className="size-4" /></IconButton></Tip>}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-fg-3">
-        <Tip content="Unit prices in ₹ per piece or set, excluding GST, delivered to Chakan, after unconditional discounts. Select a price to see its source and calculation."><span className="inline-flex cursor-help items-center gap-1 border-b border-dotted border-fg-4">₹ per unit, ex-GST, delivered</span></Tip>
-        <span className="inline-flex items-center gap-1.5"><span className="rounded-[3px] bg-success-bg px-1 text-[11px] font-bold text-success">₹</span>Lowest per line</span>
-        <span className="inline-flex items-center gap-1.5"><span className="text-[11px] font-semibold text-danger">₹</span>Highest</span>
-        <span className="inline-flex items-center gap-1.5"><Info className="size-3.5 text-info" />Assumption applied ({assumed})</span>
-        <span className="inline-flex items-center gap-1.5"><AlertTriangle className="size-3.5 text-warning" />Needs review ({review})</span>
-      </div>
-
-      <Card flush className={clsx("overflow-hidden", full && "flex min-h-0 flex-1 flex-col")} bodyClass={full ? "flex min-h-0 flex-1 flex-col" : undefined}>
-        <div ref={gridRef} className={clsx("scroll-thin overflow-auto overscroll-contain", full && "min-h-0 flex-1")} style={full ? undefined : { height: gridH ?? 560 }}>
-          <table className="dt">
+      <div className={clsx("overflow-hidden rounded-[12px] border border-border bg-white shadow-sm", full && "flex min-h-0 flex-1 flex-col")}>
+        <div ref={gridRef} className={clsx("scroll-thin overflow-auto overscroll-contain", full && "min-h-0 flex-1")} style={full ? undefined : { height: gridH ?? 520 }}>
+          <table className="table-fixed border-separate border-spacing-0 text-[13px]" style={{ width: 318 + (withBase ? 80 : 0) + vendors.length * 166, minWidth: "100%" }}>
+            <colgroup>
+              <col style={{ width: 318 }} />
+              {withBase && <col style={{ width: 80 }} />}
+              {vendors.map((v) => <col key={v.vendor.id} style={{ width: 166 }} />)}
+            </colgroup>
             <thead>
               <tr>
-                <th className="sticky left-0 !z-[4] w-[280px] min-w-[260px] border-r border-border bg-subtle align-bottom">Item<div className="mt-0.5 text-[12px] font-normal text-fg-3">{labelsFor(cmp).qty}</div></th>
-                {showLy && hasBase && <th className="num align-bottom"><Tip content="What we pay today for the same item and specification, whichever supplier holds it. Weighted by contracted volumes."><span className="cursor-help border-b border-dotted border-fg-4">Current price</span></Tip></th>}
-                {vendors.map((v) => {
-                  const f = responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)));
-                  const q = qualification(v.questionnaire);
-                  const r = RISK[v.trust.level];
-                  return (
-                    <th key={v.vendor.id} className="min-w-[132px] border-l border-border align-bottom font-normal">
-                      <div className="truncate text-[13px] font-bold text-fg" title={v.vendor.name}>{v.vendor.short}</div>
-                      <div className="mt-0.5 flex items-center gap-1 text-[12px] text-fg-3"><FileIcon name={f.file} className="size-3" />{f.label}, {v.lines_quoted}/{cmp.lines.length}</div>
-                      <div className="mt-1 flex items-center gap-1.5 text-[12px] font-medium">
-                        <span className={clsx("size-2 shrink-0 rounded-full", r.tone === "danger" ? "bg-danger" : r.tone === "warning" ? "bg-warning" : r.tone === "success" ? "bg-success" : "bg-fg-4")} />
-                        <span className="truncate text-fg-2" title={`${r.label}. ${q.label}`}>{r.label.replace(" risk", "")} risk, {q.label === "Conditionally qualified" ? "conditional" : q.label === "Questionnaire pending" ? "no questionnaire" : q.label.toLowerCase()}</span>
-                      </div>
-                    </th>
-                  );
-                })}
+                <th className="sticky left-0 top-0 z-[4] border-b border-r border-border bg-white px-4 py-2.5 text-left align-bottom text-[12px] font-semibold text-fg-3">Item <span className="font-normal">· {ql.qty.toLowerCase()}</span></th>
+                {withBase && <th className="sticky top-0 z-[3] border-b border-border bg-white px-3 py-2.5 text-right align-bottom text-[12px] font-semibold text-fg-3"><Tip content="What we pay today for the same item and specification, whichever supplier holds it, volume-weighted across current contracts."><span className="cursor-help border-b border-dotted border-fg-4">Current</span></Tip></th>}
+                {vendors.map((v) => <SupplierHead key={v.vendor.id} v={v} file={responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)))} />)}
               </tr>
             </thead>
             <tbody>
-              {GROUPS.map((g) => (
-                <Fragment key={g.key}>
-                  <tr><td colSpan={1 + (showLy && hasBase ? 1 : 0) + vendors.length} className="bg-muted !p-0"><div className="sticky left-0 w-fit px-3 py-1.5 text-[12px] font-semibold text-fg-2">{g.label}</div></td></tr>
-                  {cmp.lines.filter(g.test).map((l) => (
-                    <tr key={l.line_no}>
-                      <td className={clsx("sticky left-0 z-[1] border-r border-border bg-white", dense ? "!py-1" : "!py-2")}>
-                        <div className={clsx("flex gap-2.5", dense && "whitespace-nowrap")}><span className="tnum w-5 shrink-0 pt-px text-right text-fg-4">{l.line_no}</span><span className={clsx("min-w-0", dense && "flex items-baseline")}><span className={clsx("text-fg", dense ? "truncate" : "block")} title={l.description}>{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span><span className={clsx("tnum text-[12px] text-fg-3", dense ? "ml-2 shrink-0" : "block")}>{l.annual_qty.toLocaleString("en-IN")} {l.uom === "set" ? "sets" : "pcs"}</span></span></div>
-                      </td>
-                      {showLy && hasBase && (() => {
-                        const b = base(l.line_no);
-                        if (!b || b.status === "none") return <td className="num text-fg-4">None</td>;
-                        if (b.status === "spec_changed") return <td className="num text-fg-4"><Tip content="The item was contracted with a different specification, so its old price is not comparable."><span className="cursor-help">Spec changed</span></Tip></td>;
-                        return <td className="num text-fg-3"><Tip content={<span className="block max-w-[280px]">{b.contracts.map((c) => <span key={c.contract_ref + c.vendor_id} className="block">{vname(c.vendor_id)}: {inr(c.price)} for {c.qty.toLocaleString("en-IN")} pcs ({c.contract_ref}, {c.valid_from} to {c.valid_to})</span>)}{b.contracts.length > 1 && <span className="mt-1 block">Shown: volume-weighted average.</span>}</span>}><span className="cursor-help">{inr(b.price)}</span></Tip></td>;
-                      })()}
-                      {vendors.map((v) => (
-                        <PriceCell key={v.vendor.id} dense={dense} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={v.trust.level === "blocked"} mode={mode} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />
-                      ))}
-                    </tr>
-                  ))}
-                </Fragment>
-              ))}
+              {LINE_GROUPS.map((g) => {
+                const lines = cmp.lines.filter(g.test);
+                if (!lines.length) return null;
+                return (
+                  <Fragment key={g.key}>
+                    <tr><td colSpan={1 + (withBase ? 1 : 0) + vendors.length} className="border-b border-border bg-subtle p-0"><div className="sticky left-0 w-fit px-4 py-1.5 text-[12px] font-semibold text-fg-2">{g.label} <span className="font-normal text-fg-3">· {lines.length}</span></div></td></tr>
+                    {lines.map((l) => {
+                      const b = cmp.baseline.find((x) => x.line_no === l.line_no);
+                      return (
+                        <tr key={l.line_no} className="group">
+                          <td className={clsx("sticky left-0 z-[1] border-b border-r border-border bg-white px-4 group-hover:bg-subtle", rowH)}>
+                            <div className="flex items-baseline gap-2.5 whitespace-nowrap">
+                              <span className="tnum w-5 shrink-0 text-right text-[12px] text-fg-4">{l.line_no}</span>
+                              <span className="min-w-0 truncate text-fg" title={l.description}>{l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "")}</span>
+                              <span className="tnum ml-auto shrink-0 pl-3 text-[12px] text-fg-3">{l.annual_qty.toLocaleString("en-IN")}</span>
+                            </div>
+                          </td>
+                          {withBase && (
+                            <td className={clsx("tnum border-b border-border px-3 text-right text-fg-3 group-hover:bg-subtle", rowH)}>
+                              {b?.status === "matched"
+                                ? <Tip content={<span className="block max-w-[280px]">{b.contracts.map((c) => <span key={c.contract_ref + c.vendor_id} className="block">{vname(c.vendor_id)}: {inr(c.price)} for {c.qty.toLocaleString("en-IN")} ({c.contract_ref}, {c.valid_from} to {c.valid_to})</span>)}{b.contracts.length > 1 && <span className="mt-1 block">Volume-weighted average.</span>}</span>}><span className="cursor-help">{inr(b.price)}</span></Tip>
+                                : <span className="text-fg-4">{b?.status === "spec_changed" ? "Spec changed" : "None"}</span>}
+                            </td>
+                          )}
+                          {vendors.map((v) => <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={v.trust.level === "blocked"} mode={mode} rowH={rowH} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />)}
+                        </tr>
+                      );
+                    })}
+                  </Fragment>
+                );
+              })}
             </tbody>
             <tfoot>
               <tr>
-                <td className="sticky bottom-0 left-0 z-[4] border-r border-t border-border bg-subtle px-3 py-2.5 font-semibold text-fg"><Tip content="Totals are not comparable when suppliers price different lines. Use the AI analyst or Award to compare like-for-like options."><span className="cursor-help border-b border-dotted border-fg-4">{labelsFor(cmp).value} of priced lines</span></Tip></td>
-                {showLy && hasBase && <td className="sticky bottom-0 z-[2] border-t border-border bg-subtle" />}
-                {vendors.map((v) => <td key={v.vendor.id} className="tnum sticky bottom-0 z-[2] border-l border-t border-border bg-subtle px-3 py-2.5 text-right font-bold text-fg">{money(v.total_normalized_quoted_lines)}<div className="text-[11.5px] font-medium text-fg-3">{v.lines_quoted} of {cmp.lines.length} lines</div></td>)}
+                <td className="sticky bottom-0 left-0 z-[4] border-r border-t border-border bg-subtle px-4 py-2.5 text-[12.5px] font-semibold text-fg-2"><Tip content="Suppliers price different lines, so these totals are not like-for-like. Use the AI analyst or Award for comparable options."><span className="cursor-help border-b border-dotted border-fg-4">{ql.value} of priced lines</span></Tip></td>
+                {withBase && <td className="sticky bottom-0 z-[2] border-t border-border bg-subtle" />}
+                {vendors.map((v) => (
+                  <td key={v.vendor.id} className="tnum sticky bottom-0 z-[2] border-l border-t border-border bg-subtle px-3 py-2.5 text-right">
+                    <span className={clsx("font-bold", v.trust.level === "blocked" ? "text-fg-3" : "text-fg")}>{money(v.total_normalized_quoted_lines)}</span>
+                    {v.lines_quoted < cmp.lines.length && <Tip content={`Priced ${v.lines_quoted} of ${cmp.lines.length} lines`}><span className="ml-1.5 cursor-help text-[11.5px] text-warning">{v.lines_quoted}/{cmp.lines.length}</span></Tip>}
+                  </td>
+                ))}
               </tr>
             </tfoot>
           </table>
         </div>
-      </Card>
+      </div>
       <AssumptionsDialog open={assumptions} onOpenChange={setAssumptions} onSaved={async () => { await refresh(); toast("Assumptions updated. Affected prices were recalculated."); }} />
     </div>
   );
 }
 
-function PriceCell({ c, rng, mode, changed, onOpen, blocked, dense }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean; dense?: boolean }) {
+function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; label: string } }) {
+  const q = qualification(v.questionnaire);
+  const r = RISK[v.trust.level];
+  const blocked = v.trust.level === "blocked";
+  const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger" }
+    : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success" }
+    : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning" }
+    : q.label === "Questionnaire pending" ? { t: "No questionnaire", c: "bg-muted text-fg-2" }
+    : { t: "Not qualified", c: "bg-muted text-fg-2" };
+  return (
+    <th className="sticky top-0 z-[3] whitespace-nowrap border-b border-l border-border bg-white px-3 py-2.5 text-right align-bottom font-normal">
+      <Tip content={<span className="block max-w-[260px]">{v.vendor.name}. {r.label}. {q.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced.</span>}>
+        <span className="inline-flex cursor-default flex-col items-end gap-1">
+          <span className="flex items-center gap-1.5 text-[13px] font-semibold text-fg"><span className={clsx("size-2 rounded-full", r.tone === "danger" ? "bg-danger" : r.tone === "warning" ? "bg-warning" : r.tone === "success" ? "bg-success" : "bg-fg-4")} />{v.vendor.short}<FileIcon name={file.file} className="size-3.5" /></span>
+          <span className={clsx("rounded-full px-2 py-px text-[11px] font-semibold", chip.c)}>{chip.t}</span>
+        </span>
+      </Tip>
+    </th>
+  );
+}
+
+function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean; rowH: string }) {
   const isLo = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.lo) < 0.005 && rng.hi > rng.lo;
   const isHi = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.hi) < 0.005 && rng.hi > rng.lo;
-  const delta = c.normalized != null && rng && !isLo ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
-  const priced = c.normalized != null && c.status !== "regret" && c.status !== "no_response" && c.status !== "not_quoted" && c.status !== "included_free";
-  let main: React.ReactNode, sub: React.ReactNode = null;
-  if (c.status === "no_response") main = <span className="text-fg-4">No response</span>;
-  else if (c.status === "regret") main = <span className="text-fg-3">Declined</span>;
-  else if (c.status === "not_quoted") main = <span className="font-medium text-warning">Not quoted</span>;
-  else if (c.status === "included_free") { main = <span className="font-medium text-warning">Free</span>; sub = "with conditions"; }
-  else if (mode === "quoted") main = <span className="text-fg-2">{c.quoted}</span>;
-  else {
-    main = <span className={clsx("tnum", blocked ? "text-fg-3" : isLo ? "font-bold text-success" : isHi ? "font-semibold text-danger" : "font-semibold text-fg")}>{inr(c.normalized)}</span>;
-    sub = c.overridden ? "Corrected" : blocked ? "Not awardable" : isLo ? "Lowest" : delta != null ? (delta < 0.05 ? "Equal lowest" : `+${delta.toFixed(1)}%`) : "";
-  }
+  const delta = c.normalized != null && rng && !isLo && !blocked ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
+  const why = c.confidence === "high" ? "" : `${c.confidence === "low" ? "Needs review" : "Assumption applied"}: ${c.reasons.slice(0, 2).join("; ")}`;
+  let body: React.ReactNode;
+  if (c.status === "no_response") body = <span className="text-[12px] text-fg-4">No response</span>;
+  else if (c.status === "regret") body = <span className="text-[12px] text-fg-4">Declined</span>;
+  else if (c.status === "not_quoted") body = <span className="text-[12px] text-warning">Not quoted</span>;
+  else if (c.status === "included_free") body = <span className="text-[12px] text-warning">Free, conditional</span>;
+  else if (mode === "quoted") body = <span className="max-w-[180px] truncate text-[12.5px] text-fg-2" title={c.quoted || ""}>{c.quoted}</span>;
+  else body = (
+    <>
+      {delta != null && <span className="tnum text-[11.5px] text-fg-4">{delta < 0.05 ? "=" : `+${delta.toFixed(1)}%`}</span>}
+      <span className={clsx("tnum inline-flex items-center gap-1",
+        isLo ? "rounded-full bg-success-bg px-2 py-0.5 font-bold text-success" : isHi ? "font-semibold text-danger" : blocked ? "text-fg-4" : "font-semibold text-fg",
+        c.confidence === "medium" && !isLo && "underline decoration-info/50 decoration-dotted underline-offset-[5px]",
+        c.confidence === "medium" && isLo && "underline decoration-success/50 decoration-dotted underline-offset-[5px]")}>
+        {c.confidence === "low" && <span className="size-1.5 rounded-full bg-warning" />}
+        {inr(c.normalized)}{c.overridden && <span className="text-[10px] font-semibold text-brand">edited</span>}
+      </span>
+    </>
+  );
   return (
-    <td className={clsx("border-l border-border !p-0", isLo && mode === "normalized" && "bg-success-bg/60", blocked && "bg-muted/50", changed && "flash")}>
-      <button onClick={onOpen} className={clsx("flex w-full text-right transition-colors hover:bg-brand-50/70 focus-visible:bg-brand-50/70", dense ? "min-h-[32px] items-center justify-end gap-2 px-3 py-1" : "min-h-[46px] flex-col items-end justify-center px-3 py-1.5")} aria-label={`Line ${c.line_no}, view price details`}>
-        {main}
-        <span className={clsx("flex items-center gap-1 text-[11.5px] text-fg-3", dense ? "min-w-[52px] justify-end" : "h-4")}>
-          <span className="tnum">{sub}</span>
-          {priced && <ConfidenceIcon c={c.confidence} reasons={c.reasons} />}
-        </span>
+    <td className={clsx("border-b border-l border-border p-0 group-hover:bg-subtle", blocked && "bg-subtle/60", changed && "flash")}>
+      <button onClick={onOpen} title={why || undefined} aria-label={`Line ${c.line_no}${isLo ? ", lowest" : isHi ? ", highest" : ""}${why ? `, ${why}` : ""}. View price details`}
+        className={clsx("flex w-full items-center justify-end gap-2.5 px-3 text-right transition-colors hover:bg-brand-50 focus-visible:bg-brand-50", rowH)}>
+        {body}
       </button>
     </td>
   );
