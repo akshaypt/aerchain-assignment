@@ -55,6 +55,15 @@ export function RfxProvider({ id, children }: { id: string; children: React.Reac
   useEffect(() => {
     refresh();
   }, [refresh]);
+  // While any supplier response is still being read (on the server, even if this tab lost its live connection or
+  // was opened later), check every few seconds and update as soon as it is done. Gives up after about 6 minutes.
+  const reading = !!state?.messages.some((m) => m.direction === "in" && m.status === "processing");
+  useEffect(() => {
+    if (!reading) return;
+    let n = 0;
+    const t = setInterval(() => { if (++n > 120) return clearInterval(t); refresh(); }, 3000);
+    return () => clearInterval(t);
+  }, [reading, refresh]);
   const toast = useCallback((m: string) => {
     setToast(m);
     setTimeout(() => setToast(null), 3500);

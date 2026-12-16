@@ -36,7 +36,9 @@ export default function ResponsesPage() {
       const r = await runStaged<{ items: number }>(`/api/rfx/${id}/process`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message_id: m.id }) }, setStage);
       toast(`${name(m.vendor_id)}: ${r.items} line items extracted.`);
     } catch (e) {
-      toast((e as Error).message);
+      const msg = (e as Error).message;
+      // the live progress connection dropped, but the server is still reading: the page updates by itself when it is done
+      toast(/connection closed/i.test(msg) ? `${name(m.vendor_id)}: still reading in the background. This page updates when it is done.` : msg);
     }
     setRunning((s) => { const n = new Map(s); n.delete(m.id); return n; });
     await refresh();
