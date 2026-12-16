@@ -177,6 +177,25 @@ export function buildComparison(inp: Inputs): Comparison {
       groundByDoc.set(c.doc, g);
     }
 
+    // a response that cites another RFQ's reference (and not this one) may be a quote for something else
+    const otherRfq = new Map<string, string>();
+    for (const m of inp.messages.filter((x) => x.vendor_id === v.id && x.direction === "in")) {
+      // the message itself, plus what the reader copied from its attachments (text and notes)
+      const read = inp.extractions.filter((x) => x.message_id === m.id).map((x) => JSON.stringify(x.result)).join("\n");
+      const refs = [...new Set(`${m.subject || ""}\n${m.body || ""}\n${read}`.match(/\b[A-Z]{2,6}\/RFQ\/[A-Z0-9]+\/\d{4}-\d{2,4}\b/g) || [])];
+      const foreign = refs.filter((r) => r !== inp.rfx.ref);
+      if (foreign.length) otherRfq.set(m.id, foreign[0]);
+    }
+
+    // the reader matches quoted items to RFQ lines; when the quote states a size, code checks it is the line's size
+    for (const l of inp.lines) {
+      const it0 = merged.items.get(l.line_no);
+      if (it0 && it0.status === "quoted" && sizeConflict(it0.vendor_description || it0.verbatim || "", l.spec)) {
+        merged.items.delete(l.line_no);
+        merged.unmatched.push((it0.vendor_description || it0.verbatim || "").replace(/\s+/g, " ").trim());
+      }
+    }
+
     for (const l of inp.lines) {
       const it = merged.items.get(l.line_no);
       const steps: Step[] = [];
@@ -384,6 +403,11 @@ export function buildComparison(inp: Inputs): Comparison {
         const s = it.superseded.at(-1)!;
         flags.push({ code: "UPDATED_BY_REPLY", severity: "info", message: `Updated by clarification reply (was ${s.value ?? "n/a"})` });
       }
+      if (otherRfq.has(it.message_id)) {
+        lower("low");
+        flags.push({ code: "OTHER_RFQ", severity: "warning", message: `The response cites ${otherRfq.get(it.message_id)}, not this RFQ (${inp.rfx.ref})` });
+        reasons.push(`From a response that cites ${otherRfq.get(it.message_id)}, not ${inp.rfx.ref}: set aside until the supplier confirms it applies`);
+      }
       finalizeOverride();
       cells.push({ ...cell, confidence });
 
@@ -422,6 +446,7 @@ export function buildComparison(inp: Inputs): Comparison {
       total_normalized_quoted_lines: 0,
       documents: E.documents,
       unresolved: merged.unresolved.map((u) => u.text),
+      other_rfq: [...otherRfq.values()][0],
       unmatched_items: merged.unmatched.length ? { count: merged.unmatched.length, examples: merged.unmatched.slice(0, 3).map((x) => (x.length > 70 ? `${x.slice(0, 69).trimEnd()}…` : x)) } : undefined,
     });
   }
@@ -492,6 +517,25 @@ export function buildComparison(inp: Inputs): Comparison {
 
 // ------------------------------------------------------------------ questionnaire
 const normName = (s: string | null | undefined) => (s || "").toLowerCase().replace(/private|pvt\.?|limited|ltd\.?|co\.,?|company|[.,]/g, "").replace(/\s+/g, " ").trim();
+
+/**
+ * A quoted item's size conflicts with the RFQ line when the item states L x W (x H) that does not fit the line's size.
+ * Units: mm by default, cm or inches when stated; unitless sizes under 100 are taken as inches (common on rate cards).
+ * Order does not matter; tolerance is 8 mm or 4%. No stated size means no conflict (the reader's match stands).
+ */
+export function sizeConflict(text: string, spec: { L_mm?: number | null; W_mm?: number | null; H_mm?: number | null }): boolean {
+  const want = [spec.L_mm, spec.W_mm, spec.H_mm].filter((x): x is number => typeof x === "number" && x > 0);
+  if (want.length < 2) return false;
+  const m = text.match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)(?:\s*[x×*]\s*(\d+(?:\.\d+)?))?\s*(mm|cm|in(?:ch(?:es)?)?|"|”|'')?/i);
+  if (!m) return false;
+  let got = [m[1], m[2], m[3]].filter(Boolean).map(Number);
+  const unit = (m[4] || "").toLowerCase();
+  const f = unit === "cm" ? 10 : /^in|["”]|''/.test(unit) ? 25.4 : unit === "mm" ? 1 : Math.max(...got) < 100 ? 25.4 : 1;
+  got = got.map((x) => x * f);
+  if (got.length !== want.length) return got.length > want.length ? false : true;
+  const a = [...got].sort((x, y) => x - y), b = [...want].sort((x, y) => x - y);
+  return a.some((x, i) => Math.abs(x - b[i]) > Math.max(8, b[i] * 0.04));
+}
 
 /** Short quote of a supplier's answer, and the subject of a question ("ISO 9001 certificate"), for reasons a buyer reads. */
 const clip = (t: string, n = 110) => { const x = t.replace(/\s+/g, " ").trim(); if (x.length <= n) return x; const cut = x.slice(0, n); return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), n - 20)).replace(/[,;:]$/, "")}…`; };
@@ -716,6 +760,9 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     const missing = vc.filter((c) => c.flags.some((f) => f.code === "NOT_ADDRESSED"));
     const dt = s.doc_totals;
     if (dt && Math.abs(dt.stated - dt.sum) > Math.max(1, dt.sum * 0.005)) add({ vendor_id: v.id, severity: "info", type: "TOTALS", title: "Quote's totals do not add up", detail: `The grand total on the quote (${fmtINR(dt.stated)}) differs from the sum of its ${dt.lines} line amounts (${fmtINR(dt.sum)}). The comparison uses the unit prices, which normally prevail; confirm none of them is wrong.`, lines: [], ask: `The grand total in your quotation (${fmtINR(dt.stated)}) does not match the sum of the line amounts (${fmtINR(dt.sum)}). Please confirm your unit rates are correct and send a corrected total.` });
+    if (s.other_rfq) add({ vendor_id: v.id, severity: "warning", type: "OTHER_RFQ", title: "Response refers to a different RFQ",
+      detail: `The response cites ${s.other_rfq}; this event is ${inp.rfx.ref}. Its prices are set aside (low confidence) until the supplier confirms they are for this RFQ.`,
+      lines: [], ask: `Your response refers to ${s.other_rfq}. Please confirm your prices are for our RFQ ${inp.rfx.ref}, or send a quotation against it.` });
     const um = s.unmatched_items;
     if (um) add({ vendor_id: v.id, severity: "warning", type: "UNMATCHED_ITEMS",
       title: s.lines_quoted === 0 ? `None of the ${um.count} quoted item${um.count > 1 ? "s" : ""} match this RFQ` : `${um.count} quoted item${um.count > 1 ? "s" : ""} match no RFQ line`,

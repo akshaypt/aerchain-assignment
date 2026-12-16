@@ -137,6 +137,8 @@ export type VendorSummary = {
   lines_total: number;
   /** quoted items that match no RFQ line (e.g. a quotation for a different RFQ), with a few descriptions as examples */
   unmatched_items?: { count: number; examples: string[] };
+  /** reference of another RFQ that this supplier's response cites instead of this one */
+  other_rfq?: string;
   terms: Extraction["commercial"] & { freight: string; tax: string; discounts: string[] };
   questionnaire: VendorQuestionnaire;
   trust: VendorTrust;

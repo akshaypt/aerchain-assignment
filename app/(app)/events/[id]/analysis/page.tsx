@@ -125,6 +125,14 @@ export default function AnalysisPage() {
             </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
+        {mode === "normalized" && (
+          <div className="hidden min-w-0 items-center gap-3.5 overflow-hidden whitespace-nowrap text-[12px] text-fg-3 xl:flex" aria-label="Legend">
+            <span className="inline-flex items-center gap-1.5"><span className="rounded-full bg-success-bg px-1.5 font-bold text-success">₹</span>Lowest eligible</span>
+            <span className="inline-flex items-center gap-1.5"><span className="font-semibold text-fg-2">+4%</span>gap</span>
+            <span className="inline-flex items-center gap-1.5"><span className="underline decoration-info/60 decoration-dotted underline-offset-[4px]">₹</span>assumption</span>
+            <span className="inline-flex items-center"><Tip content="Low confidence: set aside in awards until it is confirmed or corrected"><span className="inline-flex cursor-help items-center gap-1.5"><span className="size-1.5 rounded-full bg-warning" />needs review</span></Tip></span>
+          </div>
+        )}
         <div className="ml-auto flex items-center gap-2">
           <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setAssumptions(true)}>Assumptions</Button>
           <Button icon={<Download className="size-4" />} loading={exporting} onClick={async () => {
@@ -148,7 +156,7 @@ export default function AnalysisPage() {
             </colgroup>
             <thead>
               <tr>
-                <th className="sticky left-0 top-0 z-[4] border-b border-r border-border bg-white px-4 py-2.5 text-left align-bottom text-[12px] font-semibold text-fg-3">Item <span className="font-normal">· {ql.qty.toLowerCase()}</span></th>
+                <th className="sticky left-0 top-0 z-[4] border-b border-r border-border bg-white px-4 py-2.5 text-left align-bottom text-[12px] font-semibold text-fg-3"><div className="flex items-end justify-between gap-3"><span>Item</span><span className="whitespace-nowrap text-right">{ql.qty}</span></div></th>
                 {withBase && <th className="sticky top-0 z-[3] border-b border-border bg-white px-3 py-2.5 text-right align-bottom text-[12px] font-semibold text-fg-3"><Tip content="What we pay today for the same item and specification, whichever supplier holds it, volume-weighted across current contracts."><span className="cursor-help border-b border-dotted border-fg-4">Current</span></Tip></th>}
                 {vendors.map((v) => <SupplierHead key={v.vendor.id} v={v} file={responseFormat(state!.messages.filter((m) => m.vendor_id === v.vendor.id && m.direction === "in").flatMap((m) => m.attachments.map((a) => a.name)))} />)}
               </tr>
@@ -230,7 +238,7 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
 function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH, unmatched }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean; rowH: string; unmatched?: boolean }) {
   const isLo = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.lo) < 0.005 && rng.hi > rng.lo;
   const isHi = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.hi) < 0.005 && rng.hi > rng.lo;
-  const delta = c.normalized != null && rng && !isLo && !blocked ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
+  const delta = c.normalized != null && rng && rng.hi > rng.lo && !isLo && !blocked ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
   const why = c.confidence === "high" ? "" : `${c.confidence === "low" ? "Needs review" : "Assumption applied"}: ${c.reasons.slice(0, 2).join("; ")}`;
   let body: React.ReactNode;
   if (c.status === "no_response") body = <span className="text-[12px] text-fg-4">No response</span>;
@@ -242,7 +250,7 @@ function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH, unmatched }: 
   else if (mode === "quoted") body = <span className="max-w-[180px] truncate text-[12.5px] text-fg-2" title={c.quoted || ""}>{c.quoted}</span>;
   else body = (
     <>
-      {delta != null && <span className="tnum text-[11.5px] text-fg-4">{delta < 0.05 ? "=" : `+${delta.toFixed(1)}%`}</span>}
+      {delta != null && delta >= 0.05 && <span className="tnum text-[11.5px] text-fg-4">+{delta.toFixed(1)}%</span>}
       <span className={clsx("tnum inline-flex items-center gap-1",
         isLo ? "rounded-full bg-success-bg px-2 py-0.5 font-bold text-success" : isHi ? "font-semibold text-danger" : blocked ? "text-fg-4" : "font-semibold text-fg",
         c.confidence === "medium" && !isLo && "underline decoration-info/50 decoration-dotted underline-offset-[5px]",
