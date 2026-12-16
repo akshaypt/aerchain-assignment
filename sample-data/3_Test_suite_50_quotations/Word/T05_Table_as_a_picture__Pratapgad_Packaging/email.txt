@@ -1,0 +1,25 @@
+From: Sales Pratapgad <sales@pratapgad.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-005 - Pratapgad Packaging
+Attachments: Pratapgad_Packaging_Offer.docx, ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Please find our quotation for VAL/RFQ/TEST/2026-005 attached.
+
+Questionnaire answers:
+Q1. Yes, certificate attached
+Q2. We have BCT and burst testers; ECT is done at an outside lab
+Q3. Yes, registered and filing regularly
+Q4. 150 tonnes per month
+Q5. 15 days
+Q6. 600 PPM
+Q7. Yes, second plant
+Q8. 1 colours
+Q9. About 70% recycled fibre
+Q10. Yes, Udyam registered
+
+Regards,
+Sales Pratapgad
+Pratapgad Packaging Pvt Ltd

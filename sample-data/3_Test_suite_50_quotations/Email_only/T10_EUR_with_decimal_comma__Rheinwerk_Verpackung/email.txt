@@ -1,0 +1,40 @@
+From: Sales Rheinwerk <sales@rheinwerk.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-010 - Rheinwerk Verpackung
+Attachments: ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Re: VAL/RFQ/TEST/2026-010. Please find our offer below (prices in EUR, decimal comma):
+
+1. 3 ply box 200x150x100 mm: EUR 0,051
+2. 3 ply box 300x200x150 mm: EUR 0,093
+3. 3 ply box 400x300x200 mm: EUR 0,177
+4. 3 ply box 450x350x250 mm: EUR 0,232
+5. 5 ply box 450x350x350 mm: EUR 0,523
+6. 5 ply box 700x500x500 mm: EUR 1,066
+7. 7 ply box 1000x600x600 mm: EUR 2,794
+8. 3 ply pad 600x400 mm: EUR 0,064
+
+Prices in EUR per piece, CIF Nhava Sheva.
+Delivery basis: CIF Nhava Sheva.
+Payment: 30% advance, balance against B/L.
+Lead time: 45 days from PO.
+Validity: Till 31-03-2028.
+
+Q1. Yes, certificate attached
+Q2. Yes, in-house lab for BCT, ECT and burst
+Q3. Registered with our national tax authority
+Q4. 150 tonnes per month
+Q5. 12 days
+Q6. 600 PPM
+Q7. No, single plant
+Q8. 1 colours
+Q9. About 70% recycled fibre
+Q10. Yes, Udyam registered
+
+Regards,
+Sales Rheinwerk
+Rheinwerk Verpackung GmbH
+Bank: RHEINWERK VERPACKUNG GMBH  A/c 50200071020

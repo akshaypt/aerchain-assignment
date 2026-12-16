@@ -1,0 +1,33 @@
+From: Sales Lohagad <sales@lohagad.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-005 - Lohagad Packaging
+Attachments: ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Thank you for RFQ VAL/RFQ/TEST/2026-005. For the 3 ply box 250x200x150 mm our rate is 7.62. For the 3 ply box 300x250x200 mm our rate is 11.26. For the 3 ply box 450x350x250 mm our rate is 20.51. For the 5 ply box 600x400x400 mm our rate is 63.79. For the 5 ply box 700x500x500 mm our rate is 93.22. For the 7 ply box 800x600x600 mm our rate is 216.69.
+
+
+Prices per piece, exclusive of GST.
+Delivery basis: Delivered to your Chakan plant, freight included.
+Payment: 60 days from invoice.
+Lead time: 7 days from PO.
+Validity: Till 31-03-2028.
+Items not listed above: rates as per our current contract with you.
+
+Q1. Yes, certificate attached
+Q2. Yes, in-house lab for BCT, ECT and burst
+Q3. Yes, registered and filing regularly
+Q4. 150 tonnes per month
+Q5. 7 days
+Q6. 600 PPM
+Q7. Yes, second plant
+Q8. 2 colours
+Q9. About 70% recycled fibre
+Q10. No
+
+Regards,
+Sales Lohagad
+Lohagad Packaging Pvt Ltd
+Bank: LOHAGAD PACKAGING PVT LTD  A/c 50200071017

@@ -1,0 +1,25 @@
+From: Sales Saswad <sales@saswad.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-008 - Saswad Corrugated
+Attachments: Saswad_Corrugated_Quote.xlsx, ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Please find our quotation for VAL/RFQ/TEST/2026-008 attached.
+
+Questionnaire answers:
+Q1. Yes, certificate attached
+Q2. Yes, in-house lab for BCT, ECT and burst
+Q3. Yes, registered and filing regularly
+Q4. 220 tonnes per month
+Q5. 12 days
+Q6. 600 PPM
+Q7. Yes, second plant
+Q8. 4 colours
+Q9. About 70% recycled fibre
+Q10. Yes, Udyam registered
+
+Regards,
+Sales Saswad
+Saswad Corrugated Pvt Ltd

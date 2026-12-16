@@ -1,0 +1,15 @@
+From: Sales Wainganga <sales@wainganga.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-003 - Wainganga Boxes
+Attachments: Wainganga_Boxes_Quote.xlsx, ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Please find our quotation for VAL/RFQ/TEST/2026-003 attached.
+
+Questionnaire answers:
+
+Regards,
+Sales Wainganga
+Wainganga Boxes Pvt Ltd

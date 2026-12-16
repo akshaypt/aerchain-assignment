@@ -1,0 +1,25 @@
+From: Sales Purna <sales@purna.example>
+To: priya.kulkarni@vardhan.example
+Date: 2026-12-09T11:00:00+05:30
+Subject: Quotation - VAL/RFQ/TEST/2026-010 - Purna Packaging
+Attachments: Purna_Packaging_Offer.docx, ISO_9001_2015_Certificate.pdf
+
+Dear Ms Kulkarni,
+
+Please find our quotation for VAL/RFQ/TEST/2026-010 attached.
+
+Questionnaire answers:
+Q1. Yes, certificate attached
+Q2. Yes, in-house lab for BCT, ECT and burst
+Q3. Yes, registered and filing regularly
+Q4. 300 tonnes per month
+Q5. 10 days
+Q6. 1800 PPM
+Q7. Yes, second plant
+Q8. 1 colours
+Q9. About 70% recycled fibre
+Q10. No
+
+Regards,
+Sales Purna
+Purna Packaging Pvt Ltd

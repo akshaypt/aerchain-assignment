@@ -1,0 +1,590 @@
+{
+ "V1": {
+  "vendor": "Lohagad Packaging Pvt Ltd",
+  "short": "Lohagad Packaging",
+  "format": "email",
+  "edges": [
+   "refer_previous"
+  ],
+  "risk": null,
+  "lines": {
+   "1": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 7.62,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 7.62
+   },
+   "2": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 11.26,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 11.26
+   },
+   "3": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 20.51,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 20.51
+   },
+   "4": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 63.79,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 63.79
+   },
+   "5": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 93.22,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 93.22
+   },
+   "6": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 216.69,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 216.69
+   },
+   "7": {
+    "status": "inferred",
+    "expected_conf": "medium"
+   },
+   "8": {
+    "status": "inferred",
+    "expected_conf": "medium"
+   }
+  },
+  "style": "sentences",
+  "commercial": {
+   "payment": "60 days from invoice",
+   "lead_time_days": 7,
+   "currency": "INR",
+   "delivery": "Delivered to your Chakan plant, freight included",
+   "validity": "Till 31-03-2028"
+  },
+  "discounts": [],
+  "weights_given": false,
+  "questionnaire": {
+   "1": "Yes, certificate attached",
+   "2": "Yes, in-house lab for BCT, ECT and burst",
+   "3": "Yes, registered and filing regularly",
+   "4": "150 tonnes per month",
+   "5": "7 days",
+   "6": "600 PPM",
+   "7": "Yes, second plant",
+   "8": "2 colours",
+   "9": "About 70% recycled fibre",
+   "10": "No"
+  },
+  "cert_valid_until": "2028-06-30"
+ },
+ "V2": {
+  "vendor": "Mekhala Packaging Co., Ltd.",
+  "short": "Mekhala Packaging",
+  "format": "xlsx",
+  "edges": [
+   "usd_cif"
+  ],
+  "risk": null,
+  "lines": {
+   "1": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 7.46,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.074
+   },
+   "2": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 10.78,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.107
+   },
+   "3": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 20.36,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.202
+   },
+   "4": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 61.07,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.606
+   },
+   "5": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 90.7,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.9
+   },
+   "6": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 218.58,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 2.169
+   },
+   "7": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 5.64,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.056
+   },
+   "8": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 4.84,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.048
+   }
+  },
+  "style": "lastyear_vs_offered",
+  "commercial": {
+   "payment": "30% advance, balance against B/L",
+   "lead_time_days": 45,
+   "currency": "USD",
+   "delivery": "CIF Nhava Sheva",
+   "validity": "Till 31-03-2028"
+  },
+  "discounts": [],
+  "weights_given": false,
+  "questionnaire": {
+   "1": "Yes, certificate attached",
+   "2": "Yes, in-house lab for BCT, ECT and burst",
+   "3": "Registered with our national tax authority",
+   "4": "150 tonnes per month",
+   "5": "12 days",
+   "6": "1800 PPM",
+   "7": "Yes, second plant",
+   "8": "1 colours",
+   "9": "About 70% recycled fibre",
+   "10": "Yes, Udyam registered"
+  },
+  "cert_valid_until": "2028-06-30"
+ },
+ "V3": {
+  "vendor": "Saigon Board Co., Ltd.",
+  "short": "Saigon Board",
+  "format": "pdf",
+  "edges": [
+   "usd_cif"
+  ],
+  "risk": null,
+  "lines": {
+   "1": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 7.26,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.072
+   },
+   "2": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 10.68,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.106
+   },
+   "3": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 19.65,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.195
+   },
+   "4": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 63.49,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.63
+   },
+   "5": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 93.72,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.93
+   },
+   "6": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 218.89,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 2.172
+   },
+   "7": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 5.44,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.054
+   },
+   "8": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "USD",
+    "tax": "ex_tax",
+    "expected_inr": 4.74,
+    "expected_conf": "medium",
+    "flags": [],
+    "quoted": 0.047
+   }
+  },
+  "style": "proforma",
+  "commercial": {
+   "payment": "30% advance, balance against B/L",
+   "lead_time_days": 45,
+   "currency": "USD",
+   "delivery": "CIF Nhava Sheva",
+   "validity": "Till 31-03-2028"
+  },
+  "discounts": [],
+  "weights_given": false,
+  "questionnaire": {
+   "1": "Yes, certificate attached",
+   "2": "Yes, in-house lab for BCT, ECT and burst",
+   "3": "Registered with our national tax authority",
+   "4": "450 tonnes per month",
+   "5": "12 days",
+   "6": "1200 PPM",
+   "7": "Yes, second plant",
+   "8": "1 colours",
+   "9": "About 70% recycled fibre",
+   "10": "Yes, Udyam registered"
+  },
+  "cert_valid_until": "2028-06-30"
+ },
+ "V4": {
+  "vendor": "Pratapgad Packaging Pvt Ltd",
+  "short": "Pratapgad Packaging",
+  "format": "docx",
+  "edges": [
+   "gst_incl"
+  ],
+  "risk": "partial_knockout",
+  "lines": {
+   "1": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 7.52,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 8.87
+   },
+   "2": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 11.9,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 14.04
+   },
+   "3": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 21.3,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 25.13
+   },
+   "4": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 67.09,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 79.17
+   },
+   "5": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 97.03,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 114.5
+   },
+   "6": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 225.78,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 266.42
+   },
+   "7": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 5.75,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 6.79
+   },
+   "8": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "tax_inclusive",
+    "expected_inr": 5.22,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 6.16
+   }
+  },
+  "style": "table_image",
+  "commercial": {
+   "payment": "45 days",
+   "lead_time_days": 21,
+   "currency": "INR",
+   "delivery": "Delivered to your Chakan plant, freight included",
+   "validity": "Till 31-03-2028"
+  },
+  "discounts": [],
+  "weights_given": false,
+  "questionnaire": {
+   "1": "Yes, certificate attached",
+   "2": "We have BCT and burst testers; ECT is done at an outside lab",
+   "3": "Yes, registered and filing regularly",
+   "4": "150 tonnes per month",
+   "5": "15 days",
+   "6": "600 PPM",
+   "7": "Yes, second plant",
+   "8": "1 colours",
+   "9": "About 70% recycled fibre",
+   "10": "Yes, Udyam registered"
+  },
+  "cert_valid_until": "2028-06-30"
+ },
+ "V5": {
+  "vendor": "Vasota Corrugated Pvt Ltd",
+  "short": "Vasota Corrugated",
+  "format": "photo",
+  "edges": [
+   "missing"
+  ],
+  "risk": null,
+  "lines": {
+   "1": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 7.41,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 7.41
+   },
+   "2": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 11.37,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 11.37
+   },
+   "3": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 20.71,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 20.71
+   },
+   "4": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 63.8,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 63.8
+   },
+   "5": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 92.78,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 92.78
+   },
+   "6": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 222.98,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 222.98
+   },
+   "7": {
+    "status": "not_mentioned"
+   },
+   "8": {
+    "status": "quoted",
+    "per_qty": 1,
+    "unit": "piece",
+    "currency": "INR",
+    "tax": "ex_tax",
+    "expected_inr": 4.95,
+    "expected_conf": "high",
+    "flags": [],
+    "quoted": 4.95
+   }
+  },
+  "style": "rot90",
+  "commercial": {
+   "payment": "45 days",
+   "lead_time_days": 12,
+   "currency": "INR",
+   "delivery": "Delivered to your Chakan plant, freight included",
+   "validity": "Till 31-03-2028"
+  },
+  "discounts": [],
+  "weights_given": false,
+  "questionnaire": {
+   "1": "Yes, certificate attached",
+   "2": "Yes, in-house lab for BCT, ECT and burst",
+   "3": "Yes, registered and filing regularly",
+   "4": "450 tonnes per month",
+   "5": "10 days",
+   "6": "2600 PPM",
+   "7": "Yes, second plant",
+   "8": "1 colours",
+   "9": "About 70% recycled fibre",
+   "10": "No"
+  },
+  "cert_valid_until": "2028-06-30"
+ }
+}
