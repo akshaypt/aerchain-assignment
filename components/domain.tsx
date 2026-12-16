@@ -13,14 +13,22 @@ export function FileIcon({ name, className = "size-4" }: { name: string; classNa
   return <Mail className={clsx(className, "text-fg-3")} aria-hidden />;
 }
 
+/**
+ * The format of a supplier's response, taken from its quotation document: a spreadsheet first, then PDF, Word, photo.
+ * The email body and supporting documents (certificates and the like) do not count; with no document it is an email.
+ */
 export function responseFormat(files: string[]) {
-  const main = files.find((f) => !/certificate/i.test(f));
-  if (!main) return { label: "Email text", file: "email" };
-  if (/\.xlsx?$/i.test(main)) return { label: "Excel", file: main };
-  if (/\.pdf$/i.test(main)) return { label: "PDF", file: main };
-  if (/\.docx?$/i.test(main)) return { label: "Word", file: main };
-  if (/\.(jpe?g|png)$/i.test(main)) return { label: "Photo", file: main };
-  return { label: "File", file: main };
+  const support = /certificate|\bcert\b|iso[_\s-]?9001|gst[_\s-]?(reg|cert)|udyam|msme|pan[_\s-]?card|cancelled[_\s-]?cheque/i;
+  const body = /^email\.(txt|eml|html?)$|\.(eml|msg)$/i;
+  const docs = files.filter((f) => !body.test(f) && !support.test(f));
+  const pick = (re: RegExp) => docs.find((f) => re.test(f));
+  const xl = pick(/\.(xlsx?|xlsm|csv)$/i); if (xl) return { label: "Excel", file: xl };
+  const pdf = pick(/\.pdf$/i); if (pdf) return { label: "PDF", file: pdf };
+  const doc = pick(/\.docx?$/i); if (doc) return { label: "Word", file: doc };
+  const img = pick(/\.(jpe?g|png|heic|webp)$/i); if (img) return { label: "Photo", file: img };
+  if (docs[0]) return { label: "Document", file: docs[0] };
+  // only supporting documents (or nothing) attached: the prices are in the email itself
+  return { label: "Email text", file: "email" };
 }
 
 export const RISK: Record<VendorSummary["trust"]["level"], { label: string; tone: "danger" | "warning" | "success" | "neutral" }> = {

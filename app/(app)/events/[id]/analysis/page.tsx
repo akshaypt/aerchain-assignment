@@ -217,7 +217,7 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
     : { t: "Not qualified", c: "bg-muted text-fg-2", why: "A knockout question was not met, so the supplier cannot be awarded under the RFQ's rules. Prices are shown for reference." };
   return (
     <th className="sticky top-0 z-[3] whitespace-nowrap border-b border-l border-border bg-white px-3 py-2.5 text-right align-bottom font-normal">
-      <Tip content={<span className="block max-w-[280px]"><span className="block font-semibold">{v.vendor.name}</span><span className="block">{chip.t}: {chip.why}</span><span className="block text-white/80">{r.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced.</span></span>}>
+      <Tip content={<span className="block max-w-[280px]"><span className="block font-semibold">{v.vendor.name}</span><span className="block">{chip.t}: {chip.why}</span><span className="block text-white/80">{r.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced{v.unmatched_items ? `; ${v.unmatched_items.count} quoted item${v.unmatched_items.count > 1 ? "s" : ""} match no RFQ line` : ""}.</span></span>}>
         <span className="inline-flex cursor-default flex-col items-end gap-1">
           <span className="flex items-center gap-1.5 text-[13px] font-semibold text-fg"><span className={clsx("size-2 rounded-full", r.tone === "danger" ? "bg-danger" : r.tone === "warning" ? "bg-warning" : r.tone === "success" ? "bg-success" : "bg-fg-4")} />{v.vendor.short}<FileIcon name={file.file} className="size-3.5" /></span>
           <span className={clsx("rounded-full px-2 py-px text-[11px] font-semibold", chip.c)}>{chip.t}</span>

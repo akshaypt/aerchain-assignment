@@ -64,6 +64,8 @@ export type Merged = {
   checks: Map<number, VerificationResult[]>;
   unresolved: { text: string; message_id: string }[];
   messageIds: string[];
+  /** quoted items the reader could not place on any RFQ line */
+  unmatched: string[];
 };
 
 export function mergeExtractions(list: { msg: Message; ex: StoredExtraction }[]): Merged {
@@ -81,10 +83,14 @@ export function mergeExtractions(list: { msg: Message; ex: StoredExtraction }[])
     questionnaire: [], documents: [], weights: [], unresolved: [],
   };
   const unresolved: Merged["unresolved"] = [];
+  const unmatched = new Map<string, string>();
   for (const { msg, ex } of sorted) {
     const e = ex.result;
     for (const it of e.items || []) {
-      if (it.rfx_line_no == null) continue;
+      if (it.rfx_line_no == null) {
+        if (it.status === "quoted") { const d = (it.vendor_description || it.verbatim || "").replace(/\s+/g, " ").trim(); if (d) unmatched.set(d.toLowerCase(), d); }
+        continue;
+      }
       const prev = items.get(it.rfx_line_no);
       // a reply that only confirms without a price should not wipe a price
       if (prev && it.status !== "quoted" && prev.status === "quoted" && it.status !== "regret") continue;
@@ -118,7 +124,7 @@ export function mergeExtractions(list: { msg: Message; ex: StoredExtraction }[])
     }
     for (const u of e.unresolved || []) unresolved.push({ text: u, message_id: msg.id });
   }
-  return { items, extra, checks, unresolved, messageIds: sorted.map((s) => s.msg.id) };
+  return { items, extra, checks, unresolved, messageIds: sorted.map((s) => s.msg.id), unmatched: [...unmatched.values()] };
 }
 
 // ------------------------------------------------------------------ inputs
@@ -416,6 +422,7 @@ export function buildComparison(inp: Inputs): Comparison {
       total_normalized_quoted_lines: 0,
       documents: E.documents,
       unresolved: merged.unresolved.map((u) => u.text),
+      unmatched_items: merged.unmatched.length ? { count: merged.unmatched.length, examples: merged.unmatched.slice(0, 3).map((x) => (x.length > 70 ? `${x.slice(0, 69).trimEnd()}…` : x)) } : undefined,
     });
   }
 
@@ -709,7 +716,12 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
     const missing = vc.filter((c) => c.flags.some((f) => f.code === "NOT_ADDRESSED"));
     const dt = s.doc_totals;
     if (dt && Math.abs(dt.stated - dt.sum) > Math.max(1, dt.sum * 0.005)) add({ vendor_id: v.id, severity: "info", type: "TOTALS", title: "Quote's totals do not add up", detail: `The grand total on the quote (${fmtINR(dt.stated)}) differs from the sum of its ${dt.lines} line amounts (${fmtINR(dt.sum)}). The comparison uses the unit prices, which normally prevail; confirm none of them is wrong.`, lines: [], ask: `The grand total in your quotation (${fmtINR(dt.stated)}) does not match the sum of the line amounts (${fmtINR(dt.sum)}). Please confirm your unit rates are correct and send a corrected total.` });
-    if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${missing.length} line${missing.length > 1 ? "s" : ""} not addressed`, detail: `Lines ${ranges(missing.map((c) => c.line_no))} are absent from the response.`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
+    const um = s.unmatched_items;
+    if (um) add({ vendor_id: v.id, severity: "warning", type: "UNMATCHED_ITEMS",
+      title: s.lines_quoted === 0 ? `None of the ${um.count} quoted item${um.count > 1 ? "s" : ""} match this RFQ` : `${um.count} quoted item${um.count > 1 ? "s" : ""} match no RFQ line`,
+      detail: `The quotation prices items that are not on this RFQ, e.g. ${um.examples.map((x) => `"${x}"`).join("; ")}. They may belong to a different RFQ or describe a different specification, so they are not compared.`,
+      lines: [], ask: `Your quotation lists items that are not on our RFQ ${inp.rfx.ref} (for example ${um.examples.slice(0, 2).map((x) => `"${x}"`).join(", ")}). Please quote against the line items of ${inp.rfx.ref}.` });
+    if (missing.length) add({ vendor_id: v.id, severity: "warning", type: "MISSING_LINES", title: `${missing.length} line${missing.length > 1 ? "s" : ""} not addressed`, detail: `Lines ${ranges(missing.map((c) => c.line_no))} ${um ? "have no matching price: the quoted items describe other products (see the unmatched items)." : "are absent from the response."}`, lines: missing.map((c) => c.line_no), ask: `Your response does not cover ${missing.map((c) => `line ${c.line_no} (${L(c.line_no).description})`).join("; ")}. Please quote or confirm you are not quoting.` });
     const regret = vc.filter((c) => c.status === "regret");
     if (regret.length) add({ vendor_id: v.id, severity: "info", type: "REGRET", title: `${regret.length} line${regret.length > 1 ? "s" : ""} declined`, detail: `Lines ${ranges(regret.map((c) => c.line_no))} were declined by the supplier.`, lines: regret.map((c) => c.line_no), ask: null });
     const est = by("WEIGHT_ESTIMATED");

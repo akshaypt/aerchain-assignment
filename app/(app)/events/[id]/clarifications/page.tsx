@@ -14,7 +14,7 @@ import type { Issue } from "@/lib/types";
 type Row = Issue & { keys: string[] };
 // Findings that only change when the data changes (registry, documents, price reading, missing quotes).
 // They can be accepted with a reason, never "resolved" by a click.
-const DATA_DRIVEN = new Set(["RISK_GROUP", "TRUST", "QUESTIONNAIRE_CONTRADICTION", "QUESTIONNAIRE", "UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "NO_RESPONSE", "MISSING_LINES", "TOTALS", "ROWS_SWAPPED"]);
+const DATA_DRIVEN = new Set(["RISK_GROUP", "TRUST", "QUESTIONNAIRE_CONTRADICTION", "QUESTIONNAIRE", "UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "NO_RESPONSE", "MISSING_LINES", "TOTALS", "ROWS_SWAPPED", "UNMATCHED_ITEMS"]);
 // Findings fixed by correcting the affected prices.
 const PRICE_FIX = new Set(["UNCLEAR", "OUTLIER", "BELOW_COST", "HAND_CORRECTED", "WEIGHT", "FREIGHT", "TAX_BASIS", "MATCH"]);
 type Draft = { subject: string; body: string };
