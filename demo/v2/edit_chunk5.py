@@ -68,8 +68,8 @@ def main():
     ass = captions()
     final = os.path.join(OUT, "chunk5.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(CARDS, "%05d.jpg"), "-i", VO, "-filter_complex",
-                    f"[0:v]format=yuv420p,ass={ass},fade=t=out:st={D - 0.6:.2f}:d=0.6:color=0xf6f5fb[v];[1:a]apad=pad_dur=1.0,afade=t=out:st={D - 0.4:.2f}:d=0.4[a]", "-map", "[v]", "-map", "[a]",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{D:.2f}", "-movflags", "+faststart", final], check=True)
+                    f"[0:v]format=yuv420p,ass={ass},fade=t=out:st={D - 0.6:.2f}:d=0.6:color=0xf6f5fb,format=yuv420p[v];[1:a]apad=pad_dur=1.0,afade=t=out:st={D - 0.4:.2f}:d=0.4[a]", "-map", "[v]", "-map", "[a]",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-t", f"{D:.2f}", "-movflags", "+faststart", final], check=True)
     print("wrote", final)
 
 
