@@ -32,6 +32,35 @@ const STD_RULES: { re: RegExp; rule: string; label: string }[] = [
   { re: /ppm|defect|complaint|rejection/i, rule: "<=1500 full, 1501-3000 half, >3000 zero", label: "1,500 PPM or less full, 1,501-3,000 half, over 3,000 zero" },
   { re: /colou?r|printing/i, rule: ">=2 full, =1 half, <1 zero", label: "2 colours or more full, 1 half, none zero" },
 ];
+/** Standard points by topic (they total 100 for the standard questionnaire) and, for number questions, standard bands. */
+const STD_TOPICS: { re: RegExp; weight: number; rule?: string }[] = [
+  { re: /capacity|tonne/i, weight: 20, rule: ">=200 full, 100-199 half, <100 zero" },
+  { re: /lead\s*time/i, weight: 20, rule: "<=10 full, 11-15 half, >15 zero" },
+  { re: /ppm|defect|complaint|rejection/i, weight: 20, rule: "<=1500 full, 1501-3000 half, >3000 zero" },
+  { re: /backup|continuity/i, weight: 15 },
+  { re: /colou?r|printing/i, weight: 15, rule: ">=2 full, =1 half, <1 zero" },
+  { re: /recycl|fsc/i, weight: 10 },
+];
+/**
+ * Applies standard scoring to the scored questions, in code: standard points for known topics, 10 for any other,
+ * scaled so they total exactly 100, and standard bands (in points) for known number questions. Knockouts are untouched.
+ */
+export function standardScoring(d: Draft): Draft {
+  const scored = d.questionnaire.filter((q) => !q.knockout);
+  if (!scored.length) return d;
+  const base = new Map(scored.map((q) => [q.q_no, STD_TOPICS.find((t) => t.re.test(q.text))?.weight ?? 10]));
+  const tot = [...base.values()].reduce((a, b) => a + b, 0);
+  const w = new Map([...base].map(([k, v]) => [k, Math.round((v * 100) / tot)]));
+  const diff = 100 - [...w.values()].reduce((a, b) => a + b, 0);
+  const top = [...w.entries()].sort((a, b) => b[1] - a[1])[0]; w.set(top[0], top[1] + diff);
+  return { ...d, questionnaire: d.questionnaire.map((q) => {
+    if (q.knockout) return q;
+    const weight = w.get(q.q_no)!; const t = STD_TOPICS.find((x) => x.re.test(q.text));
+    const rule = q.type !== "number" ? q.rule ?? null : t?.rule ? normalizeRule(t.rule, weight) : ruleValid(q.rule, weight) ? q.rule ?? null : null;
+    return { ...q, weight, rule };
+  }) };
+}
+
 const short = (t: string) => (t.length > 60 ? `${t.slice(0, 57).trimEnd()}...` : t);
 
 const addDays = (iso: string, n: number) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -103,6 +132,7 @@ function spec(key: string, d: Draft): Spec | null {
         };
         const spread = (x: Draft): Draft => { let k = 0; const n = x.questionnaire.filter((q) => !q.knockout).length; return { ...x, questionnaire: x.questionnaire.map((q) => (q.knockout ? q : { ...q, weight: even + (k++ < 100 - even * n ? 1 : 0) })) }; };
         return { question: `The scored questions carry ${pts} points instead of 100. How should they be fixed?`, why: "Points must total 100 so every supplier is scored out of the same total.", typeHint: "Or type the points you want", options: [
+          { id: "stdsc", label: "Use standard points and rules", recommended: pts === 0, apply: standardScoring },
           ...(pts > 0 ? [{ id: "scale", label: "Scale to 100, keeping their proportions", recommended: true, apply: scale }] : []),
           { id: "even", label: `Share 100 evenly (about ${even} each)`, recommended: pts === 0, apply: spread }] };
       }
@@ -112,7 +142,8 @@ function spec(key: string, d: Draft): Spec | null {
         const set = (patch: Partial<DraftQ>) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((y) => (y.q_no === q.q_no ? { ...y, ...patch } : y)) });
         return { question: `Q${q.q_no} "${short(q.text)}" has no clear scoring rule. How should answers be scored?`, why: "Each number needs bands, so suppliers know in advance how they are scored.", typeHint: "Or type bands, e.g. <=10 full, 11-15 half, >15 zero", options: [
           ...(std ? [{ id: "std", label: normalizeRule(std.rule, Number(q.weight) || 0) || std.label, recommended: true, apply: set({ rule: normalizeRule(std.rule, Number(q.weight) || 0) }) }] : []),
-          { id: "any", label: "Full points for any answer", apply: set({ type: "text", rule: null }) }] };
+          { id: "any", label: "Full points for any answer", apply: set({ type: "text", rule: null }) },
+          { id: "stdsc", label: "Use standard points and rules for all questions", apply: standardScoring }] };
       }
       return null;
     }

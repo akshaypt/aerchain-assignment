@@ -1,6 +1,7 @@
 import { runAgent, type AgentEvent, type ChatTurn, type ToolDef, type Usage } from "./llm";
 import { lintDraft, type Draft, type DraftLine, type DraftQ } from "./draft";
 import { normalizeCondition, normalizeRule } from "./scoring";
+import { standardScoring } from "./draftQuestions";
 export { lintDraft, EMPTY_DRAFT, type Draft } from "./draft";
 
 /** Fields the assistant may word from the buyer's description (reading, not assuming). */
@@ -18,6 +19,16 @@ export function grounded(v: unknown, said: string): boolean {
   if (!numsIn(t).every((n) => known.has(n))) return false;
   const words = (t.toLowerCase().match(/[a-z]{3,}/g) || []).filter((w) => !STOP.has(w));
   return !words.length || words.some((w) => said.toLowerCase().includes(w));
+}
+
+/** Removes a claim that the RFQ is complete or ready when checks are still open, and says what is open instead. */
+export function honestReply(text: string, d: Draft): string {
+  const open = lintDraft(d).filter((l) => !l.ok);
+  if (!open.length) return text;
+  const claim = /\b(complete|ready to publish|ready for publishing|nothing (else )?is missing|all set|finali[sz]ed)\b/i;
+  if (!claim.test(text)) return text;
+  const kept = text.split(/(?<=[.!?])\s+/).filter((x) => !claim.test(x)).join(" ").trim();
+  return `${kept ? `${kept}\n\n` : ""}Still open before publishing (${open.length}): ${open.map((l) => l.label.charAt(0).toLowerCase() + l.label.slice(1)).join("; ")}.`;
 }
 
 /** Compact one-line-per-item view of the draft: far fewer tokens than JSON, enough to edit by line number. */
@@ -72,6 +83,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
             },
           },
           lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
+          use_standard_scoring: { type: "boolean", description: "Set true when the buyer asks for standard points and scoring rules: the app then gives every scored question standard points (totalling 100) and standard bands. Do not write those points yourself." },
           questionnaire: {
             type: "object",
             description: "mode 'edit' changes or adds questions: give n (the question number) and only the fields that change; a new question has no n and needs text, type, knockout and weight. mode 'replace' writes the whole questionnaire and is only for creating one.",
@@ -85,7 +97,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
       },
       run: async (i) => {
         type QIn = Partial<DraftQ> & { n?: number };
-        const inp = i as { details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: { mode?: string; items?: QIn[] } | QIn[] };
+        const inp = i as { use_standard_scoring?: boolean; details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: { mode?: string; items?: QIn[] } | QIn[] };
         // Guards. A new value must come from the buyer (or an accepted suggestion). Changing a value the buyer already has
         // needs the new value in the buyer's latest message, so a requested edit never silently changes anything else.
         // Blank values are ignored: the assistant never erases what the buyer entered.
@@ -153,6 +165,10 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
             }
           }
         }
+        if (inp.use_standard_scoring) {
+          if (/standard|recommend|suggest|default|usual/i.test(latest)) draft.questionnaire = standardScoring(draft).questionnaire;
+          else refused.push("use_standard_scoring (the buyer did not ask for standard scoring)");
+        }
         emit();
         return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label), ...(refused.length ? { not_recorded: refused, note: "Not recorded: the buyer did not give these values or did not ask to change them. Leave existing values as they are; ask only about values that are still missing." } : {}) };
       },
@@ -195,6 +211,7 @@ Common practice you may offer, never apply unasked:
 - Payment terms: 45 days from receipt of goods (MSME suppliers must be paid within 45 days under the MSMED Act); 30, 60 or 90 days are alternatives.
 - Quote validity: 90 days (60 or 120 are alternatives). Response deadline: about two weeks from today.
 - Supplier questionnaire: three knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content; points total 100; pass mark 60. Call them knockout questions; they are pass/fail.
+When the buyer asks for standard points or scoring, set use_standard_scoring instead of writing points. Say the RFQ is complete only when remaining_gaps in the apply_changes result is empty; otherwise name what is still open.
 When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 → 20 pts, 11-15 → 10 pts, >15 → 0 pts".
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 
@@ -203,7 +220,12 @@ ${compactDraft(draft)}`;
   let usage: Usage | undefined; let model: string | undefined;
   await runAgent({
     system, history: opts.history, tools, maxSteps: 4, effort: "low", maxTokensPerCall: 12000, maxToolResultChars: 2000,
-    onEvent: (e) => { if (e.type === "done") { usage = e.usage; model = e.model; } (opts.onEvent as (e: AgentEvent) => void)(e); },
+    onEvent: (e) => {
+      if (e.type === "done") { usage = e.usage; model = e.model; }
+      // never let the reply claim the RFQ is complete while the checklist says otherwise
+      if (e.type === "text") e = { ...e, text: honestReply((e as { text: string }).text, draft) };
+      (opts.onEvent as (e: AgentEvent) => void)(e);
+    },
   });
   return { draft, usage, model };
 }
