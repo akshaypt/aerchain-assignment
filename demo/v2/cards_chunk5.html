@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: "Inter Display", Inter, sans-serif; color: #14112b; background: #f6f5fb; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(155,56,252,.16), transparent 60%),
+      radial-gradient(900px 600px at -5% 110%, rgba(67,22,216,.12), transparent 60%), #f6f5fb; }
+  [data-in] { opacity: 0; will-change: transform, opacity; }
+  .brand { color: #4316d8; } .muted { color: #6b6785; } .ok { color: #1a7f4b; }
+  .eyebrow { position: absolute; left: 160px; top: 120px; font-size: 30px; font-weight: 600; }
+  h2 { position: absolute; left: 160px; top: 170px; font-size: 96px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+  .pill { display: inline-flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 700; padding: 16px 28px; border-radius: 999px; }
+  .card { background: #fff; border: 2px solid #e4e0f5; border-radius: 28px; box-shadow: 0 10px 30px rgba(20,17,43,.06); }
+  /* scene 1 */
+  .noai { position: absolute; left: 160px; top: 320px; background: #14112b; color: #fff; }
+  .stats { position: absolute; left: 160px; top: 420px; display: flex; gap: 32px; }
+  .stat { padding: 30px 44px; } .stat b { display: block; font-size: 80px; font-weight: 800; letter-spacing: -.03em; color: #4316d8; } .stat span { font-size: 30px; color: #6b6785; }
+  .conds { position: absolute; left: 160px; right: 160px; top: 660px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+  .cond { padding: 26px 26px; font-size: 28px; font-weight: 700; line-height: 1.25; }
+  .cond i { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; font-style: normal; font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 18px; }
+  /* scene 2 */
+  .pipe { position: absolute; left: 160px; right: 160px; top: 330px; display: flex; align-items: center; gap: 14px; }
+  .step { flex: 1; padding: 22px 20px; font-size: 27px; font-weight: 700; text-align: center; }
+  .step .tick { display: block; font-size: 30px; color: #1a7f4b; margin-bottom: 4px; }
+  .arrow { font-size: 30px; color: #b3acd6; }
+  .mist { position: absolute; left: 160px; top: 520px; width: 820px; padding: 34px 40px; }
+  .mist h3 { font-size: 32px; font-weight: 800; margin-bottom: 18px; }
+  .mist li { list-style: none; font-size: 28px; line-height: 1.6; color: #3a3656; }
+  .mist li::before { content: "✕"; color: #c62828; font-weight: 800; margin-right: 14px; }
+  .big { position: absolute; left: 1040px; top: 520px; width: 720px; padding: 40px 48px; }
+  .big .num { font-size: 132px; font-weight: 800; letter-spacing: -.04em; color: #4316d8; line-height: 1; }
+  .big .num small { font-size: 64px; color: #b3acd6; }
+  .big p { font-size: 32px; margin-top: 12px; }
+  .gaps { position: absolute; left: 1040px; top: 820px; width: 720px; display: flex; gap: 20px; }
+  .gaps .pill { background: #fff; border: 2px solid #e4e0f5; }
+  .gaps .fixed { background: #e7f6ee; border-color: #bfe6cf; color: #1a7f4b; }
+  /* scene 3 */
+  .three { position: absolute; left: 160px; right: 160px; top: 250px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .col { padding: 56px 48px; min-height: 340px; }
+  .col .ico { width: 88px; height: 88px; border-radius: 24px; display: grid; place-items: center; font-size: 40px; font-weight: 800; margin-bottom: 30px; }
+  .col h3 { font-size: 58px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .col.dark { background: #14112b; color: #fff; border-color: #14112b; }
+  .trace { position: absolute; left: 160px; right: 160px; top: 690px; text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+  .thanks { position: absolute; left: 160px; right: 160px; top: 800px; display: flex; align-items: center; justify-content: center; gap: 26px; font-size: 34px; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 30px; color: #fff; background: linear-gradient(135deg, #4316d8, #9b38fc); }
+</style></head>
+<body>
+<div class="scene" data-scene="0,20.55">
+  <div class="bg"></div>
+  <div class="eyebrow muted" data-in="0.3">Before trusting it with ₹4 crore a year</div>
+  <h2 data-in="3.3">I tested it properly</h2>
+  <div class="pill noai" data-in="5.1">No AI calls: the model's answers are scripted test fixtures</div>
+  <div class="stats">
+    <div class="card stat" data-in="7.65"><b>50</b><span>quotations</span></div>
+    <div class="card stat" data-in="8.5"><b>5</b><span>formats</span></div>
+    <div class="card stat" data-in="10.1"><b>50</b><span>different kinds of mess</span></div>
+  </div>
+  <div class="conds">
+    <div class="card cond" data-in="12.0"><i style="background:#f29900;font-size:16px">IMG</i>Blurred, tilted phone photos</div>
+    <div class="card cond" data-in="14.0"><i style="background:#d93025;font-size:16px">PDF</i>Scanned PDFs, no text layer</div>
+    <div class="card cond" data-in="15.5"><i style="background:#2b579a">W</i>Tables pasted as pictures</div>
+    <div class="card cond" data-in="17.3"><i style="background:#6b6785">¶</i>Terms hidden in footers</div>
+    <div class="card cond" data-in="18.95"><i style="background:#1f7a45">€</i>Prices in euros</div>
+  </div>
+</div>
+<div class="scene" data-scene="20.35,35.5">
+  <div class="bg"></div>
+  <div class="eyebrow muted" data-in="20.6">Every step checked against an answer key</div>
+  <div class="pipe">
+    <div class="card step" data-in="20.9"><span class="tick">✓</span>Parse</div><div class="arrow" data-in="21.0">→</div>
+    <div class="card step" data-in="21.2"><span class="tick">✓</span>Read</div><div class="arrow" data-in="21.3">→</div>
+    <div class="card step" data-in="21.5"><span class="tick">✓</span>Normalize</div><div class="arrow" data-in="21.6">→</div>
+    <div class="card step" data-in="21.8"><span class="tick">✓</span>Confidence</div><div class="arrow" data-in="21.9">→</div>
+    <div class="card step" data-in="22.1"><span class="tick">✓</span>Risk checks</div><div class="arrow" data-in="22.2">→</div>
+    <div class="card step" data-in="22.4"><span class="tick">✓</span>Award</div>
+  </div>
+  <div class="card mist" data-in="23.4">
+    <h3>Planted the mistakes AI usually makes</h3>
+    <ul>
+      <li data-in="24.3">Digits transposed</li>
+      <li data-in="24.7">Two rows' prices swapped</li>
+      <li data-in="25.1">Decimal point dropped</li>
+      <li data-in="25.5">Per-100 read as per piece</li>
+      <li data-in="25.9">Dollars read as rupees</li>
+    </ul>
+  </div>
+  <div class="card big" data-in="27.8">
+    <div class="num"><span id="count">0</span> <small>/ 205</small></div>
+    <p class="muted">planted misreadings caught</p>
+  </div>
+  <div class="gaps">
+    <div class="pill" data-in="31.1">8 real gaps found</div>
+    <div class="pill fixed" data-in="33.5">✓ All 8 fixed</div>
+  </div>
+</div>
+<div class="scene" data-scene="35.3,99">
+  <div class="bg"></div>
+  <div class="three">
+    <div class="card col" data-in="36.4"><div class="ico" style="background:#f3f0fe;color:#4316d8">✦</div><h3>The AI reads<br>and reasons</h3></div>
+    <div class="card col dark" data-in="38.3"><div class="ico" style="background:rgba(255,255,255,.1);color:#fff;font-family:ui-monospace,monospace">ƒx</div><h3>The code<br>calculates</h3></div>
+    <div class="card col" data-in="39.6"><div class="ico" style="background:#e7f6ee;color:#1a7f4b">✓</div><h3>The buyer<br>decides</h3></div>
+  </div>
+  <div class="trace" data-in="41.2">Every number traces back to its source.</div>
+  <div class="thanks" data-in="44.1"><div class="avatar">A</div><div><b>Thank you</b> <span class="muted">· Akshay</span></div></div>
+</div>
+<script>
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
+  window.setT = (t) => {
+    for (const s of document.querySelectorAll("[data-scene]")) {
+      const [a, b] = s.dataset.scene.split(",").map(Number);
+      const fin = ease((t - a) / 0.45), fout = 1 - ease((t - b) / 0.45);
+      s.style.opacity = a === 0 ? fout : Math.min(fin, fout);
+    }
+    for (const el of document.querySelectorAll("[data-in]")) {
+      const e = ease((t - Number(el.dataset.in)) / 0.5);
+      el.style.opacity = e; el.style.transform = `translateY(${(1 - e) * 26}px)`;
+    }
+    const c = ease((t - 28.0) / 1.6);
+    document.getElementById("count").textContent = Math.round(201 * c);
+  };
+  window.setT(0);
+</script>
+</body></html>
