@@ -1,6 +1,20 @@
 # Quote Desk: kill the quote spreadsheet
 
-A prototype for the Aerchain product take-home. A buyer drafts an RFx with a co-pilot, vendors reply in whatever shape they like, the system reads every response into one comparable basis, and the buyer interrogates the result in plain language, all the way to a signed award memo.
+A prototype for the Aerchain Senior Product Builder take-home. A buyer drafts an RFQ with a co-pilot, suppliers reply in whatever shape they like, the system reads every reply into one comparable basis, and the buyer asks questions in plain language all the way to a recorded award.
+
+## Links
+
+- **Live app:** https://aerchain-quote-desk-akshaypts-projects.vercel.app (login: `aerchain` / `aerchain@001`)
+- **Demo video (5 min):** link to be added
+- **Slides (what I built, what I left out and why):** https://docs.google.com/presentation/d/1QP6SOOPmkqXLgcDVALpEp1AtXYheCaDBp3f2AIxa9aA/edit
+- **Test suite:** [`testsuite/`](testsuite/) with the latest results in [`testsuite/report.md`](testsuite/report.md)
+- **Sample files to try:** [`sample-data/`](sample-data/) (an RFQ, the demo quotations, the 50-quotation test set, and a standard RFQ with 4 replies)
+
+How it was built: I designed the product and directed an AI coding agent (Claude Code) to write the code.
+
+## Testing
+
+50 sample quotations in 5 formats (email, Excel, PDF, Word, phone photo), each messy in a different way, with an answer key for every value. The suite runs the real pipeline around the model and checks reading, unit and currency conversion, confidence, supplier risk checks and the award engine. 205 typical reading mistakes are planted; 201 are caught. The 4 that slip through are two neighbouring prices swapped in an Excel quote where the boxes are close in size and price. The suite does not measure a live model's reading accuracy.
 
 All companies, people, registrations and records in the demo are fictional. Registry, court and internal-history lookups are simulated and labelled as such in the UI.
 
@@ -21,7 +35,7 @@ Vardhan Appliances (Chakan plant, Pune) runs an annual rate contract for 30 corr
 ## How it works
 
 ```
-vendor email + attachments
+supplier email + attachments
    │  parse (exceljs, mammoth, unpdf) + native PDF/image to the model
    ▼
 AI extraction  ── raw facts only, each with verbatim text + document + locator
@@ -50,7 +64,11 @@ The model reads and plans; code does all arithmetic. The analyst cannot state a 
 
 ## Stack
 
-Next.js 16 (App Router) on Vercel, Supabase (Postgres + storage), Claude via the Anthropic SDK for the demo (Opus 5.5 extraction, Sonnet 5.5 analyst), Gemini free tier via its OpenAI-compatible endpoint during development. `LLM_PROVIDER=claude|gemini` switches.
+- Next.js 16 (App Router) and React 19 on Vercel
+- Supabase (Postgres and file storage)
+- Gemini for reading documents and the analyst, behind one model layer; `LLM_PROVIDER=gemini|claude` switches it
+- Plain TypeScript for every calculation (units, currency, GST, freight, scoring, award rules)
+- Email is stubbed, as the brief allows: replies are added by upload or paste
 
 ## Run locally
 
