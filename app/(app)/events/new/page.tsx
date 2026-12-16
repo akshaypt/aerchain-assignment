@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
-import { AlertTriangle, CheckCircle2, Download, FileUp, MessageSquareText, Paperclip, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Download, FileUp, MessageSquareText, Paperclip, RotateCcw, Sparkles, Wand2 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { Badge, Button, Card, Composer, Dialog, IconButton, Input, KV, Select, Tip } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
@@ -10,9 +10,18 @@ import { EMPTY_DRAFT, draftComplete, lintDraft, type Draft } from "@/lib/draft";
 import { PublishDialog } from "@/components/PublishDialog";
 import { QuestionnaireEditor } from "@/components/QuestionnaireEditor";
 import { qtyLabels } from "@/lib/qty";
+import { applyOption, nextQuestion, questionFor } from "@/lib/draftQuestions";
 import { IMPORT_STAGES, StageList, TableSkeleton, ThinkingDots, runStaged } from "@/components/loading";
 
-type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string; stage?: string; kind?: "import" };
+/** A question in the chat. key: asked from the checklist, answered in code; without key: asked by the assistant, answered by it. */
+type Ask = { question: string; why?: string; typeHint?: string; options: { id: string; label: string; recommended?: boolean }[]; key?: string; answered?: string; picked?: string };
+type Turn = { role: "user" | "assistant"; content: string; pending?: boolean; edits?: number; file?: string; stage?: string; kind?: "import"; asks?: Ask[] };
+/** What the assistant sees of an earlier turn: its text plus the questions it asked and their recommended options. */
+const asText = (t: Turn) => {
+  const qs = (t.asks || []).map((a, i) => `${i + 1}. ${a.question}${a.options.length ? ` (options: ${a.options.map((o) => o.label).join("; ")})` : ""}`);
+  const rec = (t.asks || []).flatMap((a) => a.options.filter((o) => o.recommended).map((o) => o.label));
+  return [t.content || (qs.length ? "" : "(updated the draft)"), qs.length ? `Questions:\n${qs.join("\n")}` : "", rec.length ? `Suggested: ${rec.join("; ")}` : ""].filter(Boolean).join("\n\n");
+};
 const EXAMPLES = [
   "Annual rate contract for our Chakan plant: 30 corrugated packaging items. 10 three-ply RSC boxes, 10 five-ply, 3 seven-ply, 2 E-flute mailers, 2 partition sets, 2 pads and 1 sleeve. Responses due 10 January.",
   "Add a supplier questionnaire for packaging suppliers.",
@@ -32,10 +41,11 @@ export default function NewEventPage() {
   const [drag, setDrag] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const end = useRef<HTMLDivElement>(null);
+  const chat = useRef<HTMLDivElement>(null);
+  const [showPassed, setShowPassed] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem(key) || "null"); if (s) { setDraft(s.draft); setTurns(s.turns); } } catch { /* ignore */ } setHydrated(true); }, []);
-  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); end.current?.scrollIntoView({ block: "end" }); }, [draft, turns, busy, hydrated]);
+  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); requestAnimationFrame(() => chat.current?.scrollTo({ top: chat.current.scrollHeight, behavior: "smooth" })); }, [draft, turns, busy, hydrated]);
   const lint = lintDraft(draft);
   const issues = lint.filter((l) => !l.ok);
   const started = turns.length > 0 || draft.lines.length > 0;
@@ -75,7 +85,7 @@ export default function NewEventPage() {
   async function ask(q: string) {
     if (!q.trim() || busy) return;
     setInput(""); setBusy(true);
-    const history = [...turns.map((t) => ({ role: t.role, content: t.content || "(updated the draft)" })), { role: "user" as const, content: q }];
+    const history = [...turns.map((t) => ({ role: t.role, content: asText(t) })), { role: "user" as const, content: q }];
     setTurns((t) => [...t, { role: "user", content: q }, { role: "assistant", content: "", pending: true, edits: 0 }]);
     try {
       const r = await fetch(`/api/rfx/${RFX_ID}/copilot`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ history, draft }) });
@@ -90,6 +100,10 @@ export default function NewEventPage() {
           const e = JSON.parse(p.slice(6));
           if (e.type === "draft") { setDraft(e.draft); upd((t) => ({ ...t, edits: (t.edits || 0) + 1 })); }
           else if (e.type === "text") upd((t) => ({ ...t, content: e.text }));
+          else if (e.type === "tool_call" && e.name === "ask_buyer") {
+            const qs = ((e.input?.questions || []) as { question: string; options?: string[]; recommended?: boolean }[]).slice(0, 4);
+            upd((t) => ({ ...t, asks: qs.map((x) => ({ question: x.question, options: (x.options || []).slice(0, 4).map((label, k) => ({ id: String(k), label, recommended: k === 0 && !!x.recommended })) })) }));
+          }
           else if (e.type === "error") upd((t) => ({ ...t, content: e.message }));
         }
       }
@@ -97,12 +111,49 @@ export default function NewEventPage() {
     upd((t) => ({ ...t, pending: false })); setBusy(false);
   }
 
+  /** Ask about one open check (or the first open one), with options the buyer can click. No AI call. */
+  function askGuided(key?: string, d: Draft = draft, lead = "") {
+    const q = key ? questionFor(key, d) : nextQuestion(d);
+    if (!q) { setTurns((t) => [...t, { role: "assistant", content: `${lead}Nothing is missing. The RFQ is complete and ready to publish.` }]); return; }
+    setTurns((t) => [...t, { role: "assistant", content: lead.trim(), asks: [{ ...q }] }]);
+  }
+
+  /** The buyer clicked an option. Checklist questions are applied exactly as labelled; the assistant's own go back to it. */
+  function choose(ti: number, ai: number, id: string) {
+    if (busy) return;
+    const a = turns[ti]?.asks?.[ai]; const o = a?.options.find((x) => x.id === id);
+    if (!a || !o || a.answered) return;
+    if (a.key) {
+      const nd = applyOption(a.key, id, draft);
+      setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x, j) => (j === ai ? { ...x, answered: id } : x)) } : t)).concat({ role: "user", content: o.label }));
+      setDraft(nd);
+      askGuided(undefined, nd, "Recorded. ");
+      return;
+    }
+    const many = (turns[ti].asks || []).filter((x) => !x.answered).length > 1;
+    if (!many) {
+      setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x, j) => (j === ai ? { ...x, answered: id } : x)) } : t)));
+      ask(o.label);
+      return;
+    }
+    // several open questions: collect the picks, send them together
+    setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x, j) => (j === ai ? { ...x, picked: x.picked === id ? undefined : id } : x)) } : t)));
+  }
+  function sendPicks(ti: number) {
+    const asks = turns[ti]?.asks || [];
+    const lines = asks.map((a, i) => (a.picked ? `${i + 1}. ${a.options.find((o) => o.id === a.picked)!.label}` : null)).filter(Boolean);
+    if (!lines.length) return;
+    setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x) => (x.picked ? { ...x, answered: x.picked, picked: undefined } : x)) } : t)));
+    ask(lines.join("\n"));
+  }
+  const openAsk = [...turns].reverse().find((t) => t.role === "assistant")?.asks?.find((a) => !a.answered);
+
   const hiddenInput = <input ref={fileRef} type="file" accept={ACCEPT} hidden onChange={(e) => { pickFile(e.target.files?.[0]); e.target.value = ""; }} />;
 
   return (
     <AppShell crumbs={[{ label: "Sourcing events", href: "/events" }, { label: "New sourcing event" }]}>
       {hiddenInput}
-      <main className="px-8 py-6">
+      <main className={clsx("px-8 py-6", started && "xl:flex xl:h-[calc(100vh-56px)] xl:flex-col xl:overflow-hidden xl:pb-0")}>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="t-page">New sourcing event</h1>
@@ -153,56 +204,67 @@ export default function NewEventPage() {
             </Card>
           </div>
         ) : (
-          <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[400px_minmax(0,1fr)]">
-            <section className="flex h-[calc(100vh-190px)] min-h-[480px] flex-col overflow-hidden rounded-[12px] border border-border bg-white shadow-sm xl:sticky xl:top-20">
+          <div className="grid gap-6 [&>*]:min-w-0 xl:min-h-0 xl:flex-1 xl:grid-cols-[420px_minmax(0,1fr)] xl:pb-6">
+            <section className="flex h-[640px] flex-col overflow-hidden rounded-[14px] border border-border bg-white shadow-sm xl:h-full">
               <header className="flex items-center gap-2 border-b border-border px-4 py-3"><span className="grid size-7 place-items-center rounded-[6px] bg-brand-50 text-brand"><Sparkles className="size-3.5" /></span><span className="text-[14px] font-bold text-fg">RFQ assistant</span></header>
-              <div className="scroll-thin flex-1 space-y-4 overflow-y-auto p-4">
+              <div ref={chat} className="scroll-thin flex-1 space-y-4 overflow-y-auto p-4">
                 {turns.map((t, i) => t.role === "user" ? (
                   t.file ? (
                     <div key={i} className="ml-10 flex items-center gap-2 rounded-[10px] border border-border bg-subtle px-3 py-2 text-[13px] text-fg"><FileIcon name={t.file} /><span className="truncate">{t.file}</span></div>
-                  ) : <div key={i} className="ml-10 rounded-[12px] rounded-br-[4px] bg-brand px-3.5 py-2 text-[13.5px] text-white">{t.content}</div>
+                  ) : <div key={i} className="ml-auto w-fit max-w-[85%] whitespace-pre-line rounded-[14px] rounded-br-[4px] bg-brand px-3.5 py-2 text-[13.5px] text-white">{t.content}</div>
                 ) : (
                   <div key={i}>
                     {t.pending && (t.kind === "import"
                       ? <div className="rounded-[10px] border border-border bg-white p-3.5"><StageList stages={IMPORT_STAGES} current={t.stage || "open"} /></div>
                       : <ThinkingDots label={t.edits ? "Updating the draft" : "Reading your request"} />)}
                     {!t.pending && !!t.edits && <Badge tone="success" className="mb-1.5">Draft updated</Badge>}
-                    <div className="md text-[13.5px]"><ReactMarkdown>{t.content}</ReactMarkdown></div>
+                    {t.content && <div className="md text-[13.5px]"><ReactMarkdown>{t.content}</ReactMarkdown></div>}
+                    {!!t.asks?.length && (
+                      <div className="mt-2 space-y-2">
+                        {t.asks.map((a, j) => <AskCard key={j} a={a} n={t.asks!.length > 1 ? j + 1 : undefined} disabled={busy || !!a.answered} onPick={(id) => choose(i, j, id)} />)}
+                        {t.asks.some((a) => a.picked) && <Button size="sm" variant="primary" onClick={() => sendPicks(i)}>Send {t.asks.filter((a) => a.picked).length} answer{t.asks.filter((a) => a.picked).length > 1 ? "s" : ""}</Button>}
+                      </div>
+                    )}
                   </div>
                 ))}
-                <div ref={end} />
               </div>
               <div className="border-t border-border p-3">
-                <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder="Ask for changes to the draft"
+                <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder={openAsk ? openAsk.typeHint ? `${openAsk.typeHint}, or pick an option above` : "Type your own answer, or pick an option above" : "Ask for changes to the draft"}
                   leading={<IconButton label="Upload RFQ document" type="button" onClick={() => fileRef.current?.click()}><Paperclip className="size-4" /></IconButton>} />
               </div>
             </section>
 
-            <div className="space-y-6">
-              <Card title="Comparability check" description="Terms that keep supplier quotes comparable." actions={<Badge tone={issues.length ? "warning" : "success"}>{issues.length ? `${issues.length} to resolve` : "Ready to publish"}</Badge>}>
-                <ul className="grid gap-x-6 gap-y-3 md:grid-cols-2">
-                  {lint.map((x) => (
-                    <li key={x.key} className="flex gap-2.5 text-[13px]">
-                      {x.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" /> : <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />}
-                      <div>
-                        <div className={x.ok ? "text-fg" : "font-semibold text-fg"}>{x.label}</div>
-                        {!x.ok && <div className="text-[12.5px] text-fg-3">{x.why} <button className="font-semibold text-brand hover:underline disabled:opacity-50" disabled={busy} onClick={() => ask(`Help me complete "${x.label}". Ask me what you need; don't fill it in until I answer.`)}>Fix with assistant</button></div>}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+            <div className="scroll-thin space-y-6 xl:-mr-3 xl:h-full xl:overflow-y-auto xl:pr-3">
+              <Card title="Comparability check" description="Terms that keep supplier quotes comparable." actions={issues.length ? <div className="flex items-center gap-2"><Badge tone="warning">{issues.length} to resolve</Badge><Button size="sm" icon={<Wand2 className="size-3.5" />} disabled={busy} onClick={() => askGuided()}>Complete with assistant</Button></div> : <Badge tone="success">Ready to publish</Badge>}>
+                {issues.length > 0 && (
+                  <ul className="grid gap-x-6 gap-y-3 md:grid-cols-2">
+                    {issues.map((x) => (
+                      <li key={x.key} className="flex gap-2.5 text-[13px]">
+                        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
+                        <div>
+                          <div className="font-semibold text-fg">{x.label}</div>
+                          <div className="text-[12.5px] text-fg-3">{x.why} <button className="font-semibold text-brand hover:underline disabled:opacity-50" disabled={busy} onClick={() => askGuided(x.key)}>Fix with assistant</button></div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <button onClick={() => setShowPassed(!showPassed)} className={clsx("flex items-center gap-1.5 text-[13px] font-medium text-fg-2 hover:text-fg", issues.length > 0 && "mt-4 border-t border-border pt-3 w-full")}>
+                  <CheckCircle2 className="size-4 text-success" />{lint.length - issues.length} of {lint.length} checks passed<ChevronDown className={clsx("size-4 transition-transform", showPassed && "rotate-180")} />
+                </button>
+                {showPassed && <ul className="mt-2 grid gap-x-6 gap-y-1.5 md:grid-cols-2">{lint.filter((x) => x.ok).map((x) => <li key={x.key} className="flex items-center gap-2 text-[13px] text-fg-2"><CheckCircle2 className="size-3.5 shrink-0 text-success" />{x.label}</li>)}</ul>}
               </Card>
               <Card title={draft.title || "Untitled RFQ"} description={draft.plant || undefined}>
-                <KV cols={3} items={[["Responses due", draft.due_on || null], ["Currency", draft.currency || null], ["Quote unit", draft.quote_unit || null], ["Price basis", draft.price_basis || null], ["Delivery", draft.delivery_terms || null], ["Freight", draft.freight || null], ["Payment terms", draft.payment_terms || null], ["Contract period", draft.validity || null]]} />
+                <KV cols={3} items={[["Responses due", draft.due_on || null], ["Currency", draft.currency || null], ["Quote unit", draft.quote_unit || null], ["Price basis", draft.price_basis || null], ["Delivery", draft.delivery_terms || null], ["Freight", draft.freight || null], ["Payment terms", draft.payment_terms || null], ["Quote validity", draft.validity || null]]} />
               </Card>
               <Card title="Line items" description={`${draft.lines.length} items. Highlighted cells are missing.`} flush
                 actions={<div className="flex flex-wrap items-center gap-2 text-[13px] text-fg-2">
                   <span>Quantities</span>
-                  <div className="w-[230px]"><Select label="Quantity basis" placeholder="Choose quantity basis" value={draft.qty_basis || ""} onChange={(v) => setDraft({ ...draft, qty_basis: v as Draft["qty_basis"] })} options={[{ value: "annual", label: "Estimated annual (rate contract)" }, { value: "period", label: "Estimated for contract period" }, { value: "total", label: "Firm total (one-time buy)" }]} /></div>
+                  <div className="w-[200px]"><Select label="Quantity basis" placeholder="Choose basis" value={draft.qty_basis || ""} onChange={(v) => setDraft({ ...draft, qty_basis: v as Draft["qty_basis"] })} options={[{ value: "annual", label: "Annual estimate" }, { value: "period", label: "Contract-period estimate" }, { value: "total", label: "Firm total (one-time)" }]} /></div>
                   {!!draft.qty_basis && draft.qty_basis !== "total" && <label className="flex items-center gap-1.5">± <span className="w-[56px]"><Input type="number" min={0} max={50} className="h-9 text-right" placeholder="e.g. 25" value={draft.qty_variation_pct ?? ""} onChange={(e) => setDraft({ ...draft, qty_variation_pct: e.target.value === "" ? undefined : Math.max(0, Math.min(50, Number(e.target.value) || 0)) })} aria-label="Allowed variation in actual orders (%)" /></span>%</label>}
                 </div>}>
                 {!draft.lines.length && busy ? <div className="p-4"><TableSkeleton rows={6} cols={6} /></div> : draft.lines.length ? (
-                  <div className="scroll-thin max-h-[480px] overflow-auto">
+                  <div className="scroll-thin overflow-x-auto">
                     <table className="dt min-w-[720px]">
                       <thead><tr><th className="num">#</th><th>Description</th><th>Type</th><th className="num">Ply</th><th>Size (mm)</th><th>Board (GSM)</th><th className="num">{qtyLabels(draft.qty_basis || "annual").qty}</th></tr></thead>
                       <tbody>
@@ -232,5 +294,32 @@ export default function NewEventPage() {
       <PublishDialog open={publishing} onOpenChange={setPublishing} draft={draft} onPublished={() => { localStorage.removeItem(key); }} />
       {toast && <div role="status" className="fade-in fixed bottom-6 right-6 z-[70] rounded-[10px] bg-fg px-4 py-3 text-[13.5px] font-medium text-white shadow-lg">{toast}</div>}
     </AppShell>
+  );
+}
+
+/** One question with clickable answers. The recommended option is marked; the chosen one stays highlighted. */
+function AskCard({ a, n, disabled, onPick }: { a: Ask; n?: number; disabled: boolean; onPick: (id: string) => void }) {
+  return (
+    <div className={clsx("rounded-[12px] border bg-white p-3", a.answered ? "border-border" : "border-brand-100 shadow-[0_4px_16px_-10px_rgba(67,22,216,0.4)]")}>
+      <div className="text-[13.5px] font-semibold leading-5 text-fg">{n ? `${n}. ` : ""}{a.question}</div>
+      {a.why && <div className="mt-0.5 text-[12px] leading-[17px] text-fg-3">{a.why}</div>}
+      {a.options.length > 0 && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {a.options.map((o) => {
+            const on = a.answered === o.id || a.picked === o.id;
+            return (
+              <button key={o.id} disabled={disabled && !on} onClick={() => onPick(o.id)}
+                className={clsx("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-left text-[12.5px] font-medium leading-4 transition-colors",
+                  on ? "border-brand bg-brand text-white" : a.answered ? "border-border text-fg-4" : "border-border-strong bg-white text-fg hover:border-brand hover:bg-brand-50 hover:text-brand",
+                  disabled && !on && "cursor-default")}>
+                {on && <CheckCircle2 className="size-3.5" />}{o.label}
+                {o.recommended && !a.answered && <span className="rounded-full bg-brand-50 px-1.5 py-px text-[10.5px] font-semibold text-brand">Recommended</span>}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {!a.answered && <div className="mt-2 text-[11.5px] text-fg-4">{a.options.length ? "Or type your own answer below." : `${a.typeHint || "Type your answer"} below.`}</div>}
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 /* Aerchain product UI kit. Built on Radix primitives for keyboard and screen-reader behaviour. */
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Checkbox as RCheckbox, Dialog as RDialog, DropdownMenu as RMenu, Switch as RSwitch, ToggleGroup, Tooltip as RTooltip, Select as RSelect } from "radix-ui";
@@ -42,17 +42,27 @@ export const SendButton = forwardRef<HTMLButtonElement, React.ButtonHTMLAttribut
   );
 });
 
-/** Message composer: one bordered field with a textarea and a send button. Focus ring on the container only. */
-export function Composer({ value, onChange, onSubmit, placeholder, busy, rows = 1, leading }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder: string; busy?: boolean; rows?: number; leading?: React.ReactNode }) {
+/** Message composer: a card with an auto-growing textarea and a toolbar (actions left, send right). Focus glow on the card only. */
+export function Composer({ value, onChange, onSubmit, placeholder, busy, rows = 1, leading, hint = "Enter to send, Shift + Enter for a new line" }: { value: string; onChange: (v: string) => void; onSubmit: () => void; placeholder: string; busy?: boolean; rows?: number; leading?: React.ReactNode; hint?: string | null }) {
+  const ta = useRef<HTMLTextAreaElement>(null);
+  // grow with the text up to ~8 lines, then scroll
+  useEffect(() => { const t = ta.current; if (!t) return; t.style.height = "auto"; t.style.height = `${Math.min(t.scrollHeight, 200)}px`; }, [value]);
+  const ready = !!value.trim() && !busy;
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSubmit(); }}
-      className="flex items-end gap-2 rounded-[10px] border border-border-strong bg-white p-1.5 transition-colors focus-within:border-brand focus-within:ring-3 focus-within:ring-brand-100">
-      {leading}
-      <textarea rows={rows} value={value} aria-label={placeholder} placeholder={placeholder}
+    <form onSubmit={(e) => { e.preventDefault(); if (ready) onSubmit(); }}
+      className="group rounded-[14px] border border-border bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_6px_20px_-10px_rgba(67,22,216,0.18)] transition-[border-color,box-shadow] focus-within:border-brand/50 focus-within:shadow-[0_0_0_4px_var(--color-brand-100),0_10px_28px_-12px_rgba(67,22,216,0.35)]">
+      <textarea ref={ta} rows={rows} value={value} aria-label={placeholder} placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSubmit(); } }}
-        className="max-h-40 min-h-9 flex-1 resize-none bg-transparent px-2 py-2 text-[14px] leading-5 text-fg outline-none focus-visible:outline-none placeholder:text-fg-4" />
-      <SendButton busy={busy} disabled={!value.trim()} />
+        onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (ready) onSubmit(); } }}
+        className="block max-h-[200px] w-full resize-none bg-transparent px-3.5 pb-1 pt-3 text-[14px] leading-[21px] text-fg outline-none focus-visible:outline-none placeholder:text-fg-4" />
+      <div className="flex items-center gap-1 px-2 pb-2">
+        {leading}
+        {hint && <span className="ml-1 hidden truncate text-[11.5px] text-fg-4 opacity-0 transition-opacity group-focus-within:opacity-100 sm:block">{hint}</span>}
+        <button type="submit" aria-label="Send" title="Send" disabled={!ready}
+          className={clsx("ml-auto grid size-8 shrink-0 place-items-center rounded-full transition-all", ready ? "bg-brand text-white shadow-[0_4px_12px_-4px_rgba(67,22,216,0.6)] hover:bg-brand-hover hover:scale-105" : busy ? "bg-brand-50 text-brand" : "bg-muted text-fg-4")}>
+          {busy ? <Spinner className="size-4" /> : <ArrowUp className="size-4" strokeWidth={2.5} />}
+        </button>
+      </div>
     </form>
   );
 }
@@ -148,8 +158,8 @@ export function Segmented<T extends string>({ value, onChange, options, label }:
 export function Select({ value, onChange, options, placeholder, label, className }: { value: string; onChange: (v: string) => void; options: { value: string; label: string }[]; placeholder?: string; label: string; className?: string }) {
   return (
     <RSelect.Root value={value || undefined} onValueChange={onChange}>
-      <RSelect.Trigger aria-label={label} className={clsx(inputCls, "inline-flex h-9 items-center justify-between gap-2 text-left data-[placeholder]:text-fg-4", className)}>
-        <RSelect.Value placeholder={placeholder || "Select"} />
+      <RSelect.Trigger aria-label={label} className={clsx(inputCls, "inline-flex h-9 items-center justify-between gap-2 whitespace-nowrap text-left data-[placeholder]:text-fg-4", className)}>
+        <span className="min-w-0 truncate"><RSelect.Value placeholder={placeholder || "Select"} /></span>
         <RSelect.Icon><ChevronDown className="size-4 text-fg-3" /></RSelect.Icon>
       </RSelect.Trigger>
       <RSelect.Portal>

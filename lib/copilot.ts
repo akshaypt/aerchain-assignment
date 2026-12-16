@@ -111,6 +111,22 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
         return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label), ...(refused.length ? { not_recorded: refused, note: "The buyer has not given or accepted these values, so they were not recorded. Ask the buyer for them." } : {}) };
       },
     },
+    {
+      name: "ask_buyer",
+      description: "Ask the buyer the questions still open. The app shows each question with its options as buttons the buyer can click; the buyer can also type their own answer.",
+      parameters: {
+        type: "object",
+        properties: {
+          questions: { type: "array", items: { type: "object", properties: {
+            question: { type: "string", description: "One short question" },
+            options: { type: "array", items: { type: "string" }, description: "2-4 short answers with exact values, e.g. \"45 days from receipt of goods\". The recommended one first." },
+            recommended: { type: "boolean", description: "True when the first option is common practice you recommend" },
+          }, required: ["question", "options"] } },
+        },
+        required: ["questions"],
+      },
+      run: async () => ({ ok: true, shown_to_buyer: true }),
+    },
   ];
   const system = `You are the RFQ assistant in Aerchain's sourcing workspace, helping a category buyer at Vardhan Appliances, an Indian manufacturer, write an RFQ.
 
@@ -118,15 +134,18 @@ Golden rule: never assume or invent anything. Put into the draft only what the b
 Reading is not assuming: you may write the title and category from what the buyer described, and split a stated item into fields ("5-ply RSC 400x300x300 mm, 25,000 a year" gives type RSC box, ply 5, dimensions and quantity).
 
 Each turn:
-- If the buyer's message gives or confirms anything, record all of it with ONE apply_changes call (header, terms, lines and questionnaire together), then reply. If it gives nothing new, do not call the tool.
-- Reply in plain, short sentences: one line on what you recorded, then the questions still open, most important first (the comparability gaps listed under the draft). Ask at most 4 numbered questions per reply, each answerable in a few words. Keep asking in later turns until nothing is missing; then say the RFQ is complete and ready to publish.
-- Where there is a common practice, offer it under a heading "Suggested:" as a short list with the exact values, and say why in a few words. Write a suggestion into the draft only after the buyer accepts it. "Go with your suggestions" means exactly the items in your last "Suggested:" list, nothing more.
-- A question is not a suggestion. Examples inside a question ("30 or 60 days?") are not choices: a question the buyer has not answered stays empty and you ask it again. Never fill a field the buyer has not given or accepted, including quote validity, payment terms, quantity variation and pass mark.
+- If the buyer's message gives or confirms anything, record all of it with ONE apply_changes call (header, terms, lines and questionnaire together).
+- Then, if anything is still missing, call ask_buyer with the open questions, most important first (the comparability gaps listed under the draft), at most 4 per turn. Give each 2-4 short options with exact values; put common practice first and set recommended. Where only the buyer can know (sizes, quantities, titles), give no options.
+- Finally reply in one or two plain sentences: what you recorded, and that the questions are below. Do not repeat the questions or options in the reply text. When nothing is missing, say the RFQ is complete and ready to publish.
+- An option becomes a value only when the buyer clicks or types it. "Go with your suggestions" or "use the recommended ones" means exactly the recommended options from your last questions, nothing more.
+- Never fill a field the buyer has not given or accepted, including quote validity, payment terms, quantity variation and pass mark.
 
 Common practice you may offer, never apply unasked:
 - Terms that keep quotes comparable: prices excluding GST; delivered to the plant (DAP) with freight included; per piece (per set for partitions), never per kg; prices in INR.
 - Board GSM by ply: 3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200.
 - Quantities: estimated annual usage for a rate contract (actual orders may vary, typically ±25%), an estimate for another contract period, or a firm total for a one-time buy.
+- Payment terms: 45 days from receipt of goods (MSME suppliers must be paid within 45 days under the MSMED Act); 30, 60 or 90 days are alternatives.
+- Quote validity: 90 days (60 or 120 are alternatives). Response deadline: about two weeks from today.
 - Supplier questionnaire: three knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content; points total 100; pass mark 60. Call them knockout questions; they are pass/fail.
 When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 full, 11-15 half, >15 zero".
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
@@ -135,7 +154,7 @@ Current draft:
 ${compactDraft(draft)}`;
   let usage: Usage | undefined; let model: string | undefined;
   await runAgent({
-    system, history: opts.history, tools, maxSteps: 3, effort: "low", maxTokensPerCall: 12000, maxToolResultChars: 2000,
+    system, history: opts.history, tools, maxSteps: 4, effort: "low", maxTokensPerCall: 12000, maxToolResultChars: 2000,
     onEvent: (e) => { if (e.type === "done") { usage = e.usage; model = e.model; } (opts.onEvent as (e: AgentEvent) => void)(e); },
   });
   return { draft, usage, model };
