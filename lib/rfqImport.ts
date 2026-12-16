@@ -9,8 +9,9 @@ import { normalizeCondition, normalizeRule } from "./scoring";
 const nul = (t: string) => ({ type: [t, "null"] });
 const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["title", "category", "plant", "due_on", "currency", "price_basis", "delivery_terms", "freight", "payment_terms", "validity", "quote_unit", "other_terms", "qty_basis", "lines", "questionnaire", "notes"],
+  required: ["title", "category", "plant", "due_on", "currency", "price_basis", "delivery_terms", "freight", "payment_terms", "validity", "quote_unit", "other_terms", "qty_basis", "q_mode", "lines", "questionnaire", "notes"],
   properties: {
+    q_mode: { type: "string", enum: ["info", "knockout", "scored", "both", "none", "unstated"], description: "How the document says questionnaire answers are used: info = for information only; knockout = some questions are mandatory/pass-fail and decide qualification, nothing scored; scored = answers carry points with a pass mark; both = pass/fail questions and points; none = no questionnaire; unstated = there are questions but the document does not say how they are used" },
     qty_basis: { type: "string", enum: ["annual", "period", "total", "unstated"], description: "annual = estimated annual usage (rate contract); period = estimated for a contract period of another length; total = firm quantity for a one-time buy; unstated = the document does not say" },
     title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD or empty" },
     currency: { type: "string" }, price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" },
@@ -44,6 +45,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
 - Today is ${todayIST()}. due_on must be a future date: if the document's deadline has already passed or has no year, use an empty string and say so in notes.
 - Use an empty string for header fields the document does not state, and null for unknown numbers. Never fill gaps with assumptions.
 - qty_basis: "annual" when the document says quantities are yearly or estimated usage for a rate contract, "period" when they cover a contract of another length, "total" for a one-time purchase, "unstated" when the document does not say. Leave any field the document does not state empty; the buyer will be asked.
+- q_mode: only what the document states (mandatory or pass/fail questions, points or weights, or "for information"); "unstated" when it has questions but does not say how they are used; "none" when there is no questionnaire.
 - Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying. Copy points/weights and scoring bands if the document gives them (rule format: '<=10 full, 11-15 half, >15 zero'); otherwise weight 0 and rule null, and say in notes that scoring must be set.
 - notes: short, plain statements of anything ambiguous or missing that the buyer should fix before publishing.`,
     parts,
@@ -54,5 +56,5 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
   await logUsage(null, "rfq_import", r.model, r.usage);
   const { notes, ...rest } = r.data;
   rest.questionnaire = (rest.questionnaire || []).map((q) => ({ ...q, rule: q.type !== "number" ? q.rule : q.knockout ? normalizeCondition(q.rule) : normalizeRule(q.rule, Number(q.weight) || 0) }));
-  return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "", qty_basis: (rest.qty_basis as string) === "unstated" ? undefined : rest.qty_basis }, notes: notes || [] };
+  return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "", qty_basis: (rest.qty_basis as string) === "unstated" ? undefined : rest.qty_basis, q_mode: (rest as { q_mode?: string }).q_mode === "unstated" || !(rest as { q_mode?: string }).q_mode ? undefined : ((rest as { q_mode?: string }).q_mode as Draft["q_mode"]) }, notes: notes || [] };
 }

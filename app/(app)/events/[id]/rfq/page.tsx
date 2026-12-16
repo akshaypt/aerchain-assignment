@@ -4,6 +4,7 @@ import { useRfx } from "@/components/store";
 import { Badge, Card, KV } from "@/components/ui";
 import { lintDraft, type Draft, type DraftQ } from "@/lib/draft";
 import { describeScoring } from "@/lib/scoring";
+import { qMode, usesKnockouts, usesScore } from "@/lib/types";
 import { qtyBasis, qtyLabels } from "@/lib/qty";
 
 export default function RfqPage() {
@@ -17,6 +18,8 @@ export default function RfqPage() {
     lines: cmp.lines.map((l) => ({ line_no: l.line_no, description: l.description, item_type: l.spec.type, ply: l.spec.ply, L_mm: l.spec.L_mm ?? null, W_mm: l.spec.W_mm ?? null, H_mm: l.spec.H_mm ?? null, board_gsm: l.spec.board_build_gsm || null, annual_qty: l.annual_qty, uom: l.uom })),
     questionnaire: cmp.questions.map((q) => ({ q_no: q.q_no, text: q.text, type: q.type as DraftQ["type"], knockout: q.knockout, weight: Number(q.weight) || 0, rule: q.rule })),
     pass_mark: r.pass_rule.min_score,
+    q_mode: cmp.questions.length ? qMode(r.pass_rule.mode) : "none",
+    qty_basis: qtyBasis(r.terms), qty_variation_pct: Number(r.terms.qty_variation_pct) || 25,
   };
   const lint = lintDraft(asDraft).filter((x) => x.key !== "due");
   return (
@@ -71,9 +74,15 @@ function Questionnaire() {
   const { state } = useRfx();
   const cmp = state!.cmp;
   const pr = cmp.rfx.pass_rule;
+  const qm = qMode(pr.mode);
   if (!cmp.questions.length) return null;
   return (
-    <Card title="Supplier questionnaire" description={`Pass mark ${pr.min_score} of ${pr.max_score}. All knockout questions must be met and verified. Scored answers are self-declared.`} flush>
+    <Card title="Supplier questionnaire" description={{
+      none: "", info: "Answers are for information only; they do not decide who qualifies.",
+      knockout: "Pass/fail questions decide who qualifies and must be met and verified. Other answers are for information.",
+      scored: `Answers are scored; a supplier needs ${pr.min_score} of ${pr.max_score} points to qualify. Scored answers are self-declared.`,
+      both: `Pass mark ${pr.min_score} of ${pr.max_score}. All knockout questions must be met and verified. Scored answers are self-declared.`,
+    }[qm]} flush>
       <table className="dt">
         <thead><tr><th className="num">#</th><th>Question</th><th>Type</th><th>Scoring</th></tr></thead>
         <tbody>
@@ -81,8 +90,8 @@ function Questionnaire() {
             <tr key={q.q_no}>
               <td className="num text-fg-3">{q.q_no}</td>
               <td className="text-fg">{q.text}</td>
-              <td>{q.knockout ? <Badge tone="danger">Knockout</Badge> : <Badge tone="neutral">Scored</Badge>}</td>
-              <td className="text-fg-2">{describeScoring({ ...q, weight: Number(q.weight) || 0 })}</td>
+              <td>{q.knockout && usesKnockouts(qm) ? <Badge tone="danger">Knockout</Badge> : usesScore(qm) ? <Badge tone="neutral">Scored</Badge> : <Badge tone="neutral">Information</Badge>}</td>
+              <td className="text-fg-2">{(q.knockout && usesKnockouts(qm)) || usesScore(qm) ? describeScoring({ ...q, weight: Number(q.weight) || 0 }) : "For information"}</td>
             </tr>
           ))}
         </tbody>

@@ -219,10 +219,11 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
   const r = RISK[v.trust.level];
   const blocked = v.trust.level === "blocked";
   const chip = blocked ? { t: "Not awardable", c: "bg-danger-bg text-danger", why: `Blocked by a risk check: ${v.trust.checks.find((c) => c.severity === "blocker")?.label || "high risk"}. Cannot be awarded under any rule.` }
-    : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success", why: "Passed the questionnaire." }
+    : v.questionnaire.mode === "none" || v.questionnaire.mode === "info" ? { t: "Eligible", c: "bg-success-bg text-success", why: v.questionnaire.mode === "none" ? "This RFQ has no supplier questionnaire, so there is no qualification step." : "Questionnaire answers are for information only and do not decide qualification." }
+    : q.label === "Qualified" ? { t: "Qualified", c: "bg-success-bg text-success", why: "Met the questionnaire's qualification rules." }
     : q.label === "Conditionally qualified" ? { t: "Conditional", c: "bg-warning-bg text-warning", why: "A knockout question is only partly met. Included only if the award allows conditionally qualified suppliers." }
-    : q.label === "No questionnaire" ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received, so the supplier cannot qualify under the RFQ's rules. Prices are shown for reference." }
-    : { t: "Not qualified", c: "bg-muted text-fg-2", why: "A knockout question was not met, so the supplier cannot be awarded under the RFQ's rules. Prices are shown for reference." };
+    : !v.questionnaire.submitted ? { t: "No questionnaire", c: "bg-muted text-fg-2", why: "Questionnaire not received, so the supplier cannot qualify under the RFQ's rules. Prices are shown for reference." }
+    : { t: "Not qualified", c: "bg-muted text-fg-2", why: `${v.questionnaire.reasons[0] || "The qualification rules were not met"}. The supplier cannot be awarded under the RFQ's rules; prices are shown for reference.` };
   return (
     <th className="sticky top-0 z-[3] whitespace-nowrap border-b border-l border-border bg-white px-3 py-2.5 text-right align-bottom font-normal">
       <Tip content={<span className="block max-w-[280px]"><span className="block font-semibold">{v.vendor.name}</span><span className="block">{chip.t}: {chip.why}</span><span className="block text-white/80">{r.label}. Response: {file.label}, {v.lines_quoted} of {v.lines_total} lines priced{v.unmatched_items ? `; ${v.unmatched_items.count} quoted item${v.unmatched_items.count > 1 ? "s" : ""} match no RFQ line` : ""}.</span></span>}>

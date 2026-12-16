@@ -26,7 +26,8 @@ export type Assumptions = {
 export type Rfx = {
   id: string; ref: string; title: string; category: string; currency: string; status: string;
   buyer: Record<string, string>; terms: Record<string, string>;
-  pass_rule: { min_score: number; knockouts_must_be_verified_yes: boolean; max_score: number };
+  /** mode: how questionnaire answers are used (absent on older events = "both") */
+  pass_rule: { min_score: number; knockouts_must_be_verified_yes: boolean; max_score: number; mode?: QuestionnaireMode };
   assumptions: Assumptions; issued_on: string; due_on: string;
 };
 export type Vendor = {
@@ -118,7 +119,20 @@ export type Cell = {
   overridden?: { value: number; reason: string; actor: string; at: string } | null;
   weight_kg?: number;
 };
+/**
+ * How an RFQ uses its supplier questionnaire:
+ *  none      no questionnaire
+ *  info      answers are for information only; nobody qualifies or fails on them
+ *  knockout  pass/fail questions decide who qualifies; other answers are for information
+ *  scored    a score out of 100 must reach the pass mark; no pass/fail questions
+ *  both      pass/fail questions must be met and the score must reach the pass mark
+ */
+export type QuestionnaireMode = "none" | "info" | "knockout" | "scored" | "both";
+export const qMode = (m: QuestionnaireMode | undefined | null): QuestionnaireMode => m || "both";
+export const usesKnockouts = (m: QuestionnaireMode) => m === "knockout" || m === "both";
+export const usesScore = (m: QuestionnaireMode) => m === "scored" || m === "both";
 export type VendorQuestionnaire = {
+  mode: QuestionnaireMode;
   submitted: boolean;
   answers: { q_no: number; answer: string; verified: "yes" | "no" | "contradicted" | "unverified" | "partial" | "n/a"; note: string | null; points: number; max: number; source: SourceRef | null }[];
   score: number;

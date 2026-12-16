@@ -5,12 +5,17 @@ import { Button, Card, Checkbox, Input, Select } from "./ui";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { bandIssues, formatRule, parseCondition, parseRule, ruleValid, type Band } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
+import { usesKnockouts, usesScore, type QuestionnaireMode } from "@/lib/types";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
 
 /** Questionnaire with its evaluation criteria: pass/fail, points and scoring rules are fixed before suppliers see it. */
 export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraft: (d: Draft) => void }) {
   const qs = draft.questionnaire;
+  // the chosen use decides which columns count; until it is chosen, everything is shown
+  const mode = draft.q_mode;
+  const koOn = !mode || usesKnockouts(mode), scoreOn = !mode || usesScore(mode);
+  const setMode = (m: QuestionnaireMode) => setDraft({ ...draft, q_mode: m, questionnaire: usesKnockouts(m) ? qs : qs.map((q) => (q.knockout ? { ...q, knockout: false, rule: q.type === "number" ? null : q.rule } : q)) });
   const scored = qs.filter((q) => !q.knockout);
   const total = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const upd = (n: number, patch: Partial<DraftQ>) => setDraft({ ...draft, questionnaire: qs.map((q) => (q.q_no === n ? { ...q, ...patch } : q)) });
@@ -23,38 +28,41 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
     else { if (q.type === "number") st.cond = q.rule ?? null; upd(q.q_no, { knockout: false, weight: st.weight ?? q.weight, rule: st.rule ?? null }); }
   };
   return (
-    <Card title="Supplier questionnaire" description="Knockout questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
+    <Card title="Supplier questionnaire" description={!mode ? "Choose how the answers are used. Fixed before suppliers respond." : mode === "info" ? "Answers are for information only: they do not decide who qualifies." : mode === "knockout" ? "Pass/fail questions decide who qualifies; other answers are for information." : mode === "scored" ? "Answers are scored out of 100; a supplier needs the pass mark to qualify." : "Pass/fail questions must be met, and the scored questions must reach the pass mark."} flush
       actions={
-        <div className="flex shrink-0 items-center gap-4 whitespace-nowrap text-[13px]">
-          <span className={clsx("tnum font-semibold", total === 100 ? "text-success" : "text-warning")}>Points {total} / 100</span>
-          <label className="flex items-center gap-2 text-fg-2">Pass mark
+        <div className="flex shrink-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 whitespace-nowrap text-[13px]">
+          <span className="w-[190px]"><Select label="How answers are used" placeholder="How answers are used" value={mode && mode !== "none" ? mode : ""} onChange={(v) => setMode(v as QuestionnaireMode)} options={[{ value: "info", label: "For information only" }, { value: "knockout", label: "Pass/fail" }, { value: "scored", label: "Scored, pass mark" }, { value: "both", label: "Pass/fail and scored" }]} className="h-8" /></span>
+          {scoreOn && <span className={clsx("tnum font-semibold", total === 100 ? "text-success" : "text-warning")}>Points {total} / 100</span>}
+          {scoreOn && <label className="flex items-center gap-2 text-fg-2">Pass mark
             <span className="w-[64px]"><Input type="number" min={1} max={100} className="h-8 text-right" placeholder="e.g. 60" value={draft.pass_mark ?? ""} onChange={(e) => setDraft({ ...draft, pass_mark: e.target.value === "" ? undefined : Math.max(1, Math.min(100, Number(e.target.value) || 0)) })} aria-label="Pass mark" /></span>
-          </label>
+          </label>}
         </div>
       }>
       <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
         <table className="dt min-w-[620px]">
-          <thead><tr><th className="num">#</th><th>Question</th><th>Knockout</th><th className="num">Points</th><th>Scoring rule</th></tr></thead>
+          <thead><tr><th className="num">#</th><th>Question</th>{koOn && <th>Knockout</th>}{scoreOn && <th className="num">Points</th>}<th>{scoreOn ? "Scoring rule" : "Use"}</th></tr></thead>
           <tbody>
             {qs.map((q) => {
-              const needsRule = !q.knockout && q.type === "number";
+              const ko = koOn && q.knockout;
+              const needsRule = scoreOn && !ko && q.type === "number";
               const badRule = needsRule && !ruleValid(q.rule, Number(q.weight) || 0);
               return (
                 <Fragment key={q.q_no}>
                 <tr>
                   <td className="num text-fg-3">{q.q_no}</td>
                   <td className="min-w-[200px]"><div className="text-fg">{q.text}</div><div className="text-[12px] text-fg-3">{TYPE[q.type]} answer</div></td>
-                  <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => toggleKnockout(q, v)} /></td>
-                  <td className="num">{q.knockout ? <span className="text-fg-4">None</span> : <span className="ml-auto block w-[72px]"><Input type="number" min={0} max={100} className="h-8 text-right" value={String(q.weight ?? 0)} onChange={(e) => upd(q.q_no, { weight: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} aria-label={`Points for question ${q.q_no}`} /></span>}</td>
+                  {koOn && <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => toggleKnockout(q, v)} /></td>}
+                  {scoreOn && <td className="num">{ko ? <span className="text-fg-4">None</span> : <span className="ml-auto block w-[72px]"><Input type="number" min={0} max={100} className="h-8 text-right" value={String(q.weight ?? 0)} onChange={(e) => upd(q.q_no, { weight: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} aria-label={`Points for question ${q.q_no}`} /></span>}</td>}
                   <td className="min-w-[210px]">
-                    {q.knockout ? (q.type === "number" ? <ConditionCell cond={q.rule || ""} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} /> : <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>)
+                    {ko ? (q.type === "number" ? <ConditionCell cond={q.rule || ""} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} /> : <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>)
                       : needsRule ? (
                         <RuleSummary rule={q.rule || ""} weight={Number(q.weight) || 0} bad={badRule} qno={q.q_no} editing={editRule === q.q_no} onEdit={() => setEditRule(q.q_no)} />
-                      ) : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
+                      ) : !scoreOn ? <span className="text-fg-3">For information</span>
+                      : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
                   </td>
                 </tr>
                 {editRule === q.q_no && needsRule && (Number(q.weight) || 0) > 0 && (
-                  <tr><td colSpan={5} className="bg-subtle/70 !py-3">
+                  <tr><td colSpan={3 + (koOn ? 1 : 0) + (scoreOn ? 1 : 0)} className="bg-subtle/70 !py-3">
                     <BandEditor rule={q.rule || ""} weight={Number(q.weight) || 0} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} onDone={() => setEditRule(null)} />
                   </td></tr>
                 )}

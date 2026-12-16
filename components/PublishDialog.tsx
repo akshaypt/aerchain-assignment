@@ -22,7 +22,7 @@ function template(d: Draft) {
 
 Vardhan Appliances Ltd invites {supplier} to quote for: ${d.title || "[RFQ title]"}.
 
-The attached RFQ lists ${d.lines.length} line item${d.lines.length === 1 ? "" : "s"}${d.questionnaire.length ? ` and a supplier questionnaire of ${d.questionnaire.length} questions` : ""}. Please quote ${d.quote_unit ? d.quote_unit.toLowerCase() : "per piece"}${d.price_basis ? `, ${d.price_basis.toLowerCase()}` : ""}${d.delivery_terms ? `, ${d.delivery_terms}` : ""}.${d.questionnaire.length ? " Please also return the completed questionnaire with copies of the requested certificates." : ""} ${qtyClause(d.qty_basis || "annual", d.qty_variation_pct ?? 25, d.validity || undefined)}
+The attached RFQ lists ${d.lines.length} line item${d.lines.length === 1 ? "" : "s"}${d.questionnaire.length ? ` and a supplier questionnaire of ${d.questionnaire.length} questions${qUse(d)}` : ""}. Please quote ${d.quote_unit ? d.quote_unit.toLowerCase() : "per piece"}${d.price_basis ? `, ${d.price_basis.toLowerCase()}` : ""}${d.delivery_terms ? `, ${d.delivery_terms}` : ""}.${d.questionnaire.length ? " Please also return the completed questionnaire with copies of the requested certificates." : ""} ${qtyClause(d.qty_basis || "annual", d.qty_variation_pct ?? 25, d.validity || undefined)}
 
 Responses are due by ${due}. Reply to this email with your quotation in any format.
 
@@ -30,6 +30,17 @@ Regards,
 Priya Kulkarni
 Category Manager - Packaging, Vardhan Appliances Ltd`;
 }
+
+/** How the questionnaire counts, in the words the supplier reads in the invitation. */
+const qUse = (d: Draft) => {
+  const m = d.q_mode || "both";
+  const ko = d.questionnaire.filter((q) => q.knockout).map((q) => q.q_no);
+  return m === "info" ? " (answers are for information and do not decide qualification)"
+    : m === "knockout" ? ` (questions ${ko.join(", ")} are pass/fail and decide qualification)`
+    : m === "scored" ? ` (answers are scored out of 100; the pass mark is ${d.pass_mark})`
+    : ` (questions ${ko.join(", ")} are pass/fail; the rest are scored out of 100 with a pass mark of ${d.pass_mark})`;
+};
+export const Q_MODE_LABEL: Record<string, string> = { none: "No questionnaire", info: "For information only", knockout: "Pass/fail", scored: "Scored with a pass mark", both: "Pass/fail and scored" };
 
 export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open: boolean; onOpenChange: (v: boolean) => void; draft: Draft; onPublished: () => void }) {
   const router = useRouter();
@@ -195,7 +206,7 @@ export function PublishDialog({ open, onOpenChange, draft, onPublished }: { open
             ) : (
               <div className="space-y-5">
                 <dl className="grid grid-cols-3 gap-4 rounded-[10px] border border-border p-4 text-[13px]">
-                  {[["Responses due", draft.due_on ? new Date(draft.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"], ["Line items", String(draft.lines.length)], ["Quantities", `${qtyLabels(draft.qty_basis || "annual").short}${(draft.qty_basis || "annual") !== "total" ? `, ±${draft.qty_variation_pct ?? 25}%` : ""}`], ["Questionnaire", `${draft.questionnaire.length} questions`], ["Suppliers invited", String(chosen.length)], ["Currency", draft.currency || "Not set"], ["Price basis", draft.price_basis || "Not set"]].map(([k, v]) => (
+                  {[["Responses due", draft.due_on ? new Date(draft.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "Not set"], ["Line items", String(draft.lines.length)], ["Quantities", `${qtyLabels(draft.qty_basis || "annual").short}${(draft.qty_basis || "annual") !== "total" ? `, ±${draft.qty_variation_pct ?? 25}%` : ""}`], ["Questionnaire", draft.questionnaire.length ? `${draft.questionnaire.length} questions, ${Q_MODE_LABEL[draft.q_mode || "both"].toLowerCase()}` : "None"], ["Suppliers invited", String(chosen.length)], ["Currency", draft.currency || "Not set"], ["Price basis", draft.price_basis || "Not set"]].map(([k, v]) => (
                     <div key={k}><dt className="text-fg-3">{k}</dt><dd className="mt-0.5 font-semibold text-fg">{v}</dd></div>
                   ))}
                 </dl>

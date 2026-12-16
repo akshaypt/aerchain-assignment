@@ -2,6 +2,7 @@
 import { db, audit } from "./db";
 import type { Draft, DraftLine } from "./draft";
 import { normalizeCondition, normalizeRule } from "./scoring";
+import { usesKnockouts, usesScore } from "./types";
 
 const LINER_TAKE_UP = 1.45;
 
@@ -36,16 +37,21 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   const count = ((await d.from("rfx").select("id", { count: "exact", head: true })).count || 0) + 31;
   const ref = `VAL/RFQ/PKG/${year}-${String(count).padStart(3, "0")}`;
   const base = (await d.from("rfx").select("assumptions, buyer").eq("id", "rfq-2026-031").single()).data;
-  const scored = draft.questionnaire.filter((q) => !q.knockout);
-  const totalW = scored.reduce((s, q) => s + (q.weight || 0), 0);
-  const qs = draft.questionnaire.map((q, i) => ({ ...q, q_no: i + 1, weight: q.knockout ? 0 : totalW > 0 ? q.weight || 0 : Math.round(100 / Math.max(1, scored.length)), rule: q.type !== "number" ? (q.knockout ? null : q.rule?.trim() || null) : q.knockout ? normalizeCondition(q.rule) : normalizeRule(q.rule?.trim() || null, q.weight || 0) }));
+  // the questionnaire is published exactly as the buyer chose to use it: pass/fail flags and points only where they count
+  const mode = draft.q_mode || (draft.questionnaire.length ? "both" : "none");
+  const koOn = usesKnockouts(mode), scoreOn = usesScore(mode);
+  const qs = draft.questionnaire.map((q, i) => {
+    const ko = koOn && q.knockout;
+    return { ...q, q_no: i + 1, knockout: ko, weight: ko || !scoreOn ? 0 : q.weight || 0,
+      rule: q.type !== "number" ? (ko || !scoreOn ? null : q.rule?.trim() || null) : ko ? normalizeCondition(q.rule) : scoreOn ? normalizeRule(q.rule?.trim() || null, q.weight || 0) : null };
+  });
   const maxScore = qs.reduce((s, q) => s + q.weight, 0);
 
   const ins = await d.from("rfx").insert({
     id, ref, title: draft.title || "Untitled RFQ", category: draft.category || "Corrugated packaging", currency: draft.currency || "INR", status: "published",
     buyer: base?.buyer || {}, assumptions: base?.assumptions || {},
     terms: { delivery: draft.delivery_terms, price_basis: draft.price_basis, payment: draft.payment_terms, validity: draft.validity, quality: draft.other_terms.join("; "), freight: draft.freight, quote_unit: draft.quote_unit, qty_basis: draft.qty_basis || "annual", qty_variation_pct: String(draft.qty_variation_pct ?? 25) },
-    pass_rule: { min_score: Math.round(maxScore * ((draft.pass_mark ?? 60) / 100)), max_score: maxScore, knockouts_must_be_verified_yes: true },
+    pass_rule: { min_score: scoreOn ? Math.round(maxScore * ((draft.pass_mark ?? 0) / 100)) : 0, max_score: maxScore, knockouts_must_be_verified_yes: koOn, mode },
     issued_on: now.toISOString().slice(0, 10), due_on: draft.due_on || null,
   });
   if (ins.error) throw new Error(ins.error.message);

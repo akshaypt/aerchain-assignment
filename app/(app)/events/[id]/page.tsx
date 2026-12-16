@@ -4,6 +4,7 @@ import { labelsFor } from "@/lib/qty";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
+import { qMode } from "@/lib/types";
 import { useRfx } from "@/components/store";
 import { Badge, ButtonLink, Callout, Card, Stat } from "@/components/ui";
 import { KybBadge, FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
@@ -49,6 +50,11 @@ function Overview() {
   const open = cmp.issues.filter((i) => i.status === "open" && i.severity !== "info");
 
   const best = opts[1].r;
+  // only the options the RFQ's questionnaire rules make different from each other
+  const qm = qMode(cmp.rfx.pass_rule.mode);
+  const shown = qm === "none" || qm === "info"
+    ? [{ ...opts[1], title: "Lowest price per line", desc: qm === "none" ? "No supplier questionnaire, so there is no qualification step" : "The questionnaire is for information, so there is no qualification step" }]
+    : qm === "scored" ? [{ ...opts[1], title: "Qualified suppliers", desc: "Lowest price per line among suppliers that reached the pass mark" }, opts[2]] : opts;
   const bestLy = best.comparisons[0];
   const name = (vid: string | null) => cmp.vendors.find((v) => v.vendor.id === vid)?.vendor.short || "";
   const grouped = groupIssues(open);
@@ -75,7 +81,7 @@ function Overview() {
             <table className="dt">
               <thead><tr><th>Option</th><th>Suppliers</th><th className="num">{ql.value}</th><th className="num">vs current prices</th></tr></thead>
               <tbody>
-                {opts.map((o) => {
+                {shown.map((o) => {
                   const ly = o.r.comparisons[0];
                   return (
                     <tr key={o.key} className={o.r.reference_only ? "bg-subtle/60" : undefined}>

@@ -393,7 +393,8 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
       vendor: v.vendor.short,
       kyb: `${v.kyb.label}: ${v.kyb.detail}`,
       trust: `${v.trust.level}: ${v.trust.checks.filter((c) => c.severity === "warning" || c.severity === "blocker").map((c) => `${c.label}: ${c.detail}`).join(" | ") || "no adverse findings"}`,
-      questionnaire: v.questionnaire.passed ? `passed (${v.questionnaire.score}/100)` : `${v.questionnaire.borderline ? "borderline" : "not cleared"}: ${v.questionnaire.reasons.join("; ")}`,
+      questionnaire: v.questionnaire.mode === "none" ? "no questionnaire in this RFQ" : v.questionnaire.mode === "info" ? "for information only (does not decide qualification)"
+        : v.questionnaire.passed ? (v.questionnaire.mode === "knockout" ? "pass/fail questions met" : `passed (${v.questionnaire.score}/100)`) : `${v.questionnaire.borderline ? "borderline" : "not cleared"}: ${v.questionnaire.reasons.join("; ")}`,
       terms: [`lead time ${v.terms.lead_time_days != null ? `${v.terms.lead_time_days} days` : "not stated"}`, `payment ${v.terms.payment_terms ? v.terms.payment_terms.replace(/^payment\s*/i, "").replace(/\.$/, "") : "not stated"}`, v.terms.incoterm || "delivery basis not stated", `price validity ${v.terms.validity || "not stated"}`, `price variation ${v.terms.price_variation_clause || "none stated (firm)"}`].join("; "),
     };
   });

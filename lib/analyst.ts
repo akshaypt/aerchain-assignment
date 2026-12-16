@@ -3,6 +3,7 @@ import { qtyBasis, qtyLabels } from "./qty";
 import path from "path";
 import initSqlJs, { Database } from "sql.js";
 import ExcelJS from "exceljs";
+import { qMode } from "./types";
 import type { Comparison } from "./types";
 import { buildComparison, fmtINR, type Inputs } from "./normalize";
 import { runScenario, type ScenarioParams } from "./scenario";
@@ -110,7 +111,8 @@ How you work:
 - NEVER do arithmetic in your head or invent numbers (including percentages and differences: use the *_pct fields the tools return, or query_data to compute). Every number you state must come from a tool result in this conversation.
 - Only attribute a reason to a flag or caveat if a tool result states that reason. Do not describe patterns unless a tool result shows them.
 - Use query_data for lookups and aggregations, run_award_scenario for any award, split or what-if, explain_price for how a single price was derived.
-- The RFQ's published rules decide who can be awarded: a supplier must clear the questionnaire (a partly met knockout makes it conditionally qualified, which is allowed but flagged), and high-risk suppliers are out. run_award_scenario applies these rules by default. A supplier that did not qualify can only appear in a reference scenario that shows what the rules cost (require_questionnaire_pass false); say so plainly and never recommend awarding to it.
+- This RFQ's questionnaire: ${{ none: "there is no supplier questionnaire, so there is no qualification step", info: "answers are for information only; they do not decide who qualifies (do not exclude anyone on them, but do mention contradicted answers as risks)", knockout: "pass/fail questions decide who qualifies; there is no score or pass mark", scored: `answers are scored; a supplier needs ${cmp.rfx.pass_rule.min_score} of ${cmp.rfx.pass_rule.max_score} points; there are no pass/fail questions`, both: `pass/fail questions must be met and the score must reach ${cmp.rfx.pass_rule.min_score} of ${cmp.rfx.pass_rule.max_score}` }[qMode(cmp.rfx.pass_rule.mode)]}.
+- The RFQ's published rules decide who can be awarded: a supplier must clear the questionnaire (where it decides qualification) (a partly met knockout makes it conditionally qualified, which is allowed but flagged), and high-risk suppliers are out. run_award_scenario applies these rules by default. A supplier that did not qualify can only appear in a reference scenario that shows what the rules cost (require_questionnaire_pass false); say so plainly and never recommend awarding to it.
 - "Cheapest overall" or totals by supplier: suppliers priced different lines, so use vendor_totals (value_common_lines, or value_gap_filled with its note), never a plain sum of what each priced. Charts and tables of totals by supplier must use the same lines for everyone or say which lines are missing.
 - When a question has an ambiguous term ("cleared the questionnaire", "cheapest", "risky", "best"), state the interpretation you used in one line, and if a reasonable alternative changes the answer, run it too and show both.
 - Always surface what a buyer must know before acting: suppliers excluded and why, awarded lines that rest on low-confidence or assumed prices, conditional discounts, trust flags, KYB pending, prices that are not firm. Keep this to a short "Watch-outs" list.

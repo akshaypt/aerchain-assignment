@@ -2,6 +2,7 @@ import type { Cell, Comparison, VendorSummary } from "./types";
 
 /** Qualification under the RFQ's published rules. */
 export function qualificationOf(v: VendorSummary): { status: "qualified" | "conditional" | "not qualified"; reason: string } {
+  if (v.questionnaire.mode === "none" || v.questionnaire.mode === "info") return { status: "qualified", reason: v.questionnaire.mode === "none" ? "no questionnaire in this RFQ" : "questionnaire is for information only" };
   if (v.questionnaire.passed) return { status: "qualified", reason: "" };
   if (v.questionnaire.borderline) return { status: "conditional", reason: v.questionnaire.reasons[0] || "" };
   return { status: "not qualified", reason: v.questionnaire.submitted ? v.questionnaire.reasons[0] || "" : "questionnaire not submitted" };

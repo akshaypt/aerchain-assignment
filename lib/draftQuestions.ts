@@ -1,6 +1,7 @@
 import { duplicateLines, lintDraft, type Draft, type DraftQ } from "./draft";
 import { todayIST } from "./dates";
 import { normalizeRule, parseCondition, ruleValid } from "./scoring";
+import type { QuestionnaireMode } from "./types";
 
 /**
  * Guided completion of an RFQ draft: one question per open comparability check, with answer options the buyer can click.
@@ -115,8 +116,25 @@ function spec(key: string, d: Draft): Spec | null {
       return { question: "How far may actual orders vary from the estimate?", why: "Suppliers need the range to hold prices across volumes.", options: [10, 25, 50].map((n) => ({ id: `q${n}`, label: `±${n}%`, recommended: n === 25, apply: (x: Draft) => ({ ...x, qty_variation_pct: n }) })) };
     case "qty":
       return { question: `Lines ${d.lines.filter((l) => !l.annual_qty).map((l) => l.line_no).slice(0, 8).join(", ")} have no quantity. How many of each?`, why: "Quantities decide price breaks and volume discounts.", typeHint: "Type the quantities", options: [] };
-    case "questionnaire":
-      return { question: "Should suppliers answer a qualification questionnaire?", why: "Knockout questions decide who qualifies; the rest are scored.", typeHint: "Or describe your own questions", options: [{ id: "std", label: "Add the standard questionnaire (3 knockout, 6 scored)", recommended: true, apply: (x) => ({ ...x, questionnaire: STANDARD_QUESTIONNAIRE.map((q) => ({ ...q })) }) }] };
+    case "q_mode": {
+      if (!d.questionnaire.length) return { question: "Should suppliers answer a questionnaire?", why: "A questionnaire can decide who qualifies, or just collect information.", typeHint: "Or describe your own questions",
+        options: [
+          { id: "std", label: "Add the standard questionnaire (pass/fail and scored)", apply: (x) => ({ ...x, questionnaire: STANDARD_QUESTIONNAIRE.map((q) => ({ ...q })), q_mode: "both" }) },
+          { id: "none", label: "No questionnaire", apply: (x) => ({ ...x, q_mode: "none" }) }] };
+      // recommend only what the buyer's own questionnaire already implies
+      const hasK = d.questionnaire.some((q) => q.knockout), hasW = d.questionnaire.some((q) => !q.knockout && (Number(q.weight) || 0) > 0);
+      const implied = hasK && hasW ? "both" : hasK ? "knockout" : hasW ? "scored" : null;
+      const opt = (id: QuestionnaireMode, label: string) => ({ id, label, recommended: implied === id, apply: (x: Draft) => ({ ...x, q_mode: id }) });
+      return { question: "How should the questionnaire answers be used?", why: "Suppliers should know whether answers are for information, decide who qualifies, or are scored.",
+        options: [opt("info", "For information only"), opt("knockout", "Pass/fail on some questions"), opt("scored", "Scored, with a pass mark"), opt("both", "Pass/fail and scored")] };
+    }
+    case "questionnaire": {
+      // pass/fail was chosen but no question is marked: let the buyer pick from their own questions
+      const mark = (n: number) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((q) => (q.q_no === n ? { ...q, knockout: true, weight: 0, rule: q.type === "number" ? null : q.rule } : q)) });
+      const fallback = d.q_mode === "both" ? { id: "toscored", label: "None of them: scored only", apply: (x: Draft) => ({ ...x, q_mode: "scored" as const }) } : { id: "toinfo", label: "None of them: for information only", apply: (x: Draft) => ({ ...x, q_mode: "info" as const }) };
+      return { question: "Which question must a supplier meet to qualify?", why: "Pass/fail questions decide who qualifies. Mark one here; you can mark more in the questionnaire table.",
+        options: [...d.questionnaire.slice(0, 6).map((q) => ({ id: `k${q.q_no}`, label: `Q${q.q_no} ${short(q.text)}`, apply: mark(q.q_no) })), fallback] };
+    }
     case "scoring": {
       if (d.pass_mark == null) return { question: "What score out of 100 should a supplier need to qualify?", why: "The pass mark applies after every knockout question is met.", options: [50, 60, 70].map((n) => ({ id: `m${n}`, label: String(n), recommended: n === 60, apply: (x: Draft) => ({ ...x, pass_mark: n }) })) };
       const scored = d.questionnaire.filter((q) => !q.knockout);

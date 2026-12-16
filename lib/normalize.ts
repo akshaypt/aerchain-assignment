@@ -2,6 +2,7 @@ import { kybSummary } from "./kyb";
 import { daysBetween, fmtDate, todayIST } from "./dates";
 import { computeBaseline, specKey, type HistoryRow } from "./baseline";
 import { conditionMet, describeCondition, ruleScore } from "./scoring";
+import { qMode, usesKnockouts, usesScore } from "./types";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -440,7 +441,7 @@ export function buildComparison(inp: Inputs): Comparison {
         tax: E.tax.basis === "tax_inclusive" ? `GST inclusive${E.tax.gst_percent ? ` @${E.tax.gst_percent}%` : ""}` : E.tax.basis === "ex_tax" ? "Ex-GST" : "Not stated",
         discounts: E.discounts.map((d) => `${d.percent}% ${d.kind}${d.condition_type !== "none" ? ` if ${d.condition}` : " (unconditional)"}`),
       },
-      questionnaire: { submitted: false, answers: [], score: 0, knockouts_ok: false, passed: false, borderline: false, reasons: [] },
+      questionnaire: { mode: qMode(inp.rfx.pass_rule.mode), submitted: false, answers: [], score: 0, knockouts_ok: false, passed: !usesKnockouts(qMode(inp.rfx.pass_rule.mode)) && !usesScore(qMode(inp.rfx.pass_rule.mode)), borderline: false, reasons: [] },
       trust: { level: "unknown", checks: [], summary: "" },
       kyb: kybSummary(v, inp.registry[v.id]),
       total_normalized_quoted_lines: 0,
@@ -615,21 +616,30 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
     score += pts;
     answers.push({ q_no: q.q_no, answer: a?.answer || "Not answered", verified, note, points: pts, max: q.weight, source: a?.source || null });
   }
+  const mode = qMode(inp.rfx.pass_rule.mode);
+  // Information only (or no questionnaire): answers are recorded and checked, and contradictions still raise risk
+  // findings, but nobody qualifies or fails on the questionnaire.
+  if (!usesKnockouts(mode) && !usesScore(mode)) return { mode, submitted, answers, score, knockouts_ok: true, passed: true, borderline: false, reasons: [] };
+  const useK = usesKnockouts(mode), useS = usesScore(mode);
+  const min = inp.rfx.pass_rule.min_score;
+  const knockOk = !useK || knock, scoreOk = !useS || score >= min;
   // When nothing was submitted, that is the only reason: the knockout and score failures follow from it.
   if (!submitted) reasons.push("Questionnaire not submitted");
   else {
-    if (partialKnockouts.length) reasons.push(`Knockout question only partly met (${partialKnockouts.join("; ")})`);
-    for (const a of answers.filter((x) => x.verified === "contradicted")) reasons.push(`Q${a.q_no} contradicted: ${a.note}`);
-    reasons.push(...knockoutFails);
-    if (!knock && !partialKnockouts.length && !knockoutFails.length && !answers.some((x) => x.verified === "contradicted")) {
-      const failed = inp.questions.filter((q) => q.knockout && !answers.find((x) => x.q_no === q.q_no && (x.verified === "yes" || x.verified === "n/a" || x.verified === "unverified")));
-      reasons.push(failed.length ? failed.map((q) => `Q${q.q_no} ${topic(q.text)} not met`).join("; ") : "A knockout question was not met");
+    if (useK) {
+      if (partialKnockouts.length) reasons.push(`Knockout question only partly met (${partialKnockouts.join("; ")})`);
+      for (const a of answers.filter((x) => x.verified === "contradicted" && inp.questions.find((q) => q.q_no === x.q_no)?.knockout)) reasons.push(`Q${a.q_no} contradicted: ${a.note}`);
+      reasons.push(...knockoutFails);
+      if (!knock && !partialKnockouts.length && !knockoutFails.length && !answers.some((x) => x.verified === "contradicted")) {
+        const failed = inp.questions.filter((q) => q.knockout && !answers.find((x) => x.q_no === q.q_no && (x.verified === "yes" || x.verified === "n/a" || x.verified === "unverified")));
+        reasons.push(failed.length ? failed.map((q) => `Q${q.q_no} ${topic(q.text)} not met`).join("; ") : "A knockout question was not met");
+      }
     }
-    if (score < inp.rfx.pass_rule.min_score) reasons.push(`Score ${score} below pass mark ${inp.rfx.pass_rule.min_score}`);
+    if (useS && score < min) reasons.push(`Score ${score} below pass mark ${min}`);
   }
-  const passed = submitted && knock && score >= inp.rfx.pass_rule.min_score;
-  const borderline = !passed && submitted && score >= inp.rfx.pass_rule.min_score && partialKnockouts.length > 0 && !answers.some((x) => x.verified === "contradicted");
-  return { submitted, answers, score, knockouts_ok: knock, passed, borderline, reasons };
+  const passed = submitted && knockOk && scoreOk;
+  const borderline = !passed && submitted && scoreOk && useK && partialKnockouts.length > 0 && !answers.some((x) => x.verified === "contradicted");
+  return { mode, submitted, answers, score, knockouts_ok: knock, passed, borderline, reasons };
 }
 
 // ------------------------------------------------------------------ vendor trust
@@ -795,8 +805,15 @@ function buildIssues(inp: Inputs, vs: VendorSummary[], cells: Cell[]): Issue[] {
       add({ key: `${v.id}:COND:${d.condition}`, vendor_id: v.id, severity: ambiguous ? "warning" : "info", type: "CONDITIONAL_DISCOUNT", title: `Conditional ${d.percent}% discount`, detail: `"${d.condition}". ${d.condition_type === "award_value_threshold" ? "Applied in award scenarios only when the awarded value crosses the threshold." : ambiguous ? "Unclear whether the threshold is per order or annual quantity. Not applied to the comparison until confirmed." : "Not applied automatically."}`, lines: [], ask: ambiguous ? `Your ${d.percent}% discount applies "${d.condition}". Is the 50,000-unit threshold per individual order or on the annual contracted quantity per SKU?` : null });
     }
     const q = s.questionnaire;
-    if (!q.submitted) add({ vendor_id: v.id, severity: "warning", type: "QUESTIONNAIRE", title: "Questionnaire not submitted", detail: "The supplier cannot qualify until the questionnaire is received.", lines: [], ask: "Please complete the supplier questionnaire (10 questions) sent with the enquiry, with a copy of your ISO 9001 certificate." });
-    for (const a of q.answers.filter((x) => x.verified === "contradicted")) add({ key: `${v.id}:QCONTRA:${a.q_no}`, vendor_id: v.id, severity: "blocker", type: "QUESTIONNAIRE_CONTRADICTION", title: `Questionnaire answer contradicted (Q${a.q_no})`, detail: a.note || "", lines: [], ask: /certificate/i.test(a.note || "") ? "The ISO 9001 certificate you attached has expired. Please share your current valid certificate." : null });
+    if (!q.submitted && q.mode !== "none" && inp.questions.length) {
+      const qualifies = usesKnockouts(q.mode) || usesScore(q.mode);
+      const iso = inp.questions.some((x) => /iso\s*9001/i.test(x.text));
+      add({ vendor_id: v.id, severity: qualifies ? "warning" : "info", type: "QUESTIONNAIRE", title: "Questionnaire not submitted",
+        detail: qualifies ? "The supplier cannot qualify until the questionnaire is received." : "The questionnaire is for information only, so this does not affect the award.", lines: [],
+        ask: `Please complete the supplier questionnaire (${inp.questions.length} question${inp.questions.length === 1 ? "" : "s"}) sent with the enquiry${iso ? ", with a copy of your ISO 9001 certificate" : ""}.` });
+    }
+    // a contradicted answer blocks the award only where it decides qualification (a knockout that counts); otherwise it is a risk to review
+    for (const a of q.answers.filter((x) => x.verified === "contradicted")) add({ key: `${v.id}:QCONTRA:${a.q_no}`, vendor_id: v.id, severity: usesKnockouts(q.mode) && inp.questions.find((x) => x.q_no === a.q_no)?.knockout ? "blocker" : "warning", type: "QUESTIONNAIRE_CONTRADICTION", title: `Questionnaire answer contradicted (Q${a.q_no})`, detail: a.note || "", lines: [], ask: /certificate/i.test(a.note || "") ? "The ISO 9001 certificate you attached has expired. Please share your current valid certificate." : null });
     for (const t of s.trust.checks.filter((c) => c.severity === "blocker" || c.severity === "warning")) add({ key: `${v.id}:TRUST:${t.code}`, vendor_id: v.id, severity: t.severity as Issue["severity"], type: "TRUST", title: t.label, detail: `${t.detail}${t.simulated ? " (simulated source)" : ""}`, lines: [], ask: null });
   }
   const sevRank = { blocker: 0, warning: 1, info: 2 };

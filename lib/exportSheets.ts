@@ -11,7 +11,7 @@ export const LINE_GROUPS: { key: string; label: string; test: (l: RfxLine) => bo
 ];
 
 const RISK = { blocked: "High", caution: "Medium", clear: "Low", unknown: "Not assessed" } as const;
-export const qualLabel = (q: VendorSummary["questionnaire"]) => (q.passed ? "Qualified" : q.borderline ? "Conditionally qualified" : !q.submitted ? "Questionnaire pending" : "Not qualified");
+export const qualLabel = (q: VendorSummary["questionnaire"]) => (q.mode === "none" ? "No questionnaire (no qualification step)" : q.mode === "info" ? "Not required (questionnaire for information)" : q.passed ? "Qualified" : q.borderline ? "Conditionally qualified" : !q.submitted ? "No questionnaire" : "Not qualified");
 const statusText = (c: Cell) => ({ no_response: "No response", regret: "Declined", not_quoted: "Not quoted", included_free: "Free, conditional" } as Record<string, string>)[c.status];
 const desc = (l: RfxLine) => l.description.replace("Corrugated box ", "").replace(/ \(for line \d+\)/, "");
 const current = (cmp: Comparison, n: number): Cellv => { const b = cmp.baseline.find((x) => x.line_no === n); return !b || b.status === "none" ? null : b.status === "spec_changed" ? "Spec changed" : b.price; };

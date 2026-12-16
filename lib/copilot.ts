@@ -4,6 +4,15 @@ import { normalizeCondition, normalizeRule } from "./scoring";
 import { standardScoring } from "./draftQuestions";
 export { lintDraft, EMPTY_DRAFT, type Draft } from "./draft";
 
+/** The buyer's words support this questionnaire mode (the mode is a choice, so it must come from the buyer). */
+function modeSaid(mode: string, said: string): boolean {
+  const t = said.toLowerCase();
+  const ko = /pass\/fail|pass or fail|knock-?out|mandatory|must (be met|have)/.test(t), sc = /scor|points|pass mark|weight/.test(t);
+  return mode === "info" ? /information|info only|not scored|no scor|just (for )?reference/.test(t)
+    : mode === "knockout" ? ko : mode === "scored" ? sc : mode === "both" ? (ko && sc) || /\bboth\b|standard questionnaire/.test(t)
+    : mode === "none" ? /no questionnaire|without (a )?questionnaire|skip the questionnaire/.test(t) : false;
+}
+
 /** Fields the assistant may word from the buyer's description (reading, not assuming). */
 const FREE_FIELDS = new Set(["title", "category", "plant", "due_on"]);
 const LINE_FIELD: Record<string, string> = { p: "ply", l: "length", w: "width", h: "height", q: "quantity", g: "board GSM" };
@@ -42,7 +51,7 @@ function compactDraft(d: Draft) {
 Quantity basis: ${d.qty_basis ? `${d.qty_basis}${d.qty_basis !== "total" ? ` (±${d.qty_variation_pct ?? "variation not set"}%)` : ""}` : "(not chosen)"}
 Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|qty|unit:
 ${lines || "(none)"}
-Questionnaire (${d.questionnaire.length}; pass mark ${d.pass_mark ?? "(not set)"}):
+Questionnaire (${d.questionnaire.length}; use: ${d.q_mode ?? "(not chosen)"}; pass mark ${d.pass_mark ?? "(not set)"}):
 ${qs || "(none)"}
 Comparability gaps:
 ${gaps || "(none)"}`;
@@ -79,6 +88,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
               other_terms: { type: "array", items: { type: "string" } },
               pass_mark: { type: "number", description: "Minimum questionnaire score out of 100 to qualify, as the buyer set it" },
               qty_basis: { type: "string", enum: ["annual", "period", "total"], description: "annual = estimated annual usage (rate contract); period = estimated for a contract period that is not 12 months; total = firm quantity for a one-time buy" },
+              q_mode: { type: "string", enum: ["none", "info", "knockout", "scored", "both"], description: "How questionnaire answers are used, as the buyer chose: none = no questionnaire; info = for information only; knockout = pass/fail questions decide qualification; scored = points with a pass mark; both = pass/fail and scored" },
               qty_variation_pct: { type: "number", description: "For estimated quantities: how far actual orders may vary, in %, as the buyer set it" },
             },
           },
@@ -112,7 +122,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
           for (const [k, v] of Object.entries(inp.details)) {
             const old = (draft as Record<string, unknown>)[k];
             if (v === "" || v == null || (Array.isArray(v) && !v.length)) { delete (inp.details as Record<string, unknown>)[k]; continue; }
-            if (!allowed(old, v, FREE_FIELDS.has(k))) { refused.push(`${k}: ${Array.isArray(v) ? v.join("; ") : v}`); delete (inp.details as Record<string, unknown>)[k]; }
+            if (k === "q_mode" ? !modeSaid(String(v), latest + "\n" + said) : !allowed(old, v, FREE_FIELDS.has(k))) { refused.push(`${k}: ${Array.isArray(v) ? v.join("; ") : v}`); delete (inp.details as Record<string, unknown>)[k]; }
           }
           Object.assign(draft, inp.details);
         }
@@ -210,9 +220,10 @@ Common practice you may offer, never apply unasked:
 - Quantities: estimated annual usage for a rate contract (actual orders may vary, typically ±25%), an estimate for another contract period, or a firm total for a one-time buy.
 - Payment terms: 45 days from receipt of goods (MSME suppliers must be paid within 45 days under the MSMED Act); 30, 60 or 90 days are alternatives.
 - Quote validity: 90 days (60 or 120 are alternatives). Response deadline: about two weeks from today.
+- Questionnaire use: always ask how answers are used when the RFQ has questions: for information only, pass/fail on some questions, scored with a pass mark, or pass/fail and scored (q_mode). An uploaded questionnaire without stated pass/fail questions or points is common; never add knockouts or points to it unasked. If the buyer wants no questionnaire, set q_mode none.
 - Supplier questionnaire: three knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content; points total 100; pass mark 60. Call them knockout questions; they are pass/fail.
 When the buyer asks for standard points or scoring, set use_standard_scoring instead of writing points. Say the RFQ is complete only when remaining_gaps in the apply_changes result is empty; otherwise name what is still open.
-When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 → 20 pts, 11-15 → 10 pts, >15 → 0 pts".
+When the buyer accepts the standard questionnaire, also set q_mode "both". When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 → 20 pts, 11-15 → 10 pts, >15 → 0 pts".
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 
 Current draft:

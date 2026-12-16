@@ -43,16 +43,22 @@ export function RiskBadge({ level }: { level: VendorSummary["trust"]["level"] })
 }
 
 export function qualification(q: VendorSummary["questionnaire"]) {
+  // no questionnaire, or answers for information only: nobody qualifies or fails on it
+  if (q.mode === "none") return { label: "No questionnaire", tone: "neutral" as const };
+  if (q.mode === "info") return { label: "Not required", tone: "neutral" as const };
   if (q.passed) return { label: "Qualified", tone: "success" as const };
   if (q.borderline) return { label: "Conditionally qualified", tone: "warning" as const };
   if (!q.submitted) return { label: "No questionnaire", tone: "danger" as const };
   return { label: "Not qualified", tone: "danger" as const };
 }
-/** The questionnaire score is shown only when it counts: after every knockout question is met. */
+/** The questionnaire result in a few words: a score when answers are scored, otherwise pass/fail or "for information". */
 export function questionnaireScore(q: VendorSummary["questionnaire"], passMark: number): { text: string; tone: "fg" | "warning" | "danger" | "muted"; why?: string; failed?: boolean } {
+  if (q.mode === "none") return { text: "None", tone: "muted" };
   if (!q.submitted) return { text: "Not received", tone: "muted" };
+  if (q.mode === "info") return { text: "For information", tone: "muted", why: "Answers are for information only and do not decide qualification." };
+  if (q.mode === "knockout") return q.passed ? { text: "Met", tone: "fg" } : q.borderline ? { text: "Partly met", tone: "warning", why: q.reasons.join("; ") } : { text: "Not met", tone: "muted", failed: true, why: q.reasons.join("; ") };
   if (q.borderline) return { text: `${q.score}, conditional`, tone: "warning", why: q.reasons.join("; ") };
-  if (!q.knockouts_ok) return { text: "Not scored", tone: "muted", failed: true, why: `Not scored because a knockout question was not met: ${q.reasons.join("; ")}` };
+  if (q.mode === "both" && !q.knockouts_ok) return { text: "Not scored", tone: "muted", failed: true, why: `Not scored because a knockout question was not met: ${q.reasons.join("; ")}` };
   if (q.score < passMark) return { text: `${q.score}, below ${passMark}`, tone: "warning", why: `Pass mark is ${passMark}` };
   return { text: String(q.score), tone: "fg" };
 }

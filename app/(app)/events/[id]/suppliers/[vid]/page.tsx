@@ -17,7 +17,6 @@ const VER: Record<VendorQuestionnaire["answers"][number]["verified"], { t: strin
   no: { t: "Not met", tone: "danger" },
   "n/a": { t: "Not applicable", tone: "neutral" },
 };
-const Q_TEXT = ["ISO 9001:2015 certificate", "In-house BCT, ECT and burst testing", "GST registration and filing", "Monthly capacity", "Lead time to Chakan", "Defect rate (12 months)", "Backup plant or continuity plan", "Flexo printing colours", "Recycled fibre or FSC", "MSME (Udyam) registration"];
 
 function Icon({ c }: { c: TrustCheck }) {
   if (c.severity === "blocker") return <ShieldAlert className="size-4 text-danger" />;
@@ -61,7 +60,7 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat label="Lines priced" value={`${v.lines_quoted} of ${cmp.lines.length}`} />
         <Stat label="Value of priced lines" value={money(v.total_normalized_quoted_lines)} sub="Annual, normalized" />
-        {(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); return <Stat label="Questionnaire score" value={qs.text === String(v.questionnaire.score) ? `${v.questionnaire.score} / 100` : qs.text} sub={qs.failed ? "A knockout question was not met, so the score does not count" : `Self-declared answers. Pass mark ${cmp.rfx.pass_rule.min_score}`} tone={qs.tone === "danger" ? "danger" : qs.tone === "warning" ? "warning" : undefined} />; })()}
+        {(() => { const qs = questionnaireScore(v.questionnaire, cmp.rfx.pass_rule.min_score); const m = v.questionnaire.mode; return <Stat label={m === "knockout" ? "Questionnaire (pass/fail)" : m === "info" || m === "none" ? "Questionnaire" : "Questionnaire score"} value={qs.text === String(v.questionnaire.score) ? `${v.questionnaire.score} / ${cmp.rfx.pass_rule.max_score || 100}` : qs.text} sub={m === "none" ? "This RFQ has no questionnaire" : m === "info" ? "For information only; does not decide qualification" : m === "knockout" ? "Pass/fail questions decide qualification" : qs.failed ? "A knockout question was not met, so the score does not count" : `Self-declared answers. Pass mark ${cmp.rfx.pass_rule.min_score}`} tone={qs.tone === "danger" ? "danger" : qs.tone === "warning" ? "warning" : undefined} />; })()}
         <Stat label="Risk findings" value={findings.length} sub={`${v.trust.checks.length} checks run`} tone={findings.length ? "warning" : undefined} />
       </div>
 
@@ -92,17 +91,17 @@ export default function SupplierDetail({ params }: { params: Promise<{ vid: stri
         </div>
 
         <div className="space-y-6">
-          <Card title="Questionnaire" description={v.questionnaire.submitted ? v.questionnaire.reasons.join(". ") || "All knockout questions met." : "Not submitted."} flush>
+          <Card title="Questionnaire" description={!v.questionnaire.submitted ? "Not submitted." : v.questionnaire.mode === "info" ? "Answers are for information only; they do not decide qualification." : v.questionnaire.reasons.join(". ") || (v.questionnaire.mode === "scored" ? `Score ${v.questionnaire.score}, at or above the pass mark.` : "All pass/fail questions met.")} flush>
             {v.questionnaire.submitted ? (
               <table className="dt">
                 <thead><tr><th>Question</th><th>Answer</th><th>Status</th><th className="num">Points</th></tr></thead>
                 <tbody>
                   {v.questionnaire.answers.map((a) => (
                     <tr key={a.q_no}>
-                      <td className="text-fg-2">{Q_TEXT[a.q_no - 1] || `Q${a.q_no}`}</td>
+                      <td className="text-fg-2">{cmp.questions.find((q) => q.q_no === a.q_no)?.text || `Q${a.q_no}`}</td>
                       <td className="max-w-[220px] text-fg"><div className="line-clamp-2">{a.answer}</div>{a.note && !["Self-declared", "Disclosed"].includes(a.note) && <div className="mt-0.5 text-[12px] text-fg-3">{a.note}</div>}</td>
                       <td><Badge tone={VER[a.verified].tone}>{VER[a.verified].t}</Badge></td>
-                      <td className="num text-fg-2">{a.max ? `${a.points} / ${a.max}` : "Pass/fail"}</td>
+                      <td className="num text-fg-2">{a.max && (v.questionnaire.mode === "scored" || v.questionnaire.mode === "both") ? `${a.points} / ${a.max}` : cmp.questions.find((q) => q.q_no === a.q_no)?.knockout && (v.questionnaire.mode === "knockout" || v.questionnaire.mode === "both") ? "Pass/fail" : "Information"}</td>
                     </tr>
                   ))}
                 </tbody>
