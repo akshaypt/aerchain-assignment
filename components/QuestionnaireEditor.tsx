@@ -2,7 +2,7 @@
 import clsx from "clsx";
 import { Plus, X } from "lucide-react";
 import { Button, Card, Checkbox, Input, Select } from "./ui";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { formatRule, parseCondition, parseRule, ruleValid, type Band } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
@@ -15,6 +15,13 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
   const total = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const upd = (n: number, patch: Partial<DraftQ>) => setDraft({ ...draft, questionnaire: qs.map((q) => (q.q_no === n ? { ...q, ...patch } : q)) });
   const [editRule, setEditRule] = useState<number | null>(null);
+  // switching a question to knockout and back keeps what the buyer set on each side (points and rule, or the pass condition)
+  const stash = useRef<Record<number, { weight?: number; rule?: string | null; cond?: string | null }>>({});
+  const toggleKnockout = (q: DraftQ, on: boolean) => {
+    const st = (stash.current[q.q_no] ||= {});
+    if (on) { st.weight = q.weight; st.rule = q.rule ?? null; upd(q.q_no, { knockout: true, weight: 0, rule: q.type === "number" ? st.cond ?? null : null }); }
+    else { if (q.type === "number") st.cond = q.rule ?? null; upd(q.q_no, { knockout: false, weight: st.weight ?? q.weight, rule: st.rule ?? null }); }
+  };
   return (
     <Card title="Supplier questionnaire" description="Knockout questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
       actions={
@@ -37,7 +44,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                 <tr>
                   <td className="num text-fg-3">{q.q_no}</td>
                   <td className="min-w-[200px]"><div className="text-fg">{q.text}</div><div className="text-[12px] text-fg-3">{TYPE[q.type]} answer</div></td>
-                  <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => upd(q.q_no, { knockout: v, weight: v ? 0 : q.weight, rule: v ? null : q.rule })} /></td>
+                  <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => toggleKnockout(q, v)} /></td>
                   <td className="num">{q.knockout ? <span className="text-fg-4">None</span> : <span className="ml-auto block w-[72px]"><Input type="number" min={0} max={100} className="h-8 text-right" value={String(q.weight ?? 0)} onChange={(e) => upd(q.q_no, { weight: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} aria-label={`Points for question ${q.q_no}`} /></span>}</td>
                   <td className="min-w-[210px]">
                     {q.knockout ? (q.type === "number" ? <ConditionCell cond={q.rule || ""} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} /> : <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>)
