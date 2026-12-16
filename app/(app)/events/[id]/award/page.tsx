@@ -2,20 +2,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { labelsFor } from "@/lib/qty";
 import clsx from "clsx";
-import { AlertTriangle, CheckCircle2, FileSpreadsheet, Gavel, History, MessageSquareText, Printer, Send, SlidersHorizontal } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileSpreadsheet, Gavel, MessageSquareText, Printer, Send } from "lucide-react";
 import { downloadWorkbook } from "@/components/download";
 import { fileSlug, scenarioSheets } from "@/lib/exportSheets";
 import { useRfx } from "@/components/store";
 import { PALETTE, excludedReason } from "@/components/Artifacts";
 import { DecisionDialog } from "@/components/DecisionDialog";
-import { Badge, Button, ButtonLink, Callout, Card, Empty, Field, Input, Select, Skeleton, Switch } from "@/components/ui";
+import { Badge, Button, ButtonLink, Callout, Card, Empty, Skeleton } from "@/components/ui";
 import { inr, money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams, type ScenarioResult } from "@/lib/scenario";
 import type { Decision, DecisionState } from "@/lib/decision";
 import type { Artifact } from "@/lib/analyst";
 
-const STRATEGY: Record<string, string> = { lowest_per_line: "Lowest price per line", best_k_vendors: "Lowest total with a supplier limit", single_vendor: "Single supplier" };
-const DEFAULT: ScenarioParams = { strategy: "lowest_per_line", require_questionnaire_pass: true, accept_borderline_questionnaire: true, exclude_trust_blocked: true };
 const STATUS: Record<string, { label: string; tone: "warning" | "brand" | "success" | "neutral" }> = {
   preview: { label: "Not recorded", tone: "neutral" }, draft: { label: "Decision recorded, not submitted", tone: "warning" },
   submitted: { label: "Awaiting approval", tone: "brand" }, approved: { label: "Approved", tone: "success" }, superseded: { label: "Superseded", tone: "neutral" },
@@ -26,17 +24,13 @@ export default function AwardPage() {
   const { state, id, toast } = useRfx();
   const cmp = state!.cmp;
   const [ds, setDs] = useState<DecisionState | null>(null);
-  const [manual, setManual] = useState(false);
-  const [p, setP] = useState<ScenarioParams>(DEFAULT);
-  const [kText, setKText] = useState<string | null>(null);
-  const [recording, setRecording] = useState<{ title: string; params: ScenarioParams; source: "analyst" | "manual" } | null>(null);
+  // decisions are made and changed only with the AI analyst: no manual rules here
+  const [recording, setRecording] = useState<{ title: string; params: ScenarioParams } | null>(null);
   const [busy, setBusy] = useState("");
 
   const load = useCallback(async () => { setDs(await (await fetch(`/api/rfx/${id}/decision`)).json()); }, [id]);
   useEffect(() => { load(); }, [load, state]);
 
-  const draftR = useMemo(() => runScenario(cmp, p), [cmp, p]);
-  const set = <K extends keyof ScenarioParams>(k: K, v: ScenarioParams[K]) => setP({ ...p, [k]: v });
   const cur = ds?.current || null;
 
   // award options the buyer explored with the AI analyst in this browser
@@ -64,9 +58,7 @@ export default function AwardPage() {
     return <Card><Empty title="No quotations to award yet" description="Award options appear once supplier quotations have been added and read." action={<ButtonLink href={`/events/${id}/responses`} variant="primary">Add response</ButtonLink>} /></Card>;
   if (!ds) return <div className="space-y-4"><Skeleton className="h-24 w-full" /><Skeleton className="h-96 w-full" /></div>;
 
-  const r: ScenarioResult = manual || !cur ? draftR : cur.snapshot;
-
-  if (!cur && !manual) {
+  if (!cur) {
     return (
       <div className="space-y-6">
         <Card>
@@ -77,7 +69,6 @@ export default function AwardPage() {
               <p className="mt-1 max-w-[720px] text-[13.5px] text-fg-2">Work out the award with the AI analyst: ask for splits, caps, exclusions and what-ifs in plain language. When an option is right, choose <b>Make this the award decision</b> on it. The decision is recorded here with your reason, then submitted for approval.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <ButtonLink href={`/events/${id}/analyst`} variant="primary" icon={<MessageSquareText className="size-4" />}>Work it out with the AI analyst</ButtonLink>
-                <Button icon={<SlidersHorizontal className="size-4" />} onClick={() => setManual(true)}>Set rules manually</Button>
               </div>
             </div>
           </div>
@@ -94,37 +85,28 @@ export default function AwardPage() {
                       <div className="mt-0.5 line-clamp-2 text-[12.5px] text-fg-3">{now.rules.join("; ")}</div>
                     </div>
                     <div className="text-right"><div className="tnum font-bold text-fg">{money(now.total_value)}</div><div className="text-[12px] text-fg-3">{now.by_vendor.map((b) => `${b.vendor} ${Math.round(b.share_pct)}%`).join(", ")}</div></div>
-                    <Button size="sm" onClick={() => setRecording({ title: a.title, params: a.result.params, source: "analyst" })}>Make this the award decision</Button>
+                    <Button size="sm" onClick={() => setRecording({ title: a.title, params: a.result.params })}>Make this the award decision</Button>
                   </li>
                 );
               })}
             </ul>
           </Card>
         )}
-        {recording && <DecisionDialog open onOpenChange={(o) => !o && setRecording(null)} title={recording.title} params={recording.params} preview={runScenario(cmp, recording.params)} source={recording.source} onDone={load} />}
+        {recording && <DecisionDialog open onOpenChange={(o) => !o && setRecording(null)} title={recording.title} params={recording.params} preview={runScenario(cmp, recording.params)} source="analyst" onDone={load} />}
       </div>
     );
   }
+  const r: ScenarioResult = cur.snapshot;
 
-  const drift = cur && !manual && ds.changes && (ds.changes.changed.length > 0 || Math.abs(ds.changes.total_now - ds.changes.total_then) > 1) ? ds.changes : null;
-  const status = manual ? "preview" : cur!.status;
+  const drift = ds.changes && (ds.changes.changed.length > 0 || Math.abs(ds.changes.total_now - ds.changes.total_then) > 1) ? ds.changes : null;
+  const status = cur.status;
 
   return (
     <div className="grid items-start gap-6 [&>*]:min-w-0 xl:grid-cols-[300px_minmax(0,1fr)]">
       <div className="no-print space-y-4 xl:sticky xl:top-20">
-        {manual ? (
-          <RulesCard cmp={cmp} p={p} set={set} kText={kText} setKText={setKText}
-            footer={<div className="space-y-2">
-              {draftR.reference_only && <p className="text-[12.5px] leading-[18px] text-warning">For reference only: {draftR.reference_only}. Turn on &ldquo;Qualified suppliers only&rdquo; to record a decision.</p>}
-              <Button variant="primary" className="w-full" icon={<Gavel className="size-4" />} disabled={!draftR.awards.length || !!draftR.reference_only} onClick={() => setRecording({ title: "Award decision", params: p, source: "manual" })}>Record as award decision</Button>
-              <Button variant="ghost" className="w-full" onClick={() => setManual(false)}>{cur ? "Back to recorded decision" : "Cancel"}</Button>
-            </div>} />
-        ) : (
-          <DecisionCard d={cur!} busy={busy} onSubmit={() => act("submit")} onApprove={() => act("approve")}
-            onChange={() => { setP({ ...DEFAULT, ...cur!.params }); setKText(null); setManual(true); }}
-            onExcel={async () => { try { await downloadWorkbook({ filename: `Award ${fileSlug(cmp.rfx.ref)} v${cur!.version}`, sheets: scenarioSheets(cmp, cur!.snapshot, `Award decision v${cur!.version}: ${cur!.title}`, cur!.snapshot.rules.join("; ")) }); } catch (e) { toast((e as Error).message); } }} />
-        )}
-        {ds.decisions.length > 1 && !manual && (
+        <DecisionCard d={cur} id={id} busy={busy} onSubmit={() => act("submit")} onApprove={() => act("approve")}
+          onExcel={async () => { try { await downloadWorkbook({ filename: `Award ${fileSlug(cmp.rfx.ref)} v${cur.version}`, sheets: scenarioSheets(cmp, cur.snapshot, `Award decision v${cur.version}: ${cur.title}`, cur.snapshot.rules.join("; ")) }); } catch (e) { toast((e as Error).message); } }} />
+        {ds.decisions.length > 1 && (
           <Card title="Versions" flush>
             <ul className="divide-y divide-border text-[13px]">
               {ds.decisions.map((d) => (
@@ -136,20 +118,18 @@ export default function AwardPage() {
       </div>
 
       <div className="min-w-0 space-y-4">
-        {manual && <Callout tone="info" title="Preview, not recorded">This memo updates as you change the rules. Record it as the award decision to freeze the numbers and submit them for approval.</Callout>}
         {drift && (
           <Callout tone="warning" title="Data changed since this decision was recorded">
-            Recalculated on today&apos;s data, the same rules give {money(drift.total_now)} instead of {money(drift.total_then)}{drift.changed.length ? `, with ${drift.changed.length} line${drift.changed.length === 1 ? "" : "s"} changing: ${drift.changed.slice(0, 4).map((c) => `L${c.line_no} ${c.then} → ${c.now}`).join("; ")}${drift.changed.length > 4 ? "; and more" : ""}` : ""}. Record a new version if the change matters.
+            Recalculated on today&apos;s data, the same rules give {money(drift.total_now)} instead of {money(drift.total_then)}{drift.changed.length ? `, with ${drift.changed.length} line${drift.changed.length === 1 ? "" : "s"} changing: ${drift.changed.slice(0, 4).map((c) => `L${c.line_no} ${c.then} → ${c.now}`).join("; ")}${drift.changed.length > 4 ? "; and more" : ""}` : ""}. If the change matters, ask the AI analyst to run it again and record a new version.
           </Callout>
         )}
-        <Memo cmp={cmp} r={r} status={status} decision={manual ? null : cur} />
+        <Memo cmp={cmp} r={r} status={status} decision={cur} />
       </div>
-      {recording && <DecisionDialog open onOpenChange={(o) => !o && setRecording(null)} title={recording.title} params={recording.params} preview={runScenario(cmp, recording.params)} source={recording.source} onDone={() => { setManual(false); load(); }} />}
     </div>
   );
 }
 
-function DecisionCard({ d, busy, onSubmit, onApprove, onChange, onExcel }: { d: Decision; busy: string; onSubmit: () => void; onApprove: () => void; onChange: () => void; onExcel: () => void }) {
+function DecisionCard({ d, id, busy, onSubmit, onApprove, onExcel }: { d: Decision; id: string; busy: string; onSubmit: () => void; onApprove: () => void; onExcel: () => void }) {
   return (
     <Card title={`Award decision v${d.version}`} actions={<Badge tone={STATUS[d.status].tone}>{d.status === "draft" ? "Draft" : STATUS[d.status].label}</Badge>}>
       <div className="space-y-4 text-[13px]">
@@ -163,55 +143,9 @@ function DecisionCard({ d, busy, onSubmit, onApprove, onChange, onExcel }: { d: 
           {d.status === "submitted" && <Button className="w-full" icon={<CheckCircle2 className="size-4" />} loading={busy === "approve"} onClick={onApprove}>Simulate approval</Button>}
           <Button className="w-full" icon={<FileSpreadsheet className="size-4" />} onClick={onExcel}>Download award (Excel)</Button>
           <Button className="w-full" icon={<Printer className="size-4" />} onClick={() => window.print()}>Print or save memo as PDF</Button>
-          {d.status !== "approved" && <Button variant="ghost" className="w-full" icon={<History className="size-4" />} onClick={onChange}>Change decision</Button>}
+          {d.status !== "approved" && <ButtonLink href={`/events/${id}/analyst`} variant="ghost" className="w-full" icon={<MessageSquareText className="size-4" />}>Change it with the AI analyst</ButtonLink>}
         </div>
         {d.status === "submitted" && <p className="text-[12px] text-fg-3">Approval routing is simulated in this prototype.</p>}
-      </div>
-    </Card>
-  );
-}
-
-function RulesCard({ cmp, p, set, kText, setKText, footer }: { cmp: Cmp; p: ScenarioParams; set: <K extends keyof ScenarioParams>(k: K, v: ScenarioParams[K]) => void; kText: string | null; setKText: (v: string | null) => void; footer: React.ReactNode }) {
-  const numField = (key: "max_share_pct" | "max_lead_time_days" | "min_payment_days", label: string, unit: string, min: number, max: number) => (
-    <Field label={label} htmlFor={key} hint={`Leave empty for no limit. ${unit}`}>
-      <Input id={key} type="number" min={min} max={max} defaultValue={p[key] ?? ""} placeholder="No limit"
-        onChange={(e) => { const v = e.target.value; const n = Number(v); set(key, v.trim() === "" || !Number.isFinite(n) || n < min || n > max ? undefined : n); }} />
-    </Field>
-  );
-  return (
-    <Card title="Award rules">
-      <div className="space-y-4">
-        <Field label="Method"><Select label="Method" value={p.strategy} onChange={(v) => set("strategy", v as ScenarioParams["strategy"])} options={Object.entries(STRATEGY).map(([value, label]) => ({ value, label }))} /></Field>
-        {p.strategy === "best_k_vendors" && (() => {
-          const maxK = Math.max(1, cmp.vendors.filter((v) => v.responded).length);
-          const text = kText ?? String(p.k ?? 2);
-          const n = Number(text);
-          const bad = text.trim() === "" || !Number.isInteger(n) || n < 1 || n > maxK;
-          return (
-            <Field label="Maximum suppliers" htmlFor="k" hint={bad ? undefined : `Between 1 and ${maxK}`} error={bad ? `Enter a whole number from 1 to ${maxK}.` : undefined}>
-              <Input id="k" type="number" inputMode="numeric" min={1} max={maxK} step={1} value={text} aria-invalid={bad}
-                onChange={(e) => { const v = e.target.value; setKText(v); const x = Number(v); if (v.trim() !== "" && Number.isInteger(x) && x >= 1 && x <= maxK) set("k", x); }}
-                onBlur={() => { if (bad) setKText(null); }} />
-            </Field>
-          );
-        })()}
-        {p.strategy === "single_vendor" && <Field label="Supplier"><Select label="Supplier" value={p.vendor_id || ""} onChange={(v) => set("vendor_id", v)} placeholder="Lowest total" options={cmp.vendors.filter((v) => v.responded).map((v) => ({ value: v.vendor.id, label: v.vendor.short }))} /></Field>}
-        <div className="space-y-3 border-t border-border pt-4">
-          <Switch id="q" checked={!!p.require_questionnaire_pass} onChange={(v) => set("require_questionnaire_pass", v)} label="Qualified suppliers only" />
-          <div className="pl-4"><Switch id="b" checked={!!p.require_questionnaire_pass && !!p.accept_borderline_questionnaire} disabled={!p.require_questionnaire_pass} onChange={(v) => set("accept_borderline_questionnaire", v)} label="Include conditionally qualified" /></div>
-          <Switch id="t" checked={p.exclude_trust_blocked !== false} onChange={(v) => set("exclude_trust_blocked", v)} label="Exclude high-risk suppliers" />
-          <Switch id="kyb" checked={!!p.require_kyb_verified} onChange={(v) => set("require_kyb_verified", v)} label="KYB-verified suppliers only" />
-          <Switch id="lc" checked={p.min_confidence === "low"} onChange={(v) => set("min_confidence", v ? "low" : undefined)} label="Allow low-confidence prices" />
-        </div>
-        <details className="group border-t border-border pt-3" open={p.max_share_pct != null || p.max_lead_time_days != null || p.min_payment_days != null}>
-          <summary className="cursor-pointer list-none text-[13px] font-semibold text-brand"><span className="group-open:hidden">More rules</span><span className="hidden group-open:inline">Fewer rules</span></summary>
-          <div className="mt-3 space-y-3">
-            {p.strategy !== "single_vendor" && numField("max_share_pct", "Maximum share per supplier (%)", "Example: 60.", 10, 100)}
-            {numField("max_lead_time_days", "Maximum lead time (days)", "Suppliers quoting longer are excluded.", 1, 120)}
-            {numField("min_payment_days", "Minimum payment terms (days)", "Shorter credit or any advance is excluded.", 0, 180)}
-          </div>
-        </details>
-        {footer}
       </div>
     </Card>
   );

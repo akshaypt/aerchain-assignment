@@ -40,6 +40,8 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const d = db();
 
   if (b.action === "decide") {
+    // award decisions are worked out and changed with the AI analyst only
+    if (b.source !== "analyst") return NextResponse.json({ error: "Award decisions are made with the AI analyst. Ask it for the option you want, then choose Make this the award decision." }, { status: 400 });
     const params = (b.params || {}) as ScenarioParams;
     if (params.what_if && Object.keys(params.what_if).length) return NextResponse.json({ error: "A what-if scenario is hypothetical and cannot be recorded as the award decision." }, { status: 400 });
     const rationale = String(b.rationale || "").trim();
@@ -53,7 +55,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
     const version = (prev[0]?.version || 0) + 1;
     const live = prev.filter((p) => p.status !== "superseded");
     if (live.length) await d.from("award_decisions").update({ status: "superseded", status_changed_at: new Date().toISOString(), status_note: `Replaced by version ${version}` }).in("id", live.map((p) => p.id));
-    const ins = await d.from("award_decisions").insert({ rfx_id: id, version, status: "draft", title: String(b.title || "Award decision").slice(0, 120), source: b.source === "analyst" ? "analyst" : "manual", params, snapshot, rationale, decided_by: BUYER }).select("*").single();
+    const ins = await d.from("award_decisions").insert({ rfx_id: id, version, status: "draft", title: String(b.title || "Award decision").slice(0, 120), source: "analyst", params, snapshot, rationale, decided_by: BUYER }).select("*").single();
     if (ins.error) return NextResponse.json({ error: "The decision could not be saved. Please try again." }, { status: 500 });
     await audit(id, "award_decided", { version, title: ins.data.title, total: snapshot.total_value, rules: snapshot.rules, rationale, source: ins.data.source }, BUYER);
     return NextResponse.json({ decision: ins.data });

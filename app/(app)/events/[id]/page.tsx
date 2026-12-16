@@ -1,17 +1,15 @@
 "use client";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo } from "react";
 import { labelsFor } from "@/lib/qty";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import clsx from "clsx";
-import { ChevronRight } from "lucide-react";
 import { useRfx } from "@/components/store";
 import { Badge, ButtonLink, Callout, Card, Stat } from "@/components/ui";
 import { KybBadge, FileIcon, QualBadge, RiskBadge, SeverityBadge, groupIssues, responseFormat } from "@/components/domain";
 import { money, pct, when } from "@/components/format";
 import { runScenario, type ScenarioParams } from "@/lib/scenario";
 import { ResponseTracker } from "@/components/ResponseTracker";
-import { DecisionDialog } from "@/components/DecisionDialog";
 
 const OPTIONS: { key: string; title: string; desc: string; params: ScenarioParams }[] = [
   { key: "strict", title: "Qualified suppliers only", desc: "Lowest price per line among suppliers that passed the questionnaire", params: { strategy: "lowest_per_line", require_questionnaire_pass: true, accept_borderline_questionnaire: false } },
@@ -58,14 +56,11 @@ function Overview() {
   const attention = grouped.slice(0, 7);
   const ql = labelsFor(cmp);
 
-  const [chosen, setChosen] = useState<(typeof opts)[number] | null>(null);
   if (awaiting) return <Awaiting />;
 
-  function chooseOption(o: (typeof opts)[number]) { setChosen(o); }
 
   return (
     <div className="space-y-6">
-      {chosen && <DecisionDialog open onOpenChange={(o) => !o && setChosen(null)} title={chosen.title} params={chosen.params} preview={chosen.r} source="manual" />}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         <Stat label="Responses received" value={`${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length}`} sub={cmp.rfx.due_on ? `Due ${new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}` : undefined} />
         <Stat label="Prices compared" value={`${priced} of ${cmp.lines.length * cmp.vendors.length}`} sub={review ? `${review} need review` : "All verified"} tone={review ? "warning" : undefined} />
@@ -75,19 +70,19 @@ function Overview() {
 
       <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="space-y-6">
-          <Card title="Award options" description={`${ql.value} at the RFQ's ${ql.short} quantities. Prices excl. GST, delivered to Chakan.`} flush>
+          <Card title="Award options" description={`${ql.value} at the RFQ's ${ql.short} quantities. Prices excl. GST, delivered to Chakan.`} flush
+            actions={<Link href={`${base}/analyst`} className="whitespace-nowrap text-[13px] font-semibold text-brand hover:underline">Decide with the AI analyst</Link>}>
             <table className="dt">
-              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">{ql.value}</th><th className="num">vs current prices</th><th /></tr></thead>
+              <thead><tr><th>Option</th><th>Suppliers</th><th className="num">{ql.value}</th><th className="num">vs current prices</th></tr></thead>
               <tbody>
                 {opts.map((o) => {
                   const ly = o.r.comparisons[0];
                   return (
-                    <tr key={o.key} className={o.r.reference_only ? "bg-subtle/60" : "row-link"} onClick={() => !o.r.reference_only && chooseOption(o)}>
+                    <tr key={o.key} className={o.r.reference_only ? "bg-subtle/60" : undefined}>
                       <td><div className="font-semibold text-fg">{o.title}{o.r.reference_only && <> <Badge tone="neutral" className="ml-1 align-[1px]">Reference only</Badge></>}</div><div className="text-[12px] text-fg-3">{o.desc}</div></td>
                       <td className="text-fg-2">{o.r.by_vendor.map((b) => `${b.vendor} (${Math.round(b.share_pct)}%)`).join(", ") || "None"}{(() => { const p = o.r.by_vendor.filter((b) => cmp.vendors.find((v) => v.vendor.short === b.vendor)?.kyb.status === "pending").map((b) => b.vendor); return p.length ? <div className="text-[12px] text-warning">Conditional on KYB: {p.join(", ")}</div> : null; })()}</td>
                       <td className="num font-semibold">{money(o.r.total_value)}</td>
                       <td className={clsx("num font-semibold", (ly?.scenario_vs_this_pct ?? 0) <= 0 ? "text-success" : "text-warning")}>{pct(ly?.scenario_vs_this_pct)}</td>
-                      <td className="w-8 text-fg-4">{!o.r.reference_only && <ChevronRight className="size-4" />}</td>
                     </tr>
                   );
                 })}
