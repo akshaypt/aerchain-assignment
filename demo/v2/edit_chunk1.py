@@ -173,7 +173,7 @@ def captions():
         mid = len(text) / 2; pos = 0; best = None
         for k, x in enumerate(ws[:-1]):
             pos += len(x["w"]) + 1
-            score = abs(pos - mid) - (14 if re.search(r"[,:;]$", x["w"]) else 0)
+            score = abs(pos - mid) - (14 if re.search(r"[,:;]$", x["w"]) else 0) + (12 if x["w"].lower() in ("a", "an", "the", "is", "to", "of", "it", "in", "and", "or", "with") else 0)
             if best is None or score < best[0]:
                 best = (score, k)
         k = best[1]

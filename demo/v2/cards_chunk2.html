@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font-family: "Inter Display", Inter, sans-serif; color: #14112b; background: #f6f5fb; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(155,56,252,.16), transparent 60%),
+      radial-gradient(900px 600px at -5% 110%, rgba(67,22,216,.12), transparent 60%), #f6f5fb; }
+  [data-in] { opacity: 0; will-change: transform, opacity; }
+  .brand { color: #4316d8; }
+  .muted { color: #6b6785; }
+  .wrap { position: absolute; left: 160px; right: 160px; }
+  /* intro */
+  .eyebrow { font-size: 30px; font-weight: 600; letter-spacing: .02em; }
+  .eyebrow .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #4316d8; margin: 0 16px 4px; }
+  h1 { font-size: 132px; line-height: 1.02; font-weight: 800; letter-spacing: -.035em; margin-top: 28px; }
+  h1 span { display: inline-block; margin-right: 30px; }
+  h1 .strike { position: relative; }
+  .flow { display: flex; align-items: center; gap: 18px; margin-top: 70px; }
+  .step { font-size: 30px; font-weight: 600; padding: 18px 30px; border-radius: 999px; background: #fff; border: 2px solid #e4e0f5; box-shadow: 0 6px 18px rgba(20,17,43,.06); }
+  .step.end { background: #4316d8; color: #fff; border-color: #4316d8; }
+  .arrow { font-size: 34px; color: #b3acd6; }
+  .name { position: absolute; left: 160px; bottom: 110px; display: flex; align-items: center; gap: 22px; font-size: 30px; }
+  .avatar { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 30px; color: #fff; background: linear-gradient(135deg, #4316d8, #9b38fc); }
+  /* split */
+  .split { position: absolute; left: 160px; right: 160px; top: 270px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .tile { border-radius: 36px; padding: 70px 64px; min-height: 480px; }
+  .tile h2 { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; margin-top: 34px; }
+  .tile p { font-size: 32px; line-height: 1.45; margin-top: 26px; }
+  .tile .ico { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; font-size: 50px; }
+  .ai { background: #fff; border: 2px solid #e4e0f5; box-shadow: 0 20px 50px rgba(67,22,216,.10); }
+  .ai .ico { background: #f3f0fe; color: #4316d8; }
+  .code { background: #14112b; color: #fff; box-shadow: 0 20px 50px rgba(20,17,43,.25); }
+  .code .ico { background: rgba(255,255,255,.1); color: #fff; font-family: ui-monospace, monospace; font-size: 40px; }
+  .code p { color: #c9c5e2; }
+  .split-title { position: absolute; left: 160px; top: 150px; font-size: 34px; font-weight: 600; }
+  /* priya */
+  .person { position: absolute; left: 160px; top: 170px; display: flex; align-items: center; gap: 36px; }
+  .person .avatar { width: 150px; height: 150px; font-size: 56px; }
+  .person h2 { font-size: 84px; font-weight: 800; letter-spacing: -.03em; }
+  .person p { font-size: 34px; margin-top: 10px; }
+  .stats { position: absolute; left: 160px; right: 160px; top: 430px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .stat { background: #fff; border: 2px solid #e4e0f5; border-radius: 28px; padding: 36px 40px; box-shadow: 0 10px 30px rgba(20,17,43,.06); }
+  .stat b { display: block; font-size: 74px; font-weight: 800; letter-spacing: -.03em; color: #4316d8; }
+  .stat span { font-size: 30px; color: #6b6785; }
+  .formats { position: absolute; left: 160px; top: 720px; display: flex; gap: 22px; }
+  .fmt { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; background: #fff; border: 2px solid #e4e0f5; border-radius: 18px; padding: 18px 26px; }
+  .fmt i { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-size: 18px; font-weight: 800; color: #fff; }
+  .sheet { position: absolute; left: 510px; top: 655px; width: 900px; border-radius: 24px; background: #fff; border: 2px solid #e4e0f5; box-shadow: 0 24px 60px rgba(20,17,43,.16); overflow: hidden; }
+  .sheet .bar { background: #1f7a45; color: #fff; font-size: 24px; font-weight: 600; padding: 16px 24px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .grid div { border-right: 1px solid #eee; border-bottom: 1px solid #eee; height: 44px; font-size: 20px; padding: 10px 14px; color: #888; }
+  .grid .bad { background: #fde8e8; color: #c62828; font-weight: 700; }
+  .trust { position: absolute; left: 510px; top: 905px; width: 900px; text-align: center; font-size: 30px; font-weight: 700; color: #c62828; }
+</style></head>
+<body>
+<!-- scene 2: AI reads, code calculates -->
+<div class="scene" id="s2" data-scene="0,99">
+  <div class="bg"></div>
+  <div class="split-title muted" data-in="0.15">One rule runs through the whole product</div>
+  <div class="split">
+    <div class="tile ai" data-in="0.3"><div class="ico">✦</div><h2>The AI reads<br>and reasons</h2><p class="muted">Quotes in any format, questions in plain words, explanations you can follow.</p></div>
+    <div class="tile code" data-in="2.75"><div class="ico">ƒx</div><h2>The code does<br>all the maths</h2><p>Conversions, totals and award rules: deterministic, checked and traceable.</p></div>
+  </div>
+</div>
+
+<script>
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
+  window.setT = (t) => {
+    for (const s of document.querySelectorAll("[data-scene]")) {
+      const [a, b] = s.dataset.scene.split(",").map(Number);
+      const fin = ease((t - a) / 0.45), fout = 1 - ease((t - b) / 0.45);
+      s.style.opacity = a === 0 ? fout : Math.min(fin, fout);
+      s.style.transform = `scale(${1 + 0.015 * (1 - (a === 0 ? 1 : fin))})`;
+    }
+    for (const el of document.querySelectorAll("[data-out]")) {
+      const e = ease((t - Number(el.dataset.out)) / 0.4);
+      el.style.opacity = 1 - e; el.style.filter = `blur(${e * 6}px)`;
+    }
+    for (const el of document.querySelectorAll("[data-in]")) {
+      const e = ease((t - Number(el.dataset.in)) / 0.5);
+      el.style.opacity = e;
+      el.style.transform = `translateY(${(1 - e) * 26}px)`;
+    }
+  };
+  window.setT(0);
+</script>
+</body></html>
