@@ -1,8 +1,8 @@
 "use client";
 import clsx from "clsx";
-import { Card, Checkbox, Input } from "./ui";
-import { useState } from "react";
-import { describeCondition, normalizeCondition, normalizeRule, parseCondition, parseRule, ruleValid } from "@/lib/scoring";
+import { Card, Checkbox, Input, Select } from "./ui";
+import { useEffect, useState } from "react";
+import { normalizeRule, parseCondition, parseRule, ruleValid } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
@@ -81,24 +81,29 @@ function RuleCell({ rule, weight, bad, qno, onChange }: { rule: string; weight: 
   );
 }
 
-/** The pass condition of a number knockout ("Must be at least 30"); click to edit. "at least 30", "30 or more" and ">=30" all work. */
+/** The pass condition of a number knockout, entered as an operator and a number (or a range): stored as ">=45", "<=15", "10-15" or "1". */
+const OPS = [{ value: ">=", label: "≥" }, { value: "<=", label: "≤" }, { value: ">", label: ">" }, { value: "<", label: "<" }, { value: "=", label: "=" }, { value: "range", label: "range" }];
 function ConditionCell({ cond, qno, onChange }: { cond: string; qno: number; onChange: (c: string) => void }) {
-  const [editing, setEditing] = useState(false);
+  const init = () => { const c = parseCondition(cond); return { op: c?.op ?? ">=", a: c ? String(c.a) : "", b: c?.b != null ? String(c.b) : "" }; };
+  const [st, setSt] = useState(init);
+  // follow changes made elsewhere (e.g. by the assistant)
+  useEffect(() => { if (parseCondition(cond)) setSt(init()); }, [cond]); // eslint-disable-line react-hooks/exhaustive-deps
+  const commit = (n: typeof st) => {
+    setSt(n);
+    const x = n.a.trim(), y = n.b.trim();
+    const ok = x !== "" && Number.isFinite(+x) && (n.op !== "range" || (y !== "" && Number.isFinite(+y) && +y >= +x));
+    onChange(!ok ? "" : n.op === "range" ? `${+x}-${+y}` : n.op === "=" ? `${+x}` : `${n.op}${+x}`);
+  };
   const ok = !!parseCondition(cond);
-  if (!editing && ok) {
-    return (
-      <button type="button" onClick={() => setEditing(true)} aria-label={`Edit pass condition for question ${qno}`} className="group w-full rounded-[8px] border border-transparent px-2 py-1 text-left hover:border-border hover:bg-subtle">
-        <span className="text-[12.5px] text-fg-2">Must be <span className="font-semibold text-fg">{describeCondition(cond)}</span></span>
-        <span className="ml-2 text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
-      </button>
-    );
-  }
   return (
-    <>
-      <Input autoFocus={editing} onFocus={() => setEditing(true)} className={clsx("h-8", !ok && "border-warning")} placeholder="e.g. at least 30" value={cond}
-        onChange={(e) => onChange(e.target.value)} onBlur={() => { setEditing(false); if (parseCondition(cond)) onChange(normalizeCondition(cond) || cond); }}
-        onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} aria-label={`Pass condition for question ${qno}`} aria-invalid={!ok} />
-      <div className={clsx("mt-1 text-[11.5px]", ok ? "text-fg-3" : "text-warning")}>{ok ? "The answer that passes." : 'Which answer passes? e.g. "at least 30", "at most 15", "10-15".'}</div>
-    </>
+    <div>
+      <div className="flex items-center gap-1.5 whitespace-nowrap text-[12.5px] text-fg-2 [&_input::-webkit-inner-spin-button]:appearance-none [&_input]:[appearance:textfield]">
+        <span>Pass if</span>
+        <span className="w-[96px] shrink-0"><Select label={`Condition for question ${qno}`} value={st.op} onChange={(op) => commit({ ...st, op: op as typeof st.op })} options={OPS} className="h-8 w-full" /></span>
+        <span className="w-[60px] shrink-0"><Input type="number" inputMode="decimal" className={clsx("h-8 text-right", !ok && !st.a && "border-warning")} placeholder="0" value={st.a} onChange={(e) => commit({ ...st, a: e.target.value })} aria-label={`Value for question ${qno}`} /></span>
+        {st.op === "range" && <><span>to</span><span className="w-[60px] shrink-0"><Input type="number" inputMode="decimal" className={clsx("h-8 text-right", !ok && "border-warning")} placeholder="0" value={st.b} onChange={(e) => commit({ ...st, b: e.target.value })} aria-label={`Upper value for question ${qno}`} /></span></>}
+      </div>
+      {!ok && <div className="mt-1 text-[11.5px] text-warning">{st.op === "range" && st.a && st.b && +st.b < +st.a ? "The upper value must be at least the lower one." : "Set the value that passes."}</div>}
+    </div>
   );
 }
