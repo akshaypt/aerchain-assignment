@@ -25,3 +25,4 @@ demo/vo/
 demo/v2/frames/
 demo/v2/build/
 demo/v2/out/
+__pycache__/
