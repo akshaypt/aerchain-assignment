@@ -114,7 +114,14 @@ export default function NewEventPage() {
   /** Ask about one open check (or the first open one), with options the buyer can click. No AI call. */
   function askGuided(key?: string, d: Draft = draft, lead = "") {
     const q = key ? questionFor(key, d) : nextQuestion(d);
-    if (!q) { setTurns((t) => [...t, { role: "assistant", content: `${lead}Nothing is missing. The RFQ is complete and ready to publish.` }]); return; }
+    if (!q) {
+      const done = !lintDraft(d).some((l) => !l.ok);
+      setTurns((t) => [...t, { role: "assistant", content: done ? `${lead}Nothing is missing. The RFQ is complete and ready to publish.` : `${lead}Tell me in your own words how to resolve "${lintDraft(d).find((l) => !l.ok && (!key || l.key === key))?.label}", or edit it in the draft.` }]);
+      return;
+    }
+    // the same question is already waiting for an answer: don't ask it twice
+    const last = [...turns].reverse().find((t) => t.role === "assistant");
+    if (!lead && last?.asks?.some((a) => !a.answered && a.key === q.key && a.question === q.question)) return;
     setTurns((t) => [...t, { role: "assistant", content: lead.trim(), asks: [{ ...q }] }]);
   }
 
@@ -229,7 +236,7 @@ export default function NewEventPage() {
                 ))}
               </div>
               <div className="border-t border-border p-3">
-                <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder={openAsk ? openAsk.typeHint ? `${openAsk.typeHint}, or pick an option above` : "Type your own answer, or pick an option above" : "Ask for changes to the draft"}
+                <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder={openAsk ? (openAsk.options.length ? "Type your own answer, or pick an option above" : "Type your answer") : "Ask for changes to the draft"}
                   leading={<IconButton label="Upload RFQ document" type="button" onClick={() => fileRef.current?.click()}><Paperclip className="size-4" /></IconButton>} />
               </div>
             </section>

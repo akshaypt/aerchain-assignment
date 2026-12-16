@@ -1,5 +1,6 @@
 import { lintDraft, type Draft, type DraftQ } from "./draft";
 import { todayIST } from "./dates";
+import { ruleValid } from "./scoring";
 
 /**
  * Guided completion of an RFQ draft: one question per open comparability check, with answer options the buyer can click.
@@ -19,9 +20,18 @@ export const STANDARD_QUESTIONNAIRE: DraftQ[] = [
   { q_no: 5, text: "Standard lead time from PO to delivery at our plant (days)", type: "number", knockout: false, weight: 20, rule: "<=10 full, 11-15 half, >15 zero" },
   { q_no: 6, text: "Customer complaint or defect rate over the last 12 months (PPM)", type: "number", knockout: false, weight: 20, rule: "<=1500 full, 1501-3000 half, >3000 zero" },
   { q_no: 7, text: "Do you have a backup plant or a documented business continuity plan?", type: "yes_no", knockout: false, weight: 15 },
-  { q_no: 8, text: "Maximum flexo printing colours", type: "number", knockout: false, weight: 15, rule: ">=2 full, 1 half, 0 zero" },
+  { q_no: 8, text: "Maximum flexo printing colours", type: "number", knockout: false, weight: 15, rule: ">=2 full, >=1 half, <1 zero" },
   { q_no: 9, text: "Recycled fibre content (%) or FSC certification", type: "text", knockout: false, weight: 10 },
 ];
+
+/** Standard bands for common numeric questions, offered (never applied) when a rule is missing. */
+const STD_RULES: { re: RegExp; rule: string; label: string }[] = [
+  { re: /lead\s*time|days/i, rule: "<=10 full, 11-15 half, >15 zero", label: "10 days or less full, 11-15 half, over 15 zero" },
+  { re: /capacity|tonne/i, rule: ">=200 full, 100-199 half, <100 zero", label: "200 tonnes or more full, 100-199 half, under 100 zero" },
+  { re: /ppm|defect|complaint|rejection/i, rule: "<=1500 full, 1501-3000 half, >3000 zero", label: "1,500 PPM or less full, 1,501-3,000 half, over 3,000 zero" },
+  { re: /colou?r|printing/i, rule: ">=2 full, >=1 half, <1 zero", label: "2 colours or more full, 1 half, none zero" },
+];
+const short = (t: string) => (t.length > 60 ? `${t.slice(0, 57).trimEnd()}...` : t);
 
 const addDays = (iso: string, n: number) => { const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -77,9 +87,34 @@ function spec(key: string, d: Draft): Spec | null {
       return { question: `Lines ${d.lines.filter((l) => !l.annual_qty).map((l) => l.line_no).slice(0, 8).join(", ")} have no quantity. How many of each?`, why: "Quantities decide price breaks and volume discounts.", typeHint: "Type the quantities", options: [] };
     case "questionnaire":
       return { question: "Should suppliers answer a qualification questionnaire?", why: "Knockout questions decide who qualifies; the rest are scored.", typeHint: "Or describe your own questions", options: [{ id: "std", label: "Add the standard questionnaire (3 knockout, 6 scored)", recommended: true, apply: (x) => ({ ...x, questionnaire: STANDARD_QUESTIONNAIRE.map((q) => ({ ...q })) }) }] };
-    case "scoring":
+    case "scoring": {
       if (d.pass_mark == null) return { question: "What score out of 100 should a supplier need to qualify?", why: "The pass mark applies after every knockout question is met.", options: [50, 60, 70].map((n) => ({ id: `m${n}`, label: String(n), recommended: n === 60, apply: (x: Draft) => ({ ...x, pass_mark: n }) })) };
-      return { question: "The questionnaire points or scoring rules are incomplete. How should they be scored?", why: "Points must total 100 and every number question needs a rule. You can also edit them in the questionnaire table.", typeHint: "Describe the scoring", options: [] };
+      const scored = d.questionnaire.filter((q) => !q.knockout);
+      const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
+      if (scored.length && pts !== 100) {
+        const even = Math.floor(100 / scored.length);
+        const scale = (x: Draft): Draft => {
+          const sc = x.questionnaire.filter((q) => !q.knockout); const tot = sc.reduce((t, q) => t + (Number(q.weight) || 0), 0);
+          const w = new Map(sc.map((q) => [q.q_no, tot > 0 ? Math.round(((Number(q.weight) || 0) * 100) / tot) : even]));
+          const diff = 100 - [...w.values()].reduce((a, b) => a + b, 0); const top = [...w.entries()].sort((a, b) => b[1] - a[1])[0];
+          if (top) w.set(top[0], top[1] + diff);
+          return { ...x, questionnaire: x.questionnaire.map((q) => (q.knockout ? q : { ...q, weight: w.get(q.q_no) ?? 0 })) };
+        };
+        const spread = (x: Draft): Draft => { let k = 0; const n = x.questionnaire.filter((q) => !q.knockout).length; return { ...x, questionnaire: x.questionnaire.map((q) => (q.knockout ? q : { ...q, weight: even + (k++ < 100 - even * n ? 1 : 0) })) }; };
+        return { question: `The scored questions carry ${pts} points instead of 100. How should they be fixed?`, why: "Points must total 100 so every supplier is scored out of the same total.", typeHint: "Or type the points you want", options: [
+          ...(pts > 0 ? [{ id: "scale", label: "Scale to 100, keeping their proportions", recommended: true, apply: scale }] : []),
+          { id: "even", label: `Share 100 evenly (about ${even} each)`, recommended: pts === 0, apply: spread }] };
+      }
+      const q = scored.find((x) => x.type === "number" && !ruleValid(x.rule));
+      if (q) {
+        const std = STD_RULES.find((r) => r.re.test(q.text));
+        const set = (patch: Partial<DraftQ>) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((y) => (y.q_no === q.q_no ? { ...y, ...patch } : y)) });
+        return { question: `Q${q.q_no} "${short(q.text)}" has no scoring rule. How should answers be scored?`, why: "Each number needs bands, so suppliers know in advance how they are scored.", typeHint: "Or type bands, e.g. <=10 full, 11-15 half, >15 zero", options: [
+          ...(std ? [{ id: "std", label: std.label, recommended: true, apply: set({ rule: std.rule }) }] : []),
+          { id: "any", label: "Full points for any answer", apply: set({ type: "text", rule: null }) }] };
+      }
+      return null;
+    }
     case "due": {
       const t = todayIST();
       return { question: "When are responses due?", why: "Suppliers need time to cost 30 items properly.", typeHint: "Or type a date", options: [7, 14, 21].map((n) => { const iso = addDays(t, n); return { id: `d${n}`, label: `${fmt(iso)} (${n / 7} week${n > 7 ? "s" : ""})`, recommended: n === 14, apply: (x: Draft) => ({ ...x, due_on: iso }) }; }) };
