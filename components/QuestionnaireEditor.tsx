@@ -2,7 +2,7 @@
 import clsx from "clsx";
 import { Card, Checkbox, Input } from "./ui";
 import { useState } from "react";
-import { normalizeRule, parseRule, ruleValid } from "@/lib/scoring";
+import { describeCondition, normalizeCondition, normalizeRule, parseCondition, parseRule, ruleValid } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
@@ -37,7 +37,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                   <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => upd(q.q_no, { knockout: v, weight: v ? 0 : q.weight, rule: v ? null : q.rule })} /></td>
                   <td className="num">{q.knockout ? <span className="text-fg-4">None</span> : <span className="ml-auto block w-[72px]"><Input type="number" min={0} max={100} className="h-8 text-right" value={String(q.weight ?? 0)} onChange={(e) => upd(q.q_no, { weight: Math.max(0, Math.min(100, Number(e.target.value) || 0)) })} aria-label={`Points for question ${q.q_no}`} /></span>}</td>
                   <td className="min-w-[210px]">
-                    {q.knockout ? <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>
+                    {q.knockout ? (q.type === "number" ? <ConditionCell cond={q.rule || ""} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} /> : <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>)
                       : needsRule ? (
                         <RuleCell rule={q.rule || ""} weight={Number(q.weight) || 0} bad={badRule} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} />
                       ) : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
@@ -77,6 +77,28 @@ function RuleCell({ rule, weight, bad, qno, onChange }: { rule: string; weight: 
         onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
         aria-label={`Scoring rule for question ${qno}`} aria-invalid={bad} />
       <div className={clsx("mt-1 text-[11.5px]", bad ? "text-warning" : "text-fg-3")}>{bad ? `Write bands like ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts" (or full, half, zero). No band can give more than ${weight} pts.` : "Each band: a condition, then its points. Full, half and zero also work."}</div>
+    </>
+  );
+}
+
+/** The pass condition of a number knockout ("Must be at least 30"); click to edit. "at least 30", "30 or more" and ">=30" all work. */
+function ConditionCell({ cond, qno, onChange }: { cond: string; qno: number; onChange: (c: string) => void }) {
+  const [editing, setEditing] = useState(false);
+  const ok = !!parseCondition(cond);
+  if (!editing && ok) {
+    return (
+      <button type="button" onClick={() => setEditing(true)} aria-label={`Edit pass condition for question ${qno}`} className="group w-full rounded-[8px] border border-transparent px-2 py-1 text-left hover:border-border hover:bg-subtle">
+        <span className="text-[12.5px] text-fg-2">Must be <span className="font-semibold text-fg">{describeCondition(cond)}</span></span>
+        <span className="ml-2 text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
+      </button>
+    );
+  }
+  return (
+    <>
+      <Input autoFocus={editing} onFocus={() => setEditing(true)} className={clsx("h-8", !ok && "border-warning")} placeholder="e.g. at least 30" value={cond}
+        onChange={(e) => onChange(e.target.value)} onBlur={() => { setEditing(false); if (parseCondition(cond)) onChange(normalizeCondition(cond) || cond); }}
+        onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} aria-label={`Pass condition for question ${qno}`} aria-invalid={!ok} />
+      <div className={clsx("mt-1 text-[11.5px]", ok ? "text-fg-3" : "text-warning")}>{ok ? "The answer that passes." : 'Which answer passes? e.g. "at least 30", "at most 15", "10-15".'}</div>
     </>
   );
 }

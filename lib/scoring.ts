@@ -57,9 +57,37 @@ export function ruleScore(rule: string | null, n: number | null, weight: number)
   return 0;
 }
 
+// ------------------------------------------------------------------ knockout conditions
+/**
+ * A number question that is a knockout needs a pass condition: one comparison, range or exact value, stored as ">=30", "10-15" or "=1".
+ * Buyers can write "at least 30", "minimum 30 days", "30 or more", "max 15", "up to 15".
+ */
+export type Condition = Omit<Band, "pts">;
+export function parseCondition(s: string | null | undefined): Condition | null {
+  if (!s || !s.trim()) return null;
+  let t = s.trim().toLowerCase().replace(/[,]/g, "");
+  t = t.replace(/^(at least|minimum|min\.?|not less than|no less than)\s*/, ">=").replace(/^(at most|maximum|max\.?|up to|not more than|no more than)\s*/, "<=")
+    .replace(/^(more than|greater than|over|above)\s*/, ">").replace(/^(less than|under|below)\s*/, "<").replace(/^(exactly|equal to)\s*/, "=")
+    .replace(/^(\d+(?:\.\d+)?)\s*(?:\w+\s+)?(or more|and above|or above|\+)$/, ">=$1").replace(/^(\d+(?:\.\d+)?)\s*(?:\w+\s+)?(or less|and below|or below)$/, "<=$1")
+    .replace(/^≥\s*/, ">=").replace(/^≤\s*/, "<=");
+  const m = t.match(new RegExp(String.raw`^(?:(>=|<=|>|<|=)\s*${NUM}|${NUM}\s*(?:-|–|to)\s*${NUM}|${NUM})\s*[a-z%]*$`));
+  if (!m) return null;
+  return m[1] ? { op: m[1] as Band["op"], a: Number(m[2]) } : m[3] != null ? { op: "range", a: Number(m[3]), b: Number(m[4]) } : { op: "=", a: Number(m[5]) };
+}
+export const formatCondition = (c: Condition) => (c.op === "range" ? `${n2(c.a)}-${n2(c.b!)}` : c.op === "=" ? n2(c.a) : `${c.op}${n2(c.a)}`);
+export function normalizeCondition(s: string | null | undefined): string | null { const c = parseCondition(s); return c ? formatCondition(c) : s?.trim() || null; }
+export function describeCondition(s: string | null | undefined): string | null {
+  const c = parseCondition(s); if (!c) return null;
+  return c.op === ">=" ? `at least ${n2(c.a)}` : c.op === "<=" ? `at most ${n2(c.a)}` : c.op === ">" ? `more than ${n2(c.a)}` : c.op === "<" ? `less than ${n2(c.a)}` : c.op === "range" ? `between ${n2(c.a)} and ${n2(c.b!)}` : `exactly ${n2(c.a)}`;
+}
+export function conditionMet(s: string | null | undefined, n: number | null): boolean | null {
+  const c = parseCondition(s); if (!c || n == null) return null;
+  return c.op === "range" ? n >= c.a && n <= c.b! : c.op === ">=" ? n >= c.a : c.op === "<=" ? n <= c.a : c.op === ">" ? n > c.a : c.op === "<" ? n < c.a : n === c.a;
+}
+
 /** How a scored question earns its points, in words. */
 export function describeScoring(q: { type: string; knockout: boolean; weight: number; rule?: string | null }): string {
-  if (q.knockout) return "Pass/fail";
+  if (q.knockout) return q.type === "number" && describeCondition(q.rule) ? `Pass/fail: must be ${describeCondition(q.rule)}` : "Pass/fail";
   if (q.type === "number") return q.rule ? `${q.weight} points: ${normalizeRule(q.rule, q.weight)}` : `${q.weight} points (no rule set)`;
   if (/either way|any disclosed/i.test(q.rule || "")) return `${q.weight} points if answered`;
   if (q.type.startsWith("yes_no")) return `${q.weight} points for yes`;

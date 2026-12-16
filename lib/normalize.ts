@@ -1,7 +1,7 @@
 import { kybSummary } from "./kyb";
 import { daysBetween, fmtDate, todayIST } from "./dates";
 import { computeBaseline, specKey, type HistoryRow } from "./baseline";
-import { ruleScore } from "./scoring";
+import { conditionMet, describeCondition, ruleScore } from "./scoring";
 /**
  * Deterministic normalization: raw extracted facts -> one comparable number per vendor x line,
  * with every step recorded. No LLM calls here. Same inputs always give the same outputs.
@@ -494,6 +494,7 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
   let score = 0, knock = true;
   const reasons: string[] = [];
   const partialKnockouts: string[] = [];
+  const knockoutFails: string[] = [];
   for (const q of inp.questions) {
     const a = E.questionnaire.find((x) => x.q_no === q.q_no);
     let verified: VendorQuestionnaire["answers"][number]["verified"] = "unverified";
@@ -533,6 +534,13 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
       if (q.knockout && verified === "partial") partialKnockouts.push(`Q${q.q_no}: ${a.answer}`);
       if (q.knockout && !passes) knock = false;
       pts = q.weight ? (yes || na || /either way/i.test(q.rule || "") ? q.weight : 0) : 0;
+    } else if (q.type === "number" && q.knockout) {
+      // a number knockout passes or fails against the buyer's condition, e.g. at least 30
+      const need = describeCondition(q.rule);
+      const met = conditionMet(q.rule, a.value_number);
+      if (met === true) { verified = "unverified"; note = `Self-declared ${a.value_number}; meets the condition (${need})`; }
+      else if (met === false) { verified = "no"; note = `Answered ${a.value_number}; must be ${need}`; knock = false; knockoutFails.push(`Q${q.q_no} knockout not met: must be ${need}, answered ${a.value_number}`); }
+      else { verified = "no"; note = a.value_number == null ? "No number given" : "No pass condition set"; knock = false; knockoutFails.push(`Q${q.q_no} knockout: ${note.toLowerCase()}`); }
     } else if (q.type === "number") {
       pts = ruleScore(q.rule, a.value_number, q.weight);
       verified = "unverified"; note = "Self-declared";
@@ -548,7 +556,8 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
   else {
     if (partialKnockouts.length) reasons.push(`Knockout question only partly met (${partialKnockouts.join("; ")})`);
     for (const a of answers.filter((x) => x.verified === "contradicted")) reasons.push(`Q${a.q_no} contradicted: ${a.note}`);
-    if (!knock && !partialKnockouts.length && !answers.some((x) => x.verified === "contradicted")) reasons.push("Failed a knockout question (missing or answered no)");
+    reasons.push(...knockoutFails);
+    if (!knock && !partialKnockouts.length && !knockoutFails.length && !answers.some((x) => x.verified === "contradicted")) reasons.push("Failed a knockout question (missing or answered no)");
     if (score < inp.rfx.pass_rule.min_score) reasons.push(`Score ${score} below pass mark ${inp.rfx.pass_rule.min_score}`);
   }
   const passed = submitted && knock && score >= inp.rfx.pass_rule.min_score;

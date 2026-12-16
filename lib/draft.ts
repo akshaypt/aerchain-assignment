@@ -1,5 +1,5 @@
 import { todayIST } from "./dates";
-import { ruleValid } from "./scoring";
+import { parseCondition, ruleValid } from "./scoring";
 export type DraftLine = { line_no: number; description: string; item_type: string; ply: number | null; L_mm: number | null; W_mm: number | null; H_mm: number | null; board_gsm: string | null; annual_qty: number | null; uom: string };
 export type DraftQ = { q_no: number; text: string; type: "yes_no" | "yes_no_doc" | "number" | "text"; knockout: boolean; weight: number; rule?: string | null };
 export type Draft = {
@@ -36,6 +36,8 @@ export function lintDraft(d: Draft): Lint[] {
   add("qty_basis", !!d.qty_basis && (d.qty_basis === "total" || d.qty_variation_pct != null), "Quantity basis chosen", "Suppliers price differently for estimated usage and for a firm order.", "Choose whether quantities are estimated annual usage, an estimate for the contract period, or a firm total, and for estimates how far actual orders may vary.");
   add("qty", d.lines.length > 0 && qGaps.length === 0, d.qty_basis === "total" ? "Total quantities given" : d.qty_basis === "period" ? "Quantities for the contract period given" : "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
   add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
+  const noCond = d.questionnaire.filter((q) => q.knockout && q.type === "number" && !parseCondition(q.rule));
+  if (noCond.length) add("knockout_cond", false, `Pass condition missing for ${noCond.length} knockout question${noCond.length > 1 ? "s" : ""}`, "A number answer can only pass or fail against a stated condition, such as at least 30.", `Set what answer passes for ${noCond.map((q) => `Q${q.q_no}`).join(", ")}, for example "at least 30".`);
   const scored = d.questionnaire.filter((q) => !q.knockout);
   const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule, Number(q.weight) || 0));

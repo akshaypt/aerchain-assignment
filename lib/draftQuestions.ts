@@ -1,6 +1,6 @@
 import { lintDraft, type Draft, type DraftQ } from "./draft";
 import { todayIST } from "./dates";
-import { normalizeRule, ruleValid } from "./scoring";
+import { normalizeRule, parseCondition, ruleValid } from "./scoring";
 
 /**
  * Guided completion of an RFQ draft: one question per open comparability check, with answer options the buyer can click.
@@ -115,6 +115,14 @@ function spec(key: string, d: Draft): Spec | null {
           { id: "any", label: "Full points for any answer", apply: set({ type: "text", rule: null }) }] };
       }
       return null;
+    }
+    case "knockout_cond": {
+      const q = d.questionnaire.find((x) => x.knockout && x.type === "number" && !parseCondition(x.rule));
+      if (!q) return null;
+      const set = (rule: string) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((y) => (y.q_no === q.q_no ? { ...y, rule } : y)) });
+      const validity = /valid/i.test(q.text);
+      return { question: `Q${q.q_no} "${short(q.text)}" is a knockout. What answer passes?`, why: "A number answer can only pass or fail against a stated condition.", typeHint: 'Type the condition, e.g. "at least 30"',
+        options: validity ? [30, 60, 90].map((n) => ({ id: `c${n}`, label: `At least ${n} days`, apply: set(`>=${n}`) })) : [] };
     }
     case "due": {
       const t = todayIST();

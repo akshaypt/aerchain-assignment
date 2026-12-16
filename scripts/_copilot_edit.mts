@@ -8,7 +8,7 @@ let draft = { ...structuredClone(EMPTY_DRAFT), title: "Corrugated packaging annu
 const history: ChatTurn[] = [
   { role: "user", content: "Annual rate contract for our Chakan plant: 3-ply RSC 320x250x150 (60,000 a year), 5-ply RSC 800x600x500 (12,500). Quotes due 10 January." },
   { role: "assistant", content: "Recorded. Nothing is missing. The RFQ is complete and ready to publish." },
-  { role: "user", content: "change the printing question scoring: more than 2 colours gets 13, 1 or 2 gets 10, none gets 0" },
+  { role: "user", content: "add a knockout question: quote validity period in days, suppliers must offer at least 45 days" },
 ];
 const before = JSON.stringify(draft);
 let text = ""; let asked = false;
@@ -17,4 +17,5 @@ draft = r.draft as typeof draft;
 console.log("REPLY:", text, "| asked other questions:", asked);
 console.log("questions:", draft.questionnaire.length, "| pass mark:", draft.pass_mark, "| Q8:", JSON.stringify(draft.questionnaire.find((q) => /printing/i.test(q.text))));
 const b = JSON.parse(before); const changed = Object.keys(b).filter((k) => k !== "questionnaire" && JSON.stringify(b[k]) !== JSON.stringify((draft as Record<string, unknown>)[k]));
+console.log("last question:", JSON.stringify(draft.questionnaire.at(-1)));
 console.log("other fields changed:", changed, "| other questions changed:", draft.questionnaire.filter((q, k) => !/printing/i.test(q.text) && JSON.stringify(q) !== JSON.stringify(b.questionnaire[k])).length, "| open gaps:", lintDraft(draft).filter((l) => !l.ok).map((l) => l.label));

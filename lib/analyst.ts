@@ -1,3 +1,4 @@
+import { describeCondition } from "./scoring";
 import { qtyBasis, qtyLabels } from "./qty";
 import path from "path";
 import initSqlJs, { Database } from "sql.js";
@@ -21,7 +22,7 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
   d.run(`create table lines(line_no int, code text, description text, item_type text, ply int, L_mm int, W_mm int, H_mm int, uom text, annual_qty real);
     create table vendors(vendor_id text, vendor text, legal_name text, country text, responded int, lines_priced int, qualification text, qualification_reason text, awardable int, trust_level text, trust_summary text, kyb_status text, kyb_detail text, questionnaire_passed int, questionnaire_borderline int, questionnaire_score real, questionnaire_notes text, incoterm text, payment_terms text, payment_days real, advance_percent real, lead_time_days real, freight text, gst_basis text, validity text, price_variation_clause text, discounts text);
     create table quotes(vendor_id text, vendor text, line_no int, status text, quoted_as text, unit_price_inr real, confidence text, flags text, annual_value_inr real);
-    create table questionnaire_answers(vendor_id text, vendor text, q_no int, question text, knockout int, answer text, verification text, note text, points real, max_points real);
+    create table questionnaire_answers(vendor_id text, vendor text, q_no int, question text, knockout int, pass_condition text, answer text, verification text, note text, points real, max_points real);
     create table scenario_awards(line_no int, item text, supplier text, unit_price_inr real, value_inr real, current_price_inr real, vs_current_pct real, price_basis text, confidence text, next_best_supplier text, next_best_gap_pct real, note text);
     create table vendor_totals(vendor_id text, vendor text, qualification text, awardable int, lines_priced int, lines_missing text, value_priced real, common_lines int, value_common_lines real, value_gap_filled real, gap_fill_note text, high_conf_lines int, medium_conf_lines int, low_conf_lines int);
     create table trust_checks(vendor_id text, vendor text, check_name text, status text, severity text, detail text, source text, simulated int);
@@ -41,7 +42,7 @@ export async function buildSqlDb(cmp: Comparison): Promise<Database> {
     return [c.vendor_id, name(c.vendor_id), c.line_no, c.status, c.quoted, c.normalized, c.confidence, c.flags.map((f) => `${f.code}: ${f.message}`).join(" | "), c.normalized != null ? Math.round(c.normalized * l.annual_qty) : null];
   }));
   const qOf = (n: number) => cmp.questions.find((q) => q.q_no === n);
-  for (const v of cmp.vendors) ins("questionnaire_answers", v.questionnaire.answers.map((a) => [v.vendor.id, v.vendor.short, a.q_no, qOf(a.q_no)?.text ?? "", qOf(a.q_no)?.knockout ? 1 : 0, a.answer, a.verified, a.note, a.points, a.max]));
+  for (const v of cmp.vendors) ins("questionnaire_answers", v.questionnaire.answers.map((a) => [v.vendor.id, v.vendor.short, a.q_no, qOf(a.q_no)?.text ?? "", qOf(a.q_no)?.knockout ? 1 : 0, qOf(a.q_no)?.knockout ? (qOf(a.q_no)?.type === "number" ? `must be ${describeCondition(qOf(a.q_no)?.rule) ?? "(no condition set)"}` : "must be met") : null, a.answer, a.verified, a.note, a.points, a.max]));
 
   // Like-for-like totals. Suppliers price different sets of lines, so a plain sum is not comparable:
   // value_common_lines uses only the lines every responding supplier priced; value_gap_filled fills each missing
@@ -83,7 +84,7 @@ const SCHEMA_DOC = `Tables (SQLite):
 - vendor_totals(vendor_id, vendor, qualification, awardable, lines_priced, lines_missing, value_priced, common_lines, value_common_lines, value_gap_filled, gap_fill_note, high_conf_lines, medium_conf_lines, low_conf_lines)  -- USE THIS for "cheapest overall / total by supplier": suppliers priced different lines, so compare value_common_lines (same lines for everyone) or value_gap_filled (missing lines filled with the median of other bids), never value_priced alone
 - vendors(vendor_id, vendor [short name], legal_name, country, responded, lines_priced, qualification [qualified|conditional|not qualified, under the RFQ's published rules], qualification_reason, awardable [1 = can win lines under the RFQ's rules: qualified or conditional, not high risk], trust_level [clear|caution|blocked|unknown], trust_summary, kyb_status [verified|pending|blocked: supplier onboarding; pending means the award is conditional and no PO can be issued until KYB completes], kyb_detail, questionnaire_passed 0/1, questionnaire_borderline 0/1, questionnaire_score (of 100), questionnaire_notes, incoterm, payment_terms, payment_days, advance_percent, lead_time_days, freight, gst_basis, validity, price_variation_clause, discounts)
 - quotes(vendor_id, vendor, line_no, status [quoted|inferred|regret|not_quoted|included_free|no_response], quoted_as [as the vendor wrote it], unit_price_inr [NORMALIZED: INR per piece/set, ex-GST, delivered Chakan, unconditional discounts applied; NULL if not comparable], confidence [high|medium|low], flags, annual_value_inr)
-- questionnaire_answers(vendor_id, vendor, q_no, question, knockout [1 = pass/fail knockout question], answer, verification [yes|no|contradicted|unverified|partial|n/a], note, points, max_points)
+- questionnaire_answers(vendor_id, vendor, q_no, question, knockout [1 = pass/fail knockout question], pass_condition [for knockouts: what passes, e.g. "must be at least 30"], answer, verification [yes|no|contradicted|unverified|partial|n/a], note, points, max_points)
 - trust_checks(vendor_id, vendor, check_name, status, severity [ok|info|warning|blocker], detail, source, simulated)
 - issues(vendor_id, vendor, severity, type, title, detail, lines, status [open|asked|resolved|dismissed])
 - current_prices(line_no, item_code, status [matched|spec_changed|none], current_price_inr, contracts)  -- BASELINE: what we pay today for the same item and specification, whichever supplier holds it, volume-weighted across current contracts. Use this for "vs current prices" comparisons; never call it last year's price.
