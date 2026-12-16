@@ -90,6 +90,7 @@ export default function NewEventPage() {
     if (!q.trim() || busy) return;
     setInput(""); setBusy(true);
     const history = [...turns.map((t) => ({ role: t.role, content: asText(t) })), { role: "user" as const, content: q }];
+    let latest = draft, asked = false;
     setTurns((t) => [...t, { role: "user", content: q }, { role: "assistant", content: "", pending: true, edits: 0 }]);
     try {
       const r = await fetch(`/api/rfx/${RFX_ID}/copilot`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ history, draft }) });
@@ -102,9 +103,10 @@ export default function NewEventPage() {
         for (const p of parts) {
           if (!p.startsWith("data: ")) continue;
           const e = JSON.parse(p.slice(6));
-          if (e.type === "draft") { setDraft(e.draft); upd((t) => ({ ...t, edits: (t.edits || 0) + 1 })); }
+          if (e.type === "draft") { latest = e.draft; setDraft(e.draft); upd((t) => ({ ...t, edits: (t.edits || 0) + 1 })); }
           else if (e.type === "text") upd((t) => ({ ...t, content: e.text }));
           else if (e.type === "tool_call" && e.name === "ask_buyer") {
+            asked = true;
             const qs = ((e.input?.questions || []) as { question: string; options?: (string | number)[]; recommended?: boolean }[]).slice(0, 4);
             upd((t) => ({ ...t, asks: qs.map((x) => ({ question: x.question, options: (x.options || []).slice(0, 4).map((label, k) => ({ id: String(k), label: String(label), recommended: k === 0 && !!x.recommended })) })) }));
           }
@@ -112,7 +114,10 @@ export default function NewEventPage() {
         }
       }
     } catch { upd((t) => ({ ...t, content: AI_DOWN })); }
-    upd((t) => ({ ...t, pending: false })); setBusy(false);
+    // open checklist items are asked with the app's own questions (clear labels, applied exactly as clicked), not the model's
+    const gaps = asked && lintDraft(latest).some((l) => !l.ok);
+    upd((t) => ({ ...t, pending: false, ...(gaps ? { asks: undefined } : {}) })); setBusy(false);
+    if (gaps) askGuided(undefined, latest);
   }
 
   /** Ask about one open check (or the first open one), with options the buyer can click. No AI call. */

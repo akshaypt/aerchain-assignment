@@ -188,7 +188,7 @@ function spec(key: string, d: Draft): Spec | null {
     }
     case "due": {
       const t = todayIST();
-      return { question: "When are responses due?", why: "Suppliers need time to cost 30 items properly.", typeHint: "Or type a date", options: [7, 14, 21].map((n) => { const iso = addDays(t, n); return { id: `d${n}`, label: `${fmt(iso)} (${n / 7} week${n > 7 ? "s" : ""})`, recommended: n === 14, apply: (x: Draft) => ({ ...x, due_on: iso }) }; }) };
+      return { question: "When are responses due?", why: `Suppliers need time to cost ${d.lines.length > 1 ? `${d.lines.length} items` : "the requirement"} properly.`, typeHint: "Or type a date", options: [7, 14, 21].map((n) => { const iso = addDays(t, n); return { id: `d${n}`, label: `${fmt(iso)} (${n / 7} week${n > 7 ? "s" : ""})`, recommended: n === 14, apply: (x: Draft) => ({ ...x, due_on: iso }) }; }) };
     }
   }
   return null;

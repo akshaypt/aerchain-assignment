@@ -13,6 +13,9 @@ function modeSaid(mode: string, said: string): boolean {
     : mode === "none" ? /no questionnaire|without (a )?questionnaire|skip the questionnaire/.test(t) : false;
 }
 
+/** The buyer accepts the standard questionnaire or scoring ("standard lead time" is not that). */
+const ACCEPTS_STANDARD = /standard (questionnaire|questions|scoring|points|rules)|(use|go with|accept|take) (the |your )?(recommended|suggested|suggestions?|defaults?|usual|standard)|\b(yes|ok|okay|sure),? (use|go with) (it|that|those|them)/i;
+
 /** Fields the assistant may word from the buyer's description (reading, not assuming). */
 const FREE_FIELDS = new Set(["title", "category", "plant", "due_on"]);
 const LINE_FIELD: Record<string, string> = { p: "ply", l: "length", w: "width", h: "height", q: "quantity", g: "board GSM" };
@@ -157,14 +160,18 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
         }
         const qin = Array.isArray(inp.questionnaire) ? { mode: draft.questionnaire.length ? "edit" : "replace", items: inp.questionnaire } : inp.questionnaire;
         if (qin?.items?.length) {
+          // a new question is pass/fail or carries points only when the buyer said so (or accepted the standard questionnaire)
+          const std = ACCEPTS_STANDARD.test(latest);
+          const koSaid = /knock-?out|pass\/fail|pass or fail|mandatory|must[- ]have|disqualif|non-negotiable/i.test(said);
+          const asSaid = (q: Partial<DraftQ>): Partial<DraftQ> => std ? q : { ...q, knockout: !!q.knockout && koSaid, weight: q.weight && grounded(q.weight, said) ? q.weight : 0, rule: q.rule && grounded(q.rule, said) ? q.rule : null };
           const tidy = (q: Partial<DraftQ>, k: number) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type !== "number" ? null : q.knockout ? normalizeCondition(q.rule) : normalizeRule(q.rule, Number(q.weight) || 0), q_no: k + 1 }) as DraftQ;
-          const wantsNew = /\b(replace|new|rewrite|redo|start over|standard)\b/i.test(latest);
-          if (qin.mode === "replace" && (!draft.questionnaire.length || wantsNew)) draft.questionnaire = qin.items.filter((q) => q.text).map(tidy);
+          const wantsNew = /\b(replace|new|rewrite|redo|start over)\b/i.test(latest) || ACCEPTS_STANDARD.test(latest);
+          if (qin.mode === "replace" && (!draft.questionnaire.length || wantsNew)) draft.questionnaire = qin.items.filter((q) => q.text).map((q, k) => tidy(asSaid(q), k));
           else if (qin.mode === "replace") refused.push("questionnaire: replacing every question (the buyer asked to change only part of it; edit by question number)");
           else {
             for (const q of qin.items) {
               const k = q.n != null ? draft.questionnaire.findIndex((x) => x.q_no === Number(q.n)) : -1;
-              if (k < 0) { if (q.text && q.type) draft.questionnaire.push(tidy(q, draft.questionnaire.length)); continue; }
+              if (k < 0) { if (q.text && q.type) draft.questionnaire.push(tidy(asSaid(q), draft.questionnaire.length)); continue; }
               const cur = draft.questionnaire[k]; const upd: Partial<DraftQ> = {};
               for (const f of ["text", "type", "knockout", "weight", "rule"] as const) {
                 const v = q[f]; if (v == null || v === "" || same(cur[f], v)) continue;
@@ -176,7 +183,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
           }
         }
         if (inp.use_standard_scoring) {
-          if (/standard|recommend|suggest|default|usual/i.test(latest)) draft.questionnaire = standardScoring(draft).questionnaire;
+          if (ACCEPTS_STANDARD.test(latest)) draft.questionnaire = standardScoring(draft).questionnaire;
           else refused.push("use_standard_scoring (the buyer did not ask for standard scoring)");
         }
         emit();

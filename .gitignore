@@ -22,3 +22,6 @@ dataset/html
 # local copies: demo download zip and voice-over audio
 /Standard_demo_RFQ.zip
 demo/vo/
+demo/v2/frames/
+demo/v2/build/
+demo/v2/out/
