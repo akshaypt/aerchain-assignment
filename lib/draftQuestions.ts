@@ -105,7 +105,7 @@ function spec(key: string, d: Draft): Spec | null {
           ...(pts > 0 ? [{ id: "scale", label: "Scale to 100, keeping their proportions", recommended: true, apply: scale }] : []),
           { id: "even", label: `Share 100 evenly (about ${even} each)`, recommended: pts === 0, apply: spread }] };
       }
-      const q = scored.find((x) => x.type === "number" && !ruleValid(x.rule));
+      const q = scored.find((x) => x.type === "number" && !ruleValid(x.rule, Number(x.weight) || 0));
       if (q) {
         const std = STD_RULES.find((r) => r.re.test(q.text));
         const set = (patch: Partial<DraftQ>) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((y) => (y.q_no === q.q_no ? { ...y, ...patch } : y)) });

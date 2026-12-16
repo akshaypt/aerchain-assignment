@@ -101,8 +101,8 @@ export default function NewEventPage() {
           if (e.type === "draft") { setDraft(e.draft); upd((t) => ({ ...t, edits: (t.edits || 0) + 1 })); }
           else if (e.type === "text") upd((t) => ({ ...t, content: e.text }));
           else if (e.type === "tool_call" && e.name === "ask_buyer") {
-            const qs = ((e.input?.questions || []) as { question: string; options?: string[]; recommended?: boolean }[]).slice(0, 4);
-            upd((t) => ({ ...t, asks: qs.map((x) => ({ question: x.question, options: (x.options || []).slice(0, 4).map((label, k) => ({ id: String(k), label, recommended: k === 0 && !!x.recommended })) })) }));
+            const qs = ((e.input?.questions || []) as { question: string; options?: (string | number)[]; recommended?: boolean }[]).slice(0, 4);
+            upd((t) => ({ ...t, asks: qs.map((x) => ({ question: x.question, options: (x.options || []).slice(0, 4).map((label, k) => ({ id: String(k), label: String(label), recommended: k === 0 && !!x.recommended })) })) }));
           }
           else if (e.type === "error") upd((t) => ({ ...t, content: e.message }));
         }

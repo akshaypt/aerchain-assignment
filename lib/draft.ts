@@ -38,7 +38,7 @@ export function lintDraft(d: Draft): Lint[] {
   add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
   const scored = d.questionnaire.filter((q) => !q.knockout);
   const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
-  const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule));
+  const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule, Number(q.weight) || 0));
   const pm = d.pass_mark;
   if (d.questionnaire.length) add("scoring", scored.length > 0 && pts === 100 && !noRule.length && pm != null && pm > 0 && pm <= 100, scored.length && pts !== 100 ? `Questionnaire points total ${pts}, not 100` : noRule.length ? `Scoring rule missing for ${noRule.length} numeric question${noRule.length > 1 ? "s" : ""}` : pm == null ? "Pass mark not set" : "Questionnaire scoring set", "Points and scoring rules must be fixed before suppliers respond, so the evaluation is defensible.", `Give the scored questions points that total 100 and a scoring rule for each numeric question${noRule.length ? ` (Q${noRule.map((q) => q.q_no).join(", Q")})` : ""}, for example "<=10 full, 11-15 half, >15 zero", and set the pass mark out of 100.`);
   const pastDue = !!d.due_on && d.due_on <= todayIST();

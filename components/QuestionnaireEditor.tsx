@@ -28,7 +28,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
           <tbody>
             {qs.map((q) => {
               const needsRule = !q.knockout && q.type === "number";
-              const badRule = needsRule && !ruleValid(q.rule);
+              const badRule = needsRule && !ruleValid(q.rule, Number(q.weight) || 0);
               return (
                 <tr key={q.q_no}>
                   <td className="num text-fg-3">{q.q_no}</td>
@@ -40,7 +40,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                       : needsRule ? (
                         <>
                           <Input className={clsx("h-8", badRule && "border-warning")} placeholder="<=10 full, 11-15 half, >15 zero" value={q.rule || ""} onChange={(e) => upd(q.q_no, { rule: e.target.value })} aria-label={`Scoring rule for question ${q.q_no}`} aria-invalid={badRule} />
-                          {badRule && <div className="mt-1 text-[11.5px] text-warning">Bands like &quot;&gt;=3 full, 1-2 half, 0 zero&quot;</div>}
+                          {badRule && <div className="mt-1 text-[11.5px] text-warning">Bands like &quot;&gt;2 full, 1-2 10 pts, 0 zero&quot;; points cannot exceed the question&apos;s points</div>}
                         </>
                       ) : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
                   </td>

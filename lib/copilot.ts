@@ -39,6 +39,7 @@ ${gaps || "(none)"}`;
 export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEvent: (e: AgentEvent | { type: "draft"; draft: Draft }) => void }): Promise<{ draft: Draft; usage?: Usage; model?: string }> {
   const draft: Draft = JSON.parse(JSON.stringify(opts.draft));
   const lastReply = [...opts.history].reverse().find((h) => h.role === "assistant")?.content || "";
+  const latest = [...opts.history].reverse().find((h) => h.role === "user")?.content || "";
   const said = [...opts.history.filter((h) => h.role === "user").map((h) => h.content), lastReply.includes("Suggested:") ? lastReply.slice(lastReply.indexOf("Suggested:")) : ""].join("\n");
   const emit = () => opts.onEvent({ type: "draft", draft: JSON.parse(JSON.stringify(draft)) });
   // short keys keep the model's output small for 30-line drafts
@@ -70,21 +71,46 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
             },
           },
           lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
-          questionnaire: { type: "array", items: { type: "object", properties: { text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number", description: "Points for scored questions; scored points total 100; 0 for pass/fail" }, rule: { type: "string", description: "For number questions only: bands like '<=10 full, 11-15 half, >15 zero' or '>=200 full, 100-199 half, <100 zero'" } }, required: ["text", "type", "knockout", "weight"] } },
+          questionnaire: {
+            type: "object",
+            description: "mode 'edit' changes or adds questions: give n (the question number) and only the fields that change; a new question has no n and needs text, type, knockout and weight. mode 'replace' writes the whole questionnaire and is only for creating one.",
+            properties: {
+              mode: { type: "string", enum: ["edit", "replace"] },
+              items: { type: "array", items: { type: "object", properties: { n: { type: "integer", description: "question number, for edits" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number", description: "Points for scored questions; scored points total 100; 0 for knockout" }, rule: { type: "string", description: "Number questions only: bands, each a condition then full, half, zero or 'N pts', e.g. '<=10 full, 11-15 half, >15 zero' or '>2 full, 1-2 10 pts, 0 zero'" } } } },
+            },
+            required: ["mode", "items"],
+          },
         },
       },
       run: async (i) => {
-        const inp = i as { details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: Omit<DraftQ, "q_no">[] };
-        // Guard: a value may enter the draft only if the buyer gave it, or accepted it from the assistant's last "Suggested:" list.
+        type QIn = Partial<DraftQ> & { n?: number };
+        const inp = i as { details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: { mode?: string; items?: QIn[] } | QIn[] };
+        // Guards. A new value must come from the buyer (or an accepted suggestion). Changing a value the buyer already has
+        // needs the new value in the buyer's latest message, so a requested edit never silently changes anything else.
+        // Blank values are ignored: the assistant never erases what the buyer entered.
         const refused: string[] = [];
+        const same = (a: unknown, b: unknown) => String(a ?? "").trim().toLowerCase() === String(b ?? "").trim().toLowerCase();
+        const allowed = (old: unknown, v: unknown, free = false) => {
+          const empty = old == null || old === "" || (Array.isArray(old) && !old.length);
+          if (empty) return free || grounded(v, said);
+          return same(old, v) || grounded(v, latest);
+        };
         if (inp.details) {
           for (const [k, v] of Object.entries(inp.details)) {
-            if (!FREE_FIELDS.has(k) && v !== "" && v != null && !grounded(v, said)) { refused.push(`${k}: ${Array.isArray(v) ? v.join("; ") : v}`); delete (inp.details as Record<string, unknown>)[k]; }
+            const old = (draft as Record<string, unknown>)[k];
+            if (v === "" || v == null || (Array.isArray(v) && !v.length)) { delete (inp.details as Record<string, unknown>)[k]; continue; }
+            if (!allowed(old, v, FREE_FIELDS.has(k))) { refused.push(`${k}: ${Array.isArray(v) ? v.join("; ") : v}`); delete (inp.details as Record<string, unknown>)[k]; }
           }
           Object.assign(draft, inp.details);
         }
+        const LINE_KEY: Record<string, keyof DraftLine> = { p: "ply", l: "L_mm", w: "W_mm", h: "H_mm", q: "annual_qty", g: "board_gsm", d: "description", t: "item_type" };
         for (const x of inp.lines?.items || []) {
-          for (const f of ["p", "l", "w", "h", "q", "g"]) if (x[f] != null && !grounded(x[f], said)) { refused.push(`line ${x.n} ${LINE_FIELD[f]}: ${x[f]}`); delete x[f]; }
+          const cur = inp.lines?.mode === "replace" ? undefined : draft.lines.find((l) => l.line_no === Number(x.n));
+          for (const f of Object.keys(LINE_KEY)) {
+            if (x[f] == null || x[f] === "") { delete x[f]; continue; }
+            const ok = ["d", "t"].includes(f) ? !cur?.[LINE_KEY[f]] || same(cur[LINE_KEY[f]], x[f]) || grounded(x[f], latest) : allowed(cur?.[LINE_KEY[f]], x[f]);
+            if (!ok) { refused.push(`line ${x.n} ${LINE_FIELD[f] || LINE_KEY[f]}: ${x[f]}`); delete x[f]; }
+          }
         }
         if (inp.lines?.items?.length) {
           const conv = (x: Record<string, unknown>): Partial<DraftLine> => {
@@ -106,9 +132,28 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
           else for (const l of incoming) { const k = draft.lines.findIndex((x) => x.line_no === l.line_no); if (k >= 0) draft.lines[k] = { ...draft.lines[k], ...l }; else draft.lines.push({ ...base, ...l } as DraftLine); }
           draft.lines.sort((a, b) => a.line_no - b.line_no);
         }
-        if (inp.questionnaire?.length) draft.questionnaire = inp.questionnaire.map((q, k) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? q.rule || null : null, q_no: k + 1 }) as DraftQ);
+        const qin = Array.isArray(inp.questionnaire) ? { mode: draft.questionnaire.length ? "edit" : "replace", items: inp.questionnaire } : inp.questionnaire;
+        if (qin?.items?.length) {
+          const tidy = (q: Partial<DraftQ>, k: number) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? q.rule || null : null, q_no: k + 1 }) as DraftQ;
+          const wantsNew = /\b(replace|new|rewrite|redo|start over|standard)\b/i.test(latest);
+          if (qin.mode === "replace" && (!draft.questionnaire.length || wantsNew)) draft.questionnaire = qin.items.filter((q) => q.text).map(tidy);
+          else if (qin.mode === "replace") refused.push("questionnaire: replacing every question (the buyer asked to change only part of it; edit by question number)");
+          else {
+            for (const q of qin.items) {
+              const k = q.n != null ? draft.questionnaire.findIndex((x) => x.q_no === Number(q.n)) : -1;
+              if (k < 0) { if (q.text && q.type) draft.questionnaire.push(tidy(q, draft.questionnaire.length)); continue; }
+              const cur = draft.questionnaire[k]; const upd: Partial<DraftQ> = {};
+              for (const f of ["text", "type", "knockout", "weight", "rule"] as const) {
+                const v = q[f]; if (v == null || v === "" || same(cur[f], v)) continue;
+                if (f === "knockout" ? /knockout|pass\/fail|mandatory/i.test(latest) : f === "type" ? true : grounded(v, latest)) (upd as Record<string, unknown>)[f] = v;
+                else refused.push(`Q${cur.q_no} ${f}: ${v}`);
+              }
+              draft.questionnaire[k] = tidy({ ...cur, ...upd }, k);
+            }
+          }
+        }
         emit();
-        return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label), ...(refused.length ? { not_recorded: refused, note: "The buyer has not given or accepted these values, so they were not recorded. Ask the buyer for them." } : {}) };
+        return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label), ...(refused.length ? { not_recorded: refused, note: "Not recorded: the buyer did not give these values or did not ask to change them. Leave existing values as they are; ask only about values that are still missing." } : {}) };
       },
     },
     {
@@ -133,9 +178,11 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
 Golden rule: never assume or invent anything. Put into the draft only what the buyer has stated or confirmed in this conversation (or what an uploaded RFQ document states). Everything else stays empty, and you ask the buyer for it. This covers every field: delivery location, tax basis, delivery and freight terms, quote unit, currency, payment terms, quote validity, contract period, response deadline, ply, board GSM, dimensions, quantities, quantity basis and variation, and the questionnaire with its points, scoring rules and pass mark.
 Reading is not assuming: you may write the title and category from what the buyer described, and split a stated item into fields ("5-ply RSC 400x300x300 mm, 25,000 a year" gives type RSC box, ply 5, dimensions and quantity).
 
+When the buyer asks for a specific change, make exactly that change and nothing else: touch no other field, line or question, and confirm it in one sentence. Do not ask about other open items in that turn unless the buyer asks what is left. To change one question, edit it by its number; never resend the whole questionnaire. A score that is not full, half or zero is written as points, e.g. "give 10 for 1 or 2" is "1-2 10 pts".
+
 Each turn:
 - If the buyer's message gives or confirms anything, record all of it with ONE apply_changes call (header, terms, lines and questionnaire together).
-- Then, if anything is still missing, call ask_buyer with the open questions, most important first (the comparability gaps listed under the draft), at most 4 per turn. Give each 2-4 short options with exact values; put common practice first and set recommended. Where only the buyer can know (sizes, quantities, titles), give no options.
+- Then, unless this turn was a requested change, if anything is still missing, call ask_buyer with the open questions, most important first (the comparability gaps listed under the draft), at most 4 per turn. Give each 2-4 short options with exact values; put common practice first and set recommended. Where only the buyer can know (sizes, quantities, titles), give no options.
 - Finally reply in one or two plain sentences: what you recorded, and that the questions are below. Do not repeat the questions or options in the reply text. When nothing is missing, say the RFQ is complete and ready to publish.
 - An option becomes a value only when the buyer clicks or types it. "Go with your suggestions" or "use the recommended ones" means exactly the recommended options from your last questions, nothing more.
 - Never fill a field the buyer has not given or accepted, including quote validity, payment terms, quantity variation and pass mark.
