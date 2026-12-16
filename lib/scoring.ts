@@ -43,8 +43,45 @@ export function normalizeRule(rule: string | null | undefined, weight: number): 
   return b ? formatRule(b) : rule;
 }
 
+// ------------------------------------------------------------------ band checks
+type Iv = { lo: number; loIn: boolean; hi: number; hiIn: boolean };
+const toIv = (b: Omit<Band, "pts">): Iv =>
+  b.op === ">=" ? { lo: b.a, loIn: true, hi: Infinity, hiIn: false } : b.op === ">" ? { lo: b.a, loIn: false, hi: Infinity, hiIn: false }
+  : b.op === "<=" ? { lo: -Infinity, loIn: false, hi: b.a, hiIn: true } : b.op === "<" ? { lo: -Infinity, loIn: false, hi: b.a, hiIn: false }
+  : b.op === "range" ? { lo: b.a, loIn: true, hi: b.b!, hiIn: true } : { lo: b.a, loIn: true, hi: b.a, hiIn: true };
+function intersect(x: Iv, y: Iv): Iv | null {
+  const lo = Math.max(x.lo, y.lo), hi = Math.min(x.hi, y.hi);
+  const loIn = x.lo === y.lo ? x.loIn && y.loIn : lo === x.lo ? x.loIn : y.loIn;
+  const hiIn = x.hi === y.hi ? x.hiIn && y.hiIn : hi === x.hi ? x.hiIn : y.hiIn;
+  return lo < hi || (lo === hi && loIn && hiIn) ? { lo, loIn, hi, hiIn } : null;
+}
+const hasInt = (v: Iv) => { const n = v.loIn ? Math.ceil(v.lo) : Math.floor(v.lo) + 1; return v.hiIn ? n <= v.hi : n < v.hi; };
+const sayIv = (v: Iv) => (v.lo === v.hi ? `exactly ${n2(v.lo)}` : v.hi === Infinity ? `${v.loIn ? "of" : "above"} ${n2(v.lo)}${v.loIn ? " or more" : ""}` : v.lo === -Infinity || v.lo <= 0 && v.loIn && v.lo === 0 ? `${v.hiIn ? "up to" : "below"} ${n2(v.hi)}` : `from ${n2(v.lo)} to ${n2(v.hi)}`);
+
+/** Problems a buyer should fix (overlaps) or know about (answers that match no band and score 0). Answers are taken as 0 or more. */
+export function bandIssues(bands: Omit<Band, "pts">[]): { overlaps: string[]; gaps: string[] } {
+  const ivs = bands.map(toIv);
+  const overlaps: string[] = [];
+  for (let i = 0; i < ivs.length; i++) for (let j = i + 1; j < ivs.length; j++) {
+    const x = intersect(ivs[i], ivs[j]);
+    if (x && hasInt(x) || (x && x.lo === x.hi)) overlaps.push(`Bands ${i + 1} and ${j + 1} overlap: an answer ${sayIv(x)} matches both.`);
+  }
+  // sweep [0, ∞) for values no band covers
+  const gaps: string[] = [];
+  const sorted = ivs.map((v) => ({ ...v, lo: Math.max(v.lo, 0), loIn: v.lo < 0 ? true : v.loIn })).filter((v) => v.hi > 0 || (v.hi === 0 && v.hiIn)).sort((a, b) => a.lo - b.lo || Number(b.loIn) - Number(a.loIn));
+  let cur = { v: 0, in: true };
+  for (const v of sorted) {
+    if (v.lo > cur.v || (v.lo === cur.v && cur.in && !v.loIn)) { const g = { lo: cur.v, loIn: cur.in, hi: v.lo, hiIn: !v.loIn }; if (hasInt(g)) gaps.push(sayIv(g)); }
+    if (v.hi > cur.v || (v.hi === cur.v && v.hiIn && cur.in)) cur = { v: v.hi, in: !v.hiIn };
+  }
+  if (cur.v !== Infinity) { const g = { lo: cur.v, loIn: cur.in, hi: Infinity, hiIn: false }; if (hasInt(g)) gaps.push(sayIv(g)); }
+  return { overlaps, gaps };
+}
+
+/** Readable, within the question's points, and no two bands overlap. */
 export function ruleValid(rule: string | null | undefined, weight?: number): boolean {
-  return !!parseRule(rule, weight ?? Number.MAX_SAFE_INTEGER);
+  const b = parseRule(rule, weight ?? Number.MAX_SAFE_INTEGER);
+  return !!b && !bandIssues(b).overlaps.length;
 }
 
 export function ruleScore(rule: string | null, n: number | null, weight: number): number {

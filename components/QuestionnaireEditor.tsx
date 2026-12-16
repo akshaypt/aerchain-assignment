@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { Plus, X } from "lucide-react";
 import { Button, Card, Checkbox, Input, Select } from "./ui";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { formatRule, parseCondition, parseRule, ruleValid, type Band } from "@/lib/scoring";
+import { bandIssues, formatRule, parseCondition, parseRule, ruleValid, type Band } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
@@ -87,7 +87,7 @@ function RuleSummary({ rule, weight, bad, qno, editing, onEdit }: { rule: string
       {bands.map((b, i) => (
         <div key={i} className="flex items-baseline justify-between gap-3 text-[12.5px] leading-5">
           <span className="tnum text-fg-2">{b.op === "range" ? `${b.a} to ${b.b}` : b.op === "=" ? `${b.a}` : `${SYM[b.op]} ${b.a}`}</span>
-          <span className="tnum font-semibold text-fg">{Math.round(b.pts * 100) / 100} pts</span>
+          <span className="tnum font-semibold text-fg">{Math.round(b.pts * 100) / 100} {b.pts === 1 ? "pt" : "pts"}</span>
         </div>
       ))}
       <span className="text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
@@ -104,10 +104,12 @@ function BandEditor({ rule, weight, qno, onChange, onDone }: { rule: string; wei
     onChange(all ? formatRule(next.map((r) => ({ op: r.op, a: +r.a, b: r.op === "range" ? +r.b : undefined, pts: +r.pts }))) : "");
   };
   const set = (i: number, patch: Partial<Row>) => commit(rows.map((r, k) => (k === i ? { ...r, ...patch } : r)));
-  const allOk = rows.every((r) => rowOk(r, weight));
+  const filled = rows.every((r) => rowOk(r, weight));
+  const issues = filled ? bandIssues(rows.map((r) => ({ op: r.op, a: +r.a, b: r.op === "range" ? +r.b : undefined }))) : { overlaps: [], gaps: [] };
+  const allOk = filled && !issues.overlaps.length;
   return (
     <div className="max-w-[560px]">
-      <div className="mb-2 text-[12.5px] font-semibold text-fg">Scoring for question {qno} <span className="font-normal text-fg-3">· up to {weight} pts · bands are checked from the top, no match scores 0</span></div>
+      <div className="mb-2 text-[12.5px] font-semibold text-fg">Scoring for question {qno} <span className="font-normal text-fg-3">· up to {weight} pts · each answer falls in one band</span></div>
       <div className="space-y-1.5 [&_input]:text-right">
         {rows.map((r, i) => (
           <div key={i} className="flex items-center gap-2 whitespace-nowrap text-[12.5px] text-fg-3">
@@ -124,9 +126,11 @@ function BandEditor({ rule, weight, qno, onChange, onDone }: { rule: string; wei
       </div>
       <div className="mt-2.5 flex items-center gap-3">
         <button type="button" onClick={() => commit([...rows, { op: ">=", a: "", b: "", pts: "" }])} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand hover:underline"><Plus className="size-3.5" />Add band</button>
-        <span className={clsx("text-[12px]", allOk ? "text-fg-3" : "text-warning")}>{allOk ? "" : `Fill every band; points from 0 to ${weight}.`}</span>
+        <span className="text-[12px] text-warning">{filled ? "" : `Fill every band; points from 0 to ${weight}.`}</span>
         <Button size="sm" variant="primary" className="ml-auto" disabled={!allOk} onClick={onDone}>Done</Button>
       </div>
+      {issues.overlaps.map((m) => <div key={m} className="mt-1.5 text-[12px] font-medium text-warning">{m} Change one of them so each answer falls in one band.</div>)}
+      {!issues.overlaps.length && issues.gaps.length > 0 && <div className="mt-1.5 text-[12px] text-fg-3">Answers {issues.gaps.join(" or ")} match no band and score 0.</div>}
     </div>
   );
 }

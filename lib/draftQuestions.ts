@@ -20,7 +20,7 @@ const STANDARD_RAW: DraftQ[] = [
   { q_no: 5, text: "Standard lead time from PO to delivery at our plant (days)", type: "number", knockout: false, weight: 20, rule: "<=10 full, 11-15 half, >15 zero" },
   { q_no: 6, text: "Customer complaint or defect rate over the last 12 months (PPM)", type: "number", knockout: false, weight: 20, rule: "<=1500 full, 1501-3000 half, >3000 zero" },
   { q_no: 7, text: "Do you have a backup plant or a documented business continuity plan?", type: "yes_no", knockout: false, weight: 15 },
-  { q_no: 8, text: "Maximum flexo printing colours", type: "number", knockout: false, weight: 15, rule: ">=2 full, >=1 half, <1 zero" },
+  { q_no: 8, text: "Maximum flexo printing colours", type: "number", knockout: false, weight: 15, rule: ">=2 full, =1 half, <1 zero" },
   { q_no: 9, text: "Recycled fibre content (%) or FSC certification", type: "text", knockout: false, weight: 10 },
 ];
 export const STANDARD_QUESTIONNAIRE: DraftQ[] = STANDARD_RAW.map((q) => (q.rule ? { ...q, rule: normalizeRule(q.rule, q.weight) } : q));
@@ -30,7 +30,7 @@ const STD_RULES: { re: RegExp; rule: string; label: string }[] = [
   { re: /lead\s*time|days/i, rule: "<=10 full, 11-15 half, >15 zero", label: "10 days or less full, 11-15 half, over 15 zero" },
   { re: /capacity|tonne/i, rule: ">=200 full, 100-199 half, <100 zero", label: "200 tonnes or more full, 100-199 half, under 100 zero" },
   { re: /ppm|defect|complaint|rejection/i, rule: "<=1500 full, 1501-3000 half, >3000 zero", label: "1,500 PPM or less full, 1,501-3,000 half, over 3,000 zero" },
-  { re: /colou?r|printing/i, rule: ">=2 full, >=1 half, <1 zero", label: "2 colours or more full, 1 half, none zero" },
+  { re: /colou?r|printing/i, rule: ">=2 full, =1 half, <1 zero", label: "2 colours or more full, 1 half, none zero" },
 ];
 const short = (t: string) => (t.length > 60 ? `${t.slice(0, 57).trimEnd()}...` : t);
 
