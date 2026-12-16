@@ -5,7 +5,7 @@ A prototype for the Aerchain Senior Product Builder take-home. A buyer drafts an
 ## Links
 
 - **Live app:** https://aerchain-quote-desk-akshaypts-projects.vercel.app (login: `aerchain` / `aerchain@001`)
-- **Demo video (5 min):** link to be added
+- **Demo video (5 min):** https://drive.google.com/file/d/17kLSaKLtyhZmrkxSG5xCp9MnfNBSpJPN/view?usp=sharing
 - **Slides (what I built, what I left out and why):** https://docs.google.com/presentation/d/1QP6SOOPmkqXLgcDVALpEp1AtXYheCaDBp3f2AIxa9aA/edit
 - **Test suite:** [`testsuite/`](testsuite/) with the latest results in [`testsuite/report.md`](testsuite/report.md)
 - **Sample files to try:** [`sample-data/`](sample-data/) (an RFQ, the demo quotations, the 50-quotation test set, and a standard RFQ with 4 replies)
