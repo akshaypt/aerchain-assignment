@@ -45,7 +45,11 @@ export default function NewEventPage() {
   const [showPassed, setShowPassed] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem(key) || "null"); if (s) { setDraft(s.draft); setTurns(s.turns); } } catch { /* ignore */ } setHydrated(true); }, []);
-  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); requestAnimationFrame(() => chat.current?.scrollTo({ top: chat.current.scrollHeight, behavior: "smooth" })); }, [draft, turns, busy, hydrated]);
+  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify({ draft, turns })); }, [draft, turns, busy, hydrated]);
+  // follow the conversation only when it grows (a new message, a streamed reply, new questions), not when an option is picked
+  const lastT = turns[turns.length - 1];
+  const growth = `${turns.length}:${lastT?.content.length ?? 0}:${lastT?.asks?.length ?? 0}:${lastT?.pending ? 1 : 0}`;
+  useEffect(() => { if (hydrated) requestAnimationFrame(() => chat.current?.scrollTo({ top: chat.current.scrollHeight, behavior: "smooth" })); }, [growth, hydrated]);
   const lint = lintDraft(draft);
   const issues = lint.filter((l) => !l.ok);
   const started = turns.length > 0 || draft.lines.length > 0;
@@ -143,8 +147,11 @@ export default function NewEventPage() {
       ask(o.label);
       return;
     }
-    // several open questions: collect the picks, send them together
-    setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x, j) => (j === ai ? { ...x, picked: x.picked === id ? undefined : id } : x)) } : t)));
+    // several open questions: collect the picks, send them together, and bring the next open question into view
+    const asks = turns[ti].asks!.map((x, j) => (j === ai ? { ...x, picked: x.picked === id ? undefined : id } : x));
+    setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks } : t)));
+    const next = asks.findIndex((x, j) => j > ai && !x.answered && !x.picked);
+    requestAnimationFrame(() => chat.current?.querySelector(next >= 0 ? `[data-ask="${ti}-${next}"]` : `[data-send="${ti}"]`)?.scrollIntoView({ block: next >= 0 ? "start" : "center", behavior: "smooth" }));
   }
   function sendPicks(ti: number) {
     const asks = turns[ti]?.asks || [];
@@ -230,8 +237,8 @@ export default function NewEventPage() {
                     {t.content && <div className="md text-[13.5px]"><ReactMarkdown>{t.content}</ReactMarkdown></div>}
                     {!!t.asks?.length && (
                       <div className="mt-2 space-y-2">
-                        {t.asks.map((a, j) => { const resolved = stale(a); return <AskCard key={j} a={a} resolved={resolved} n={t.asks!.length > 1 ? j + 1 : undefined} disabled={busy || !!a.answered || resolved} onPick={(id) => choose(i, j, id)} />; })}
-                        {t.asks.some((a) => a.picked) && <Button size="sm" variant="primary" onClick={() => sendPicks(i)}>Send {t.asks.filter((a) => a.picked).length} answer{t.asks.filter((a) => a.picked).length > 1 ? "s" : ""}</Button>}
+                        {t.asks.map((a, j) => { const resolved = stale(a); return <AskCard key={j} id={`${i}-${j}`} a={a} resolved={resolved} n={t.asks!.length > 1 ? j + 1 : undefined} disabled={busy || !!a.answered || resolved} onPick={(id) => choose(i, j, id)} />; })}
+                        {t.asks.some((a) => a.picked) && <Button data-send={i} size="sm" variant="primary" onClick={() => sendPicks(i)}>Send {t.asks.filter((a) => a.picked).length} answer{t.asks.filter((a) => a.picked).length > 1 ? "s" : ""}</Button>}
                       </div>
                     )}
                   </div>
@@ -307,10 +314,10 @@ export default function NewEventPage() {
 }
 
 /** One question with clickable answers. The recommended option is marked; the chosen one stays highlighted. */
-function AskCard({ a, n, disabled, resolved, onPick }: { a: Ask; n?: number; disabled: boolean; resolved?: boolean; onPick: (id: string) => void }) {
+function AskCard({ id, a, n, disabled, resolved, onPick }: { id: string; a: Ask; n?: number; disabled: boolean; resolved?: boolean; onPick: (id: string) => void }) {
   const closed = !!a.answered || !!resolved;
   return (
-    <div className={clsx("rounded-[12px] border bg-white p-3", closed ? "border-border" : "border-brand-100 shadow-[0_4px_16px_-10px_rgba(67,22,216,0.4)]")}>
+    <div data-ask={id} className="scroll-mt-3"><div className={clsx("rounded-[12px] border bg-white p-3", closed ? "border-border" : "border-brand-100 shadow-[0_4px_16px_-10px_rgba(67,22,216,0.4)]")}>
       <div className="text-[13.5px] font-semibold leading-5 text-fg">{n ? `${n}. ` : ""}{a.question}</div>
       {a.why && <div className="mt-0.5 text-[12px] leading-[17px] text-fg-3">{a.why}</div>}
       {a.options.length > 0 && (
@@ -331,6 +338,6 @@ function AskCard({ a, n, disabled, resolved, onPick }: { a: Ask; n?: number; dis
       )}
       {resolved && <div className="mt-2 flex items-center gap-1.5 text-[12px] font-medium text-success"><CheckCircle2 className="size-3.5" />Resolved in the draft</div>}
       {!closed && <div className="mt-2 text-[11.5px] text-fg-4">{a.options.length ? "Or type your own answer below." : `${a.typeHint || "Type your answer"} below.`}</div>}
-    </div>
+    </div></div>
   );
 }
