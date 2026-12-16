@@ -83,10 +83,22 @@ export default function AnalystPage() {
   const end = useRef<HTMLDivElement>(null);
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { try { setTurns(JSON.parse(localStorage.getItem(key) || "[]")); } catch { /* ignore */ } setHydrated(true); }, [key]);
+  useEffect(() => { if (hydrated && !busy) localStorage.setItem(key, JSON.stringify(turns)); }, [turns, busy, key, hydrated]);
+  // While the AI works, keep its progress in view (above the pinned composer). When the answer is ready,
+  // bring its question to the top so the answer reads from its start.
+  const last = turns[turns.length - 1];
+  const progress = `${turns.length}:${last?.steps?.length ?? 0}:${last?.pending ? 1 : 0}`;
+  const wasPending = useRef(false);
   useEffect(() => {
-    if (hydrated && !busy) localStorage.setItem(key, JSON.stringify(turns));
-    end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [turns, busy, key, hydrated]);
+    if (!hydrated) return;
+    if (last?.pending) { wasPending.current = true; requestAnimationFrame(() => end.current?.scrollIntoView({ behavior: "smooth", block: "end" })); return; }
+    if (wasPending.current) {
+      wasPending.current = false;
+      requestAnimationFrame(() => document.querySelector(`[data-turn="${turns.length - 2}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      return;
+    }
+    requestAnimationFrame(() => end.current?.scrollIntoView({ block: "end" }));
+  }, [progress, hydrated]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function ask(q: string) {
     if (!q.trim() || busy) return;
@@ -166,7 +178,7 @@ export default function AnalystPage() {
           )}
           {turns.map((t, i) =>
             t.role === "user" ? (
-              <div key={i} className="flex justify-end">
+              <div key={i} data-turn={i} className="flex scroll-mt-20 justify-end">
                 <div className="max-w-[80%] rounded-[12px] rounded-br-[4px] bg-brand px-4 py-2.5 text-[14px] text-white">{t.content}</div>
               </div>
             ) : (
@@ -174,19 +186,23 @@ export default function AnalystPage() {
                 <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-brand-50 text-brand"><Sparkles className="size-4" /></span>
                 <div className="min-w-0 flex-1 space-y-3">
                   {!!t.steps?.some((s) => s.output !== undefined) && <Steps steps={t.steps!} vname={vname} live={t.pending} />}
-                  {t.pending && !t.steps?.length && !t.content && <ThinkingDots label="Reading the question" />}
-                  {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyMd(t.content)}</ReactMarkdown></div>}
-                  {t.pending && !!t.content && <LiveLine steps={t.steps || []} writing />}
-                  {/* the specific answer (table, chart, price) before the scenario it was built from; later scenario cards start collapsed */}
-                  {(t.artifacts || []).map((a, j) => ({ a, j })).sort((x, y) => (x.a.kind === "scenario" ? 1 : 0) - (y.a.kind === "scenario" ? 1 : 0) || x.j - y.j)
-                    .map(({ a, j }) => <ArtifactView key={j} a={a} onUseForAward={useForAward} compact={a.kind === "scenario" && i > firstScenarioTurn} />)}
-                  {t.pending && !t.content && !!t.steps?.length && <LiveLine steps={t.steps} writing={false} />}
+                  {/* while the AI works only its progress shows; the answer, tables and cards appear together once it is done */}
+                  {t.pending ? (
+                    !t.steps?.length && !t.content ? <ThinkingDots label="Reading the question" /> : <LiveLine steps={t.steps || []} writing={!!t.content} />
+                  ) : (
+                    <>
+                      {t.content && <div className="md"><ReactMarkdown remarkPlugins={[remarkGfm]}>{tidyMd(t.content)}</ReactMarkdown></div>}
+                      {/* the specific answer (table, chart, price) before the scenario it was built from; later scenario cards start collapsed */}
+                      {(t.artifacts || []).map((a, j) => ({ a, j })).sort((x, y) => (x.a.kind === "scenario" ? 1 : 0) - (y.a.kind === "scenario" ? 1 : 0) || x.j - y.j)
+                        .map(({ a, j }) => <div key={j} className="fade-in"><ArtifactView a={a} onUseForAward={useForAward} compact={a.kind === "scenario" && i > firstScenarioTurn} /></div>)}
+                    </>
+                  )}
                   {t.error && <div className="rounded-[8px] border border-warning-bd bg-warning-bg px-3 py-2 text-[13px] text-fg">{/^(The|Something)/.test(t.error) ? t.error : "The AI assistant isn't responding right now. Please try again in a few minutes."}</div>}
                 </div>
               </div>
             ),
           )}
-          <div ref={end} />
+          <div ref={end} className="scroll-mb-[150px]" />
         </div>
         <div className="sticky bottom-0 z-10 -mx-1 bg-bg px-1 pb-4 pt-3 before:pointer-events-none before:absolute before:inset-x-0 before:-top-6 before:h-6 before:bg-gradient-to-b before:from-transparent before:to-bg">
           <Composer value={input} onChange={setInput} onSubmit={() => ask(input)} busy={busy} placeholder="Ask a question about this event" />
