@@ -28,16 +28,15 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
     else { if (q.type === "number") st.cond = q.rule ?? null; upd(q.q_no, { knockout: false, weight: st.weight ?? q.weight, rule: st.rule ?? null }); }
   };
   return (
-    <Card title="Supplier questionnaire" description={!mode ? "Choose how the answers are used. Fixed before suppliers respond." : mode === "info" ? "Answers are for information only: they do not decide who qualifies." : mode === "knockout" ? "Pass/fail questions decide who qualifies; other answers are for information." : mode === "scored" ? "Answers are scored out of 100; a supplier needs the pass mark to qualify." : "Pass/fail questions must be met, and the scored questions must reach the pass mark."} flush
-      actions={
-        <div className="flex shrink-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 whitespace-nowrap text-[13px]">
-          <span className="w-[190px]"><Select label="How answers are used" placeholder="How answers are used" value={mode && mode !== "none" ? mode : ""} onChange={(v) => setMode(v as QuestionnaireMode)} options={[{ value: "info", label: "For information only" }, { value: "knockout", label: "Pass/fail" }, { value: "scored", label: "Scored, pass mark" }, { value: "both", label: "Pass/fail and scored" }]} className="h-8" /></span>
+    <Card title="Supplier questionnaire" description={!mode ? "Choose how the answers are used. Fixed before suppliers respond." : mode === "info" ? "Answers are for information only: they do not decide who qualifies." : mode === "knockout" ? "Pass/fail questions decide who qualifies; other answers are for information." : mode === "scored" ? "Answers are scored out of 100; a supplier needs the pass mark to qualify." : "Pass/fail questions must be met, and the scored questions must reach the pass mark."} flush>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border px-5 py-3 text-[13px]">
+          <span className="text-fg-2">How answers are used</span>
+          <span className="w-[190px]"><Select label="How answers are used" placeholder="Choose" value={mode && mode !== "none" ? mode : ""} onChange={(v) => setMode(v as QuestionnaireMode)} options={[{ value: "info", label: "For information only" }, { value: "knockout", label: "Pass/fail" }, { value: "scored", label: "Scored, pass mark" }, { value: "both", label: "Pass/fail and scored" }]} className="h-8" /></span>
           {scoreOn && <span className={clsx("tnum font-semibold", total === 100 ? "text-success" : "text-warning")}>Points {total} / 100</span>}
           {scoreOn && <label className="flex items-center gap-2 text-fg-2">Pass mark
             <span className="w-[64px]"><Input type="number" min={1} max={100} className="h-8 text-right" placeholder="e.g. 60" value={draft.pass_mark ?? ""} onChange={(e) => setDraft({ ...draft, pass_mark: e.target.value === "" ? undefined : Math.max(1, Math.min(100, Number(e.target.value) || 0)) })} aria-label="Pass mark" /></span>
           </label>}
         </div>
-      }>
       <div className="overflow-x-auto overflow-y-hidden overflow-y-hidden">
         <table className="dt min-w-[620px]">
           <thead><tr><th className="num">#</th><th>Question</th>{koOn && <th>Knockout</th>}{scoreOn && <th className="num">Points</th>}<th>{scoreOn ? "Scoring rule" : "Use"}</th></tr></thead>
