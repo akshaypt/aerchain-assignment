@@ -1,13 +1,16 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
-import { Download } from "lucide-react";
+import { ChevronDown, Download } from "lucide-react";
 import { PageSkeleton } from "./loading";
 import { deadline } from "./ResponseTracker";
 import { useRfx } from "./store";
 import { groupIssues } from "./domain";
 import { AppShell } from "./AppShell";
+
+let detailsOpen: boolean | null = null;
 import { Badge, Button, ButtonLink, Skeleton, Tip } from "./ui";
 import { EvidenceSheet } from "./EvidenceDrawer";
 
@@ -31,7 +34,11 @@ export function EventShell({ children }: { children: React.ReactNode }) {
     { href: "/award", label: "Award" },
   ];
   const active = tabs.slice().reverse().find((t) => (t.href === "" ? path === base : path.startsWith(base + t.href)));
-  // one header for every tab, so switching tabs never moves the page (the grid measures its own height)
+  // one header for every tab, so switching tabs never moves the page (the grid measures its own height).
+  // Event details fold away behind a toggle; the choice is remembered across tabs and visits.
+  const [details, setDetails] = useState(() => detailsOpen ?? false);
+  useEffect(() => { if (detailsOpen === null) { detailsOpen = localStorage.getItem("event:details") === "1"; setDetails(detailsOpen); } }, []);
+  const toggleDetails = () => { detailsOpen = !details; localStorage.setItem("event:details", detailsOpen ? "1" : "0"); setDetails(detailsOpen); };
   return (
     <AppShell crumbs={[{ label: "Sourcing events", href: "/events" }, { label: cmp?.rfx.ref || "…" }]}>
       <div className="no-print border-b border-border bg-white px-8 pt-4">
@@ -40,20 +47,26 @@ export function EventShell({ children }: { children: React.ReactNode }) {
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
               <div className="min-w-0">
                 <div className="flex items-center gap-2.5">
-                  <h1 className="t-page truncate">{cmp.rfx.title.replace(" (Chakan plant)", "")}</h1>
+                  <h1 className="t-page truncate" title={cmp.rfx.title}>{cmp.rfx.title.replace(" (Chakan plant)", "")}</h1>
                   {cmp.vendors.some((v) => v.responded) ? <Badge tone="brand">Evaluation</Badge> : <Badge tone="info">Published, awaiting responses</Badge>}
+                  <button type="button" onClick={toggleDetails} aria-expanded={details} aria-controls="event-details" title={details ? "Hide event details" : "Show event details"}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-[12.5px] font-medium text-fg-3 hover:bg-muted hover:text-fg">
+                    Details<ChevronDown className={clsx("size-3.5 transition-transform", details && "rotate-180")} />
+                  </button>
                 </div>
-                <dl className="mt-1.5 flex gap-x-6 overflow-hidden whitespace-nowrap text-[13px]">
-                  {[
-                    ["Event ID", cmp.rfx.ref],
-                    ["Type", "RFQ"],
-                    ["Responses due", cmp.rfx.due_on ? <>{new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}{deadline(cmp.rfx.due_on).overdue && cmp.vendors.some((v) => !v.responded) && <span className="ml-1.5 font-semibold text-warning">(passed)</span>}</> : "Not set"],
-                    ["Responses", `${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length} suppliers`],
-                    ["Owner", "Priya Kulkarni"],
-                  ].map(([k, v]) => (
-                    <div key={k as string} className="flex gap-1.5"><dt className="text-fg-3">{k}</dt><dd className="font-medium text-fg">{v}</dd></div>
-                  ))}
-                </dl>
+                {details && (
+                  <dl id="event-details" className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[13px]">
+                    {[
+                      ["Event ID", cmp.rfx.ref],
+                      ["Type", "RFQ"],
+                      ["Responses due", cmp.rfx.due_on ? <>{new Date(cmp.rfx.due_on).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}{deadline(cmp.rfx.due_on).overdue && cmp.vendors.some((v) => !v.responded) && <span className="ml-1.5 font-semibold text-warning">(passed)</span>}</> : "Not set"],
+                      ["Responses", `${cmp.vendors.filter((v) => v.responded).length} of ${cmp.vendors.length} suppliers`],
+                      ["Owner", "Priya Kulkarni"],
+                    ].map(([k, v]) => (
+                      <div key={k as string} className="flex gap-1.5 whitespace-nowrap"><dt className="text-fg-3">{k}</dt><dd className="font-medium text-fg">{v}</dd></div>
+                    ))}
+                  </dl>
+                )}
               </div>
               <div className="flex gap-2">
                 {anyIn
