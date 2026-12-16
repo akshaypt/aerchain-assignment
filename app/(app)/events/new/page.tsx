@@ -153,7 +153,9 @@ export default function NewEventPage() {
     setTurns((ts) => ts.map((t, i) => (i === ti ? { ...t, asks: t.asks!.map((x) => (x.picked ? { ...x, answered: x.picked, picked: undefined } : x)) } : t)));
     ask(lines.join("\n"));
   }
-  const openAsk = [...turns].reverse().find((t) => t.role === "assistant")?.asks?.find((a) => !a.answered);
+  /** A checklist question no longer applies once the item was fixed another way (e.g. edited in the table). */
+  const stale = (a: Ask) => !a.answered && !!a.key && questionFor(a.key, draft)?.question !== a.question;
+  const openAsk = [...turns].reverse().find((t) => t.role === "assistant")?.asks?.find((a) => !a.answered && !stale(a));
 
   const hiddenInput = <input ref={fileRef} type="file" accept={ACCEPT} hidden onChange={(e) => { pickFile(e.target.files?.[0]); e.target.value = ""; }} />;
 
@@ -228,7 +230,7 @@ export default function NewEventPage() {
                     {t.content && <div className="md text-[13.5px]"><ReactMarkdown>{t.content}</ReactMarkdown></div>}
                     {!!t.asks?.length && (
                       <div className="mt-2 space-y-2">
-                        {t.asks.map((a, j) => <AskCard key={j} a={a} n={t.asks!.length > 1 ? j + 1 : undefined} disabled={busy || !!a.answered} onPick={(id) => choose(i, j, id)} />)}
+                        {t.asks.map((a, j) => { const resolved = stale(a); return <AskCard key={j} a={a} resolved={resolved} n={t.asks!.length > 1 ? j + 1 : undefined} disabled={busy || !!a.answered || resolved} onPick={(id) => choose(i, j, id)} />; })}
                         {t.asks.some((a) => a.picked) && <Button size="sm" variant="primary" onClick={() => sendPicks(i)}>Send {t.asks.filter((a) => a.picked).length} answer{t.asks.filter((a) => a.picked).length > 1 ? "s" : ""}</Button>}
                       </div>
                     )}
@@ -305,9 +307,10 @@ export default function NewEventPage() {
 }
 
 /** One question with clickable answers. The recommended option is marked; the chosen one stays highlighted. */
-function AskCard({ a, n, disabled, onPick }: { a: Ask; n?: number; disabled: boolean; onPick: (id: string) => void }) {
+function AskCard({ a, n, disabled, resolved, onPick }: { a: Ask; n?: number; disabled: boolean; resolved?: boolean; onPick: (id: string) => void }) {
+  const closed = !!a.answered || !!resolved;
   return (
-    <div className={clsx("rounded-[12px] border bg-white p-3", a.answered ? "border-border" : "border-brand-100 shadow-[0_4px_16px_-10px_rgba(67,22,216,0.4)]")}>
+    <div className={clsx("rounded-[12px] border bg-white p-3", closed ? "border-border" : "border-brand-100 shadow-[0_4px_16px_-10px_rgba(67,22,216,0.4)]")}>
       <div className="text-[13.5px] font-semibold leading-5 text-fg">{n ? `${n}. ` : ""}{a.question}</div>
       {a.why && <div className="mt-0.5 text-[12px] leading-[17px] text-fg-3">{a.why}</div>}
       {a.options.length > 0 && (
@@ -317,16 +320,17 @@ function AskCard({ a, n, disabled, onPick }: { a: Ask; n?: number; disabled: boo
             return (
               <button key={o.id} disabled={disabled && !on} onClick={() => onPick(o.id)}
                 className={clsx("inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-left text-[12.5px] font-medium leading-4 transition-colors",
-                  on ? "border-brand bg-brand text-white" : a.answered ? "border-border text-fg-4" : "border-border-strong bg-white text-fg hover:border-brand hover:bg-brand-50 hover:text-brand",
+                  on ? "border-brand bg-brand text-white" : closed ? "border-border text-fg-4" : "border-border-strong bg-white text-fg hover:border-brand hover:bg-brand-50 hover:text-brand",
                   disabled && !on && "cursor-default")}>
                 {on && <CheckCircle2 className="size-3.5" />}{o.label}
-                {o.recommended && !a.answered && <span className="rounded-full bg-brand-50 px-1.5 py-px text-[10.5px] font-semibold text-brand">Recommended</span>}
+                {o.recommended && !closed && <span className="rounded-full bg-brand-50 px-1.5 py-px text-[10.5px] font-semibold text-brand">Recommended</span>}
               </button>
             );
           })}
         </div>
       )}
-      {!a.answered && <div className="mt-2 text-[11.5px] text-fg-4">{a.options.length ? "Or type your own answer below." : `${a.typeHint || "Type your answer"} below.`}</div>}
+      {resolved && <div className="mt-2 flex items-center gap-1.5 text-[12px] font-medium text-success"><CheckCircle2 className="size-3.5" />Resolved in the draft</div>}
+      {!closed && <div className="mt-2 text-[11.5px] text-fg-4">{a.options.length ? "Or type your own answer below." : `${a.typeHint || "Type your answer"} below.`}</div>}
     </div>
   );
 }

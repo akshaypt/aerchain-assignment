@@ -1,8 +1,8 @@
 /**
  * Scoring rules for numeric questionnaire answers: comma-separated bands, each a comparison or range
- * followed by full, half or zero. Example: "<=10 full, 11-15 half, >15 zero".
+ * value or exact value, followed by full, half or zero. Examples: "<=10 full, 11-15 half, >15 zero", ">=3 full, 1-2 half, 0 zero".
  */
-const BAND = /^(?:(>=|<=|>|<)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?))\s+(full|half|zero)\b[\w\s]*$/i;
+const BAND = /^(?:(>=|<=|>|<|=)\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?))\s+(full|half|zero)\b[\w\s]*$/i;
 
 export function ruleValid(rule: string | null | undefined): boolean {
   if (!rule || !rule.trim()) return false;
@@ -15,11 +15,12 @@ export function ruleScore(rule: string | null, n: number | null, weight: number)
   for (const part of rule.split(",").map((s) => s.trim())) {
     const m = part.match(BAND);
     if (!m) continue;
-    const pts = m[5].toLowerCase() === "full" ? weight : m[5].toLowerCase() === "half" ? weight / 2 : 0;
+    const pts = m[6].toLowerCase() === "full" ? weight : m[6].toLowerCase() === "half" ? weight / 2 : 0;
     if (m[1]) {
       const x = Number(m[2]);
-      if (m[1] === ">=" ? n >= x : m[1] === "<=" ? n <= x : m[1] === ">" ? n > x : n < x) return pts;
-    } else if (n >= Number(m[3]) && n <= Number(m[4])) return pts;
+      if (m[1] === ">=" ? n >= x : m[1] === "<=" ? n <= x : m[1] === ">" ? n > x : m[1] === "<" ? n < x : n === x) return pts;
+    } else if (m[3] != null) { if (n >= Number(m[3]) && n <= Number(m[4])) return pts; }
+    else if (n === Number(m[5])) return pts;
   }
   return 0;
 }
