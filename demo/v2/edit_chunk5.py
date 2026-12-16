@@ -10,7 +10,7 @@ VO = os.path.join(HERE, "..", "vo", "chunk5_v4.mp3")
 WORDS = json.load(open(os.path.join(HERE, "..", "vo", "chunk5_words.json")))
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 FPS, W, H = 30, 1920, 1080
-D = 45.62
+D = 52.4
 
 def captions():
     words = [w for w in WORDS if w["w"]]
