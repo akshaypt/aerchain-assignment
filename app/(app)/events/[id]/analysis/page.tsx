@@ -178,7 +178,7 @@ export default function AnalysisPage() {
                                 : <span className="text-fg-4">{b?.status === "spec_changed" ? "Spec changed" : "None"}</span>}
                             </td>
                           )}
-                          {vendors.map((v) => <PriceCell key={v.vendor.id} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={!awardable(v)} mode={mode} rowH={rowH} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />)}
+                          {vendors.map((v) => <PriceCell key={v.vendor.id} unmatched={!!v.unmatched_items} c={cell(v.vendor.id, l.line_no)} rng={range.get(l.line_no)} blocked={!awardable(v)} mode={mode} rowH={rowH} changed={changed.has(`${v.vendor.id}:${l.line_no}`)} onOpen={() => openCell(v.vendor.id, l.line_no)} />)}
                         </tr>
                       );
                     })}
@@ -227,7 +227,7 @@ function SupplierHead({ v, file }: { v: VendorSummary; file: { file: string; lab
   );
 }
 
-function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean; rowH: string }) {
+function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH, unmatched }: { c: Cell; rng?: { lo: number; hi: number }; mode: "normalized" | "quoted"; changed: boolean; onOpen: () => void; blocked: boolean; rowH: string; unmatched?: boolean }) {
   const isLo = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.lo) < 0.005 && rng.hi > rng.lo;
   const isHi = !blocked && c.normalized != null && rng && Math.abs(c.normalized - rng.hi) < 0.005 && rng.hi > rng.lo;
   const delta = c.normalized != null && rng && !isLo && !blocked ? ((c.normalized - rng.lo) / rng.lo) * 100 : null;
@@ -235,6 +235,8 @@ function PriceCell({ c, rng, mode, changed, onOpen, blocked, rowH }: { c: Cell; 
   let body: React.ReactNode;
   if (c.status === "no_response") body = <span className="text-[12px] text-fg-4">No response</span>;
   else if (c.status === "regret") body = <span className="text-[12px] text-fg-4">Declined</span>;
+  // the quote prices items that fit no RFQ line: say so, rather than suggest the supplier skipped this line
+  else if (c.status === "not_quoted" && unmatched) body = <span className="text-[12px] text-warning" title="The quotation has no item matching this line. Its items describe other products; see Clarifications.">No match</span>;
   else if (c.status === "not_quoted") body = <span className="text-[12px] text-warning">Not quoted</span>;
   else if (c.status === "included_free") body = <span className="text-[12px] text-warning">Free, conditional</span>;
   else if (mode === "quoted") body = <span className="max-w-[180px] truncate text-[12.5px] text-fg-2" title={c.quoted || ""}>{c.quoted}</span>;

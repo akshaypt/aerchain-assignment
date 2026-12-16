@@ -1,4 +1,4 @@
-import { lintDraft, type Draft, type DraftQ } from "./draft";
+import { duplicateLines, lintDraft, type Draft, type DraftQ } from "./draft";
 import { todayIST } from "./dates";
 import { normalizeRule, parseCondition, ruleValid } from "./scoring";
 
@@ -146,6 +146,19 @@ function spec(key: string, d: Draft): Spec | null {
           { id: "stdsc", label: "Use standard points and rules for all questions", apply: standardScoring }] };
       }
       return null;
+    }
+    case "duplicates": {
+      const groups = duplicateLines(d.lines);
+      if (!groups.length) return null;
+      const merge = (x: Draft): Draft => {
+        const drop = new Set<number>(); const qty = new Map<number, number>();
+        for (const g of duplicateLines(x.lines)) { const [keep, ...rest] = g; qty.set(keep, g.reduce((t, n) => t + (x.lines.find((l) => l.line_no === n)?.annual_qty || 0), 0)); rest.forEach((n) => drop.add(n)); }
+        const kept = x.lines.filter((l) => !drop.has(l.line_no)).map((l) => (qty.has(l.line_no) ? { ...l, annual_qty: qty.get(l.line_no) || l.annual_qty, description: l.description.replace(/\s*[-–]?\s*\b(item|line|no\.?)\s*#?\s*\d+\b/i, "").trim() } : l));
+        return { ...x, lines: kept.map((l, i) => ({ ...l, line_no: i + 1 })) };
+      };
+      const n = groups.reduce((t, g) => t + g.length, 0);
+      return { question: `${n} lines describe the same item (${groups.map((g) => `lines ${g[0]}-${g[g.length - 1]}`).join("; ")}). How should they be handled?`, why: "A supplier quotes an item once; identical lines cannot be told apart when quotes are compared.", typeHint: "Or tell me what makes them different (size, board, print)",
+        options: [{ id: "merge", label: `Merge them into ${groups.length} line${groups.length > 1 ? "s" : ""} with the total quantity`, recommended: true, apply: merge }] };
     }
     case "knockout_cond": {
       const q = d.questionnaire.find((x) => x.knockout && x.type === "number" && !parseCondition(x.rule));

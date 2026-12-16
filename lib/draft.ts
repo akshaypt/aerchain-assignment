@@ -32,6 +32,8 @@ export function lintDraft(d: Draft): Lint[] {
   add("currency", !!d.currency, "Currency fixed", "Foreign-currency quotes require exchange-rate assumptions.", "Ask for INR prices; if a supplier must quote in USD, require the Incoterm.");
   const specGaps = d.lines.filter((l) => !l.ply || !l.board_gsm || (/box|rsc|carton|mailer|sleeve/i.test(l.item_type + l.description) && (!l.L_mm || !l.W_mm || !l.H_mm)));
   add("spec", d.lines.length > 0 && specGaps.length === 0, d.lines.length ? `Line items fully specified (${d.lines.length - specGaps.length} of ${d.lines.length})` : "Line items specified", "Incomplete specifications lead to quotes on different constructions.", `Complete ply, board GSM and L×W×H for lines ${specGaps.map((l) => l.line_no).slice(0, 12).join(", ") || "(none yet)"}.`);
+  const dups = duplicateLines(d.lines);
+  if (dups.length) add("duplicates", false, `Identical line items (${dups.map((g) => (g.length > 3 ? `lines ${g[0]} to ${g[g.length - 1]}, ${g.length} lines` : `lines ${g.join(", ")}`)).join("; ")})`, "Suppliers quote identical lines once, so the quote cannot be matched to a line and comparison fails.", "Merge identical lines into one with the total quantity, or tell them apart (size, board, print).");
   const qGaps = d.lines.filter((l) => !l.annual_qty);
   add("qty_basis", !!d.qty_basis && (d.qty_basis === "total" || d.qty_variation_pct != null), "Quantity basis chosen", "Suppliers price differently for estimated usage and for a firm order.", "Choose whether quantities are estimated annual usage, an estimate for the contract period, or a firm total, and for estimates how far actual orders may vary.");
   add("qty", d.lines.length > 0 && qGaps.length === 0, d.qty_basis === "total" ? "Total quantities given" : d.qty_basis === "period" ? "Quantities for the contract period given" : "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
@@ -48,3 +50,10 @@ export function lintDraft(d: Draft): Lint[] {
   return L;
 }
 
+/** Groups of line numbers that describe the same item (same type, ply, size and board; a trailing "Item 3" or number does not count as a difference). */
+export function duplicateLines(lines: DraftLine[]): number[][] {
+  const key = (l: DraftLine) => [l.item_type, l.ply, l.L_mm, l.W_mm, l.H_mm, l.board_gsm, (l.description || "").toLowerCase().replace(/\b(item|line|no\.?|sku)\s*#?\s*\d+\b/g, "").replace(/[\s\-–,]*\d+\s*$/, "").replace(/\s+/g, " ").trim()].join("|");
+  const groups = new Map<string, number[]>();
+  for (const l of lines) if (l.L_mm || l.description) groups.set(key(l), [...(groups.get(key(l)) || []), l.line_no]);
+  return [...groups.values()].filter((g) => g.length > 1);
+}
