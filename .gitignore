@@ -18,3 +18,7 @@ dataset/html
 /demo/out/*.mp4
 /demo/__pycache__/
 /demo/build/*_sheet.jpg
+
+# local copies: demo download zip and voice-over audio
+/Standard_demo_RFQ.zip
+demo/vo/
