@@ -230,7 +230,7 @@ function Memo({ cmp, r, status, decision }: { cmp: Cmp; r: ScenarioResult; statu
   const actionLabel: Record<string, string> = { override: "Price corrected", issue_dismissed: "Item accepted as is", issue_resolved: "Item resolved outside the app", clarification_sent: "Clarification requested", assumptions_changed: "Assumptions changed", reply_received: "Supplier reply received", award_decided: "Award decision recorded", award_submitted: "Submitted for approval", award_approved: "Approved (simulated)" };
   const date = new Date(decision?.decided_at || Date.now()).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
   return (
-    <article className="rounded-[12px] border border-border bg-white shadow-sm print:border-0 print:shadow-none">
+    <article className="print-memo rounded-[12px] border border-border bg-white shadow-sm print:border-0 print:shadow-none">
       <header className="border-b border-border px-8 py-6">
         <div className="flex items-start justify-between gap-6">
           <div>
