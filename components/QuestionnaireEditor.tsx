@@ -1,8 +1,9 @@
 "use client";
 import clsx from "clsx";
-import { Card, Checkbox, Input, Select } from "./ui";
-import { useEffect, useState } from "react";
-import { normalizeRule, parseCondition, parseRule, ruleValid } from "@/lib/scoring";
+import { Plus, X } from "lucide-react";
+import { Button, Card, Checkbox, Input, Select } from "./ui";
+import { Fragment, useEffect, useState } from "react";
+import { formatRule, parseCondition, parseRule, ruleValid, type Band } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
@@ -13,6 +14,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
   const scored = qs.filter((q) => !q.knockout);
   const total = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const upd = (n: number, patch: Partial<DraftQ>) => setDraft({ ...draft, questionnaire: qs.map((q) => (q.q_no === n ? { ...q, ...patch } : q)) });
+  const [editRule, setEditRule] = useState<number | null>(null);
   return (
     <Card title="Supplier questionnaire" description="Knockout questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
       actions={
@@ -31,7 +33,8 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
               const needsRule = !q.knockout && q.type === "number";
               const badRule = needsRule && !ruleValid(q.rule, Number(q.weight) || 0);
               return (
-                <tr key={q.q_no}>
+                <Fragment key={q.q_no}>
+                <tr>
                   <td className="num text-fg-3">{q.q_no}</td>
                   <td className="min-w-[200px]"><div className="text-fg">{q.text}</div><div className="text-[12px] text-fg-3">{TYPE[q.type]} answer</div></td>
                   <td><Checkbox checked={q.knockout} label={`Knockout: question ${q.q_no}`} onChange={(v) => upd(q.q_no, { knockout: v, weight: v ? 0 : q.weight, rule: v ? null : q.rule })} /></td>
@@ -39,10 +42,16 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                   <td className="min-w-[210px]">
                     {q.knockout ? (q.type === "number" ? <ConditionCell cond={q.rule || ""} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} /> : <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>)
                       : needsRule ? (
-                        <RuleCell rule={q.rule || ""} weight={Number(q.weight) || 0} bad={badRule} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} />
+                        <RuleSummary rule={q.rule || ""} weight={Number(q.weight) || 0} bad={badRule} qno={q.q_no} editing={editRule === q.q_no} onEdit={() => setEditRule(q.q_no)} />
                       ) : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
                   </td>
                 </tr>
+                {editRule === q.q_no && needsRule && (Number(q.weight) || 0) > 0 && (
+                  <tr><td colSpan={5} className="bg-subtle/70 !py-3">
+                    <BandEditor rule={q.rule || ""} weight={Number(q.weight) || 0} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} onDone={() => setEditRule(null)} />
+                  </td></tr>
+                )}
+                </Fragment>
               );
             })}
           </tbody>
@@ -52,36 +61,71 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
   );
 }
 
-/** A scoring rule shown as one band per line ("1-2 → 10 pts"); click to edit. Typed shorthand (full, half, zero) is rewritten into points on leaving the field. */
-function RuleCell({ rule, weight, bad, qno, onChange }: { rule: string; weight: number; bad: boolean; qno: number; onChange: (rule: string) => void }) {
-  const [editing, setEditing] = useState(false);
-  const bands = parseRule(rule, weight);
-  const sym = (op: string) => (op === ">=" ? "≥ " : op === "<=" ? "≤ " : op === ">" ? "> " : op === "<" ? "< " : "");
-  if (!editing && bands && !bad) {
-    return (
-      <button type="button" onClick={() => setEditing(true)} aria-label={`Edit scoring rule for question ${qno}`} className="group w-full rounded-[8px] border border-transparent px-2 py-1 text-left hover:border-border hover:bg-subtle">
-        {bands.map((b, i) => (
-          <div key={i} className="flex items-baseline justify-between gap-3 text-[12.5px] leading-5">
-            <span className="tnum text-fg-2">{b.op === "range" ? `${b.a} to ${b.b}` : `${sym(b.op)}${b.a}`}</span>
-            <span className="tnum font-semibold text-fg">{Math.round(b.pts * 100) / 100} pts</span>
+/**
+ * A scoring rule edited as bands: each row is a condition (operator and value, or a range) and the points it earns.
+ * Shown as a compact list when complete; click to edit. Stored in the one format: ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts".
+ */
+type Row = { op: Band["op"]; a: string; b: string; pts: string };
+const toRows = (rule: string): Row[] => (parseRule(rule, 1e9) || []).map((x) => ({ op: x.op, a: String(x.a), b: x.b != null ? String(x.b) : "", pts: String(Math.round(x.pts * 100) / 100) }));
+const rowOk = (r: Row, weight: number) => r.a.trim() !== "" && Number.isFinite(+r.a) && (r.op !== "range" || (r.b.trim() !== "" && +r.b >= +r.a)) && r.pts.trim() !== "" && +r.pts >= 0 && +r.pts <= weight;
+
+/** The rule as a compact list (one band per line), or a prompt to set it. */
+function RuleSummary({ rule, weight, bad, qno, editing, onEdit }: { rule: string; weight: number; bad: boolean; qno: number; editing: boolean; onEdit: () => void }) {
+  if (weight <= 0) return <span className="text-[12.5px] text-warning">Give this question points first, then set how answers score.</span>;
+  if (editing) return <span className="text-[12.5px] font-medium text-brand">Editing below</span>;
+  const bands = bad ? null : parseRule(rule, weight);
+  if (!bands) return <button type="button" onClick={onEdit} className="rounded-[8px] border border-warning-bd bg-warning-bg px-2.5 py-1.5 text-[12.5px] font-semibold text-warning hover:brightness-95">{rule ? "Fix scoring rule" : "Set scoring rule"}</button>;
+  return (
+    <button type="button" onClick={onEdit} aria-label={`Edit scoring rule for question ${qno}`} className="group w-full rounded-[8px] border border-transparent px-2 py-1 text-left hover:border-border hover:bg-subtle">
+      {bands.map((b, i) => (
+        <div key={i} className="flex items-baseline justify-between gap-3 text-[12.5px] leading-5">
+          <span className="tnum text-fg-2">{b.op === "range" ? `${b.a} to ${b.b}` : b.op === "=" ? `${b.a}` : `${SYM[b.op]} ${b.a}`}</span>
+          <span className="tnum font-semibold text-fg">{Math.round(b.pts * 100) / 100} pts</span>
+        </div>
+      ))}
+      <span className="text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
+    </button>
+  );
+}
+
+/** Bands edited as rows: condition (operator and value, or a range) and the points it earns. Stored as ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts". */
+function BandEditor({ rule, weight, qno, onChange, onDone }: { rule: string; weight: number; qno: number; onChange: (rule: string) => void; onDone: () => void }) {
+  const [rows, setRows] = useState<Row[]>(() => { const r = toRows(rule); return r.length ? r : [{ op: ">=", a: "", b: "", pts: "" }]; });
+  const commit = (next: Row[]) => {
+    setRows(next);
+    const all = next.length > 0 && next.every((r) => rowOk(r, weight));
+    onChange(all ? formatRule(next.map((r) => ({ op: r.op, a: +r.a, b: r.op === "range" ? +r.b : undefined, pts: +r.pts }))) : "");
+  };
+  const set = (i: number, patch: Partial<Row>) => commit(rows.map((r, k) => (k === i ? { ...r, ...patch } : r)));
+  const allOk = rows.every((r) => rowOk(r, weight));
+  return (
+    <div className="max-w-[560px]">
+      <div className="mb-2 text-[12.5px] font-semibold text-fg">Scoring for question {qno} <span className="font-normal text-fg-3">· up to {weight} pts · bands are checked from the top, no match scores 0</span></div>
+      <div className="space-y-1.5 [&_input]:text-right">
+        {rows.map((r, i) => (
+          <div key={i} className="flex items-center gap-2 whitespace-nowrap text-[12.5px] text-fg-3">
+            <span className="w-4 text-right tnum">{i + 1}</span>
+            <span className="w-[100px] shrink-0"><Select label={`Band ${i + 1} condition, question ${qno}`} value={r.op} onChange={(op) => set(i, { op: op as Row["op"] })} options={OPS} className="h-8 w-full bg-white" /></span>
+            <span className="w-[64px] shrink-0"><Input type="number" inputMode="decimal" className="h-8 bg-white" placeholder="–" value={r.a} onChange={(e) => set(i, { a: e.target.value })} aria-label={`Band ${i + 1} value, question ${qno}`} /></span>
+            {r.op === "range" && <><span>to</span><span className="w-[64px] shrink-0"><Input type="number" inputMode="decimal" className="h-8 bg-white" placeholder="–" value={r.b} onChange={(e) => set(i, { b: e.target.value })} aria-label={`Band ${i + 1} upper value, question ${qno}`} /></span></>}
+            <span aria-hidden className="px-0.5">→</span>
+            <span className="w-[64px] shrink-0"><Input type="number" inputMode="decimal" className={clsx("h-8 bg-white", r.pts !== "" && +r.pts > weight && "border-warning")} placeholder="–" value={r.pts} onChange={(e) => set(i, { pts: e.target.value })} aria-label={`Band ${i + 1} points, question ${qno}`} /></span>
+            <span>pts</span>
+            {rows.length > 1 && <button type="button" onClick={() => commit(rows.filter((_, k) => k !== i))} aria-label={`Remove band ${i + 1}`} className="grid size-6 place-items-center rounded-full text-fg-4 hover:bg-muted hover:text-fg"><X className="size-3.5" /></button>}
           </div>
         ))}
-        <span className="text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
-      </button>
-    );
-  }
-  return (
-    <>
-      <Input autoFocus={editing} onFocus={() => setEditing(true)} className={clsx("h-8", bad && "border-warning")} placeholder=">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts" value={rule}
-        onChange={(e) => onChange(e.target.value)} onBlur={() => { setEditing(false); if (ruleValid(rule, weight)) onChange(normalizeRule(rule, weight) || rule); }}
-        onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-        aria-label={`Scoring rule for question ${qno}`} aria-invalid={bad} />
-      <div className={clsx("mt-1 text-[11.5px]", bad ? "text-warning" : "text-fg-3")}>{bad ? `Write bands like ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts" (or full, half, zero). No band can give more than ${weight} pts.` : "Each band: a condition, then its points. Full, half and zero also work."}</div>
-    </>
+      </div>
+      <div className="mt-2.5 flex items-center gap-3">
+        <button type="button" onClick={() => commit([...rows, { op: ">=", a: "", b: "", pts: "" }])} className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand hover:underline"><Plus className="size-3.5" />Add band</button>
+        <span className={clsx("text-[12px]", allOk ? "text-fg-3" : "text-warning")}>{allOk ? "" : `Fill every band; points from 0 to ${weight}.`}</span>
+        <Button size="sm" variant="primary" className="ml-auto" disabled={!allOk} onClick={onDone}>Done</Button>
+      </div>
+    </div>
   );
 }
 
 /** The pass condition of a number knockout, entered as an operator and a number (or a range): stored as ">=45", "<=15", "10-15" or "1". */
+const SYM: Record<string, string> = { ">=": "≥", "<=": "≤", ">": ">", "<": "<", "=": "=" };
 const OPS = [{ value: ">=", label: "≥" }, { value: "<=", label: "≤" }, { value: ">", label: ">" }, { value: "<", label: "<" }, { value: "=", label: "=" }, { value: "range", label: "range" }];
 function ConditionCell({ cond, qno, onChange }: { cond: string; qno: number; onChange: (c: string) => void }) {
   const init = () => { const c = parseCondition(cond); return { op: c?.op ?? ">=", a: c ? String(c.a) : "", b: c?.b != null ? String(c.b) : "" }; };
