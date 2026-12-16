@@ -10,7 +10,7 @@ const SCHEMA = {
   type: "object", additionalProperties: false,
   required: ["title", "category", "plant", "due_on", "currency", "price_basis", "delivery_terms", "freight", "payment_terms", "validity", "quote_unit", "other_terms", "qty_basis", "lines", "questionnaire", "notes"],
   properties: {
-    qty_basis: { type: "string", enum: ["annual", "period", "total"], description: "annual = estimated annual usage (rate contract); period = estimated for a contract period of another length; total = firm quantity for a one-time buy" },
+    qty_basis: { type: "string", enum: ["annual", "period", "total", "unstated"], description: "annual = estimated annual usage (rate contract); period = estimated for a contract period of another length; total = firm quantity for a one-time buy; unstated = the document does not say" },
     title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD or empty" },
     currency: { type: "string" }, price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" },
     payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" }, other_terms: { type: "array", items: { type: "string" } },
@@ -42,7 +42,7 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
 - Every line item becomes one entry, keeping the document's numbering. Dimensions in millimetres (convert from cm or inches if the document says so, and mention it in notes). Board GSM as written (e.g. "150/120/150"). item_type: RSC box, die-cut mailer, partition, pad, sleeve or other.
 - Today is ${todayIST()}. due_on must be a future date: if the document's deadline has already passed or has no year, use an empty string and say so in notes.
 - Use an empty string for header fields the document does not state, and null for unknown numbers. Never fill gaps with assumptions.
-- qty_basis: "annual" when quantities are yearly or estimated usage for a rate contract, "period" when they cover a contract of another length, "total" for a one-time purchase.
+- qty_basis: "annual" when the document says quantities are yearly or estimated usage for a rate contract, "period" when they cover a contract of another length, "total" for a one-time purchase, "unstated" when the document does not say. Leave any field the document does not state empty; the buyer will be asked.
 - Questionnaire: copy the supplier questions; mark a question as knockout only if the document says it is mandatory, pass/fail or disqualifying. Copy points/weights and scoring bands if the document gives them (rule format: '<=10 full, 11-15 half, >15 zero'); otherwise weight 0 and rule null, and say in notes that scoring must be set.
 - notes: short, plain statements of anything ambiguous or missing that the buyer should fix before publishing.`,
     parts,
@@ -52,5 +52,5 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
   onStage?.("check");
   await logUsage(null, "rfq_import", r.model, r.usage);
   const { notes, ...rest } = r.data;
-  return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "INR" }, notes: notes || [] };
+  return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "", qty_basis: (rest.qty_basis as string) === "unstated" ? undefined : rest.qty_basis }, notes: notes || [] };
 }

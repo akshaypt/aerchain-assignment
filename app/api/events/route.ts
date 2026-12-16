@@ -29,6 +29,10 @@ export async function POST(req: Request) {
   if (scoring) return NextResponse.json({ error: `${scoring.label}. Set questionnaire points and scoring rules before publishing.` }, { status: 400 });
   if (draft.due_on <= todayIST()) return NextResponse.json({ error: "The response deadline has passed. Set a future date before publishing." }, { status: 400 });
   if (!draft.lines?.length) return NextResponse.json({ error: "Add at least one line item before publishing." }, { status: 400 });
+  if (!draft.questionnaire?.length) return NextResponse.json({ error: "Add a supplier questionnaire before publishing." }, { status: 400 });
+  // the RFQ must be complete: every comparability check passes, nothing left assumed or blank
+  const open = lintDraft(draft).filter((l) => !l.ok);
+  if (open.length) return NextResponse.json({ error: `The RFQ is not complete. Resolve before publishing: ${open.map((l) => l.label).join("; ")}.` }, { status: 400 });
   if (!supplier_ids?.length) return NextResponse.json({ error: "Select at least one supplier." }, { status: 400 });
   try {
     return NextResponse.json(await publishDraft(draft, supplier_ids, message || ""));

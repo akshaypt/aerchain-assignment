@@ -11,7 +11,6 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
   const qs = draft.questionnaire;
   const scored = qs.filter((q) => !q.knockout);
   const total = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
-  const pm = draft.pass_mark ?? 60;
   const upd = (n: number, patch: Partial<DraftQ>) => setDraft({ ...draft, questionnaire: qs.map((q) => (q.q_no === n ? { ...q, ...patch } : q)) });
   return (
     <Card title="Supplier questionnaire" description="Knockout questions decide who qualifies; scored questions add up to 100. Fixed before suppliers respond." flush
@@ -19,7 +18,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
         <div className="flex shrink-0 items-center gap-4 whitespace-nowrap text-[13px]">
           <span className={clsx("tnum font-semibold", total === 100 ? "text-success" : "text-warning")}>Points {total} / 100</span>
           <label className="flex items-center gap-2 text-fg-2">Pass mark
-            <span className="w-[64px]"><Input type="number" min={1} max={100} className="h-8 text-right" value={pm} onChange={(e) => setDraft({ ...draft, pass_mark: Math.max(1, Math.min(100, Number(e.target.value) || 0)) })} aria-label="Pass mark" /></span>
+            <span className="w-[64px]"><Input type="number" min={1} max={100} className="h-8 text-right" placeholder="e.g. 60" value={draft.pass_mark ?? ""} onChange={(e) => setDraft({ ...draft, pass_mark: e.target.value === "" ? undefined : Math.max(1, Math.min(100, Number(e.target.value) || 0)) })} aria-label="Pass mark" /></span>
           </label>
         </div>
       }>

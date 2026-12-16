@@ -2,6 +2,23 @@ import { runAgent, type AgentEvent, type ChatTurn, type ToolDef, type Usage } fr
 import { lintDraft, type Draft, type DraftLine, type DraftQ } from "./draft";
 export { lintDraft, EMPTY_DRAFT, type Draft } from "./draft";
 
+/** Fields the assistant may word from the buyer's description (reading, not assuming). */
+const FREE_FIELDS = new Set(["title", "category", "plant", "due_on"]);
+const LINE_FIELD: Record<string, string> = { p: "ply", l: "length", w: "width", h: "height", q: "quantity", g: "board GSM" };
+const numsIn = (t: string) => (t.replace(/(\d),(?=\d)/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+const STOP = new Set(["the", "and", "for", "with", "from", "per", "all", "any", "must", "are", "unit", "price", "prices", "days", "day", "quoted", "quote", "basis", "included", "include", "terms"]);
+/** Every number in the value appears in what was said, and (for text) at least one meaningful word does too. */
+export function grounded(v: unknown, said: string): boolean {
+  const t = Array.isArray(v) ? v.join(" ") : String(v);
+  if (/^inr$/i.test(t.trim()) && /rupee|₹|\binr\b|\brs\b/i.test(said)) return true;
+  // a number of days must appear as days ("60 days"), not just as any 60
+  for (const m of t.matchAll(/(\d+)\s*-?\s*days?\b/gi)) if (!new RegExp(`\\b${m[1]}\\s*-?\\s*days?\\b`, "i").test(said)) return false;
+  const known = new Set(numsIn(said));
+  if (!numsIn(t).every((n) => known.has(n))) return false;
+  const words = (t.toLowerCase().match(/[a-z]{3,}/g) || []).filter((w) => !STOP.has(w));
+  return !words.length || words.some((w) => said.toLowerCase().includes(w));
+}
+
 /** Compact one-line-per-item view of the draft: far fewer tokens than JSON, enough to edit by line number. */
 function compactDraft(d: Draft) {
   const head = Object.entries({ title: d.title, category: d.category, plant: d.plant, due_on: d.due_on, currency: d.currency, price_basis: d.price_basis, delivery_terms: d.delivery_terms, freight: d.freight, payment_terms: d.payment_terms, validity: d.validity, quote_unit: d.quote_unit })
@@ -10,10 +27,10 @@ function compactDraft(d: Draft) {
   const qs = d.questionnaire.map((q) => `${q.q_no}. ${q.text} [${q.type}] ${q.knockout ? "[knockout]" : `[${q.weight || 0} pts${q.rule ? `; rule: ${q.rule}` : ""}]`}`).join("\n");
   const gaps = lintDraft(d).filter((x) => !x.ok).map((x) => `- ${x.label}: ${x.fix}`).join("\n");
   return `Header: ${head}${d.other_terms.length ? `\nOther terms: ${d.other_terms.join("; ")}` : ""}
-Quantity basis: ${d.qty_basis || "annual"}${(d.qty_basis || "annual") !== "total" ? ` (±${d.qty_variation_pct ?? 25}%)` : ""}
+Quantity basis: ${d.qty_basis ? `${d.qty_basis}${d.qty_basis !== "total" ? ` (±${d.qty_variation_pct ?? "variation not set"}%)` : ""}` : "(not chosen)"}
 Lines (${d.lines.length}) as no|description|type|ply|LxWxH mm|board gsm|qty|unit:
 ${lines || "(none)"}
-Questionnaire (${d.questionnaire.length}; pass mark ${d.pass_mark ?? 60}):
+Questionnaire (${d.questionnaire.length}; pass mark ${d.pass_mark ?? "(not set)"}):
 ${qs || "(none)"}
 Comparability gaps:
 ${gaps || "(none)"}`;
@@ -21,6 +38,8 @@ ${gaps || "(none)"}`;
 
 export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEvent: (e: AgentEvent | { type: "draft"; draft: Draft }) => void }): Promise<{ draft: Draft; usage?: Usage; model?: string }> {
   const draft: Draft = JSON.parse(JSON.stringify(opts.draft));
+  const lastReply = [...opts.history].reverse().find((h) => h.role === "assistant")?.content || "";
+  const said = [...opts.history.filter((h) => h.role === "user").map((h) => h.content), lastReply.includes("Suggested:") ? lastReply.slice(lastReply.indexOf("Suggested:")) : ""].join("\n");
   const emit = () => opts.onEvent({ type: "draft", draft: JSON.parse(JSON.stringify(draft)) });
   // short keys keep the model's output small for 30-line drafts
   const lineSchema = {
@@ -45,9 +64,9 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
               title: { type: "string" }, category: { type: "string" }, plant: { type: "string" }, due_on: { type: "string", description: "YYYY-MM-DD" }, currency: { type: "string" },
               price_basis: { type: "string" }, delivery_terms: { type: "string" }, freight: { type: "string" }, payment_terms: { type: "string" }, validity: { type: "string" }, quote_unit: { type: "string" },
               other_terms: { type: "array", items: { type: "string" } },
-              pass_mark: { type: "number", description: "Minimum questionnaire score out of 100 to qualify (default 60)" },
-              qty_basis: { type: "string", enum: ["annual", "period", "total"], description: "annual = estimated annual usage (rate contract, default); period = estimated for a contract period that is not 12 months; total = firm quantity for a one-time buy" },
-              qty_variation_pct: { type: "number", description: "For estimated quantities: how far actual orders may vary (default 25)" },
+              pass_mark: { type: "number", description: "Minimum questionnaire score out of 100 to qualify, as the buyer set it" },
+              qty_basis: { type: "string", enum: ["annual", "period", "total"], description: "annual = estimated annual usage (rate contract); period = estimated for a contract period that is not 12 months; total = firm quantity for a one-time buy" },
+              qty_variation_pct: { type: "number", description: "For estimated quantities: how far actual orders may vary, in %, as the buyer set it" },
             },
           },
           lines: { type: "object", properties: { mode: { type: "string", enum: ["replace", "merge"] }, items: { type: "array", items: lineSchema } }, required: ["mode", "items"] },
@@ -56,7 +75,17 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
       },
       run: async (i) => {
         const inp = i as { details?: Partial<Draft>; lines?: { mode: string; items: Record<string, unknown>[] }; questionnaire?: Omit<DraftQ, "q_no">[] };
-        if (inp.details) Object.assign(draft, inp.details);
+        // Guard: a value may enter the draft only if the buyer gave it, or accepted it from the assistant's last "Suggested:" list.
+        const refused: string[] = [];
+        if (inp.details) {
+          for (const [k, v] of Object.entries(inp.details)) {
+            if (!FREE_FIELDS.has(k) && v !== "" && v != null && !grounded(v, said)) { refused.push(`${k}: ${Array.isArray(v) ? v.join("; ") : v}`); delete (inp.details as Record<string, unknown>)[k]; }
+          }
+          Object.assign(draft, inp.details);
+        }
+        for (const x of inp.lines?.items || []) {
+          for (const f of ["p", "l", "w", "h", "q", "g"]) if (x[f] != null && !grounded(x[f], said)) { refused.push(`line ${x.n} ${LINE_FIELD[f]}: ${x[f]}`); delete x[f]; }
+        }
         if (inp.lines?.items?.length) {
           const conv = (x: Record<string, unknown>): Partial<DraftLine> => {
             const o: Partial<DraftLine> = { line_no: Number(x.n) };
@@ -79,17 +108,27 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
         }
         if (inp.questionnaire?.length) draft.questionnaire = inp.questionnaire.map((q, k) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? q.rule || null : null, q_no: k + 1 }) as DraftQ);
         emit();
-        return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label) };
+        return { ok: true, lines: draft.lines.length, questions: draft.questionnaire.length, remaining_gaps: lintDraft(draft).filter((l) => !l.ok).map((l) => l.label), ...(refused.length ? { not_recorded: refused, note: "The buyer has not given or accepted these values, so they were not recorded. Ask the buyer for them." } : {}) };
       },
     },
   ];
-  const system = `You are the RFQ assistant in Aerchain's sourcing workspace, helping a category buyer at an Indian manufacturer (Vardhan Appliances, Chakan plant, Pune) write an RFQ.
-Edit the draft with ONE apply_changes call per turn that contains every change (header, terms, lines and questionnaire together), then reply. Do not call the tool again unless the first call failed.
-Reply in 2-4 short sentences: what you changed, then at most two questions about facts only the buyer knows.
-Prevent incomparable quotes: set tax basis (excluding GST), delivery basis (delivered to plant, freight included), quote unit (per piece; per set for partitions; never per kg), currency (INR), ply, board GSM and dimensions for every line, annual quantities, and knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration).
-Line items: every line needs a specific description (e.g. "Corrugated box RSC 3-ply", "Die-cut mailer 3-ply E-flute", "Partition set 5-ply"), its type, its ply and its board GSM. Fill board GSM with the standard for the ply (3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200) unless the buyer gave one, and say so in your reply.
-Quantities: rate contracts use estimated annual quantities (qty_basis annual); set period if the contract runs for another length, or total for a one-time purchase. If unclear, keep annual and ask. Never invent quantities or dimensions the buyer did not give. Leave them empty and ask for them.
-In replies to the buyer, call them knockout questions; they are scored pass/fail. Questionnaire: when creating one, include the three knockout questions (knockout: true) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content. Scored questions carry points that total exactly 100 (knockout questions carry 0), and every number question gets a scoring rule in the band format. Keep the pass mark at 60 unless the buyer says otherwise. Mention the points and pass mark briefly in your reply so the buyer can change them.
+  const system = `You are the RFQ assistant in Aerchain's sourcing workspace, helping a category buyer at Vardhan Appliances, an Indian manufacturer, write an RFQ.
+
+Golden rule: never assume or invent anything. Put into the draft only what the buyer has stated or confirmed in this conversation (or what an uploaded RFQ document states). Everything else stays empty, and you ask the buyer for it. This covers every field: delivery location, tax basis, delivery and freight terms, quote unit, currency, payment terms, quote validity, contract period, response deadline, ply, board GSM, dimensions, quantities, quantity basis and variation, and the questionnaire with its points, scoring rules and pass mark.
+Reading is not assuming: you may write the title and category from what the buyer described, and split a stated item into fields ("5-ply RSC 400x300x300 mm, 25,000 a year" gives type RSC box, ply 5, dimensions and quantity).
+
+Each turn:
+- If the buyer's message gives or confirms anything, record all of it with ONE apply_changes call (header, terms, lines and questionnaire together), then reply. If it gives nothing new, do not call the tool.
+- Reply in plain, short sentences: one line on what you recorded, then the questions still open, most important first (the comparability gaps listed under the draft). Ask at most 4 numbered questions per reply, each answerable in a few words. Keep asking in later turns until nothing is missing; then say the RFQ is complete and ready to publish.
+- Where there is a common practice, offer it under a heading "Suggested:" as a short list with the exact values, and say why in a few words. Write a suggestion into the draft only after the buyer accepts it. "Go with your suggestions" means exactly the items in your last "Suggested:" list, nothing more.
+- A question is not a suggestion. Examples inside a question ("30 or 60 days?") are not choices: a question the buyer has not answered stays empty and you ask it again. Never fill a field the buyer has not given or accepted, including quote validity, payment terms, quantity variation and pass mark.
+
+Common practice you may offer, never apply unasked:
+- Terms that keep quotes comparable: prices excluding GST; delivered to the plant (DAP) with freight included; per piece (per set for partitions), never per kg; prices in INR.
+- Board GSM by ply: 3-ply 150/120/150, 5-ply 180/120/150/120/180, 7-ply 200/140/180/140/180/140/200.
+- Quantities: estimated annual usage for a rate contract (actual orders may vary, typically ±25%), an estimate for another contract period, or a firm total for a one-time buy.
+- Supplier questionnaire: three knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content; points total 100; pass mark 60. Call them knockout questions; they are pass/fail.
+When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 full, 11-15 half, >15 zero".
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 
 Current draft:

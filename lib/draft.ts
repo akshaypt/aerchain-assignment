@@ -10,7 +10,10 @@ export type Draft = {
   qty_basis?: "annual" | "period" | "total"; // what the quantities mean (default: estimated annual, rate contract)
   qty_variation_pct?: number; // for estimated quantities: how far actual orders may vary // minimum score out of 100 to qualify, after every knockout question is met
 };
-export const EMPTY_DRAFT: Draft = { title: "", category: "", plant: "", due_on: "", currency: "INR", price_basis: "", delivery_terms: "", freight: "", payment_terms: "", validity: "", quote_unit: "", other_terms: [], lines: [], questionnaire: [] };
+export const EMPTY_DRAFT: Draft = { title: "", category: "", plant: "", due_on: "", currency: "", price_basis: "", delivery_terms: "", freight: "", payment_terms: "", validity: "", quote_unit: "", other_terms: [], lines: [], questionnaire: [] };
+
+/** Publishing needs every check to pass: an RFQ with open gaps invites quotes that cannot be compared. */
+export const draftComplete = (d: Draft) => d.lines.length > 0 && d.questionnaire.length > 0 && lintDraft(d).every((l) => l.ok);
 
 export type Lint = { key: string; ok: boolean; label: string; why: string; fix: string };
 
@@ -18,21 +21,26 @@ export type Lint = { key: string; ok: boolean; label: string; why: string; fix: 
 export function lintDraft(d: Draft): Lint[] {
   const L: Lint[] = [];
   const add = (key: string, ok: boolean, label: string, why: string, fix: string) => L.push({ key, ok, label, why, fix });
+  add("title", !!d.title.trim(), "Event title set", "Suppliers and approvers identify the RFQ by its title.", "Give the RFQ a title.");
+  add("plant", !!d.plant.trim(), "Delivery location stated", "Freight and lead times depend on where the goods are delivered.", "State the plant or address to deliver to.");
   add("price_basis", /gst|tax/i.test(d.price_basis), "Tax basis stated", "Suppliers may quote prices inclusive of GST.", "State that prices must be quoted exclusive of GST.");
   add("delivery", /deliver|dap|ddp|ex.?works|fob|cif/i.test(d.delivery_terms), "Delivery basis stated", "Mixed ex-works, delivered and CIF quotes require freight and duty assumptions.", "Ask for delivered prices to our plant (DAP), freight included.");
   add("freight", !!d.freight.trim(), "Freight treatment stated", "Quotes with freight extra and no rate require an estimate.", "Ask suppliers to include freight in the unit price, or quote it per kg to the plant.");
   add("unit", /piece|pc|set|per unit/i.test(d.quote_unit), "Quote unit fixed", "Per-kg or per-100 quotes require weights and conversions.", "Require prices per piece (per set for partitions), and actual box weight as a separate column.");
+  add("payment", !!d.payment_terms.trim(), "Payment terms stated", "Credit days change the real cost of a quote.", "State the payment terms, for example 60 days from receipt of goods.");
+  add("validity", !!d.validity.trim(), "Quote validity stated", "Prices must stay valid until the award and through the contract.", "State how long quotes must stay valid.");
   add("currency", !!d.currency, "Currency fixed", "Foreign-currency quotes require exchange-rate assumptions.", "Ask for INR prices; if a supplier must quote in USD, require the Incoterm.");
   const specGaps = d.lines.filter((l) => !l.ply || !l.board_gsm || (/box|rsc|carton|mailer|sleeve/i.test(l.item_type + l.description) && (!l.L_mm || !l.W_mm || !l.H_mm)));
   add("spec", d.lines.length > 0 && specGaps.length === 0, d.lines.length ? `Line items fully specified (${d.lines.length - specGaps.length} of ${d.lines.length})` : "Line items specified", "Incomplete specifications lead to quotes on different constructions.", `Complete ply, board GSM and L×W×H for lines ${specGaps.map((l) => l.line_no).slice(0, 12).join(", ") || "(none yet)"}.`);
   const qGaps = d.lines.filter((l) => !l.annual_qty);
+  add("qty_basis", !!d.qty_basis && (d.qty_basis === "total" || d.qty_variation_pct != null), "Quantity basis chosen", "Suppliers price differently for estimated usage and for a firm order.", "Choose whether quantities are estimated annual usage, an estimate for the contract period, or a firm total, and for estimates how far actual orders may vary.");
   add("qty", d.lines.length > 0 && qGaps.length === 0, d.qty_basis === "total" ? "Total quantities given" : d.qty_basis === "period" ? "Quantities for the contract period given" : "Annual quantities given", "Quantities determine price breaks and volume discounts.", "Add an annual quantity for every line.");
   add("questionnaire", d.questionnaire.some((q) => q.knockout), "Questionnaire has knockout questions", "Knockout questions decide which suppliers qualify; the rest are scored.", "Mark ISO 9001 (with certificate) and in-house testing as knockout questions.");
   const scored = d.questionnaire.filter((q) => !q.knockout);
   const pts = scored.reduce((t, q) => t + (Number(q.weight) || 0), 0);
   const noRule = scored.filter((q) => q.type === "number" && !ruleValid(q.rule));
-  const pm = d.pass_mark ?? 60;
-  if (d.questionnaire.length) add("scoring", scored.length > 0 && pts === 100 && !noRule.length && pm > 0 && pm <= 100, scored.length && pts !== 100 ? `Questionnaire points total ${pts}, not 100` : noRule.length ? `Scoring rule missing for ${noRule.length} numeric question${noRule.length > 1 ? "s" : ""}` : "Questionnaire scoring set", "Points and scoring rules must be fixed before suppliers respond, so the evaluation is defensible.", `Give the scored questions points that total 100 and a scoring rule for each numeric question${noRule.length ? ` (Q${noRule.map((q) => q.q_no).join(", Q")})` : ""}, for example "<=10 full, 11-15 half, >15 zero". Keep the pass mark at ${pm}.`);
+  const pm = d.pass_mark;
+  if (d.questionnaire.length) add("scoring", scored.length > 0 && pts === 100 && !noRule.length && pm != null && pm > 0 && pm <= 100, scored.length && pts !== 100 ? `Questionnaire points total ${pts}, not 100` : noRule.length ? `Scoring rule missing for ${noRule.length} numeric question${noRule.length > 1 ? "s" : ""}` : pm == null ? "Pass mark not set" : "Questionnaire scoring set", "Points and scoring rules must be fixed before suppliers respond, so the evaluation is defensible.", `Give the scored questions points that total 100 and a scoring rule for each numeric question${noRule.length ? ` (Q${noRule.map((q) => q.q_no).join(", Q")})` : ""}, for example "<=10 full, 11-15 half, >15 zero", and set the pass mark out of 100.`);
   const pastDue = !!d.due_on && d.due_on <= todayIST();
   add("due", !!d.due_on && !pastDue, pastDue ? "Response deadline is in the past" : "Response deadline set", pastDue ? `The deadline ${d.due_on} has already passed. Suppliers need time to quote.` : "", "Set the response deadline to a date at least a week from today.");
   return L;

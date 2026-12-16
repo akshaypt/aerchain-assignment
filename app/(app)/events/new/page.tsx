@@ -4,9 +4,9 @@ import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import { AlertTriangle, CheckCircle2, Download, FileUp, MessageSquareText, Paperclip, RotateCcw, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { Badge, Button, Card, Composer, Dialog, IconButton, Input, KV, Select } from "@/components/ui";
+import { Badge, Button, Card, Composer, Dialog, IconButton, Input, KV, Select, Tip } from "@/components/ui";
 import { FileIcon } from "@/components/domain";
-import { EMPTY_DRAFT, lintDraft, type Draft } from "@/lib/draft";
+import { EMPTY_DRAFT, draftComplete, lintDraft, type Draft } from "@/lib/draft";
 import { PublishDialog } from "@/components/PublishDialog";
 import { QuestionnaireEditor } from "@/components/QuestionnaireEditor";
 import { qtyLabels } from "@/lib/qty";
@@ -111,7 +111,9 @@ export default function NewEventPage() {
           {started && (
             <div className="flex gap-2">
               <Button icon={<RotateCcw className="size-4" />} onClick={() => { setDraft(EMPTY_DRAFT); setTurns([]); }}>Start over</Button>
-              <Button variant="primary" disabled={!draft.lines.length || busy} onClick={() => setPublishing(true)}>Publish to suppliers</Button>
+              {draftComplete(draft)
+                ? <Button variant="primary" disabled={busy} onClick={() => setPublishing(true)}>Publish to suppliers</Button>
+                : <Tip content={`The RFQ is not complete. Resolve every item in the comparability check${draft.questionnaire.length ? "" : " and add a supplier questionnaire"} before publishing.`}><span className="inline-flex"><Button variant="primary" disabled>Publish to suppliers</Button></span></Tip>}
             </div>
           )}
         </div>
@@ -184,7 +186,7 @@ export default function NewEventPage() {
                       {x.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" /> : <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />}
                       <div>
                         <div className={x.ok ? "text-fg" : "font-semibold text-fg"}>{x.label}</div>
-                        {!x.ok && <div className="text-[12.5px] text-fg-3">{x.why} <button className="font-semibold text-brand hover:underline disabled:opacity-50" disabled={busy} onClick={() => ask(x.fix)}>Fix with assistant</button></div>}
+                        {!x.ok && <div className="text-[12.5px] text-fg-3">{x.why} <button className="font-semibold text-brand hover:underline disabled:opacity-50" disabled={busy} onClick={() => ask(`Help me complete "${x.label}". Ask me what you need; don't fill it in until I answer.`)}>Fix with assistant</button></div>}
                       </div>
                     </li>
                   ))}
@@ -196,8 +198,8 @@ export default function NewEventPage() {
               <Card title="Line items" description={`${draft.lines.length} items. Highlighted cells are missing.`} flush
                 actions={<div className="flex flex-wrap items-center gap-2 text-[13px] text-fg-2">
                   <span>Quantities</span>
-                  <div className="w-[230px]"><Select label="Quantity basis" value={draft.qty_basis || "annual"} onChange={(v) => setDraft({ ...draft, qty_basis: v as Draft["qty_basis"] })} options={[{ value: "annual", label: "Estimated annual (rate contract)" }, { value: "period", label: "Estimated for contract period" }, { value: "total", label: "Firm total (one-time buy)" }]} /></div>
-                  {(draft.qty_basis || "annual") !== "total" && <label className="flex items-center gap-1.5">± <span className="w-[56px]"><Input type="number" min={0} max={50} className="h-9 text-right" value={draft.qty_variation_pct ?? 25} onChange={(e) => setDraft({ ...draft, qty_variation_pct: Math.max(0, Math.min(50, Number(e.target.value) || 0)) })} aria-label="Allowed variation in actual orders (%)" /></span>%</label>}
+                  <div className="w-[230px]"><Select label="Quantity basis" placeholder="Choose quantity basis" value={draft.qty_basis || ""} onChange={(v) => setDraft({ ...draft, qty_basis: v as Draft["qty_basis"] })} options={[{ value: "annual", label: "Estimated annual (rate contract)" }, { value: "period", label: "Estimated for contract period" }, { value: "total", label: "Firm total (one-time buy)" }]} /></div>
+                  {!!draft.qty_basis && draft.qty_basis !== "total" && <label className="flex items-center gap-1.5">± <span className="w-[56px]"><Input type="number" min={0} max={50} className="h-9 text-right" placeholder="e.g. 25" value={draft.qty_variation_pct ?? ""} onChange={(e) => setDraft({ ...draft, qty_variation_pct: e.target.value === "" ? undefined : Math.max(0, Math.min(50, Number(e.target.value) || 0)) })} aria-label="Allowed variation in actual orders (%)" /></span>%</label>}
                 </div>}>
                 {!draft.lines.length && busy ? <div className="p-4"><TableSkeleton rows={6} cols={6} /></div> : draft.lines.length ? (
                   <div className="scroll-thin max-h-[480px] overflow-auto">
