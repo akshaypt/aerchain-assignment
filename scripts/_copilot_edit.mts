@@ -8,7 +8,7 @@ let draft = { ...structuredClone(EMPTY_DRAFT), title: "Corrugated packaging annu
 const history: ChatTurn[] = [
   { role: "user", content: "Annual rate contract for our Chakan plant: 3-ply RSC 320x250x150 (60,000 a year), 5-ply RSC 800x600x500 (12,500). Quotes due 10 January." },
   { role: "assistant", content: "Recorded. Nothing is missing. The RFQ is complete and ready to publish." },
-  { role: "user", content: "actually change the scoring of the printing question to if greater than 2 give 15, if 1 or 2 give 10 and if zero then give 0" },
+  { role: "user", content: "change the printing question scoring: more than 2 colours gets 13, 1 or 2 gets 10, none gets 0" },
 ];
 const before = JSON.stringify(draft);
 let text = ""; let asked = false;

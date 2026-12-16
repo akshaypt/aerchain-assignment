@@ -1,12 +1,13 @@
 import { runAgent, type AgentEvent, type ChatTurn, type ToolDef, type Usage } from "./llm";
 import { lintDraft, type Draft, type DraftLine, type DraftQ } from "./draft";
+import { normalizeRule } from "./scoring";
 export { lintDraft, EMPTY_DRAFT, type Draft } from "./draft";
 
 /** Fields the assistant may word from the buyer's description (reading, not assuming). */
 const FREE_FIELDS = new Set(["title", "category", "plant", "due_on"]);
 const LINE_FIELD: Record<string, string> = { p: "ply", l: "length", w: "width", h: "height", q: "quantity", g: "board GSM" };
 const numsIn = (t: string) => (t.replace(/(\d),(?=\d)/g, "$1").match(/\d+(?:\.\d+)?/g) || []).map(Number);
-const STOP = new Set(["the", "and", "for", "with", "from", "per", "all", "any", "must", "are", "unit", "price", "prices", "days", "day", "quoted", "quote", "basis", "included", "include", "terms"]);
+const STOP = new Set(["the", "and", "for", "with", "from", "per", "all", "any", "must", "are", "unit", "price", "prices", "days", "day", "quoted", "quote", "basis", "included", "include", "terms", "pts", "points", "full", "half", "zero", "none"]);
 /** Every number in the value appears in what was said, and (for text) at least one meaningful word does too. */
 export function grounded(v: unknown, said: string): boolean {
   const t = Array.isArray(v) ? v.join(" ") : String(v);
@@ -76,7 +77,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
             description: "mode 'edit' changes or adds questions: give n (the question number) and only the fields that change; a new question has no n and needs text, type, knockout and weight. mode 'replace' writes the whole questionnaire and is only for creating one.",
             properties: {
               mode: { type: "string", enum: ["edit", "replace"] },
-              items: { type: "array", items: { type: "object", properties: { n: { type: "integer", description: "question number, for edits" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number", description: "Points for scored questions; scored points total 100; 0 for knockout" }, rule: { type: "string", description: "Number questions only: bands, each a condition then full, half, zero or 'N pts', e.g. '<=10 full, 11-15 half, >15 zero' or '>2 full, 1-2 10 pts, 0 zero'" } } } },
+              items: { type: "array", items: { type: "object", properties: { n: { type: "integer", description: "question number, for edits" }, text: { type: "string" }, type: { type: "string", enum: ["yes_no", "yes_no_doc", "number", "text"] }, knockout: { type: "boolean" }, weight: { type: "number", description: "Points for scored questions; scored points total 100; 0 for knockout" }, rule: { type: "string", description: "Number questions only: bands, each a condition and its points, e.g. '>2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts' or '<=10 → 20 pts, 11-15 → 10 pts, >15 → 0 pts'" } } } },
             },
             required: ["mode", "items"],
           },
@@ -134,7 +135,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
         }
         const qin = Array.isArray(inp.questionnaire) ? { mode: draft.questionnaire.length ? "edit" : "replace", items: inp.questionnaire } : inp.questionnaire;
         if (qin?.items?.length) {
-          const tidy = (q: Partial<DraftQ>, k: number) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? q.rule || null : null, q_no: k + 1 }) as DraftQ;
+          const tidy = (q: Partial<DraftQ>, k: number) => ({ ...q, weight: q.knockout ? 0 : q.weight ?? 0, rule: q.type === "number" ? normalizeRule(q.rule, q.knockout ? 0 : Number(q.weight) || 0) : null, q_no: k + 1 }) as DraftQ;
           const wantsNew = /\b(replace|new|rewrite|redo|start over|standard)\b/i.test(latest);
           if (qin.mode === "replace" && (!draft.questionnaire.length || wantsNew)) draft.questionnaire = qin.items.filter((q) => q.text).map(tidy);
           else if (qin.mode === "replace") refused.push("questionnaire: replacing every question (the buyer asked to change only part of it; edit by question number)");
@@ -178,7 +179,7 @@ export async function runCopilot(opts: { draft: Draft; history: ChatTurn[]; onEv
 Golden rule: never assume or invent anything. Put into the draft only what the buyer has stated or confirmed in this conversation (or what an uploaded RFQ document states). Everything else stays empty, and you ask the buyer for it. This covers every field: delivery location, tax basis, delivery and freight terms, quote unit, currency, payment terms, quote validity, contract period, response deadline, ply, board GSM, dimensions, quantities, quantity basis and variation, and the questionnaire with its points, scoring rules and pass mark.
 Reading is not assuming: you may write the title and category from what the buyer described, and split a stated item into fields ("5-ply RSC 400x300x300 mm, 25,000 a year" gives type RSC box, ply 5, dimensions and quantity).
 
-When the buyer asks for a specific change, make exactly that change and nothing else: touch no other field, line or question, and confirm it in one sentence. Do not ask about other open items in that turn unless the buyer asks what is left. To change one question, edit it by its number; never resend the whole questionnaire. A score that is not full, half or zero is written as points, e.g. "give 10 for 1 or 2" is "1-2 10 pts".
+When the buyer asks for a specific change, make exactly that change and nothing else: touch no other field, line or question, and confirm it in one sentence. Do not ask about other open items in that turn unless the buyer asks what is left. To change one question, edit it by its number; never resend the whole questionnaire. Scoring rules are written as bands, each a condition and its points: ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts". Conditions are >x, >=x, <x, <=x, a range a-b, or an exact value; no band gives more than the question's points. Changing a rule's band points does not change the question's points: keep them unless the buyer asks to change the question's points.
 
 Each turn:
 - If the buyer's message gives or confirms anything, record all of it with ONE apply_changes call (header, terms, lines and questionnaire together).
@@ -194,7 +195,7 @@ Common practice you may offer, never apply unasked:
 - Payment terms: 45 days from receipt of goods (MSME suppliers must be paid within 45 days under the MSMED Act); 30, 60 or 90 days are alternatives.
 - Quote validity: 90 days (60 or 120 are alternatives). Response deadline: about two weeks from today.
 - Supplier questionnaire: three knockout questions (ISO 9001 with certificate, in-house BCT/ECT/burst testing, GST registration) plus scored questions on monthly capacity, lead time, defect rate (PPM), backup plant or continuity plan, printing capability and recycled content; points total 100; pass mark 60. Call them knockout questions; they are pass/fail.
-When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 full, 11-15 half, >15 zero".
+When the buyer accepts a questionnaire, create it so that scored points total exactly 100 (knockout questions carry 0) and every number question has a scoring rule in the band format, e.g. "<=10 → 20 pts, 11-15 → 10 pts, >15 → 0 pts".
 Today is ${new Date().toISOString().slice(0, 10)}. Interpret dates without a year as the next future occurrence.
 
 Current draft:

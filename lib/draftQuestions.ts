@@ -1,6 +1,6 @@
 import { lintDraft, type Draft, type DraftQ } from "./draft";
 import { todayIST } from "./dates";
-import { ruleValid } from "./scoring";
+import { normalizeRule, ruleValid } from "./scoring";
 
 /**
  * Guided completion of an RFQ draft: one question per open comparability check, with answer options the buyer can click.
@@ -12,7 +12,7 @@ export type DraftQuestion = { key: string; question: string; why?: string; optio
 
 const STD_GSM: Record<number, string> = { 3: "150/120/150", 5: "180/120/150/120/180", 7: "200/140/180/140/180/140/200" };
 
-export const STANDARD_QUESTIONNAIRE: DraftQ[] = [
+const STANDARD_RAW: DraftQ[] = [
   { q_no: 1, text: "Do you hold a valid ISO 9001 certificate? Attach a copy.", type: "yes_no_doc", knockout: true, weight: 0 },
   { q_no: 2, text: "Do you have an in-house lab for box compression (BCT), edge crush (ECT) and burst strength testing?", type: "yes_no", knockout: true, weight: 0 },
   { q_no: 3, text: "Are you registered for GST and filing returns regularly?", type: "yes_no", knockout: true, weight: 0 },
@@ -23,6 +23,7 @@ export const STANDARD_QUESTIONNAIRE: DraftQ[] = [
   { q_no: 8, text: "Maximum flexo printing colours", type: "number", knockout: false, weight: 15, rule: ">=2 full, >=1 half, <1 zero" },
   { q_no: 9, text: "Recycled fibre content (%) or FSC certification", type: "text", knockout: false, weight: 10 },
 ];
+export const STANDARD_QUESTIONNAIRE: DraftQ[] = STANDARD_RAW.map((q) => (q.rule ? { ...q, rule: normalizeRule(q.rule, q.weight) } : q));
 
 /** Standard bands for common numeric questions, offered (never applied) when a rule is missing. */
 const STD_RULES: { re: RegExp; rule: string; label: string }[] = [
@@ -109,8 +110,8 @@ function spec(key: string, d: Draft): Spec | null {
       if (q) {
         const std = STD_RULES.find((r) => r.re.test(q.text));
         const set = (patch: Partial<DraftQ>) => (x: Draft): Draft => ({ ...x, questionnaire: x.questionnaire.map((y) => (y.q_no === q.q_no ? { ...y, ...patch } : y)) });
-        return { question: `Q${q.q_no} "${short(q.text)}" has no scoring rule. How should answers be scored?`, why: "Each number needs bands, so suppliers know in advance how they are scored.", typeHint: "Or type bands, e.g. <=10 full, 11-15 half, >15 zero", options: [
-          ...(std ? [{ id: "std", label: std.label, recommended: true, apply: set({ rule: std.rule }) }] : []),
+        return { question: `Q${q.q_no} "${short(q.text)}" has no clear scoring rule. How should answers be scored?`, why: "Each number needs bands, so suppliers know in advance how they are scored.", typeHint: "Or type bands, e.g. <=10 full, 11-15 half, >15 zero", options: [
+          ...(std ? [{ id: "std", label: normalizeRule(std.rule, Number(q.weight) || 0) || std.label, recommended: true, apply: set({ rule: normalizeRule(std.rule, Number(q.weight) || 0) }) }] : []),
           { id: "any", label: "Full points for any answer", apply: set({ type: "text", rule: null }) }] };
       }
       return null;

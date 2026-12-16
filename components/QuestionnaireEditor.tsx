@@ -1,7 +1,8 @@
 "use client";
 import clsx from "clsx";
 import { Card, Checkbox, Input } from "./ui";
-import { ruleValid } from "@/lib/scoring";
+import { useState } from "react";
+import { normalizeRule, parseRule, ruleValid } from "@/lib/scoring";
 import type { Draft, DraftQ } from "@/lib/draft";
 
 const TYPE: Record<DraftQ["type"], string> = { yes_no: "Yes / no", yes_no_doc: "Yes / no + document", number: "Number", text: "Text" };
@@ -38,10 +39,7 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
                   <td className="min-w-[210px]">
                     {q.knockout ? <span className="text-fg-3">Must be met{q.type === "yes_no_doc" ? ", with document" : ""}</span>
                       : needsRule ? (
-                        <>
-                          <Input className={clsx("h-8", badRule && "border-warning")} placeholder="<=10 full, 11-15 half, >15 zero" value={q.rule || ""} onChange={(e) => upd(q.q_no, { rule: e.target.value })} aria-label={`Scoring rule for question ${q.q_no}`} aria-invalid={badRule} />
-                          {badRule && <div className="mt-1 text-[11.5px] text-warning">Bands like &quot;&gt;2 full, 1-2 10 pts, 0 zero&quot;; points cannot exceed the question&apos;s points</div>}
-                        </>
+                        <RuleCell rule={q.rule || ""} weight={Number(q.weight) || 0} bad={badRule} qno={q.q_no} onChange={(rule) => upd(q.q_no, { rule })} />
                       ) : <span className="text-fg-3">{q.type.startsWith("yes_no") ? "Full points for yes" : "Full points if answered"}</span>}
                   </td>
                 </tr>
@@ -51,5 +49,34 @@ export function QuestionnaireEditor({ draft, setDraft }: { draft: Draft; setDraf
         </table>
       </div>
     </Card>
+  );
+}
+
+/** A scoring rule shown as one band per line ("1-2 → 10 pts"); click to edit. Typed shorthand (full, half, zero) is rewritten into points on leaving the field. */
+function RuleCell({ rule, weight, bad, qno, onChange }: { rule: string; weight: number; bad: boolean; qno: number; onChange: (rule: string) => void }) {
+  const [editing, setEditing] = useState(false);
+  const bands = parseRule(rule, weight);
+  const sym = (op: string) => (op === ">=" ? "≥ " : op === "<=" ? "≤ " : op === ">" ? "> " : op === "<" ? "< " : "");
+  if (!editing && bands && !bad) {
+    return (
+      <button type="button" onClick={() => setEditing(true)} aria-label={`Edit scoring rule for question ${qno}`} className="group w-full rounded-[8px] border border-transparent px-2 py-1 text-left hover:border-border hover:bg-subtle">
+        {bands.map((b, i) => (
+          <div key={i} className="flex items-baseline justify-between gap-3 text-[12.5px] leading-5">
+            <span className="tnum text-fg-2">{b.op === "range" ? `${b.a} to ${b.b}` : `${sym(b.op)}${b.a}`}</span>
+            <span className="tnum font-semibold text-fg">{Math.round(b.pts * 100) / 100} pts</span>
+          </div>
+        ))}
+        <span className="text-[11px] font-medium text-brand opacity-0 group-hover:opacity-100">Edit</span>
+      </button>
+    );
+  }
+  return (
+    <>
+      <Input autoFocus={editing} onFocus={() => setEditing(true)} className={clsx("h-8", bad && "border-warning")} placeholder=">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts" value={rule}
+        onChange={(e) => onChange(e.target.value)} onBlur={() => { setEditing(false); if (ruleValid(rule, weight)) onChange(normalizeRule(rule, weight) || rule); }}
+        onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+        aria-label={`Scoring rule for question ${qno}`} aria-invalid={bad} />
+      <div className={clsx("mt-1 text-[11.5px]", bad ? "text-warning" : "text-fg-3")}>{bad ? `Write bands like ">2 → 13 pts, 1-2 → 10 pts, 0 → 0 pts" (or full, half, zero). No band can give more than ${weight} pts.` : "Each band: a condition, then its points. Full, half and zero also work."}</div>
+    </>
   );
 }

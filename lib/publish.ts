@@ -1,6 +1,7 @@
 /** Turns an RFQ draft into a published sourcing event: event, line items, questionnaire, invited suppliers and invitations. */
 import { db, audit } from "./db";
 import type { Draft, DraftLine } from "./draft";
+import { normalizeRule } from "./scoring";
 
 const LINER_TAKE_UP = 1.45;
 
@@ -37,7 +38,7 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   const base = (await d.from("rfx").select("assumptions, buyer").eq("id", "rfq-2026-031").single()).data;
   const scored = draft.questionnaire.filter((q) => !q.knockout);
   const totalW = scored.reduce((s, q) => s + (q.weight || 0), 0);
-  const qs = draft.questionnaire.map((q, i) => ({ ...q, q_no: i + 1, weight: q.knockout ? 0 : totalW > 0 ? q.weight || 0 : Math.round(100 / Math.max(1, scored.length)), rule: q.knockout ? null : q.rule?.trim() || null }));
+  const qs = draft.questionnaire.map((q, i) => ({ ...q, q_no: i + 1, weight: q.knockout ? 0 : totalW > 0 ? q.weight || 0 : Math.round(100 / Math.max(1, scored.length)), rule: q.knockout ? null : normalizeRule(q.rule?.trim() || null, q.weight || 0) }));
   const maxScore = qs.reduce((s, q) => s + q.weight, 0);
 
   const ins = await d.from("rfx").insert({

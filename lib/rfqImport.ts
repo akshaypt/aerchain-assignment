@@ -4,6 +4,7 @@ import { generateJSON } from "./llm";
 import { loadDocs, type LoadedDoc } from "./extract";
 import { EMPTY_DRAFT, type Draft } from "./draft";
 import { logUsage } from "./cost";
+import { normalizeRule } from "./scoring";
 
 const nul = (t: string) => ({ type: [t, "null"] });
 const SCHEMA = {
@@ -52,5 +53,6 @@ export async function importRfq(files: { name: string; mime: string; data: Buffe
   onStage?.("check");
   await logUsage(null, "rfq_import", r.model, r.usage);
   const { notes, ...rest } = r.data;
+  rest.questionnaire = (rest.questionnaire || []).map((q) => ({ ...q, rule: q.type === "number" && !q.knockout ? normalizeRule(q.rule, Number(q.weight) || 0) : q.rule }));
   return { draft: { ...EMPTY_DRAFT, ...rest, currency: rest.currency || "", qty_basis: (rest.qty_basis as string) === "unstated" ? undefined : rest.qty_basis }, notes: notes || [] };
 }
