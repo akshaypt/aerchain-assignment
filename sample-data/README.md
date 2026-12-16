@@ -2,6 +2,10 @@
 
 Everything prepared to demo and test the app: an RFQ to upload, the five supplier replies behind the demo event, and the 50-quotation test suite. All companies, people and figures are fictional.
 
+## 4_Standard_demo_RFQ
+
+A plain, standard RFQ (PDF) and four supplier replies (Excel, email, photo, PDF) for the live demo. See its README.
+
 ## 1_RFQ
 
 | File | Use |

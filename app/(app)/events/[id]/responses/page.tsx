@@ -156,7 +156,7 @@ function AddResponse({ open, onOpenChange, onAdded }: { open: boolean; onOpenCha
   async function submit() {
     setBusy(true);
     const fd = new FormData();
-    fd.set("vendor_id", vendor); fd.set("body", body); fd.set("subject", kind === "response" ? "Revised quotation" : "Clarification reply"); fd.set("kind", kind);
+    fd.set("vendor_id", vendor); fd.set("body", body); fd.set("subject", kind === "response" ? (state!.messages.some((m) => m.direction === "in" && m.vendor_id === vendor && m.kind === "response") ? "Revised quotation" : "Quotation") : "Clarification reply"); fd.set("kind", kind);
     files.forEach((f) => fd.append("files", f));
     const r = await fetch(`/api/rfx/${id}/upload`, { method: "POST", body: fd });
     const j = await r.json();

@@ -543,7 +543,6 @@ const clip = (t: string, n = 110) => { const x = t.replace(/\s+/g, " ").trim(); 
 function topic(text: string): string {
   if (/iso\s*9001/i.test(text)) return "(ISO 9001 certificate)";
   if (/\bgst\b/i.test(text)) return "(GST registration)";
-  if (/bct|ect|burst|lab/i.test(text)) return "(in-house testing lab)";
   const t = text.replace(/^(do|does|are|is|have|has)\s+(you|your)\s+/i, "").replace(/[?.].*$/, "").trim();
   return `(${clip(t, 40)})`;
 }
@@ -569,7 +568,8 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
     } else if (q.type.startsWith("yes_no")) {
       const yes = a.value_yes_no === "yes" || /^yes/i.test(a.answer);
       const na = a.value_yes_no === "not_applicable";
-      if (q.q_no === 1 || /iso/i.test(q.text)) {
+      const isIso = /\biso\b|9001/i.test(q.text);
+      if (isIso) {
         const cert = E.documents.find((d) => d.type === "iso_certificate");
         if (yes && cert) {
           const holderOk = normName(cert.holder) === normName(v.name) || normName(cert.holder).includes(normName(v.short));
@@ -592,7 +592,7 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
         verified = na ? "n/a" : yes ? "unverified" : partial ? "partial" : "no";
         note = yes ? "Self-declared" : partial ? `Partially meets the requirement: "${a.answer}"` : null;
       }
-      const passes = verified === "yes" || verified === "n/a" || (verified === "unverified" && yes && !(q.q_no === 1));
+      const passes = verified === "yes" || verified === "n/a" || (verified === "unverified" && yes && !isIso);
       if (q.knockout && verified === "partial") partialKnockouts.push(`Q${q.q_no}: ${a.answer}`);
       if (q.knockout && !passes) {
         knock = false;

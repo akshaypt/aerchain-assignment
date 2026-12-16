@@ -4,6 +4,8 @@ import { usesKnockouts, usesScore, type QuestionnaireMode } from "./types";
 export type DraftLine = { line_no: number; description: string; item_type: string; ply: number | null; L_mm: number | null; W_mm: number | null; H_mm: number | null; board_gsm: string | null; annual_qty: number | null; uom: string };
 export type DraftQ = { q_no: number; text: string; type: "yes_no" | "yes_no_doc" | "number" | "text"; knockout: boolean; weight: number; rule?: string | null };
 export type Draft = {
+  /** the RFQ's own reference, when an uploaded document states one */
+  ref?: string;
   title: string; category: string; plant: string; due_on: string; currency: string;
   price_basis: string; delivery_terms: string; freight: string; payment_terms: string; validity: string; quote_unit: string; other_terms: string[];
   lines: DraftLine[]; questionnaire: DraftQ[];

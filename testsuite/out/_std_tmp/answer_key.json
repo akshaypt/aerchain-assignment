@@ -1,0 +1,58 @@
+{
+ "deccan": {
+  "prices": {
+   "PKG-2101": 7.76,
+   "PKG-2102": 12.14,
+   "PKG-2103": 16.41,
+   "PKG-2104": 25.72,
+   "PKG-2105": 53.47,
+   "PKG-2106": 60.84,
+   "PKG-2107": 83.68,
+   "PKG-2108": 99.35
+  },
+  "payment": "60 days from receipt of goods",
+  "q2": "Yes"
+ },
+ "indrayani": {
+  "prices": {
+   "PKG-2101": 7.53,
+   "PKG-2102": 11.79,
+   "PKG-2103": 17.24,
+   "PKG-2104": 24.97,
+   "PKG-2105": 49.9,
+   "PKG-2106": 62.04,
+   "PKG-2107": 80.46,
+   "PKG-2108": 102.27
+  },
+  "payment": "60 days from receipt of goods",
+  "q2": "Yes"
+ },
+ "kesarwadi": {
+  "prices": {
+   "PKG-2101": 7.23,
+   "PKG-2102": 11.2,
+   "PKG-2103": 15.58,
+   "PKG-2104": 23.73,
+   "PKG-2105": 48.88,
+   "PKG-2106": 56.62,
+   "PKG-2107": 76.44,
+   "PKG-2108": 93.5
+  },
+  "payment": "30 days from receipt of goods",
+  "q2": "No. We work on 30 days credit, not 60."
+ },
+ "zentrix": {
+  "prices": {
+   "PKG-2101": 7.07,
+   "PKG-2102": 10.74,
+   "PKG-2103": 15.58,
+   "PKG-2104": 23.23,
+   "PKG-2105": 46.85,
+   "PKG-2106": 56.02,
+   "PKG-2107": 75.63,
+   "PKG-2108": 89.61
+  },
+  "payment": "60 days from receipt of goods",
+  "q2": "Yes"
+ }
+}

@@ -1,0 +1,35 @@
+From: Meera Deshpande <meera@indrayanicorrupack.example>
+To: priya.kulkarni@vardhan.example
+Subject: Re: RFQ VAL/RFQ/PKG/2026-041 - quotation from Indrayani Corrupack
+
+Dear Priya ji,
+
+Thank you for the RFQ. Our rates for FY 2027-28 are below.
+
+1. PKG-2101  RSC 3-ply box 300 x 200 x 150 mm  (150/120/150)  -  Rs 7.53 per pc
+2. PKG-2102  RSC 3-ply box 350 x 250 x 200 mm  (150/120/150)  -  Rs 11.79 per pc
+3. PKG-2103  RSC 3-ply box 400 x 300 x 250 mm  (150/120/150)  -  Rs 17.24 per pc
+4. PKG-2104  RSC 3-ply box 450 x 350 x 300 mm  (180/120/180)  -  Rs 24.97 per pc
+5. PKG-2105  RSC 5-ply box 500 x 400 x 350 mm  (180/120/150/120/180)  -  Rs 49.90 per pc
+6. PKG-2106  RSC 5-ply box 600 x 400 x 400 mm  (180/120/150/120/180)  -  Rs 62.04 per pc
+7. PKG-2107  RSC 5-ply box 650 x 450 x 450 mm  (200/120/150/120/200)  -  Rs 80.46 per pc
+8. PKG-2108  RSC 5-ply box 700 x 500 x 500 mm  (200/120/150/120/200)  -  Rs 102.27 per pc
+
+Terms:
+- Prices per piece in INR, exclusive of GST (18% extra).
+- Delivered to your Chakan plant, freight and unloading included.
+- Payment: 60 days from receipt of goods.
+- Validity: 90 days from the RFQ due date. Prices firm for the contract year.
+
+Questionnaire:
+Q1. Yes, GSTIN 27AADCI2290F1ZP
+Q2. Yes
+Q3. 12 days
+Q4. 650 tonnes per month
+Q5. Yes, burst and ECT in-house; BCT through an outside lab
+Q6. 11 years
+
+Regards,
+Meera Deshpande
+Indrayani Corrupack Pvt Ltd, Talegaon, Pune
+GSTIN 27AADCI2290F1ZP

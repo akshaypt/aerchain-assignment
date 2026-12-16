@@ -35,7 +35,10 @@ export async function publishDraft(draft: Draft, supplierIds: string[], message:
   const id = `rfq-${now.getTime().toString(36)}`;
   const year = now.getFullYear();
   const count = ((await d.from("rfx").select("id", { count: "exact", head: true })).count || 0) + 31;
-  const ref = `VAL/RFQ/PKG/${year}-${String(count).padStart(3, "0")}`;
+  // keep the reference printed on the buyer's own RFQ document, so suppliers' replies match it; otherwise number it
+  const own = (draft.ref || "").trim();
+  const taken = own ? (await d.from("rfx").select("id", { count: "exact", head: true }).eq("ref", own)).count : 1;
+  const ref = own && !taken ? own : `VAL/RFQ/PKG/${year}-${String(count).padStart(3, "0")}`;
   const base = (await d.from("rfx").select("assumptions, buyer").eq("id", "rfq-2026-031").single()).data;
   // the questionnaire is published exactly as the buyer chose to use it: pass/fail flags and points only where they count
   const mode = draft.q_mode || (draft.questionnaire.length ? "both" : "none");

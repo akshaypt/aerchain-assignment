@@ -83,7 +83,12 @@ async function xlsxToText(buf: Buffer): Promise<string> {
       const cells: string[] = [];
       row.eachCell({ includeEmpty: false }, (cell) => {
         let v: unknown = cell.value;
+        // a formula cell without a saved result (files written by scripts) shows its formula, so the reader can still follow it
+        if (v && typeof v === "object" && "formula" in (v as object) && (v as { result?: unknown }).result == null) v = `=${(v as { formula: string }).formula}`;
+        else if (v && typeof v === "object" && "sharedFormula" in (v as object) && (v as { result?: unknown }).result == null) v = `=${(v as { sharedFormula: string }).sharedFormula} (shared formula)`;
         if (v && typeof v === "object" && "result" in (v as object)) v = (v as { result: unknown }).result;
+        if (v && typeof v === "object" && "error" in (v as object)) v = String((v as { error: unknown }).error);
+        if (v && typeof v === "object" && "text" in (v as object) && "hyperlink" in (v as object)) v = (v as { text: unknown }).text;
         if (v && typeof v === "object" && "richText" in (v as object)) v = (v as { richText: { text: string }[] }).richText.map((t) => t.text).join("");
         if (v === null || v === undefined || v === "") return;
         cells.push(`${ws.name}!${cell.address}: ${String(v)}`);
