@@ -377,7 +377,7 @@ export function runScenario(cmp: Comparison, p: ScenarioParams): ScenarioResult 
       const won = alt.awards.filter((a) => a.vendor === e.vendor);
       const assumed = won.filter((a) => a.confidence !== "high");
       const basisNote = assumed.length > won.length / 2 ? ` Its prices on those lines rest on assumptions (${[...new Set(assumed.map((a) => (a.basis ? a.basis[0].toLowerCase() + a.basis.slice(1) : "")))].filter(Boolean).join(", ")}), so the saving is an estimate.` : "";
-      opportunities.push({ kind: "fixable_exclusion", vendor: e.vendor, value: r0(total - alt.total_value), text: `${e.vendor} is out only ${area} (${why}). If it ${fix}, it would win ${got.lines} line${got.lines === 1 ? "" : "s"} and this option would cost ₹${((total - alt.total_value) / 1e5).toFixed(2)} lakh less.${basisNote} Worth following up before awarding.` });
+      opportunities.push({ kind: "fixable_exclusion", vendor: e.vendor, value: r0(total - alt.total_value), text: `${e.vendor} is out only ${area}: ${why.replace(/\.$/, "")}. If it ${fix}, it would win ${got.lines} line${got.lines === 1 ? "" : "s"} and this option would cost ₹${((total - alt.total_value) / 1e5).toFixed(2)} lakh less.${basisNote} Worth following up before awarding.` });
     }
   }
   opportunities.sort((a, b) => (b.value || 0) - (a.value || 0));

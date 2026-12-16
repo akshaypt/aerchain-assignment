@@ -486,6 +486,16 @@ export function buildComparison(inp: Inputs): Comparison {
 // ------------------------------------------------------------------ questionnaire
 const normName = (s: string | null | undefined) => (s || "").toLowerCase().replace(/private|pvt\.?|limited|ltd\.?|co\.,?|company|[.,]/g, "").replace(/\s+/g, " ").trim();
 
+/** Short quote of a supplier's answer, and the subject of a question ("ISO 9001 certificate"), for reasons a buyer reads. */
+const clip = (t: string, n = 110) => { const x = t.replace(/\s+/g, " ").trim(); if (x.length <= n) return x; const cut = x.slice(0, n); return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), n - 20)).replace(/[,;:]$/, "")}…`; };
+function topic(text: string): string {
+  if (/iso\s*9001/i.test(text)) return "(ISO 9001 certificate)";
+  if (/\bgst\b/i.test(text)) return "(GST registration)";
+  if (/bct|ect|burst|lab/i.test(text)) return "(in-house testing lab)";
+  const t = text.replace(/^(do|does|are|is|have|has)\s+(you|your)\s+/i, "").replace(/[?.].*$/, "").trim();
+  return `(${clip(t, 40)})`;
+}
+
 function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionnaire {
   const E = m.extra;
   const reg = (inp.registry[v.id] || {}) as { gst?: { status?: string } };
@@ -503,7 +513,7 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
     if (!a) {
       verified = "no";
       note = "Not answered";
-      if (q.knockout) knock = false;
+      if (q.knockout) { knock = false; knockoutFails.push(`Q${q.q_no} ${topic(q.text)} not answered`); }
     } else if (q.type.startsWith("yes_no")) {
       const yes = a.value_yes_no === "yes" || /^yes/i.test(a.answer);
       const na = a.value_yes_no === "not_applicable";
@@ -515,7 +525,7 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
           if (valid && holderOk) { verified = "yes"; note = `Certificate ${cert.cert_no} valid until ${cert.valid_until}`; }
           else { verified = "contradicted"; note = !valid ? `Answer says yes but attached certificate EXPIRED on ${cert.valid_until}` : `Certificate holder "${cert.holder}" does not match vendor`; }
         } else if (yes) { verified = "unverified"; note = "Claimed but no certificate attached"; }
-        else verified = "no";
+        else { verified = "no"; note = a.answer?.trim() && !/^no\b/i.test(a.answer.trim()) ? `No valid certificate confirmed: "${clip(a.answer)}"` : "Answered no"; }
       } else if (/gst/i.test(q.text)) {
         const st = reg.gst?.status;
         if (v.country !== "IN") { verified = yes ? "n/a" : "no"; note = "Overseas: Indian GST not applicable; foreign tax registration declared"; }
@@ -532,7 +542,10 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
       }
       const passes = verified === "yes" || verified === "n/a" || (verified === "unverified" && yes && !(q.q_no === 1));
       if (q.knockout && verified === "partial") partialKnockouts.push(`Q${q.q_no}: ${a.answer}`);
-      if (q.knockout && !passes) knock = false;
+      if (q.knockout && !passes) {
+        knock = false;
+        if (verified !== "contradicted" && verified !== "partial") knockoutFails.push(`Q${q.q_no} ${topic(q.text)} not met; ${a.answer?.trim() ? `the supplier answered "${clip(a.answer)}"` : "not answered"}`);
+      }
       pts = q.weight ? (yes || na || /either way/i.test(q.rule || "") ? q.weight : 0) : 0;
     } else if (q.type === "number" && q.knockout) {
       // a number knockout passes or fails against the buyer's condition, e.g. at least 30
@@ -557,7 +570,10 @@ function scoreQuestionnaire(inp: Inputs, v: Vendor, m: Merged): VendorQuestionna
     if (partialKnockouts.length) reasons.push(`Knockout question only partly met (${partialKnockouts.join("; ")})`);
     for (const a of answers.filter((x) => x.verified === "contradicted")) reasons.push(`Q${a.q_no} contradicted: ${a.note}`);
     reasons.push(...knockoutFails);
-    if (!knock && !partialKnockouts.length && !knockoutFails.length && !answers.some((x) => x.verified === "contradicted")) reasons.push("Failed a knockout question (missing or answered no)");
+    if (!knock && !partialKnockouts.length && !knockoutFails.length && !answers.some((x) => x.verified === "contradicted")) {
+      const failed = inp.questions.filter((q) => q.knockout && !answers.find((x) => x.q_no === q.q_no && (x.verified === "yes" || x.verified === "n/a" || x.verified === "unverified")));
+      reasons.push(failed.length ? failed.map((q) => `Q${q.q_no} ${topic(q.text)} not met`).join("; ") : "A knockout question was not met");
+    }
     if (score < inp.rfx.pass_rule.min_score) reasons.push(`Score ${score} below pass mark ${inp.rfx.pass_rule.min_score}`);
   }
   const passed = submitted && knock && score >= inp.rfx.pass_rule.min_score;
